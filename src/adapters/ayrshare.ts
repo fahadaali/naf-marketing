@@ -1334,12 +1334,23 @@ export function ayrshareMetrics(platform: string, o: any): Metric[] {
       put('comments', 'commentsCount', at(o, 'commentsCount'));
       put('shares', 'sharesCount', at(o, 'sharesCount'));
       put('saves', 'savedCount', at(o, 'savedCount'));
+      /* من زار الحساب أو تابعه من المنشور — في أرقام المنشور الحيّة لا في السجلّ.
+         والمتابعة تفاعلٌ يُجمع في «التفاعل»، والزيارة رقمها وحدها. */
+      put('profile_visits', 'profileVisitsCount', at(o, 'profileVisitsCount'));
+      put('follows', 'followsCount', at(o, 'followsCount'));
       break;
     case 'linkedin': {
       put('impressions', 'impressionCount', at(o, 'impressionCount'));
       put('reach', 'uniqueImpressionsCount', at(o, 'uniqueImpressionsCount'));
       put('views', 'videoViews', at(o, 'videoViews'));
-      put('likes', 'likeCount', at(o, 'likeCount'));
+      /* ردود الفعل الستّ (`reactions.like` و`praise` و`empathy`…) وفيها الإعجاب: فإن
+         أُعلنت أُخذ مجموعُها وحده — كقاعدة فيسبوك — فلا يُعدّ الإعجاب مرّتين،
+         أكان `likeCount` الإعجابَ وحده أم ردودَ الفعل كلَّها. */
+      const reactions = o.reactions && typeof o.reactions === 'object' && !Array.isArray(o.reactions)
+        ? Object.values(o.reactions).reduce<number | null>((s, v) => (num(v) === null ? s : (s ?? 0) + (num(v) as number)), null)
+        : null;
+      if (reactions !== null) put('reactions', 'reactions', reactions);
+      else put('likes', 'likeCount', at(o, 'likeCount'));
       put('comments', 'commentCount', at(o, 'commentCount'));
       put('shares', 'shareCount', at(o, 'shareCount'));
       put('clicks', 'clickCount', at(o, 'clickCount'));
@@ -1375,6 +1386,8 @@ export function ayrshareMetrics(platform: string, o: any): Metric[] {
       put('retweets', 'retweetCount', at(o, 'publicMetrics.retweetCount', 'organicMetrics.retweetCount'));
       put('quotes', 'quoteCount', at(o, 'publicMetrics.quoteCount'));
       put('bookmarks', 'bookmarkCount', at(o, 'publicMetrics.bookmarkCount'));
+      // النقر على الحساب من التغريدة — لا يُعلنه إكس لما مضى عليه ثلاثون يوماً
+      put('profile_visits', 'userProfileClicks', at(o, 'nonPublicMetrics.userProfileClicks', 'organicMetrics.userProfileClicks'));
       break;
     }
     case 'youtube':
@@ -1711,6 +1724,10 @@ const DAILY_POINTS: { platform: string; fields: string[]; metricKey: string; per
   { platform: 'youtube', fields: ['subscribersGained'], metricKey: 'new_followers', perPlatform: true },
   { platform: 'youtube', fields: ['subscribersLost'], metricKey: 'unfollows', perPlatform: true },
   { platform: 'youtube', fields: ['estimatedMinutesWatched'], metricKey: 'watch_time', perPlatform: true },
+  // تفاعل القناة كلّها يوماً بيوم — ومنه ما نُشر قبل الفترة وتُفوعل معه فيها
+  { platform: 'youtube', fields: ['likes'], metricKey: 'account_likes', perPlatform: true },
+  { platform: 'youtube', fields: ['comments'], metricKey: 'account_comments', perPlatform: true },
+  { platform: 'youtube', fields: ['shares'], metricKey: 'account_shares', perPlatform: true },
   { platform: 'tiktok', fields: ['viewCountTotal'], metricKey: 'account_views', perPlatform: true },
   { platform: 'tiktok', fields: ['profileViews'], metricKey: 'profile_views', perPlatform: true },
   { platform: 'tiktok', fields: ['bioLinkClicks'], metricKey: 'profile_website_clicks', perPlatform: true },

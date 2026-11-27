@@ -493,6 +493,30 @@ describe('ما يخصّ الحساب لا يُختم ولا يوقف غيره', 
 });
 
 describe('أرقامٌ كانت تُترك', () => {
+  it('إنستغرام: زيارة الحساب والمتابعة من المنشور — والمتابعة في التفاعل', () => {
+    const m = ayrshareMapped('instagram', { likeCount: 10, commentsCount: 2, profileVisitsCount: 7, followsCount: 3 });
+    expect(m.raw).toEqual(expect.arrayContaining([
+      expect.objectContaining({ type: 'profile_visits', name: 'profileVisitsCount', value: 7 }),
+      expect.objectContaining({ type: 'follows', name: 'followsCount', value: 3 }),
+    ]));
+    expect(m.engagement).toBe(15);
+  });
+
+  it('إكس: النقر على الحساب من التغريدة رقمٌ وحده لا تفاعل', () => {
+    const m = ayrshareMapped('twitter', { publicMetrics: { likeCount: 4, impressionCount: 100 }, nonPublicMetrics: { userProfileClicks: 6 } });
+    expect(m.raw).toEqual(expect.arrayContaining([expect.objectContaining({ type: 'profile_visits', value: 6 })]));
+    expect(m.engagement).toBe(4);
+  });
+
+  it('لينكدإن: مجموع ردود الفعل الستّ مكان الإعجاب، وبلاها الإعجاب', () => {
+    const withReactions = ayrshareMetrics('linkedin', { likeCount: 5, commentCount: 1, reactions: { like: 5, praise: 2, empathy: 1, interest: 0, appreciation: 1, maybe: 0 } });
+    expect(withReactions.find((x) => x.type === 'reactions')?.value).toBe(9);
+    expect(withReactions.find((x) => x.type === 'likes')).toBeUndefined();
+    const plain = ayrshareMetrics('linkedin', { likeCount: 5, reactions: {} });
+    expect(plain.find((x) => x.type === 'likes')?.value).toBe(5);
+    expect(plain.find((x) => x.type === 'reactions')).toBeUndefined();
+  });
+
   it('مشاهدات مقطع إكس من وسائطه في السجلّ', () => {
     const m = ayrshareMapped('twitter', { publicMetrics: { likeCount: 2 }, media: [{ type: 'video', publicMetrics: { viewCount: 27 } }] });
     expect(m.raw).toContainEqual({ type: 'views', name: 'media.viewCount', value: 27, unit: 'count' });

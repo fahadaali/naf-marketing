@@ -156,6 +156,16 @@ describe('يومٌ بيوم', () => {
       .toEqual([{ metricKey: 'account_views', dimKey: 'platform', dimValue: 'youtube', value: 5 }]);
   });
 
+  it('يوتيوب: إعجابات القناة وتعليقاتها ومشاركاتها يوماً بيوم', () => {
+    const day = (v: number) => ({ period: 'day', values: [{ value: v, endTime: '2026-09-05T00:00:00.000Z' }] });
+    const pts = ayrshareDailyPoints('youtube', 'youtube', { likes: day(8), comments: day(3), shares: day(2) }, { start: '2026-09-01', end: '2026-09-30' }, '2026-08-01');
+    expect(pts).toEqual([
+      { metricKey: 'account_likes', dimKey: 'platform', dimValue: 'youtube', value: 8 },
+      { metricKey: 'account_comments', dimKey: 'platform', dimValue: 'youtube', value: 3 },
+      { metricKey: 'account_shares', dimKey: 'platform', dimValue: 'youtube', value: 2 },
+    ]);
+  });
+
   it('فيسبوك: المشاهدات pageMediaView والوصول pageTotalMediaViewUnique', () => {
     const a = {
       pageMediaView: { period: 'day', values: [{ value: 40, endTime: '2026-09-03T07:00:00+0000' }] },

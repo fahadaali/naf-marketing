@@ -73,9 +73,9 @@ describe('أعداد المؤشرات في الوثائق', () => {
     expect(wrong).toEqual([]);
   });
 
-  it('«اثنان وستون تُحتسب آلياً» ما زالت صحيحة', () => {
-    expect(bySource.auto).toBe(62);
-    expect(doc).toContain('اثنان وستون منها تُحتسب آلياً');
+  it('«ثلاثةٌ وستون تُحتسب آلياً» ما زالت صحيحة', () => {
+    expect(bySource.auto).toBe(63);
+    expect(doc).toContain('ثلاثةٌ وستون منها تُحتسب آلياً');
   });
 
   it('المجموع في README يطابق القاعدة', () => {
@@ -83,7 +83,7 @@ describe('أعداد المؤشرات في الوثائق', () => {
       Object.values(byLayer).reduce((a, b) => a + b, 0),
     );
     // مكتوبٌ بالحروف، فيُفحص وجودُ العدد لا صيغتُه
-    expect(readme, `المجموع الحقيقي ${total}`).toContain('مئةٌ وواحدٌ وثلاثون مؤشراً');
-    expect(total).toBe(131);
+    expect(readme, `المجموع الحقيقي ${total}`).toContain('مئةٌ وخمسةٌ وثلاثون مؤشراً');
+    expect(total).toBe(135);
   });
 });
