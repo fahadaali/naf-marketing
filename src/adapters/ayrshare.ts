@@ -1703,6 +1703,9 @@ export function dailyWindowDays(platform: string, quarters: number): number {
 /** ما يُجمع من اليومي إلى مؤشرٍ في السجلّ — بأسماء Ayrshare، ومعامل الوحدة. */
 const DAILY_POINTS: { platform: string; fields: string[]; metricKey: string; perPlatform: boolean; scale?: number }[] = [
   { platform: 'facebook', fields: ['pageMediaView'], metricKey: 'account_views', perPlatform: true },
+  /* وصول الصفحة: `pageTotalMediaViewUnique` بديلُ الوصول الفريد الذي تركته ميتا في
+     ١٥ يونيو ٢٠٢٦، ويومياً كوصول إنستغرام. وكان وصول فيسبوك لا يُقرأ أصلاً. */
+  { platform: 'facebook', fields: ['pageTotalMediaViewUnique'], metricKey: 'account_reach', perPlatform: true },
   { platform: 'instagram', fields: ['reach'], metricKey: 'account_reach', perPlatform: true },
   { platform: 'youtube', fields: ['views'], metricKey: 'account_views', perPlatform: true },
   { platform: 'youtube', fields: ['subscribersGained'], metricKey: 'new_followers', perPlatform: true },

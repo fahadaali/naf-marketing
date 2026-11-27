@@ -155,6 +155,17 @@ describe('يومٌ بيوم', () => {
     expect(ayrshareDailyPoints('youtube', 'youtube', a, { start: '2026-09-01', end: '2026-09-30' }, '2026-08-01'))
       .toEqual([{ metricKey: 'account_views', dimKey: 'platform', dimValue: 'youtube', value: 5 }]);
   });
+
+  it('فيسبوك: المشاهدات pageMediaView والوصول pageTotalMediaViewUnique', () => {
+    const a = {
+      pageMediaView: { period: 'day', values: [{ value: 40, endTime: '2026-09-03T07:00:00+0000' }] },
+      pageTotalMediaViewUnique: { period: 'day', values: [{ value: 25, endTime: '2026-09-03T07:00:00+0000' }] },
+    };
+    expect(ayrshareDailyPoints('facebook', 'facebook', a, { start: '2026-09-01', end: '2026-09-30' }, '2026-08-01')).toEqual([
+      { metricKey: 'account_views', dimKey: 'platform', dimValue: 'facebook', value: 40 },
+      { metricKey: 'account_reach', dimKey: 'platform', dimValue: 'facebook', value: 25 },
+    ]);
+  });
 });
 
 describe('الجمهور', () => {
