@@ -165,6 +165,23 @@ describe('السحب من Ayrshare', () => {
     expect(snaps()[0]).toMatchObject({ provider_post_id: 'uuid-1:instagram', native_post_id: 'ig_100' });
   });
 
+  it('أرقام اللقطة القديمة الحيّة تُطلب بمعرّفها على المنصة لا بمفتاحها القديم', async () => {
+    db.prepare(
+      "INSERT INTO analytics_snapshots (id, provider_post_id, platform, sent_at, external_url) VALUES ('old', 'uuid-1:instagram', 'instagram', ?, 'https://www.instagram.com/p/A/')",
+    ).run(RECENT);
+    routes['GET /history/instagram'] = () => ({
+      body: { status: 'success', posts: [{ id: 'ig_100', post: 'قديم', created: RECENT, postUrl: 'https://www.instagram.com/p/A/', likeCount: 1 }] },
+    });
+    routes['POST /analytics/post'] = (_u, body) => ({
+      body: { instagram: body.postIds.filter((id: string) => id === 'ig_100').map((id: string) => ({ id, analytics: { reachCount: 5, likeCount: 2 } })) },
+    });
+    await pullAnalytics(env);
+    const live = calls.find((c) => c.key === 'POST /analytics/post')!;
+    expect(live.body.postIds).toEqual(['ig_100']);
+    expect(snaps()[0]).toMatchObject({ provider_post_id: 'uuid-1:instagram', reach: 5 });
+    expect(snaps()[0].metrics_checked_at).not.toBeNull();
+  });
+
   it('لا يطلب أرقام منشورٍ طُلبت قبل ساعات', async () => {
     routes['GET /history/instagram'] = () => ({ body: { status: 'success', posts: [{ id: 'ig_1', post: 'x', created: RECENT, likeCount: 1 }] } });
     routes['POST /analytics/post'] = (_u, body) => ({ body: { instagram: body.postIds.map((id: string) => ({ id, analytics: { reachCount: 5 } })) } });
@@ -476,6 +493,30 @@ describe('ما يخصّ الحساب لا يُختم ولا يوقف غيره', 
 });
 
 describe('أرقامٌ كانت تُترك', () => {
+  it('إنستغرام: زيارة الحساب والمتابعة من المنشور — والمتابعة في التفاعل', () => {
+    const m = ayrshareMapped('instagram', { likeCount: 10, commentsCount: 2, profileVisitsCount: 7, followsCount: 3 });
+    expect(m.raw).toEqual(expect.arrayContaining([
+      expect.objectContaining({ type: 'profile_visits', name: 'profileVisitsCount', value: 7 }),
+      expect.objectContaining({ type: 'follows', name: 'followsCount', value: 3 }),
+    ]));
+    expect(m.engagement).toBe(15);
+  });
+
+  it('إكس: النقر على الحساب من التغريدة رقمٌ وحده لا تفاعل', () => {
+    const m = ayrshareMapped('twitter', { publicMetrics: { likeCount: 4, impressionCount: 100 }, nonPublicMetrics: { userProfileClicks: 6 } });
+    expect(m.raw).toEqual(expect.arrayContaining([expect.objectContaining({ type: 'profile_visits', value: 6 })]));
+    expect(m.engagement).toBe(4);
+  });
+
+  it('لينكدإن: مجموع ردود الفعل الستّ مكان الإعجاب، وبلاها الإعجاب', () => {
+    const withReactions = ayrshareMetrics('linkedin', { likeCount: 5, commentCount: 1, reactions: { like: 5, praise: 2, empathy: 1, interest: 0, appreciation: 1, maybe: 0 } });
+    expect(withReactions.find((x) => x.type === 'reactions')?.value).toBe(9);
+    expect(withReactions.find((x) => x.type === 'likes')).toBeUndefined();
+    const plain = ayrshareMetrics('linkedin', { likeCount: 5, reactions: {} });
+    expect(plain.find((x) => x.type === 'likes')?.value).toBe(5);
+    expect(plain.find((x) => x.type === 'reactions')).toBeUndefined();
+  });
+
   it('مشاهدات مقطع إكس من وسائطه في السجلّ', () => {
     const m = ayrshareMapped('twitter', { publicMetrics: { likeCount: 2 }, media: [{ type: 'video', publicMetrics: { viewCount: 27 } }] });
     expect(m.raw).toContainEqual({ type: 'views', name: 'media.viewCount', value: 27, unit: 'count' });

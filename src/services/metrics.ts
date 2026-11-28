@@ -203,6 +203,8 @@ async function computeSocial(env: Env, p: Period, written?: Written): Promise<vo
   await put('comments', sumRaw(rows, ['comments']));
   await put('shares', sumRaw(rows, ['shares', 'reposts', 'retweets']));
   await put('saves', sumRaw(rows, ['saves', 'bookmarks']));
+  // من زار الحساب من منشوراته — إنستغرام `profileVisitsCount` وإكس `userProfileClicks`
+  await put('post_profile_visits', sumRaw(rows, ['profile_visits']));
 
   // النقر إلى الظهور على المنشورات التي أعلنت الاثنين معاً
   const clickRows = rows.filter((r) => r.impressions !== null && sumRaw([r], ['clicks']) !== null);
@@ -994,6 +996,7 @@ export const AUTO_SOURCE: Record<string, AutoSource> = {
   comments: 'provider',
   shares: 'provider',
   saves: 'provider',
+  post_profile_visits: 'provider',
   ctr: 'provider',
   avg_view_duration: 'provider',
   completion_rate: 'provider',

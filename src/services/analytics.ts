@@ -601,7 +601,10 @@ async function pullAllAyrshare(
     const since = new Date(Date.now() - 45 * DAY).toISOString();
     const staleBefore = new Date(Date.now() - (opts.history ? 7 * DAY : AYRSHARE_LIVE_EVERY_MS)).toISOString();
     const { results: due } = await env.DB.prepare(
-      `SELECT provider_post_id, platform FROM analytics_snapshots
+      /* بمعرّف المنشور على منصته (0045) لا بمفتاح اللقطة: لقطةٌ من مزوّدٍ سابق
+         طابقها السجلّ يبقى مفتاحها القديم، وبه كانت تُطلب أرقامها فلا تُعرف عند
+         Ayrshare — فتبقى بلا وصولٍ ولا مشاهدات أبداً. */
+      `SELECT provider_post_id, COALESCE(native_post_id, provider_post_id) AS native_id, platform FROM analytics_snapshots
        WHERE platform IN (${livePlatforms.map(() => '?').join(',')})
          AND COALESCE(source, '') <> 'newsletter' AND sent_at IS NOT NULL AND sent_at ${opts.history ? '<' : '>='} ?
          AND COALESCE(metrics_checked_at, '') < ?
@@ -609,12 +612,16 @@ async function pullAllAyrshare(
        LIMIT 300`,
     )
       .bind(...livePlatforms, since, staleBefore)
-      .all<{ provider_post_id: string; platform: string }>();
+      .all<{ provider_post_id: string; native_id: string; platform: string }>();
 
+    // المعرّف على المنصة ← مفاتيح لقطاته (قد تكون لمنشورٍ واحد لقطتان)
+    const keysOf = new Map<string, string[]>();
     const byPlatform = new Map<string, string[]>();
     for (const r of due) {
       const p = ayrsharePlatform(r.platform);
-      byPlatform.set(p, [...(byPlatform.get(p) ?? []), r.provider_post_id]);
+      const k = `${p}|${r.native_id}`;
+      if (!keysOf.has(k)) byPlatform.set(p, [...(byPlatform.get(p) ?? []), r.native_id]);
+      keysOf.set(k, [...(keysOf.get(k) ?? []), r.provider_post_id]);
     }
     outer: for (const [p, ids] of byPlatform) {
       for (let i = 0; i < ids.length; i += 100) {
@@ -644,18 +651,20 @@ async function pullAllAyrshare(
         const writes: D1PreparedStatement[] = [];
         for (const id of chunk) {
           const m = metrics.get(id);
-          if (m?.present) {
+          for (const key of keysOf.get(`${p}|${id}`) ?? [id]) {
+            if (m?.present) {
+              writes.push(env.DB.prepare(
+                `UPDATE analytics_snapshots
+                 SET reach = COALESCE(?, reach), impressions = COALESCE(?, impressions), engagement = COALESCE(?, engagement),
+                     metrics_json = ?, metrics_at = ?, captured_at = strftime('%Y-%m-%dT%H:%M:%SZ','now')
+                 WHERE provider_post_id = ?`,
+              ).bind(m.reach, m.impressions, m.engagement, JSON.stringify(m.raw), nowIso(), key));
+              report.refreshed++;
+            }
             writes.push(env.DB.prepare(
-              `UPDATE analytics_snapshots
-               SET reach = COALESCE(?, reach), impressions = COALESCE(?, impressions), engagement = COALESCE(?, engagement),
-                   metrics_json = ?, metrics_at = ?, captured_at = strftime('%Y-%m-%dT%H:%M:%SZ','now')
-               WHERE provider_post_id = ?`,
-            ).bind(m.reach, m.impressions, m.engagement, JSON.stringify(m.raw), nowIso(), id));
-            report.refreshed++;
+              "UPDATE analytics_snapshots SET metrics_checked_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE provider_post_id = ?",
+            ).bind(key));
           }
-          writes.push(env.DB.prepare(
-            "UPDATE analytics_snapshots SET metrics_checked_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE provider_post_id = ?",
-          ).bind(id));
         }
         await runBatch(env, writes);
       }

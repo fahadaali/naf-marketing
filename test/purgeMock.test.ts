@@ -67,7 +67,10 @@ describe('حذف أرقام المزوّد التجريبي', () => {
   it('قائمة المحتسب في الهجرة هي مؤشرات المزوّد في `AUTO_SOURCE` نفسها', () => {
     const sql = readFileSync(join(MIGRATIONS, PURGE), 'utf8');
     const listed = [...sql.slice(sql.indexOf('metric_key IN')).matchAll(/'([a-z_]+)'/g)].map((m) => m[1]).sort();
-    const provider = Object.entries(AUTO_SOURCE).filter(([, s]) => s === 'provider').map(([k]) => k).sort();
+    /* ما سُجّل بعد الهجرة لم يكتبه التجريبي قطّ، والهجرة المطبّقة لا تُعدَّل —
+       فيُستثنى بمفتاحه وهجرته. */
+    const AFTER_PURGE = new Set(['post_profile_visits']); // 0053
+    const provider = Object.entries(AUTO_SOURCE).filter(([k, s]) => s === 'provider' && !AFTER_PURGE.has(k)).map(([k]) => k).sort();
     expect(listed).toEqual(provider);
   });
 });
