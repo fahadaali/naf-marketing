@@ -611,6 +611,24 @@ export async function publicSettings(env: Env, requestUrl: string): Promise<{ ba
   return { base, path };
 }
 
+/**
+ * أصل روابط البريد التي لا يخدمها إلا هذا العامل: صور النشرة
+ * (`/api/public-media`)، وتتبّع الفتح والنقر (`/e/`)، وإلغاء الاشتراك
+ * (`/articles/unsubscribe`).
+ *
+ * وكانت تخرج على `public_site_url` — نطاق الموقع الرئيسي — وهو موقعٌ آخر
+ * لا يعرف هذه المسارات: فتسقط الصور، وتنكسر الأزرار لأن كل رابطٍ في
+ * المتن يمرّ بـ`/e/c/`، ويردّ رابط إلغاء الاشتراك ٤٠٤. والنطاق العام
+ * يبقى لرابط «اقرأ على الموقع» وحده.
+ *
+ * و`APP_ORIGIN` أولاً لأن الكرون يرسل الدفعات بلا طلب، ثم أصل الطلب.
+ */
+export function emailOrigin(env: Env, requestUrl?: string): string {
+  if (env.APP_ORIGIN) return env.APP_ORIGIN.replace(/\/$/, '');
+  if (requestUrl) return new URL(requestUrl).origin;
+  throw new Error('نطاق المنصة غير مضبوط: اضبط APP_ORIGIN في wrangler.toml');
+}
+
 export function articleUrl(base: string, path: string, slug: string): string {
   return `${base}${path}/${slug}`;
 }

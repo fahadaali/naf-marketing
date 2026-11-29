@@ -60,3 +60,16 @@ describe('روابط صور البريد', () => {
     expect(await signEmailMedia(env, html, base)).toBe(html);
   });
 });
+
+import { emailOrigin } from '../src/services/newsletter';
+
+describe('نطاق روابط البريد', () => {
+  it('APP_ORIGIN أولاً — الكرون يرسل بلا طلب', () => {
+    expect(emailOrigin({ APP_ORIGIN: 'https://marketing.example.sa/' } as any)).toBe('https://marketing.example.sa');
+    expect(emailOrigin({ APP_ORIGIN: 'https://marketing.example.sa' } as any, 'https://other.sa/x')).toBe('https://marketing.example.sa');
+  });
+  it('ثم أصل الطلب، ولا يسقط إلى نطاقٍ مخترع', () => {
+    expect(emailOrigin({} as any, 'https://marketing.example.sa/api/x')).toBe('https://marketing.example.sa');
+    expect(() => emailOrigin({} as any)).toThrow();
+  });
+});

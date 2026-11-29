@@ -4,7 +4,7 @@ import { getEmailProvider } from './email';
 import { EMAIL } from './emailTheme';
 import { logAudit } from './audit';
 import {
-  parseBlocks, renderBlocks, escapeHtml, publicSettings, articleUrl,
+  parseBlocks, renderBlocks, escapeHtml, publicSettings, articleUrl, emailOrigin,
 } from './newsletter';
 import { DEFAULT_THEME, parseTheme, RADIUS_PX, WIDTH_PX } from './blockStyle';
 import type { NewsletterTheme } from './blockStyle';
@@ -99,13 +99,14 @@ export async function buildTestEmail(env: Env, newsletterId: string, requestUrl:
   ).bind(newsletterId).first<Pick<NL, 'id' | 'title' | 'slug' | 'subject' | 'preheader' | 'blocks_json' | 'theme_json'>>();
   if (!nl) throw new Error('النشرة غير موجودة');
   const { base, path } = await publicSettings(env, requestUrl);
+  const app = emailOrigin(env, requestUrl);
   const theme = parseTheme(nl.theme_json);
-  const body = await signEmailMedia(env, renderBlocks(parseBlocks(nl.blocks_json), 'email', base, theme), base);
+  const body = await signEmailMedia(env, renderBlocks(parseBlocks(nl.blocks_json), 'email', app, theme), app);
   const html = emailShell({
     siteName: await siteName(env),
     preheader: nl.preheader || '',
     body,
-    unsubUrl: `${base}${path}`,
+    unsubUrl: articleUrl(base, path, '').replace(/\/$/, ''),
     articleUrl: articleUrl(base, path, nl.slug),
     theme,
   });
@@ -239,12 +240,13 @@ export async function sendQueuedBatch(env: Env, requestOrigin?: string): Promise
     return { sent: 0, failed: 0 };
   }
 
-  const { base, path } = await publicSettings(env, requestOrigin || 'https://localhost');
+  const app = emailOrigin(env, requestOrigin);
+  const { base, path } = await publicSettings(env, app);
   const name = await siteName(env);
   const provider = await getEmailProvider(env);
   const theme = parseTheme(nl.theme_json);
   const contentHtml = await signEmailMedia(
-    env, renderBlocks(parseBlocks(nl.blocks_json), 'email', base, theme), base,
+    env, renderBlocks(parseBlocks(nl.blocks_json), 'email', app, theme), app,
   );
   const aUrl = articleUrl(base, path, nl.slug);
   const subjectA = nl.subject || nl.title;
@@ -260,14 +262,16 @@ export async function sendQueuedBatch(env: Env, requestOrigin?: string): Promise
   let failed = 0;
   for (const row of batch) {
     try {
-      const body = trackLinks(contentHtml, base, row.send_id);
+      const body = trackLinks(contentHtml, app, row.send_id);
       const html = emailShell({
         siteName: name,
         preheader: nl.preheader || '',
         body,
-        unsubUrl: `${base}${path}/unsubscribe/${row.token}`,
+        // مسار الإلغاء ثابتٌ في العامل (`app.route('/articles', …)`) لا يتبع
+        // `public_article_path`، فهو مسار المنصة لا مسار الموقع
+        unsubUrl: `${app}/articles/unsubscribe/${row.token}`,
         articleUrl: aUrl,
-        trackOpenUrl: `${base}/e/o/${row.send_id}.gif`,
+        trackOpenUrl: `${app}/e/o/${row.send_id}.gif`,
         theme,
       });
       await provider.send(row.email, pickSubject(row.variant), html);
@@ -387,6 +391,7 @@ export async function sendWelcome(env: Env, email: string, token: string, reques
   if (cfg.welcome_enabled !== '1') return;
 
   const { base, path } = await publicSettings(env, requestUrl);
+  const app = emailOrigin(env, requestUrl);
   const name = cfg.app_name || env.APP_NAME || 'شركة ناف القانونية';
   const body = `<p style="margin:0 0 14px;line-height:1.9;font-size:16px;color:${EMAIL.foreground}">${escapeHtml(cfg.welcome_body || '')}</p>`;
 
@@ -398,9 +403,9 @@ export async function sendWelcome(env: Env, email: string, token: string, reques
       siteName: name,
       preheader: cfg.welcome_body || '',
       body,
-      unsubUrl: `${base}${path}/unsubscribe/${token}`,
+      unsubUrl: `${app}/articles/unsubscribe/${token}`,
       articleUrl: `${base}${path}`,
-      trackOpenUrl: `${base}/e/o/welcome.gif`,
+      trackOpenUrl: `${app}/e/o/welcome.gif`,
     }),
   );
 }
