@@ -9,6 +9,7 @@ import {
 import { DEFAULT_THEME, parseTheme, RADIUS_PX, WIDTH_PX } from './blockStyle';
 import type { NewsletterTheme } from './blockStyle';
 import { pushIssueToSite } from './siteSync';
+import { signEmailMedia } from './mediaSign';
 
 // ===== إرسال النشرة على دفعات =====
 // Cloudflare يحدّ زمن الطلب/المهمة، فنرسل دفعة في كل دورة Cron بدل حلقة طويلة.
@@ -30,7 +31,7 @@ type NL = {
    نفسها — فرسالةٌ بلا سمة تخرج بايتاً ببايت كما كانت تخرج. */
 function emailShell(opts: {
   siteName: string; preheader: string; body: string; unsubUrl: string;
-  articleUrl: string; trackOpenUrl: string; theme?: NewsletterTheme;
+  articleUrl: string; trackOpenUrl?: string; theme?: NewsletterTheme;
 }): string {
   const { siteName, preheader, body, unsubUrl, articleUrl: aUrl, trackOpenUrl } = opts;
   const t = opts.theme || DEFAULT_THEME;
@@ -51,7 +52,7 @@ function emailShell(opts: {
     <a href="${escapeHtml(unsubUrl)}" style="color:${EMAIL.mutedForeground};text-decoration:underline">إلغاء الاشتراك</a></p>
 </td></tr>
 </table></td></tr></table>
-<img src="${escapeHtml(trackOpenUrl)}" width="1" height="1" alt="" style="display:block">
+${trackOpenUrl ? `<img src="${escapeHtml(trackOpenUrl)}" width="1" height="1" alt="" style="display:block">` : ''}
 </body></html>`;
 }
 
@@ -80,6 +81,35 @@ function trackLinks(html: string, base: string, sendId: string): string {
 async function siteName(env: Env): Promise<string> {
   const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'app_name'").first<{ value: string }>();
   return row?.value || env.APP_NAME || 'شركة ناف القانونية';
+}
+
+/* ===== رسالة الاختبار =====
+
+   كانت تُرسل متنَ الكتل وحده بلا `emailShell`: لا `<html dir="rtl">`،
+   ولا البطاقة المحدودة العرض في المنتصف، ولا خلفية السمة. فيمتدّ النص
+   على عرض الشاشة كلّها وتخرج رسالةٌ غير التي في المعاينة وغير التي تصل
+   المشترك — والاختبار وُجد ليُري الثانية بعينها.
+
+   فهي الآن الغلاف نفسه والمتن نفسه وروابط الصور الموقّعة نفسها. والفرق
+   ما لا يصحّ في اختبار: لا بكسل فتح ولا تتبّع نقر يُحسبان في الإحصاءات،
+   ورابط إلغاء الاشتراك يشير إلى صفحة المقالات لأن المختبِر ليس مشتركاً. */
+export async function buildTestEmail(env: Env, newsletterId: string, requestUrl: string): Promise<{ subject: string; html: string }> {
+  const nl = await env.DB.prepare(
+    `SELECT id, title, slug, subject, preheader, blocks_json, theme_json FROM newsletters WHERE id = ?`,
+  ).bind(newsletterId).first<Pick<NL, 'id' | 'title' | 'slug' | 'subject' | 'preheader' | 'blocks_json' | 'theme_json'>>();
+  if (!nl) throw new Error('النشرة غير موجودة');
+  const { base, path } = await publicSettings(env, requestUrl);
+  const theme = parseTheme(nl.theme_json);
+  const body = await signEmailMedia(env, renderBlocks(parseBlocks(nl.blocks_json), 'email', base, theme), base);
+  const html = emailShell({
+    siteName: await siteName(env),
+    preheader: nl.preheader || '',
+    body,
+    unsubUrl: `${base}${path}`,
+    articleUrl: articleUrl(base, path, nl.slug),
+    theme,
+  });
+  return { subject: `[اختبار] ${nl.subject || nl.title}`, html };
 }
 
 // يُنشئ صفوف الإرسال لكل المشتركين النشطين ويضع النشرة في وضع الإرسال
@@ -213,7 +243,9 @@ export async function sendQueuedBatch(env: Env, requestOrigin?: string): Promise
   const name = await siteName(env);
   const provider = await getEmailProvider(env);
   const theme = parseTheme(nl.theme_json);
-  const contentHtml = renderBlocks(parseBlocks(nl.blocks_json), 'email', base, theme);
+  const contentHtml = await signEmailMedia(
+    env, renderBlocks(parseBlocks(nl.blocks_json), 'email', base, theme), base,
+  );
   const aUrl = articleUrl(base, path, nl.slug);
   const subjectA = nl.subject || nl.title;
   const subjectB = nl.subject_b || subjectA;
