@@ -13,7 +13,7 @@ import { proofreadArabic } from '../services/claude';
 import { buildDocx } from '../services/docx';
 import { printDocument } from '../services/printDoc';
 import { buildArticlePdf } from '../services/pdf';
-import { queueNewsletter, newsletterStats, sendQueuedBatch, abResults, decideAbWinner } from '../services/newsletterSend';
+import { queueNewsletter, newsletterStats, sendQueuedBatch, abResults, decideAbWinner, buildTestEmail } from '../services/newsletterSend';
 import { parseTheme } from '../services/blockStyle';
 import {
   builtinSummaries, builtinById, isBuiltinId, sanitizeBlocks, readTemplateFile, buildTemplateFile,
@@ -270,15 +270,15 @@ newsletterRoutes.post('/:id/schedule/cancel', async (c) => {
 newsletterRoutes.post('/:id/test', async (c) => {
   const { email } = await c.req.json<{ email: string }>();
   if (!email?.trim()) return c.json({ error: 'أدخل بريداً للاختبار' }, 400);
-  const row = await c.env.DB.prepare('SELECT * FROM newsletters WHERE id = ?')
+  const exists = await c.env.DB.prepare('SELECT 1 FROM newsletters WHERE id = ?')
     .bind(c.req.param('id'))
-    .first<any>();
-  if (!row) return c.json({ error: 'النشرة غير موجودة' }, 404);
+    .first();
+  if (!exists) return c.json({ error: 'النشرة غير موجودة' }, 404);
   try {
-    const { base } = await publicSettings(c.env, c.req.url);
     const provider = await getEmailProvider(c.env);
-    const html = renderBlocks(parseBlocks(row.blocks_json), 'email', base, parseTheme(row.theme_json));
-    await provider.send(email.trim(), `[اختبار] ${row.subject || row.title}`, html);
+    // الرسالة كما تصل المشترك: الغلاف نفسه وصورٌ بروابط تُجلب بلا جلسة
+    const { subject, html } = await buildTestEmail(c.env, c.req.param('id'), c.req.url);
+    await provider.send(email.trim(), subject, html);
     return c.json({ ok: true });
   } catch (e: any) {
     return c.json({ error: `فشل الإرسال التجريبي: ${String(e?.message || e)}` }, 502);

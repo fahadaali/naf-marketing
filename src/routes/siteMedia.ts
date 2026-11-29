@@ -11,6 +11,7 @@
  */
 import { Hono } from 'hono';
 import type { Env, Variables } from '../types';
+import { verifyMediaSig } from '../services/mediaSign';
 
 export const siteMediaRoutes = new Hono<{ Bindings: Env; Variables: Variables }>();
 
@@ -26,7 +27,14 @@ siteMediaRoutes.get('/:id', async (c) => {
    * يقع جزءاً من معرّفٍ آخر، والبديل — فكّ الكتل لكل صفٍّ عند كل طلب —
    * قراءةُ الجدول كلّه لأجل صورة.
    */
-  const referenced = await c.env.DB.prepare(
+  /*
+   * والرابط الموقَّع يكفي وحده: صور البريد تخرج به (`services/mediaSign.ts`)
+   * لأن رسالة الاختبار تُرسَل والنشرة مسودّة، ولأن الرسالة تُفتح أثناء
+   * الإرسال على دفعات قبل أن تصير الحالة `sent`. والبصمة لا يصنعها إلا
+   * الخادم، فلا يفتح بها أحدٌ وسيطاً لم يضعه الخادم في بريد.
+   */
+  const signed = await verifyMediaSig(c.env, id, c.req.query('s'));
+  const referenced = signed || await c.env.DB.prepare(
     `SELECT 1 FROM newsletters
      WHERE (status = 'sent' OR web_published = 1)
        AND (cover_media_id = ? OR blocks_json LIKE ?)
