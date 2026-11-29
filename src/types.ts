@@ -19,6 +19,9 @@ export type Env = {
   /* خطة كلاودفلير: `paid` ترفع حصص نداءات المزامنة (`services/limits.ts`).
      وغيابُها أو أيّ قيمةٍ أخرى = المجانية — الافتراض الآمن. */
   WORKERS_PLAN?: string;
+  /* نطاق المنصة — أصل روابط البريد التي يخدمها العامل وحده
+     (`services/newsletter.ts` ← `emailOrigin`). */
+  APP_ORIGIN?: string;
   // secrets
   CLAUDE_API_KEY?: string;
   PROVIDER_API_KEY?: string; // مفتاح عام (تراجعي) — يُستخدم إن لم يوجد سرّ خاص بالمزوّد
