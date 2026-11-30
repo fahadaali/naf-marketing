@@ -30,11 +30,15 @@ type NL = {
    والسطح والعرض والاستدارة كلّها من السمة، وافتراضها قيم EMAIL
    نفسها — فرسالةٌ بلا سمة تخرج بايتاً ببايت كما كانت تخرج.
 
-   والرأس يحمل اسم السلسلة (`masthead`) إن كتبه الكاتب، وإلا اسم المنصة.
+   والرأس يحمل اسم السلسلة (`masthead`) إن كتبه الكاتب، وإلا الاسم
+   الافتراضي `DEFAULT_MASTHEAD` — لا اسم المنصة: «منصة ناف للتسويق» اسم
+   الأداة الداخلية، لا ما يقرؤه المشترك أعلى رسالته.
    والتذييل يبقى على اسم المنصة: الاشتراك واحدٌ في القائمة كلّها لا في
    سلسلةٍ بعينها. والرأس محاذاته يمين صريحة بـ`align` و`text-align:right`
    لا `start`: عملاء البريد يُسقطون `dir` من `<html>` فيقع الاسم يساراً —
    وهذا استثناء البريد في CLAUDE.md §1 (خصائص الاتجاه الفيزيائية). */
+const DEFAULT_MASTHEAD = 'نشرات ناف القانونية';
+
 function emailShell(opts: {
   siteName: string; masthead?: string | null; preheader: string; body: string; unsubUrl: string;
   articleUrl: string; trackOpenUrl?: string; theme?: NewsletterTheme;
@@ -49,7 +53,7 @@ function emailShell(opts: {
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:${WIDTH_PX[t.width]}px;background:${t.cardBackground};border-radius:${RADIUS_PX[t.radius]};overflow:hidden">
 <tr><td dir="rtl" align="right" style="padding:20px 28px;border-bottom:1px solid ${t.border};text-align:right">
-  <span style="font-weight:700;color:${t.link};font-size:17px">${escapeHtml(masthead || siteName)}</span>
+  <span style="font-weight:700;color:${t.link};font-size:17px">${escapeHtml(masthead || DEFAULT_MASTHEAD)}</span>
 </td></tr>
 <tr><td style="padding:28px" dir="rtl">${body}</td></tr>
 <tr><td style="padding:18px 28px;border-top:1px solid ${t.border};background:${t.pageBackground};font-size:12px;color:${EMAIL.mutedForeground};text-align:center">

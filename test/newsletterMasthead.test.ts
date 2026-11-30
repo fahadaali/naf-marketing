@@ -1,4 +1,4 @@
-// اسم السلسلة في رأس النشرة: لكل نشرةٍ اسمها، وفارغُه اسمُ المنصة كما كان.
+// اسم السلسلة في رأس النشرة: لكل نشرةٍ اسمها، وفارغُه «نشرات ناف القانونية».
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -41,15 +41,15 @@ beforeEach(() => {
 const header = (html: string) => html.match(/border-bottom[^>]*>\s*<span[^>]*>([^<]*)<\/span>/)?.[1];
 
 describe('اسم السلسلة', () => {
-  it('فارغاً: الرأس اسم المنصة كما كان', async () => {
+  it('فارغاً: الرأس الاسم الافتراضي لا اسم المنصة', async () => {
     const { html } = await buildTestEmail(env, 'n1', 'https://m.example.com/x');
-    expect(header(html)).toBe('منصة ناف للتسويق');
+    expect(header(html)).toBe('نشرات ناف القانونية');
   });
 
   it('مكتوباً: الرأس اسم السلسلة، والتذييل باقٍ على اسم المنصة', async () => {
-    db.prepare("UPDATE newsletters SET masthead = 'نشرة ناف القانونية' WHERE id = 'n1'").run();
+    db.prepare("UPDATE newsletters SET masthead = 'ملخص ناف الشهري' WHERE id = 'n1'").run();
     const { html } = await buildTestEmail(env, 'n1', 'https://m.example.com/x');
-    expect(header(html)).toBe('نشرة ناف القانونية');
+    expect(header(html)).toBe('ملخص ناف الشهري');
     expect(html).toContain('لاشتراكك في نشرة منصة ناف للتسويق');
   });
 

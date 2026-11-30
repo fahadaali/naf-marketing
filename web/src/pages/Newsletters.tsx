@@ -642,7 +642,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
           </div>
           <div className="field">
             <label>اسم السلسلة</label>
-            <input className="input" value={nl.masthead || ''} onChange={(e) => field('masthead', e.target.value)} placeholder="يظهر أعلى الرسالة. اتركه فارغاً لاسم المنصة" />
+            <input className="input" value={nl.masthead || ''} onChange={(e) => field('masthead', e.target.value)} placeholder="يظهر أعلى الرسالة. اتركه فارغاً لـ«نشرات ناف القانونية»" />
           </div>
           <div className="field">
             <label>نص المعاينة (preheader)</label>
