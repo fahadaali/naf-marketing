@@ -75,7 +75,7 @@ newsletterRoutes.patch('/:id', async (c) => {
   const b = await c.req.json<Record<string, unknown>>();
   const allowed = ['title', 'subject', 'subject_b', 'ab_percent', 'segment_tag',
     'preheader', 'excerpt', 'blocks_json', 'cover_media_id', 'slug', 'scheduled_at',
-    'theme_json'];
+    'theme_json', 'masthead'];
   const sets: string[] = [];
   const binds: unknown[] = [];
 
