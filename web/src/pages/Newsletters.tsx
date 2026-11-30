@@ -157,6 +157,7 @@ function settingsPayload(nl: any) {
     subject_b: nl.subject_b ?? null,
     segment_tag: nl.segment_tag ?? null,
     preheader: nl.preheader,
+    masthead: nl.masthead ?? null,
     excerpt: nl.excerpt,
   };
 }
@@ -638,6 +639,10 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
               <option value="">كل المشتركين النشطين</option>
               {tags.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
+          </div>
+          <div className="field">
+            <label>اسم السلسلة</label>
+            <input className="input" value={nl.masthead || ''} onChange={(e) => field('masthead', e.target.value)} placeholder="يظهر أعلى الرسالة. اتركه فارغاً لـ«نشرات ناف القانونية»" />
           </div>
           <div className="field">
             <label>نص المعاينة (preheader)</label>

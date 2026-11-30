@@ -1,13 +1,17 @@
 import type { Env } from '../types';
 import { newId } from '../util';
-import { getEmailProvider } from './email';
-import { EMAIL } from './emailTheme';
-import { escapeHtml } from './newsletter';
 import { customPlatformLabels, platformName } from '../platformLabels';
 
 type NotifyInput = { type: string; title: string; body?: string; link?: string };
 
-// ينشئ إشعاراً داخل التطبيق لكل مستخدم، ويحاول إرسال بريد (best-effort، لا يعطّل عند الفشل)
+/* إشعارات المنصة داخل التطبيق وحده — لا بريد.
+
+   البريد للنشرات البريدية فقط. وكانت هذه الدالة ترسل نسخةً بريدية من كل
+   إشعار — تذكير المحتوى المتأخر ودور الاعتماد وفشل النشر وغيرها — فلما
+   فُعّل مزوّد البريد للنشرات صار الفريق يتلقّى تذكيرات المتأخر في
+   صندوقه. وتلك مكرّرة أصلاً: المحتوى مربوط ببطاقات بيسكامب، وتأخّره
+   وتذكيراته تصل هناك. فيبقى الإشعار داخل المنصة، ولا يمرّ شيءٌ منه
+   بمزوّد البريد. */
 export async function notifyUsers(env: Env, userIds: string[], input: NotifyInput): Promise<void> {
   if (!userIds.length) return;
   const stmts = userIds.map((uid) =>
@@ -16,25 +20,6 @@ export async function notifyUsers(env: Env, userIds: string[], input: NotifyInpu
     ).bind(newId('ntf'), uid, input.type, input.title, input.body || null, input.link || null),
   );
   await env.DB.batch(stmts);
-
-  try {
-    const provider = await getEmailProvider(env);
-    const { results } = await env.DB.prepare(
-      `SELECT email FROM users WHERE id IN (${userIds.map(() => '?').join(',')}) AND is_active = 1`,
-    )
-      .bind(...userIds)
-      .all<{ email: string }>();
-    // العنوان والنص يأتيان من محتوى يكتبه المستخدم — يُهرَّبان قبل الحقن.
-    // القيم من emailTheme.ts — ملف قيم البريد الوحيد (CLAUDE.md §1).
-    const html =
-      `<div dir="rtl" style="font-family:${EMAIL.fontStack};` +
-      `color:${EMAIL.foreground};line-height:1.9">` +
-      `<h3 style="margin:0 0 8px;font-size:18px">${escapeHtml(input.title)}</h3>` +
-      `<p style="margin:0;font-size:15px">${escapeHtml(input.body || '')}</p></div>`;
-    for (const r of results) {
-      try { await provider.send(r.email, input.title, html); } catch { /* تُتجاهل */ }
-    }
-  } catch { /* لا تعطّل الإشعار داخل التطبيق عند فشل البريد */ }
 }
 
 export async function usersWithPermission(env: Env, permissionKey: string): Promise<string[]> {

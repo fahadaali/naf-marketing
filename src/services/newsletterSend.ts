@@ -20,7 +20,7 @@ type NL = {
   id: string; title: string; slug: string; subject: string | null; subject_b: string | null;
   ab_percent: number; ab_winner: string | null; segment_tag: string | null;
   preheader: string | null; blocks_json: string; cover_media_id: string | null;
-  theme_json: string | null;
+  theme_json: string | null; masthead: string | null;
 };
 
 /* قالب الرسالة: رأس بسيط + المحتوى + تذييل فيه إلغاء الاشتراك (إلزامي نظاماً)
@@ -28,12 +28,22 @@ type NL = {
    والسمة تصل إلى هنا لا إلى الكتل وحدها: نشرةٌ صبغ كاتبها متنَها على
    سطحٍ داكن ثم بقيت البطاقة بيضاء تُخرج رسالةً لا تُقرأ. الخلفية
    والسطح والعرض والاستدارة كلّها من السمة، وافتراضها قيم EMAIL
-   نفسها — فرسالةٌ بلا سمة تخرج بايتاً ببايت كما كانت تخرج. */
+   نفسها — فرسالةٌ بلا سمة تخرج بايتاً ببايت كما كانت تخرج.
+
+   والرأس يحمل اسم السلسلة (`masthead`) إن كتبه الكاتب، وإلا الاسم
+   الافتراضي `DEFAULT_MASTHEAD` — لا اسم المنصة: «منصة ناف للتسويق» اسم
+   الأداة الداخلية، لا ما يقرؤه المشترك أعلى رسالته.
+   والتذييل يبقى على اسم المنصة: الاشتراك واحدٌ في القائمة كلّها لا في
+   سلسلةٍ بعينها. والرأس محاذاته يمين صريحة بـ`align` و`text-align:right`
+   لا `start`: عملاء البريد يُسقطون `dir` من `<html>` فيقع الاسم يساراً —
+   وهذا استثناء البريد في CLAUDE.md §1 (خصائص الاتجاه الفيزيائية). */
+const DEFAULT_MASTHEAD = 'نشرات ناف القانونية';
+
 function emailShell(opts: {
-  siteName: string; preheader: string; body: string; unsubUrl: string;
+  siteName: string; masthead?: string | null; preheader: string; body: string; unsubUrl: string;
   articleUrl: string; trackOpenUrl?: string; theme?: NewsletterTheme;
 }): string {
-  const { siteName, preheader, body, unsubUrl, articleUrl: aUrl, trackOpenUrl } = opts;
+  const { siteName, masthead, preheader, body, unsubUrl, articleUrl: aUrl, trackOpenUrl } = opts;
   const t = opts.theme || DEFAULT_THEME;
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -42,8 +52,8 @@ function emailShell(opts: {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${t.pageBackground};padding:24px 12px">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:${WIDTH_PX[t.width]}px;background:${t.cardBackground};border-radius:${RADIUS_PX[t.radius]};overflow:hidden">
-<tr><td style="padding:20px 28px;border-bottom:1px solid ${t.border}">
-  <span style="font-weight:700;color:${t.link};font-size:17px">${escapeHtml(siteName)}</span>
+<tr><td dir="rtl" align="right" style="padding:20px 28px;border-bottom:1px solid ${t.border};text-align:right">
+  <span style="font-weight:700;color:${t.link};font-size:17px">${escapeHtml(masthead || DEFAULT_MASTHEAD)}</span>
 </td></tr>
 <tr><td style="padding:28px" dir="rtl">${body}</td></tr>
 <tr><td style="padding:18px 28px;border-top:1px solid ${t.border};background:${t.pageBackground};font-size:12px;color:${EMAIL.mutedForeground};text-align:center">
@@ -95,8 +105,8 @@ async function siteName(env: Env): Promise<string> {
    ورابط إلغاء الاشتراك يشير إلى صفحة المقالات لأن المختبِر ليس مشتركاً. */
 export async function buildTestEmail(env: Env, newsletterId: string, requestUrl: string): Promise<{ subject: string; html: string }> {
   const nl = await env.DB.prepare(
-    `SELECT id, title, slug, subject, preheader, blocks_json, theme_json FROM newsletters WHERE id = ?`,
-  ).bind(newsletterId).first<Pick<NL, 'id' | 'title' | 'slug' | 'subject' | 'preheader' | 'blocks_json' | 'theme_json'>>();
+    `SELECT id, title, slug, subject, preheader, blocks_json, theme_json, masthead FROM newsletters WHERE id = ?`,
+  ).bind(newsletterId).first<Pick<NL, 'id' | 'title' | 'slug' | 'subject' | 'preheader' | 'blocks_json' | 'theme_json' | 'masthead'>>();
   if (!nl) throw new Error('النشرة غير موجودة');
   const { base, path } = await publicSettings(env, requestUrl);
   const app = emailOrigin(env, requestUrl);
@@ -104,6 +114,7 @@ export async function buildTestEmail(env: Env, newsletterId: string, requestUrl:
   const body = await signEmailMedia(env, renderBlocks(parseBlocks(nl.blocks_json), 'email', app, theme), app);
   const html = emailShell({
     siteName: await siteName(env),
+    masthead: nl.masthead?.trim() || null,
     preheader: nl.preheader || '',
     body,
     unsubUrl: articleUrl(base, path, '').replace(/\/$/, ''),
@@ -218,7 +229,7 @@ export async function sendQueuedBatch(env: Env, requestOrigin?: string): Promise
 
   const nl = await env.DB.prepare(
     `SELECT id, title, slug, subject, subject_b, ab_percent, ab_winner, segment_tag,
-            preheader, blocks_json, cover_media_id, theme_json FROM newsletters WHERE id = ?`,
+            preheader, blocks_json, cover_media_id, theme_json, masthead FROM newsletters WHERE id = ?`,
   ).bind(sending.id).first<NL>();
   if (!nl) return { sent: 0, failed: 0 };
 
@@ -265,6 +276,7 @@ export async function sendQueuedBatch(env: Env, requestOrigin?: string): Promise
       const body = trackLinks(contentHtml, app, row.send_id);
       const html = emailShell({
         siteName: name,
+        masthead: nl.masthead?.trim() || null,
         preheader: nl.preheader || '',
         body,
         // مسار الإلغاء ثابتٌ في العامل (`app.route('/articles', …)`) لا يتبع
