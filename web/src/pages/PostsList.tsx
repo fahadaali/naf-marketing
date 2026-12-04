@@ -252,7 +252,7 @@ export default function ContentManagement() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 6 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
         <div>
           <h1 className="page-title">إدارة المحتوى</h1>
           <p className="page-sub" style={{ margin: 0 }}>عرض وتتبّع ومعالجة كل المحتوى في مختلف مراحله</p>
@@ -279,10 +279,10 @@ export default function ContentManagement() {
       </div>
 
       {/* شريط الأدوات */}
-      <div className="card" style={{ marginBottom: 'var(--space-4)', padding: 14 }}>
+      <div className="card" style={{ marginBottom: 'var(--space-4)', padding: 'var(--space-4)' }}>
         <div className="row">
           <div style={{ position: 'relative', flex: 1, minWidth: 200 }}>
-            <Search size={16} style={{ position: 'absolute', insetInlineStart: 'var(--space-3)', top: 11, color: 'var(--muted-foreground)' }} />
+            <Search size={16} style={{ position: 'absolute', insetInlineStart: 'var(--space-3)', top: 'var(--space-3)', color: 'var(--muted-foreground)' }} />
             <input className="input" style={{ paddingInlineStart: 'var(--space-9)' }} placeholder="بحث في العنوان والمحتوى…" value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
           <select className="select" style={{ width: 150 }} value={fSource} onChange={(e) => setFSource(e.target.value)}>

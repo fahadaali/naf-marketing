@@ -270,7 +270,7 @@ function Platforms() {
 
       <div className="field">
         <label>المنصات المعروفة (فعّل/عطّل)</label>
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 10 }}>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 'var(--space-3)' }}>
           {KNOWN_PLATFORMS.map((p) => {
             const on = enabled.includes(p);
             return (
@@ -280,7 +280,7 @@ function Platforms() {
                 onClick={() => toggle(p)}
                 className="card"
                 style={{
-                  display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', cursor: 'pointer',
+                  display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3) var(--space-3)', cursor: 'pointer',
                   borderColor: on ? 'var(--primary)' : 'var(--border)',
                   background: on ? 'var(--primary-soft)' : 'var(--card)',
                 }}
@@ -300,7 +300,7 @@ function Platforms() {
           <label>منصات مخصّصة</label>
           <div className="row">
             {customEnabled.map((k) => (
-              <span key={k} className="badge gray" style={{ gap: 'var(--space-2)', padding: '6px 10px' }}>
+              <span key={k} className="badge gray" style={{ gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)' }}>
                 <PlatformIcon platform={k} size={16} /> {platformLabel(k, labels)}
                 <button type="button" className="row-link" title="حذف" onClick={() => removeCustom(k)}><Trash2 size={16} /></button>
               </span>
@@ -316,7 +316,7 @@ function Platforms() {
           <input className="input" style={{ flex: 1 }} placeholder="الاسم بالعربية" value={customLabel} onChange={(e) => setCustomLabel(e.target.value)} />
           <button className="btn ghost" onClick={addCustom}><Plus size={20} /> إضافة</button>
         </div>
-        {err && <p className="err" style={{ marginTop: 6 }}>{err}</p>}
+        {err && <p className="err" style={{ marginTop: 'var(--space-2)' }}>{err}</p>}
       </div>
 
       <div className="field">
@@ -389,7 +389,7 @@ function ProviderWebhook() {
       </p>
       {msg && <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>{msg}</p>}
       {hooks.map((h) => (
-        <div key={h.id} className="row" style={{ gap: 10, marginBottom: 6, alignItems: 'center' }}>
+        <div key={h.id} className="row" style={{ gap: 'var(--space-3)', marginBottom: 'var(--space-2)', alignItems: 'center' }}>
           <span className="muted" style={{ fontSize: 'var(--text-xs)', flex: 1, wordBreak: 'break-all' }}>{h.url || h.id}</span>
           <button className="btn ghost sm" onClick={() => remove(h.id)} disabled={busy}>حذف</button>
         </div>
@@ -828,7 +828,7 @@ function NotificationSettings() {
             <input className="input" value={articlePath} onChange={(e) => setArticlePath(e.target.value)} placeholder="/articles" />
           </div>
         </div>
-        <label className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', gap: 6, cursor: 'pointer', marginTop: 6 }}>
+        <label className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', gap: 'var(--space-2)', cursor: 'pointer', marginTop: 'var(--space-2)' }}>
           <input type="checkbox" checked={welcomeOn} onChange={(e) => setWelcomeOn(e.target.checked)} />
           إرسال رسالة ترحيب آلية عند الاشتراك
         </label>
@@ -949,11 +949,11 @@ function Integrations() {
       </div>
 
       {msg && <p className="ok">{msg}</p>}
-      <div className="row" style={{ marginBottom: 10 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
         <button className="btn" onClick={save}>حفظ إعدادات بيسكامب</button>
         <button className="btn ghost" onClick={resync} disabled={!status?.mgmt_set}>إعادة مزامنة المحتوى</button>
       </div>
-      <div className="row" style={{ gap: 10, alignItems: 'flex-end' }}>
+      <div className="row" style={{ gap: 'var(--space-3)', alignItems: 'flex-end' }}>
         <div className="field" style={{ margin: 0, minWidth: 120 }}>
           <label>فترة التقرير</label>
           <select className="select" value={reportPeriod} onChange={(e) => setReportPeriod(e.target.value as any)}>
@@ -1005,7 +1005,7 @@ function IntegrationHealth() {
       {h.accounts_error ? (
         <p className="err" style={{ fontSize: 'var(--text-xs)' }}>تعذّر جلب الحسابات: {h.accounts_error}</p>
       ) : (
-        <div style={{ marginBottom: 10 }}>
+        <div style={{ marginBottom: 'var(--space-3)' }}>
           <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-1)' }}>الحسابات المربوطة لدى المزوّد</div>
           {(h.accounts || []).map((a: any) => (
             <div key={a.id} className="row" style={{ fontSize: 'var(--text-xs)', gap: 'var(--space-2)', marginBottom: 'var(--space-1)' }}>
@@ -1036,7 +1036,7 @@ function IntegrationHealth() {
           <div className="spacer" />
           <span>
             <bdi>{L.schedules_pending}</bdi> بانتظار
-            {L.schedules_failed > 0 && <span className="badge red" style={{ marginInlineStart: 6 }}><bdi>{L.schedules_failed}</bdi> فاشل</span>}
+            {L.schedules_failed > 0 && <span className="badge red" style={{ marginInlineStart: 'var(--space-2)' }}><bdi>{L.schedules_failed}</bdi> فاشل</span>}
           </span>
         </div>
       </div>

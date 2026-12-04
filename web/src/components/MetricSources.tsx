@@ -131,7 +131,7 @@ export default function MetricSources() {
             <StateChip i={i} />
             <div className="spacer" />
             {canLink && (
-              <label className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', gap: 6, cursor: 'pointer' }}>
+              <label className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', gap: 'var(--space-2)', cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={i.is_enabled}
@@ -149,7 +149,7 @@ export default function MetricSources() {
           </div>
 
           {i.secret_name && (
-            <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '6px 0 0' }}>
+            <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}>
               السرّ <bdi>{i.secret_name}</bdi> — {i.secret_ready ? 'مضبوط' : 'غير مضبوط'}
             </p>
           )}
@@ -165,7 +165,7 @@ export default function MetricSources() {
           )}
 
           {canLink && i.fields.length > 0 && (
-            <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)', marginTop: 10 }}>
+            <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
               {i.fields.map((f) => (
                 <div className="field" key={f.key} style={{ margin: 0, minWidth: 180 }}>
                   <label htmlFor={`${i.key}-${f.key}`}>{f.label}</label>
@@ -185,8 +185,8 @@ export default function MetricSources() {
           )}
 
           {i.key === 'crm' && canSync && (
-            <div style={{ marginTop: 10 }}>
-              <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '0 0 6px' }}>
+            <div style={{ marginTop: 'var(--space-3)' }}>
+              <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '0 0 var(--space-2)' }}>
                 أو ارفع ملف التصدير من منصة إدارة الشركة — يعمل دون مفتاح خدمة.
               </p>
               <label className="btn sm ghost" style={{ cursor: 'pointer' }}>

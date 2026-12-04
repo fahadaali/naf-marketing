@@ -140,7 +140,7 @@ export default function Calendar() {
         {layer === 'plan' && truncated && <p className="muted cal-note">النطاق أوسع من أن يُعرض كاملاً. ضيّق النطاق الزمني.</p>}
         {layer === 'plan' && !err && !loadingPlan && planned.length === 0 && <p className="muted cal-note">لا أفكار في هذا الشهر بعد. أضف أول فكرة.</p>}
         <div className="cal-scroll">
-          <div className="cal-grid" style={{ marginBottom: 6 }}>
+          <div className="cal-grid" style={{ marginBottom: 'var(--space-2)' }}>
             {['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'].map((d) => (
               <div className="cal-head" key={d}>{d}</div>
             ))}

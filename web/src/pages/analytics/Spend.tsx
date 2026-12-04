@@ -85,7 +85,7 @@ export default function Spend({ canManage, period, start, onSaved }: {
             {rows.map((r) => (
               <tr key={r.id}>
                 <td>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     <PlatformIcon platform={r.platform} size={16} /> {spendChannelLabel(r.platform, labels)}
                   </span>
                 </td>

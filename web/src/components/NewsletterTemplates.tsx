@@ -262,7 +262,7 @@ export function TemplatesModal({
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
-        <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '6px 0 0' }}>
+        <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}>
           يُحفظ المحتوى والسمة معاً. الوسائط المرفوعة لا تُنقل مع القالب.
         </p>
         <div className="row" style={{ gap: 'var(--space-2)', marginTop: 'var(--space-2)' }}>
@@ -275,7 +275,7 @@ export function TemplatesModal({
             <FileOutput size={20} /> تصدير قالب
           </a>
         </div>
-        {err && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: '6px 0 0' }}>{err}</p>}
+        {err && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}>{err}</p>}
       </div>
 
       <div className="field">

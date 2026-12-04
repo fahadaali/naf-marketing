@@ -653,8 +653,8 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
             <textarea className="input" rows={2} value={nl.excerpt || ''} onChange={(e) => field('excerpt', e.target.value)} />
           </div>
 
-          <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 10 }}>
-            <div className="row" style={{ marginBottom: 6 }}>
+          <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
+            <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
               <strong style={{ fontSize: 'var(--text-sm)' }}><Globe size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> الصفحة العامة</strong>
               <div className="spacer" />
               <button className="btn sm ghost" disabled={saving} onClick={() => save({ web_published: nl.web_published ? 0 : 1 })}>
@@ -669,8 +669,8 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
             {!nl.web_published && <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 0 }}>غير منشورة — لن تظهر للعامة.</p>}
           </div>
 
-          <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 10 }}>
-            <div className="row" style={{ marginBottom: 6 }}>
+          <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
+            <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
               <strong style={{ fontSize: 'var(--text-sm)' }}><Share2 size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> النشر على التواصل</strong>
               <div className="spacer" />
               <button className="btn sm ghost" onClick={loadSocial}>معاينة الصياغة</button>
@@ -684,7 +684,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                     تقبل منشوراً نصّياً وأيّها يحتاج وسيطاً. */}
                 <div className="row" style={{ gap: 'var(--space-3)', marginBottom: 'var(--space-2)', flexWrap: 'wrap' }}>
                   {(social?.targets || ['x', 'linkedin']).map((p: string) => (
-                    <label key={p} className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', gap: 6, cursor: 'pointer', alignItems: 'center' }}>
+                    <label key={p} className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', gap: 'var(--space-2)', cursor: 'pointer', alignItems: 'center' }}>
                       <input type="checkbox" checked={!!socialPick[p]}
                              onChange={(e) => setSocialPick((v) => ({ ...v, [p]: e.target.checked }))} />
                       <PlatformIcon platform={p} size={16} />
@@ -719,7 +719,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
           </div>
 
           {ab && (ab.a?.sent > 0 || ab.b?.sent > 0) && nl.subject_b && (
-            <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 10 }}>
+            <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
               <strong style={{ fontSize: 'var(--text-sm)' }}><FlaskConical size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> اختبار العنوانين</strong>
               <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: 'var(--space-1)', marginTop: 'var(--space-2)' }}>
                 <div className="row">
@@ -735,7 +735,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                 ? <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}>
                     اعتُمد العنوان {nl.ab_winner === 'b' ? '(ب)' : '(أ)'} لبقية القائمة.
                   </p>
-                : <div className="row" style={{ gap: 6, marginTop: 'var(--space-2)' }}>
+                : <div className="row" style={{ gap: 'var(--space-2)', marginTop: 'var(--space-2)' }}>
                     <button className="btn sm" onClick={() => decideAb()}>اعتماد الأفضل آلياً</button>
                     <button className="btn sm ghost" onClick={() => decideAb('a')}>أ</button>
                     <button className="btn sm ghost" onClick={() => decideAb('b')}>ب</button>
@@ -744,7 +744,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
           )}
 
           {stats && stats.total > 0 && (
-            <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 10 }}>
+            <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
               <strong style={{ fontSize: 'var(--text-sm)' }}><MousePointerClick size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> نتائج الإرسال</strong>
               <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: 'var(--space-1)', marginTop: 'var(--space-2)' }}>
                 <div className="row"><span className="muted">مُسلَّم</span><div className="spacer" /><span>{stats.sent} من {stats.total}</span></div>
@@ -765,7 +765,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
         {/* المحتوى */}
         <div className="card">
           <h4 style={{ marginTop: 0 }}>المحتوى</h4>
-          <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginBottom: 'var(--space-3)' }}>
+          <div className="row" style={{ gap: 'var(--space-2)', flexWrap: 'wrap', marginBottom: 'var(--space-3)' }}>
             <button className="btn sm ghost" onClick={() => add({ type: 'heading', text: '', level: 2 })}><Heading2 size={20} /> عنوان</button>
             <button className="btn sm ghost" onClick={() => add({ type: 'text', text: '' })}><Type size={20} /> فقرة</button>
             <button className="btn sm ghost" onClick={() => add({ type: 'image', url: '' })}><ImageIcon size={20} /> صورة</button>
@@ -786,8 +786,8 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
           </div>
 
           {blocks.map((b, i) => (
-            <div key={i} className="card" style={{ padding: 10, marginBottom: 'var(--space-2)' }}>
-              <div className="row" style={{ marginBottom: 6 }}>
+            <div key={i} className="card" style={{ padding: 'var(--space-3)', marginBottom: 'var(--space-2)' }}>
+              <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
                 <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>{blockLabel(b.type)}</span>
                 {b.style && (
                   <span className="muted" style={{ fontSize: 'var(--text-xs)' }} title="هذه الكتلة مخصّصة">
@@ -840,7 +840,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
               يبنيان الرسالة فعلاً. وتتبع سمة النشرة: الغلاف يُصبغ في
               الخادم أيضاً، ومعاينةٌ ببطاقةٍ بيضاء حول متنٍ فاتح تُخفي
               عن الكاتب أن رسالته لا تُقرأ. */}
-          <div style={{ background: previewTheme.pageBackground, padding: 'var(--space-5)', marginTop: 10, borderRadius: 'var(--radius-row)' }}>
+          <div style={{ background: previewTheme.pageBackground, padding: 'var(--space-5)', marginTop: 'var(--space-3)', borderRadius: 'var(--radius-row)' }}>
             <div
               style={{
                 background: previewTheme.cardBackground,
@@ -991,7 +991,7 @@ function ImageFields({ block, onChange }: { block: Extract<Block, { type: 'image
   const src = block.mediaId ? `/api/media/${block.mediaId}` : block.url || '';
 
   return (
-    <div className="grid" style={{ gap: 6 }}>
+    <div className="grid" style={{ gap: 'var(--space-2)' }}>
       <div className="row" style={{ gap: 'var(--space-2)' }}>
         <button className="btn sm ghost" type="button" onClick={() => setPicking(true)}>
           <Images size={20} /> مكتبة الوسائط
@@ -1062,7 +1062,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
       );
     case 'quote':
       return (
-        <div className="grid" style={{ gap: 6 }}>
+        <div className="grid" style={{ gap: 'var(--space-2)' }}>
           <InlineField value={block.text} rows={2} placeholder="نص الاقتباس"
                        onChange={(text) => onChange({ text })} />
           <input className="input" placeholder="المصدر (اختياري)" value={block.cite || ''}
@@ -1071,7 +1071,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
       );
     case 'callout':
       return (
-        <div className="grid" style={{ gap: 6 }}>
+        <div className="grid" style={{ gap: 'var(--space-2)' }}>
           <div className="row" style={{ gap: 'var(--space-2)' }}>
             <select
               className="select"
@@ -1115,7 +1115,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
 
     case 'footnote':
       return (
-        <div className="grid" style={{ gap: 6 }}>
+        <div className="grid" style={{ gap: 'var(--space-2)' }}>
           <InlineField value={block.text} rows={2} placeholder="نص الحاشية"
                        onChange={(text) => onChange({ text })} />
           <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 0 }}>
@@ -1136,7 +1136,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
 
     case 'file':
       return (
-        <div className="grid" style={{ gap: 6 }}>
+        <div className="grid" style={{ gap: 'var(--space-2)' }}>
           <MediaRefFields block={block} onChange={onChange} accept="*/*" titlePlaceholder="اسم الملف كما يراه القارئ" />
           <input className="input" placeholder="وصف مختصر (اختياري)" value={block.note || ''}
                  onChange={(e) => onChange({ note: e.target.value })} />
@@ -1145,7 +1145,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
 
     case 'video':
       return (
-        <div className="grid" style={{ gap: 6 }}>
+        <div className="grid" style={{ gap: 'var(--space-2)' }}>
           <MediaRefFields block={block} onChange={onChange} accept="video/*" titlePlaceholder="" hideTitle />
           <input className="input" placeholder="أو رابط يوتيوب أو ڤيميو" value={block.url || ''}
                  onChange={(e) => onChange({ url: e.target.value, mediaId: '' })} />
@@ -1155,7 +1155,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
 
     case 'embed':
       return (
-        <div className="grid" style={{ gap: 6 }}>
+        <div className="grid" style={{ gap: 'var(--space-2)' }}>
           <input className="input" placeholder="رابط الصفحة أو المقطع" value={block.url || ''}
                  onChange={(e) => onChange({ url: e.target.value })} />
           <input className="input" placeholder="عنوان البطاقة (اختياري)" value={block.title || ''}
@@ -1229,7 +1229,7 @@ function MediaRefFields({ block, onChange, accept, titlePlaceholder, hideTitle }
   }
 
   return (
-    <div className="grid" style={{ gap: 6 }}>
+    <div className="grid" style={{ gap: 'var(--space-2)' }}>
       <div className="row" style={{ gap: 'var(--space-2)' }}>
         <button className="btn sm ghost" type="button" disabled={busy} onClick={() => fileRef.current?.click()}>
           <Upload size={20} /> {busy ? 'جارٍ الرفع…' : 'رفع'}
@@ -1257,7 +1257,7 @@ function ChecklistFields({ block, onChange }: { block: Extract<Block, { type: 'c
   const items = Array.isArray(block.items) && block.items.length ? block.items : [{ text: '', done: false }];
   const set = (i: number, patch: any) => onChange({ items: items.map((it, j) => (j === i ? { ...it, ...patch } : it)) });
   return (
-    <div className="grid" style={{ gap: 6 }}>
+    <div className="grid" style={{ gap: 'var(--space-2)' }}>
       {items.map((it, i) => (
         <div className="row" key={i} style={{ gap: 'var(--space-2)' }}>
           <input type="checkbox" checked={!!it.done} onChange={(e) => set(i, { done: e.target.checked })}
@@ -1294,8 +1294,8 @@ function TableFields({ block, onChange }: { block: Extract<Block, { type: 'table
   const delCol = (ci: number) => onChange({ rows: cols > 1 ? rows.map((r) => r.filter((_, j) => j !== ci)) : rows });
 
   return (
-    <div className="grid" style={{ gap: 6 }}>
-      <label className="row" style={{ gap: 6, fontSize: 'var(--text-xs)' }}>
+    <div className="grid" style={{ gap: 'var(--space-2)' }}>
+      <label className="row" style={{ gap: 'var(--space-2)', fontSize: 'var(--text-xs)' }}>
         <input type="checkbox" checked={!!block.header} onChange={(e) => onChange({ header: e.target.checked })} />
         صفّ العناوين
       </label>
@@ -1306,7 +1306,7 @@ function TableFields({ block, onChange }: { block: Extract<Block, { type: 'table
             {rows.map((r, ri) => (
               <tr key={ri}>
                 {Array.from({ length: cols }).map((_, ci) => (
-                  <td key={ci} style={{ padding: 2 }}>
+                  <td key={ci} style={{ padding: 'var(--space-1)' }}>
                     <input
                       className="input"
                       style={{ minWidth: 90, fontWeight: block.header && ri === 0 ? 600 : 400 }}
@@ -1316,7 +1316,7 @@ function TableFields({ block, onChange }: { block: Extract<Block, { type: 'table
                     />
                   </td>
                 ))}
-                <td style={{ padding: 2 }}>
+                <td style={{ padding: 'var(--space-1)' }}>
                   <button className="btn sm ghost" type="button" title="حذف الصف" onClick={() => delRow(ri)}>
                     <Trash2 size={16} />
                   </button>
@@ -1325,7 +1325,7 @@ function TableFields({ block, onChange }: { block: Extract<Block, { type: 'table
             ))}
             <tr>
               {Array.from({ length: cols }).map((_, ci) => (
-                <td key={ci} style={{ padding: 2 }}>
+                <td key={ci} style={{ padding: 'var(--space-1)' }}>
                   <button className="btn sm ghost" type="button" title="حذف العمود" onClick={() => delCol(ci)}>
                     <Trash2 size={16} />
                   </button>
@@ -1337,7 +1337,7 @@ function TableFields({ block, onChange }: { block: Extract<Block, { type: 'table
         </table>
       </div>
 
-      <div className="row" style={{ gap: 6 }}>
+      <div className="row" style={{ gap: 'var(--space-2)' }}>
         <button className="btn sm ghost" type="button" onClick={addRow}><Plus size={20} /> صف</button>
         <button className="btn sm ghost" type="button" onClick={addCol}><Plus size={20} /> عمود</button>
       </div>

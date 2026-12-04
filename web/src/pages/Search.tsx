@@ -45,7 +45,7 @@ export default function Search() {
           <div className="card">
             <h3 style={{ marginTop: 0 }}>المحتوى ({posts.length})</h3>
             {posts.map((p) => (
-              <button type="button" key={p.id} className="row-link" style={{ padding: '9px 0', borderBottom: '1px solid var(--border)' }} onClick={() => navigate(`/editor/${p.id}`)}>
+              <button type="button" key={p.id} className="row-link" style={{ padding: 'var(--space-2) 0', borderBottom: '1px solid var(--border)' }} onClick={() => navigate(`/editor/${p.id}`)}>
                 <PlatformIcons platforms={platformsOf(p)} className="platforms-above" />
                 <div style={{ fontWeight: 600 }}>{p.title}</div>
                 <div className="muted" style={{ fontSize: 'var(--text-xs)' }} dangerouslySetInnerHTML={{ __html: p.snippet }} />
@@ -56,7 +56,7 @@ export default function Search() {
           <div className="card">
             <h3 style={{ marginTop: 0 }}>الأخبار ({news.length})</h3>
             {news.map((n) => (
-              <div key={n.id} style={{ padding: '9px 0', borderBottom: '1px solid var(--border)' }}>
+              <div key={n.id} style={{ padding: 'var(--space-2) 0', borderBottom: '1px solid var(--border)' }}>
                 <a href={n.link} target="_blank" rel="noreferrer" style={{ fontWeight: 600 }}>{n.title}</a>
                 <div className="muted" style={{ fontSize: 'var(--text-xs)' }} dangerouslySetInnerHTML={{ __html: n.snippet }} />
               </div>

@@ -453,7 +453,7 @@ export default function Editor() {
       </div>
 
       {status === 'rejected' && rejectReason && (
-        <div className="card" style={{ borderColor: 'var(--destructive)', marginBottom: 14, background: 'var(--destructive-soft)' }}>
+        <div className="card" style={{ borderColor: 'var(--destructive)', marginBottom: 'var(--space-4)', background: 'var(--destructive-soft)' }}>
           <strong className="err">سبب الرفض:</strong> {rejectReason}
         </div>
       )}
@@ -495,7 +495,7 @@ export default function Editor() {
                   <LayoutTemplate size={20} /> القوالب
                 </button>
               </div>
-              <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '6px 0 0' }}>
+              <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}>
                 لإرفاق وسيط: ضع المؤشر في المكان المطلوب واضغط زر المشبك <Paperclip size={16} style={{ verticalAlign: -2 }} /> في شريط أدوات المحرر — يُدرَج الوسيط في موضعه (صورة/صوت/فيديو/PDF/وورد/إكسل)، ويمكن اختيار عدّة ملفات معاً فتُدرج بترتيبها. واضغط على الوسيط لاحقاً لاستعراضه.
               </p>
             </div>
@@ -530,7 +530,7 @@ export default function Editor() {
         <div>
           {/* خطة المحتوى: يومه المستهدف ومنصاته وشكله ومسؤوله وسلسلته وحملته وملخّصه.
               تُحفظ مع المحتوى بزرّ الحفظ نفسه. */}
-          <div className="card" style={{ marginBottom: 14 }}>
+          <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
             <h4 style={{ marginTop: 0 }}>خطة المحتوى</h4>
             <PlanFields
               draft={plan}
@@ -544,7 +544,7 @@ export default function Editor() {
           </div>
 
           {/* إجراءات دورة الحياة */}
-          <div className="card" style={{ marginBottom: 14 }}>
+          <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
             <h4 style={{ marginTop: 0 }}>الإجراءات</h4>
             <div className="grid" style={{ gap: 'var(--space-2)' }}>
               {['draft', 'rejected'].includes(status) && can('content.submit') && postId && hasText && (
@@ -606,7 +606,7 @@ export default function Editor() {
 
           {/* الجداول */}
           {(schedules.length > 0 || unscheduled.length > 0) && (
-            <div className="card" style={{ marginBottom: 14 }}>
+            <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
               <h4 style={{ marginTop: 0 }}>مواعيد النشر</h4>
               {schedules.map((s) => {
                 // «متأخر» للمعلّق وحده: الفاشل فات موعده دائماً، وكان يُعرض «متأخراً» فيخفي أنه رُفض
@@ -701,7 +701,7 @@ export default function Editor() {
 
           {/* سجل النسخ */}
           {versions.length > 0 && (
-            <div className="card" style={{ marginBottom: 14 }}>
+            <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
               <div className="row">
                 <h4 style={{ marginTop: 0, marginBottom: 0 }}>سجل النسخ</h4>
                 <div className="spacer" />
@@ -719,7 +719,7 @@ export default function Editor() {
               <h4 style={{ marginTop: 0 }}>سجل الاعتماد</h4>
               {approvals.map((a) => (
                 <div key={a.id} style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)', borderInlineStart: '2px solid var(--border)', paddingInlineStart: 'var(--space-2)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>{a.actor_name} <ArrowLeft size={16} /> <StatusBadge status={a.to_status} /></div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>{a.actor_name} <ArrowLeft size={16} /> <StatusBadge status={a.to_status} /></div>
                   {a.note && <div className="muted">{a.note}</div>}
                   <div className="muted">{formatRiyadh(a.created_at)}</div>
                 </div>
@@ -730,7 +730,7 @@ export default function Editor() {
           {/* ملاحظات مستوردة من تعليقات بطاقة بيسكامب (ربط عكسي) — تظهر لأي منشور مرتبط ببطاقة */}
           {(basecampSynced || notes.length > 0) && (
             <div className="card">
-              <div className="row" style={{ marginBottom: 6 }}>
+              <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
                 <h4 style={{ margin: 0 }}>ملاحظات بيسكامب</h4>
                 <div className="spacer" />
                 <button
@@ -1014,7 +1014,7 @@ function MediaGenModal({
         <ImagePlus size={20} /> {file ? file.name : 'اختيار وسيط'}
         <input type="file" hidden accept="image/*,application/pdf,audio/*,video/*,.doc,.docx,.xls,.xlsx" onChange={(e) => setFile(e.target.files?.[0] || null)} />
       </label>
-      <div className="grid cols-3" style={{ marginTop: 14 }}>
+      <div className="grid cols-3" style={{ marginTop: 'var(--space-4)' }}>
         <div className="field">
           <label>المنصة</label>
           <select className="select" value={platform} onChange={(e) => setPlatform(e.target.value)}>
@@ -1097,7 +1097,7 @@ function AIMediaModal({
 
   return (
     <Modal title="توليد صورة أو فيديو بالذكاء الاصطناعي" onClose={onClose}>
-      <div className="row" style={{ marginBottom: 14 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
         <button type="button" className={`btn sm ${kind === 'image' ? '' : 'ghost'}`} onClick={() => setKind('image')}>
           <ImageIcon size={20} /> صورة
         </button>
@@ -1116,7 +1116,7 @@ function AIMediaModal({
       </div>
       {err && <p className="err">{err}</p>}
       {busy && !err && (
-        <p className="muted" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <p className="muted" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
           <Loader size={16} className="spin" /> {status}
         </p>
       )}
@@ -1210,7 +1210,7 @@ function KBModal({
                   key={`${f.type}-${f.id}`}
                   onClick={() => setSelected(f)}
                   style={{
-                    padding: '9px 12px',
+                    padding: 'var(--space-2) var(--space-3)',
                     cursor: 'pointer',
                     borderBottom: '1px solid var(--border)',
                     background: selected?.id === f.id && selected?.type === f.type ? 'var(--primary-soft)' : 'transparent',
@@ -1252,7 +1252,7 @@ function KBModal({
         </>
       )}
 
-      {err && <p className="err" style={{ marginTop: 10 }}>{err}</p>}
+      {err && <p className="err" style={{ marginTop: 'var(--space-3)' }}>{err}</p>}
     </Modal>
   );
 }
@@ -1277,7 +1277,7 @@ function VersionsModal({
     <Modal title="سجل النسخ" onClose={onClose}>
       <div style={{ maxHeight: 400, overflow: 'auto' }}>
         {versions.map((v) => (
-          <div key={v.id} className="card" style={{ marginBottom: 10 }}>
+          <div key={v.id} className="card" style={{ marginBottom: 'var(--space-3)' }}>
             <div className="row">
               <div>
                 <div style={{ fontWeight: 600 }}>{v.title}</div>

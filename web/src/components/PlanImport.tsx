@@ -192,7 +192,7 @@ export default function PlanImportModal({ onClose, onDone }: {
       </div>
 
       {items.length > 0 && (
-        <div style={{ marginTop: 14 }}>
+        <div style={{ marginTop: 'var(--space-4)' }}>
           <p className="ok">جاهز للاستيراد: <bdi>{items.length}</bdi> عنصراً</p>
           {skipped > 0 && <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>صفوف متروكة لنقص العنوان أو التاريخ: <bdi>{skipped}</bdi></p>}
           <ul className="import-preview">

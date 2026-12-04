@@ -313,7 +313,7 @@ export default function Comments() {
               {!(c.kind === 'dm' && thread.some((e) => !e.own)) && <p style={{ margin: '0 0 var(--space-3)' }}>{c.body}</p>}
 
               {isComment && (caps.can_hide || caps.can_delete || caps.can_like) && (
-                <div className="row" style={{ gap: 6, marginBottom: 10 }}>
+                <div className="row" style={{ gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
                   {caps.can_like && <button className="btn sm ghost" disabled={busy === c.id} onClick={() => moderate(c.id, 'like')} title="إعجاب"><ThumbsUp size={20} /></button>}
                   {caps.can_hide && (c.is_hidden
                     ? <button className="btn sm ghost" disabled={busy === c.id} onClick={() => moderate(c.id, 'unhide')} title="إظهار"><Eye size={20} /></button>
@@ -374,7 +374,7 @@ export default function Comments() {
               )}
 
               {c.reply_body && replyInThread && editing[c.id] === undefined ? null : c.reply_body && editing[c.id] === undefined ? (
-                <div className="card" style={{ background: 'var(--primary-soft)', padding: 10 }}>
+                <div className="card" style={{ background: 'var(--primary-soft)', padding: 'var(--space-3)' }}>
                   <div className="row" style={{ marginBottom: 'var(--space-1)' }}>
                     <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>
                       {external ? 'ردّ من خارج المنصة' : <>ردّ {c.replier_name || ''}</>}
@@ -422,7 +422,7 @@ export default function Comments() {
               ) : (
                 <div>
                   {sugg.length > 0 && (
-                    <div className="grid" style={{ gap: 6, marginBottom: 'var(--space-2)' }}>
+                    <div className="grid" style={{ gap: 'var(--space-2)', marginBottom: 'var(--space-2)' }}>
                       {sugg.map((s, i) => (
                         <button key={i} className="suggest-chip" onClick={() => setReplyDrafts((d) => ({ ...d, [c.id]: s }))} title="استخدام هذا الاقتراح">
                           <Sparkles size={20} style={{ flexShrink: 0, opacity: 0.7 }} /> <span>{s}</span>
@@ -467,7 +467,7 @@ export default function Comments() {
                     </div>
                   )}
                   {isComment && canPrivate && (
-                    <label className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', gap: 6, marginTop: 6, cursor: 'pointer' }}>
+                    <label className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', gap: 'var(--space-2)', marginTop: 'var(--space-2)', cursor: 'pointer' }}>
                       <input type="checkbox" checked={!!privateMode[c.id]} onChange={(e) => setPrivateMode((d) => ({ ...d, [c.id]: e.target.checked }))} />
                       <Lock size={16} /> رد خاص (رسالة مباشرة لصاحب التعليق)
                     </label>

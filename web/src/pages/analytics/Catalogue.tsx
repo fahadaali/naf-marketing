@@ -99,14 +99,14 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
                 return (
                   <tr key={d.key}>
                     <td>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                         {d.board_rank !== null && <span className="count-pill"><bdi>{d.board_rank}</bdi></span>}
                         {d.name_ar}
                       </span>
                     </td>
                     <td className="muted">{layerLabel(d.layer)}</td>
                     <td>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                         <Icon size={14} aria-hidden="true" />
                         {CLASS_LABELS[d.class]}
                       </span>

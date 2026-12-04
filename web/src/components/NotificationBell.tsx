@@ -79,7 +79,7 @@ export default function NotificationBell() {
       </button>
       {isOpen && (
         <div ref={panelRef} className="naf-header-panel notif-panel" role="dialog" aria-label="الإشعارات">
-          <div className="row" style={{ padding: '4px 6px 8px' }}>
+          <div className="row" style={{ padding: 'var(--space-1) var(--space-2) var(--space-2)' }}>
             <strong style={{ fontSize: 'var(--text-sm)' }}>الإشعارات</strong>
             <div className="spacer" />
             {unread > 0 && (
