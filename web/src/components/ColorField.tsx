@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { Eraser, Pipette } from 'lucide-react';
+import { Check, Eraser, Pipette } from 'lucide-react';
 import { Popover } from './Popover';
 import { EMAIL, SWATCHES, hexColor, paletteGradient } from '../lib/newsletterTheme';
 
@@ -80,7 +80,16 @@ export default function ColorField({
                   aria-pressed={current === s.value}
                   style={{ background: s.value }}
                   onClick={() => { onChange(s.value); close(); }}
-                />
+                >
+                  {/* «اللون المختار في اللوحة» = Check (naf-icons.md، أدوات النصّ):
+                      علامةٌ داخل المربّع لا حلقةٌ حوله — الحلقة شكلُ التركيز. والاسم
+                      لقارئ الشاشة في aria-label، والحال في aria-pressed. */}
+                  {current === s.value && (
+                    <span className="swatch-check" aria-hidden="true">
+                      <Check size={16} />
+                    </span>
+                  )}
+                </button>
               ))}
             </div>
 

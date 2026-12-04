@@ -290,9 +290,17 @@ h3, h4 { letter-spacing: -0.01em; }
 .swatch {
   width: 22px; height: 22px; padding: 0; cursor: pointer;
   border: 1px solid var(--border); border-radius: var(--radius-sm);
+  display: grid; place-items: center;
 }
 .swatch:hover { border-color: var(--ring); }
-.swatch[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--ring); }
+/* المختار تحمله علامةُ Check في وسطه لا حلقةٌ ولا ظلّ حوله (naf-icons.md،
+   «اللون المختار في اللوحة»): بلون النصّ على قرصٍ من الخلفية، فتُقرأ على
+   أيّ لونٍ في اللوحة فاتحاً كان أو داكناً. وحلقة التركيز مستقلّة أدناه. */
+.swatch-check {
+  display: grid; place-items: center;
+  width: var(--space-4); height: var(--space-4); border-radius: 999px;
+  background: var(--background); color: var(--foreground);
+}
 
 /* صفّ «لون آخر»: بابٌ إلى منتقي المتصفح لا مربّعٌ في الشبكة.
 
