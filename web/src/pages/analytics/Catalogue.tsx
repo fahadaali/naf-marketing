@@ -15,6 +15,7 @@ import { Field, FieldMessage, Label } from '../../naf/ui/field';
 import { Input } from '../../naf/ui/input';
 import { Select } from '../../naf/ui/select';
 import { Card } from '../../naf/ui/card';
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../../naf/ui/table';
 
 /* دليل المؤشرات — كلُّ ما يُقاس، بمصدره ودوريته ومستهدفه.
 
@@ -90,59 +91,59 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
 
       <Card className="p-6">
         <div className="table-scroll">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>المؤشر</th><th>الطبقة</th><th>الفئة</th><th>المصدر</th>
-                <th>الدورية</th><th>المستهدف</th><th>المعيار القطاعي</th>
-                <th>القرار المحتمل</th>{canManage && <th />}
-              </tr>
-            </thead>
-            <tbody>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>المؤشر</TableHead><TableHead>الطبقة</TableHead><TableHead>الفئة</TableHead><TableHead>المصدر</TableHead>
+                <TableHead>الدورية</TableHead><TableHead>المستهدف</TableHead><TableHead>المعيار القطاعي</TableHead>
+                <TableHead>القرار المحتمل</TableHead>{canManage && <TableHead />}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {shown.map((d) => {
                 const Icon = CLASS_ICON[d.class];
                 return (
-                  <tr key={d.key}>
-                    <td>
+                  <TableRow key={d.key}>
+                    <TableCell>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                         {d.board_rank !== null && <span className="count-pill"><bdi>{d.board_rank}</bdi></span>}
                         {d.name_ar}
                       </span>
-                    </td>
-                    <td className="muted">{layerLabel(d.layer)}</td>
-                    <td>
+                    </TableCell>
+                    <TableCell className="muted">{layerLabel(d.layer)}</TableCell>
+                    <TableCell>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                         <Icon size={16} aria-hidden="true" />
                         {CLASS_LABELS[d.class]}
                       </span>
-                    </td>
-                    <td className="muted">
+                    </TableCell>
+                    <TableCell className="muted">
                       {SOURCE_LABELS[d.source as keyof typeof SOURCE_LABELS] ?? d.source}
                       {d.integration_key && ` — ${INTEGRATION_LABELS[d.integration_key] ?? d.integration_key}`}
-                    </td>
-                    <td className="muted">{CADENCE_LABELS[d.cadence] ?? d.cadence}</td>
-                    <td><TargetText d={d} /></td>
-                    <td title={d.benchmark_note ?? undefined}>
+                    </TableCell>
+                    <TableCell className="muted">{CADENCE_LABELS[d.cadence] ?? d.cadence}</TableCell>
+                    <TableCell><TargetText d={d} /></TableCell>
+                    <TableCell title={d.benchmark_note ?? undefined}>
                       {d.benchmark_value === null
                         ? <span className="muted">—</span>
                         : <bdi>{formatNumber(d.benchmark_value)}{UNIT_SUFFIX[d.unit]}</bdi>}
-                    </td>
+                    </TableCell>
                     {/* الدليل: لا تقس ما لا تنوي التصرف بناءً عليه. والخانة
                         الفارغة هنا سؤالٌ مطروح لا نقصٌ في العرض. */}
-                    <td className="muted">{d.decision ?? '—'}</td>
+                    <TableCell className="muted">{d.decision ?? '—'}</TableCell>
                     {canManage && (
-                      <td>
+                      <TableCell>
                         <Button variant="outline" type="button" onClick={() => setPicked(d)}>تسجيل</Button>
-                      </td>
+                      </TableCell>
                     )}
-                  </tr>
+                  </TableRow>
                 );
               })}
               {shown.length === 0 && (
-                <tr><td colSpan={canManage ? 9 : 8} className="muted">لا مؤشر في هذه الطبقة بعد.</td></tr>
+                <TableRow><TableCell colSpan={canManage ? 9 : 8} className="muted">لا مؤشر في هذه الطبقة بعد.</TableCell></TableRow>
               )}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </Card>
 

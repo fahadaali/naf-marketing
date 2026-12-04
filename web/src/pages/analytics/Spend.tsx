@@ -10,6 +10,7 @@ import { Field, FieldMessage, Label } from '../../naf/ui/field';
 import { Input } from '../../naf/ui/input';
 import { Select } from '../../naf/ui/select';
 import { Card } from '../../naf/ui/card';
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../../naf/ui/table';
 
 /* الإنفاق الإعلاني — تقف عليه الطبقة الخامسة كلها.
 
@@ -82,32 +83,32 @@ export default function Spend({ canManage, period, start, onSaved }: {
       </div>
 
       <div className="table-scroll" style={{ marginTop: 'var(--space-3)' }}>
-        <table className="table">
-          <thead>
-            <tr><th>المنصة</th><th>المبلغ</th><th>الظهور</th><th>النقرات</th><th>المصدر</th></tr>
-          </thead>
-          <tbody>
+        <Table>
+          <TableHeader>
+            <TableRow><TableHead>المنصة</TableHead><TableHead>المبلغ</TableHead><TableHead>الظهور</TableHead><TableHead>النقرات</TableHead><TableHead>المصدر</TableHead></TableRow>
+          </TableHeader>
+          <TableBody>
             {rows.map((r) => (
-              <tr key={r.id}>
-                <td>
+              <TableRow key={r.id}>
+                <TableCell>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     <PlatformIcon platform={r.platform} size={16} /> {spendChannelLabel(r.platform, labels)}
                   </span>
-                </td>
-                <td><Money value={r.amount} /></td>
-                <td><bdi>{formatNumber(r.impressions)}</bdi></td>
-                <td><bdi>{formatNumber(r.clicks)}</bdi></td>
-                <td className="muted">
+                </TableCell>
+                <TableCell><Money value={r.amount} /></TableCell>
+                <TableCell><bdi>{formatNumber(r.impressions)}</bdi></TableCell>
+                <TableCell><bdi>{formatNumber(r.clicks)}</bdi></TableCell>
+                <TableCell className="muted">
                   {SOURCE_LABELS[r.source as keyof typeof SOURCE_LABELS] ?? r.source}
                   {r.entered_by_name ? ` — ${r.entered_by_name}` : ''}
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ))}
             {rows.length === 0 && (
-              <tr><td colSpan={5} className="muted">لا إنفاق مسجّل لهذه الفترة. سجّله أو اربط مصدره.</td></tr>
+              <TableRow><TableCell colSpan={5} className="muted">لا إنفاق مسجّل لهذه الفترة. سجّله أو اربط مصدره.</TableCell></TableRow>
             )}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
 
       {canManage && (

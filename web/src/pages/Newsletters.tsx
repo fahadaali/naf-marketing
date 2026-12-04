@@ -66,6 +66,7 @@ import { Select } from '../naf/ui/select';
 import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
 
 /* قيم قالب البريد الحرفية تعيش في `lib/newsletterTheme.ts` — نسخة طبق
    الأصل من src/services/emailTheme.ts و blockStyle.ts. لا يمكن استيراد
@@ -162,24 +163,24 @@ export default function Newsletters() {
           الصفحة — نفس ما تفعله بقيّة الجداول العريضة في المنصة. وكان
           يمدّ الصفحة أفقياً ٢١١ بكسل على الجوّال. */}
       <Card className="p-6 table-scroll">
-        <table className="table">
-          <thead>
-            <tr><th>العنوان</th><th>الحالة</th><th>الصفحة العامة</th><th>أُرسلت إلى</th><th>آخر تحديث</th><th></th></tr>
-          </thead>
-          <tbody>
+        <Table>
+          <TableHeader>
+            <TableRow><TableHead>العنوان</TableHead><TableHead>الحالة</TableHead><TableHead>الصفحة العامة</TableHead><TableHead>أُرسلت إلى</TableHead><TableHead>آخر تحديث</TableHead><TableHead></TableHead></TableRow>
+          </TableHeader>
+          <TableBody>
             {list.map((n) => (
-              <tr key={n.id}>
-                <td>{n.title}</td>
-                <td><DeliveryBadge state={n.status} /></td>
-                <td><StatusBadge status={n.web_published ? 'published' : 'draft'} /></td>
-                <td>{n.sent_count || 0}</td>
-                <td className="muted">{formatRiyadh(n.updated_at)}</td>
-                <td><Button onClick={() => setOpenId(n.id)}>فتح</Button></td>
-              </tr>
+              <TableRow key={n.id}>
+                <TableCell>{n.title}</TableCell>
+                <TableCell><DeliveryBadge state={n.status} /></TableCell>
+                <TableCell><StatusBadge status={n.web_published ? 'published' : 'draft'} /></TableCell>
+                <TableCell>{n.sent_count || 0}</TableCell>
+                <TableCell className="muted">{formatRiyadh(n.updated_at)}</TableCell>
+                <TableCell><Button onClick={() => setOpenId(n.id)}>فتح</Button></TableCell>
+              </TableRow>
             ))}
-            {list.length === 0 && <tr><td colSpan={6} className="muted">لم تُنشئ أي نشرة بعد. ابدأ بأول نشرة.</td></tr>}
-          </tbody>
-        </table>
+            {list.length === 0 && <TableRow><TableCell colSpan={6} className="muted">لم تُنشئ أي نشرة بعد. ابدأ بأول نشرة.</TableCell></TableRow>}
+          </TableBody>
+        </Table>
       </Card>
     </div>
   );

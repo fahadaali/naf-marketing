@@ -43,6 +43,7 @@ import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell } from '../naf/ui/table';
 
 // تاريخ العنصر بصيغة YYYY-MM-DD بتوقيت الرياض (للفلترة الزمنية)
 function riyadhYMD(iso: string): string {
@@ -500,27 +501,27 @@ function TableView({ rows, sel, toggleSel, allSelected, selectAll, sortKey, sort
   );
   return (
     <Card className="p-6" style={{ padding: 0, overflow: 'auto' }}>
-      <table className="table">
-        <thead>
-          <tr>
-            <th style={{ width: 'calc(var(--spacing) * 9)' }}><Checkbox checked={allSelected} onChange={selectAll} /></th>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead style={{ width: 'calc(var(--spacing) * 9)' }}><Checkbox checked={allSelected} onChange={selectAll} /></TableHead>
             <Sort k="title" label="العنوان" />
             <Sort k="status" label="الحالة" />
-            <th>المصدر</th>
-            <th>الشكل</th>
-            <th>الحملة</th>
-            <th>الكاتب</th>
+            <TableHead>المصدر</TableHead>
+            <TableHead>الشكل</TableHead>
+            <TableHead>الحملة</TableHead>
+            <TableHead>الكاتب</TableHead>
             <Sort k="planned_on" label="يوم النشر المستهدف" />
-            <th>مسؤول التنفيذ</th>
+            <TableHead>مسؤول التنفيذ</TableHead>
             <Sort k="updated_at" label="آخر تحديث" />
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
+            <TableHead></TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {rows.map((p: any) => (
-            <tr key={p.id}>
-              <td onClick={(e) => e.stopPropagation()}><Checkbox checked={sel.has(p.id)} onChange={() => toggleSel(p.id)} /></td>
-              <td style={{ fontWeight: 500 }}>
+            <TableRow key={p.id}>
+              <TableCell onClick={(e) => e.stopPropagation()}><Checkbox checked={sel.has(p.id)} onChange={() => toggleSel(p.id)} /></TableCell>
+              <TableCell style={{ fontWeight: 500 }}>
                 {onPlatforms && SCHEDULING_STATUSES.includes(p.status) ? (
                   <button type="button" className="row-link platforms-above" title="منصات التواصل" aria-label="منصات التواصل" onClick={() => onPlatforms(p)}>
                     <PlatformIcons platforms={platformsOf(p)} />
@@ -529,24 +530,24 @@ function TableView({ rows, sel, toggleSel, allSelected, selectAll, sortKey, sort
                   <PlatformIcons platforms={platformsOf(p)} className="platforms-above" />
                 )}
                 <button type="button" className="row-link" onClick={() => navigate(`/editor/${p.id}`)}>{p.title}</button>
-              </td>
-              <td><StatusBadge status={displayStatus(p)} /></td>
-              <td className="muted"><bdi>{SOURCE_LABELS[p.source] || p.source}</bdi></td>
+              </TableCell>
+              <TableCell><StatusBadge status={displayStatus(p)} /></TableCell>
+              <TableCell className="muted"><bdi>{SOURCE_LABELS[p.source] || p.source}</bdi></TableCell>
               {/* الشكل تصنيفٌ لا حالة: شارةٌ بلا لون ولا أيقونة — naf-icons «التصنيف ليس حالة» */}
-              <td><Badge variant="outline">{FORMAT_LABELS[p.format || p.content_type] || p.format || p.content_type}</Badge></td>
-              <td className="muted">{p.campaign_name || '—'}</td>
-              <td className="muted">{p.author_name}</td>
-              <td className="muted">{p.planned_on ? <bdi>{formatDate(dayDate(p.planned_on))}</bdi> : '—'}</td>
-              <td className="muted">{p.assignee_name || '—'}</td>
-              <td className="muted">{formatRiyadh(p.updated_at)}</td>
-              <td onClick={(e) => e.stopPropagation()}>
+              <TableCell><Badge variant="outline">{FORMAT_LABELS[p.format || p.content_type] || p.format || p.content_type}</Badge></TableCell>
+              <TableCell className="muted">{p.campaign_name || '—'}</TableCell>
+              <TableCell className="muted">{p.author_name}</TableCell>
+              <TableCell className="muted">{p.planned_on ? <bdi>{formatDate(dayDate(p.planned_on))}</bdi> : '—'}</TableCell>
+              <TableCell className="muted">{p.assignee_name || '—'}</TableCell>
+              <TableCell className="muted">{formatRiyadh(p.updated_at)}</TableCell>
+              <TableCell onClick={(e) => e.stopPropagation()}>
                 {canDelete(p) && <Button variant="destructive" size="icon-md" title="حذف" onClick={() => onDelete(p.id)}><Trash2 size={20} /></Button>}
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           ))}
-          {rows.length === 0 && <tr><td colSpan={11} className="muted" style={{ textAlign: 'center', padding: 'var(--space-6)' }}>لا نتائج مطابقة لبحثك. جرّب كلمات أخرى.</td></tr>}
-        </tbody>
-      </table>
+          {rows.length === 0 && <TableRow><TableCell colSpan={11} className="muted" style={{ textAlign: 'center', padding: 'var(--space-6)' }}>لا نتائج مطابقة لبحثك. جرّب كلمات أخرى.</TableCell></TableRow>}
+        </TableBody>
+      </Table>
     </Card>
   );
 }
@@ -699,33 +700,33 @@ function WorkloadView({ rows, range }: { rows: any[]; range: { from?: string; to
         <p className="muted workload-empty">لا محتوى مخطّط في هذه الفترة. وسّع النطاق الزمني أو أضف فكرة.</p>
       ) : (
         <div className="table-scroll">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>الفترة</th>
-                {ordered.map((k) => <th key={k || 'none'}>{head(k)}</th>)}
-                <th>الإجمالي</th>
-              </tr>
-            </thead>
-            <tbody>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>الفترة</TableHead>
+                {ordered.map((k) => <TableHead key={k || 'none'}>{head(k)}</TableHead>)}
+                <TableHead>الإجمالي</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {weeks.map((w) => (
-                <tr key={w.start}>
-                  <th scope="row" className="workload-week">من {day(w.start)} إلى {day(w.end)}</th>
+                <TableRow key={w.start}>
+                  <TableHead scope="row" className="workload-week">من {day(w.start)} إلى {day(w.end)}</TableHead>
                   {ordered.map((k) => (
-                    <td key={k || 'none'} className={w.counts[k] ? '' : 'muted'}><bdi>{formatNumber(w.counts[k] || 0)}</bdi></td>
+                    <TableCell key={k || 'none'} className={w.counts[k] ? '' : 'muted'}><bdi>{formatNumber(w.counts[k] || 0)}</bdi></TableCell>
                   ))}
-                  <td><b><bdi>{formatNumber(w.total)}</bdi></b></td>
-                </tr>
+                  <TableCell><b><bdi>{formatNumber(w.total)}</bdi></b></TableCell>
+                </TableRow>
               ))}
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">الإجمالي</th>
-                {ordered.map((k) => <td key={k || 'none'}><b><bdi>{formatNumber(columnTotal(k))}</bdi></b></td>)}
-                <td><b><bdi>{formatNumber(grandTotal)}</bdi></b></td>
-              </tr>
-            </tfoot>
-          </table>
+            </TableBody>
+            <TableFooter>
+              <TableRow>
+                <TableHead scope="row">الإجمالي</TableHead>
+                {ordered.map((k) => <TableCell key={k || 'none'}><b><bdi>{formatNumber(columnTotal(k))}</bdi></b></TableCell>)}
+                <TableCell><b><bdi>{formatNumber(grandTotal)}</bdi></b></TableCell>
+              </TableRow>
+            </TableFooter>
+          </Table>
         </div>
       )}
     </Card>
