@@ -120,6 +120,7 @@ Never upgrade in one repository alone. Six repositories on two different icon vo
 
 - **Never rebuild what exists in the registry.** Check `naf-ui` first, every time.
 - A new shared component is a decision. If a screen needs something new, ask before adding it.
+- **The shell is assembled, never rebuilt.** The section panel is `SectionPanel` — the platform passes its name, primary action, search, sections, groups and one record list, and the component owns the order and every dimension. The header is `AppHeader` with `AccountMenu`; the rail is `Rail`. Never compose the panel from `Sidebar` and `SidebarNav` in a platform, never put the logo in it, never draw a section as a button. A platform without React writes the structure in `docs/naf-section-panel.md` with the same classes. Wrapping the old panel in the new container is not a migration: every value can be a token and the screen still be the old design.
 - Components accept `className` and forward refs. They never hardcode outer margins — spacing belongs to the parent.
 - Every interactive element needs a visible `:focus-visible` state. Do not remove it with `outline-none` without an equally visible replacement.
 - The focus ring is one ring everywhere: `outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset);` in plain CSS, `ring-2 ring-ring ring-offset-2` in Tailwind. Never draw it as a hand-written `box-shadow`.
@@ -134,7 +135,7 @@ Never upgrade in one repository alone. Six repositories on two different icon vo
 - Weights 400, 500, 600, 700 only.
 - Sizes from the scale. Never `text-[15px]`. The scale is registered as `--text-xs` through `--text-5xl` in `naf-theme.css`, so a platform writing plain CSS consumes the same steps as a platform writing Tailwind. Setting a size by hand is how seventeen sizes appear in one stylesheet.
 - **Do not reduce line heights.** The scale is deliberately taller than a Latin-only scale because Arabic needs vertical room for ascenders, descenders and diacritics.
-- Long-form body copy gets a capped measure.
+- Long-form body copy gets a capped measure and `leading-prose` (`--leading-prose` in plain CSS) — one step taller than the body's 1.8, for running text read for minutes: a statute article, an article, a chat reply. Never on a heading, a row or a control.
 
 ---
 
@@ -257,6 +258,7 @@ Before reporting any UI work complete:
 9. Confirm every icon exists in `naf-icons.md` with the same meaning
 10. Confirm no number, date or amount is formatted inline — every one of them comes from `naf-format`
 11. Confirm every amount renders through `Money` from `naf-currency`: symbol `U+20C1` (never `U+E900`, never `U+FDFC`), direction-isolated, tabular numerals, `ر.س` fallback intact
+12. Compare a screenshot of the shell against the registry preview `/shell` — same order, same dimensions; only names, icons and counts may differ
 
 **State which of these you actually verified. Never claim a check you did not run.**
 
