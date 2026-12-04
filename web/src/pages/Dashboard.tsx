@@ -10,6 +10,7 @@ import { CircleAlert } from 'lucide-react';
 import { Alert } from '../naf/ui/alert';
 import { Button } from '../naf/ui/button';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 /* لوحة التحكم — اللوحة المختصرة أوّلاً ثم خطّ الإنتاج ثم أحدث المحتوى.
 
@@ -116,11 +117,11 @@ export default function Dashboard() {
               </div>
             </Alert>
           ) : board.length === 0 ? (
-            <div className="card">
+            <Card className="p-6">
               <p className="muted" style={{ margin: 0 }}>
                 لا قيمة مسجّلة لهذه الفترة. اربط مصادر المؤشرات أو سجّل أول قيمة من شاشة التحليلات.
               </p>
-            </div>
+            </Card>
           ) : (
             <div className="grid cols-4">
               {board.map((m) => (
@@ -145,7 +146,7 @@ export default function Dashboard() {
           </Alert>
         ) : (
           /* سطرٌ واحد لا سبعُ بطاقات: المراحل تُقرأ متجاورةً كما تجري */
-          <div className="card">
+          <Card className="p-6">
             <div className="row pipeline-strip">
               {pipeline.map((p) => (
                 <span className="row pipeline-stage" key={p.status}>
@@ -154,11 +155,11 @@ export default function Dashboard() {
                 </span>
               ))}
             </div>
-          </div>
+          </Card>
         )}
       </section>
 
-      <div className="card">
+      <Card className="p-6">
         <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
           <h3 style={{ margin: 0 }}>أحدث المحتوى</h3>
           <div className="spacer" />
@@ -187,7 +188,7 @@ export default function Dashboard() {
             </tbody>
           </table>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

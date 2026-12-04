@@ -7,6 +7,7 @@ import { CircleAlert } from 'lucide-react';
 import { Alert } from '../naf/ui/alert';
 import { Button } from '../naf/ui/button';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 // طابور الاعتماد — المنشورات بانتظار مراجعة/اعتماد.
 export default function Queue() {
@@ -38,7 +39,7 @@ export default function Queue() {
         </Alert>
       )}
 
-      <div className="card">
+      <Card className="p-6">
         <div className="table-scroll">
           <table className="table">
             <thead>
@@ -69,7 +70,7 @@ export default function Queue() {
             </tbody>
           </table>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

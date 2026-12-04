@@ -15,6 +15,7 @@ import { readVideoMeta, uploadMedia } from '../mediaUpload';
 import { useAssetInfo } from './PlatformVariants';
 import { bodyMediaIds } from '../mediaPlan';
 import { Button } from '../naf/ui/button';
+import { Card } from '../naf/ui/card';
 
 type Props = {
   postId: string;
@@ -89,7 +90,7 @@ export default function VideoCover({ postId, body, coverId, onChange, onError, o
   }
 
   return (
-    <div className="card vc-card">
+    <Card className="p-6 vc-card">
       <h4 className="vc-title">صورة الغلاف</h4>
       <p className="muted vc-hint">
         أوقف المقطع عند اللحظة التي تريدها غلافاً ثم اضغط «اختيار من الفيديو»، أو ارفع صورة. تظهر قبل التشغيل في المنصات التي تقبلها.
@@ -121,6 +122,6 @@ export default function VideoCover({ postId, body, coverId, onChange, onError, o
           }}
         />
       </div>
-    </div>
+    </Card>
   );
 }

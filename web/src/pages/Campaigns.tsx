@@ -31,6 +31,7 @@ import { FieldMessage } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 /* قائمة الحملات.
 
@@ -236,7 +237,7 @@ export default function Campaigns() {
       </div>
 
       {/* شريط الأدوات */}
-      <div className="card toolbar">
+      <Card className="p-6 toolbar">
         <div className="row">
           <div className="search-inline">
             <Search size={16} />
@@ -284,7 +285,7 @@ export default function Campaigns() {
             )}
           </Popover>
         </div>
-      </div>
+      </Card>
 
       {sel.size > 0 && (
         <div className="bulkbar">
@@ -401,7 +402,7 @@ function TableView({
     </th>
   );
   return (
-    <div className="card table-card">
+    <Card className="p-6 table-card">
       <table className="table">
         <thead>
           <tr>
@@ -449,7 +450,7 @@ function TableView({
           )}
         </tbody>
       </table>
-    </div>
+    </Card>
   );
 }
 

@@ -25,6 +25,7 @@ import { Checkbox } from '../naf/ui/checkbox';
 import { Input } from '../naf/ui/input';
 import { Textarea } from '../naf/ui/textarea';
 import { FieldMessage } from '../naf/ui/field';
+import { Card } from '../naf/ui/card';
 
 export type VariantRow = Variant & { body_override?: string | null; first_comment?: string | null; options_json?: string | null };
 
@@ -239,7 +240,7 @@ export default function PlatformVariants({
     + Object.values(rows).filter((v) => v.options_json).length;
 
   return (
-    <div className="card pv-card">
+    <Card className="p-6 pv-card">
       <button type="button" className="row row-link" aria-expanded={open} onClick={() => onToggle(!open)}>
         <h4 className="pv-title">نسخة كل منصة</h4>
         <div className="spacer" />
@@ -435,6 +436,6 @@ export default function PlatformVariants({
           onDelete={viewer.platform ? () => resetMedia(viewer.platform as string) : undefined}
         />
       )}
-    </div>
+    </Card>
   );
 }

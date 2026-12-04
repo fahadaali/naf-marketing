@@ -12,6 +12,7 @@ import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 // إدارة التعليقات والرسائل والإشارات والتقييمات — مزامنة من المزوّد مع الرد والاقتراحات الذكية والإشراف.
 type Caps = Record<string, boolean>;
@@ -295,7 +296,7 @@ export default function Comments() {
           // يوتيوب وثريدز لا يُردّ عليهما عبر Ayrshare — والغياب نعم: مزوّدٌ لا يُعلن قدراته
           const canReply = caps.can_reply !== false;
           return (
-            <div className="card" key={c.id} style={c.is_hidden ? { opacity: 0.6 } : undefined}>
+            <Card className="p-6" key={c.id} style={c.is_hidden ? { opacity: 0.6 } : undefined}>
               <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
                 <PlatformIcon platform={c.platform} size={16} />
                 <div>
@@ -340,7 +341,7 @@ export default function Comments() {
                   {(c.kind === 'dm' && !expanded[c.id] ? thread.slice(-DM_VISIBLE) : thread).map((e, i) => {
                     const current = e.own && !!e.id && e.id === c.reply_provider_id && canEditReply && !!c.reply_body;
                     return (
-                      <div key={e.id || i} className="card" style={{ background: e.own ? 'var(--primary-soft)' : 'var(--muted)', padding: 'var(--space-2) var(--space-3)' }}>
+                      <Card className="p-6" key={e.id || i} style={{ background: e.own ? 'var(--primary-soft)' : 'var(--muted)', padding: 'var(--space-2) var(--space-3)' }}>
                         <div className="row" style={{ marginBottom: 'var(--space-1)' }}>
                           <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>
                             {e.own
@@ -374,14 +375,14 @@ export default function Comments() {
                             </>
                           );
                         })()}
-                      </div>
+                      </Card>
                     );
                   })}
                 </div>
               )}
 
               {c.reply_body && replyInThread && editing[c.id] === undefined ? null : c.reply_body && editing[c.id] === undefined ? (
-                <div className="card" style={{ background: 'var(--primary-soft)', padding: 'var(--space-3)' }}>
+                <Card className="p-6" style={{ background: 'var(--primary-soft)', padding: 'var(--space-3)' }}>
                   <div className="row" style={{ marginBottom: 'var(--space-1)' }}>
                     <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>
                       {external ? 'ردّ من خارج المنصة' : <>ردّ {c.replier_name || ''}</>}
@@ -397,7 +398,7 @@ export default function Comments() {
                     )}
                   </div>
                   {c.reply_body}
-                </div>
+                </Card>
               ) : editing[c.id] !== undefined ? (
                 <div className="row">
                   <Input style={{ flex: 1 }} value={editing[c.id]}
@@ -479,7 +480,7 @@ export default function Comments() {
                   )}
                 </div>
               )}
-            </div>
+            </Card>
           );
         })}
         <input ref={fileRef} type="file" hidden

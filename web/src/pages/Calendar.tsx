@@ -16,6 +16,7 @@ import {
 import { Button } from '../naf/ui/button';
 import { FieldMessage } from '../naf/ui/field';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 type Layer = 'plan' | 'schedule';
 const LAYER_KEY = 'naf-calendar-layer';
@@ -143,7 +144,7 @@ export default function Calendar() {
         </div>
       </PageHeader>
 
-      <div className="card">
+      <Card className="p-6">
         {layer === 'plan' && truncated && <p className="muted cal-note">النطاق أوسع من أن يُعرض كاملاً. ضيّق النطاق الزمني.</p>}
         {layer === 'plan' && !err && !loadingPlan && planned.length === 0 && <p className="muted cal-note">لا أفكار في هذا الشهر بعد. أضف أول فكرة.</p>}
         <div className="cal-scroll">
@@ -219,7 +220,7 @@ export default function Calendar() {
             ))}
           </div>
         </div>
-      </div>
+      </Card>
 
       {importing && (
         <PlanImportModal

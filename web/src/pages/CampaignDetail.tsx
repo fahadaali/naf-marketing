@@ -34,6 +34,7 @@ import { Checkbox } from '../naf/ui/checkbox';
 import { FieldMessage } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 /* صفحة الحملة.
 
@@ -243,7 +244,7 @@ export default function CampaignDetail() {
       {canSeeNumbers && <Performance rollup={rollup} />}
 
       {/* التقدّم — شريطٌ ورقمٌ، والشرائح تقول أين وقف المحتوى. */}
-      <div className="card section-gap">
+      <Card className="p-6 section-gap">
         <div className="row meta-row">
           <strong>التقدّم</strong>
           <div className="spacer" />
@@ -262,7 +263,7 @@ export default function CampaignDetail() {
             </span>
           ))}
         </div>
-      </div>
+      </Card>
 
       <div className="row section-gap">
         <div className="seg">
@@ -377,10 +378,10 @@ function Performance({ rollup }: { rollup: any }) {
         <Kpi label="الظهور" value={t.impressions || 0} target={targets.target_impressions} />
         <Kpi label="التفاعل" value={t.engagement || 0} target={targets.target_engagement} />
         <Kpi label="الوصول" value={t.reach || 0} target={null} />
-        <div className="card stat">
+        <Card className="p-6 stat">
           <div className="num"><bdi>{formatNumber(t.engagement_rate || 0)}%</bdi></div>
           <div className="label">معدل التفاعل</div>
-        </div>
+        </Card>
       </div>
 
       {!hasNumbers && (
@@ -388,7 +389,7 @@ function Performance({ rollup }: { rollup: any }) {
       )}
 
       {rollup.byPlatform?.length > 0 && (
-        <div className="card section-gap">
+        <Card className="p-6 section-gap">
           <div className="row meta-row"><strong>الأداء حسب المنصة</strong></div>
           {rollup.byPlatform.map((p: any) => (
             <div key={p.platform} className="target-line">
@@ -401,7 +402,7 @@ function Performance({ rollup }: { rollup: any }) {
               <Bar value={p.impressions || 0} max={Math.max(1, ...rollup.byPlatform.map((x: any) => x.impressions || 0))} />
             </div>
           ))}
-        </div>
+        </Card>
       )}
     </div>
   );
@@ -414,7 +415,7 @@ function Kpi({ label, value, target }: { label: string; value: number; target: n
   const status: TargetStatus = targetStatus(value, target ?? null, 'higher_better', null, null);
   const pct = target ? Math.round((value / target) * 100) : null;
   return (
-    <div className="card stat">
+    <Card className="p-6 stat">
       <div className="num"><bdi>{formatNumber(value)}</bdi></div>
       <div className="label">{label}</div>
       <div className="target-line">
@@ -428,7 +429,7 @@ function Kpi({ label, value, target }: { label: string; value: number; target: n
           <Bar value={value} max={target} />
         </div>
       )}
-    </div>
+    </Card>
   );
 }
 
@@ -443,7 +444,7 @@ function Timeline({ posts, campaign, late }: { posts: any[]; campaign: any; late
     .sort((a, b) => a.t - b.t);
 
   if (dated.length === 0) {
-    return <div className="card muted table-empty">لا محتوى مجدول لعرضه على المخطّط الزمني. جدوِل أول محتوى.</div>;
+    return <Card className="p-6 muted table-empty">لا محتوى مجدول لعرضه على المخطّط الزمني. جدوِل أول محتوى.</Card>;
   }
 
   const start = campaign.start_date ? new Date(`${campaign.start_date}T00:00:00Z`).getTime() : dated[0].t;

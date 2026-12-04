@@ -9,6 +9,7 @@ import { Button } from '../../naf/ui/button';
 import { Field, FieldMessage, Label } from '../../naf/ui/field';
 import { Input } from '../../naf/ui/input';
 import { Select } from '../../naf/ui/select';
+import { Card } from '../../naf/ui/card';
 
 /* الإنفاق الإعلاني — تقف عليه الطبقة الخامسة كلها.
 
@@ -69,7 +70,7 @@ export default function Spend({ canManage, period, start, onSaved }: {
   }
 
   return (
-    <div className="card" style={{ marginTop: 'var(--space-4)' }}>
+    <Card className="p-6" style={{ marginTop: 'var(--space-4)' }}>
       <div className="row">
         <h4 style={{ margin: 0 }}>الإنفاق الإعلاني</h4>
         <div className="spacer" />
@@ -134,6 +135,6 @@ export default function Spend({ canManage, period, start, onSaved }: {
           {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
         </div>
       )}
-    </div>
+    </Card>
   );
 }

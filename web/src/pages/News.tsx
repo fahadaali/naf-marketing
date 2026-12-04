@@ -8,6 +8,7 @@ import { Button } from '../naf/ui/button';
 import { Badge } from '../naf/ui/badge';
 import { FieldMessage } from '../naf/ui/field';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 // خلاصة الأخبار — عرض العناصر المجلوبة مع «تحويل إلى مسودة» وخيار الصياغة عبر Claude.
 export default function News() {
@@ -73,7 +74,7 @@ export default function News() {
 
       <div className="grid cols-2">
         {news.map((n) => (
-          <div className="card" key={n.id}>
+          <Card className="p-6" key={n.id}>
             <div className="row" style={{ marginBottom: 'var(--space-1)' }}>
               <Badge>{n.feed_title || 'RSS'}</Badge>
               <div className="spacer" />
@@ -97,7 +98,7 @@ export default function News() {
                 </>
               ) : null}
             </div>
-          </div>
+          </Card>
         ))}
         {news.length === 0 && <p className="muted">لا أخبار بعد. أضِف خلاصة RSS من الإعدادات ثم حدّث.</p>}
       </div>

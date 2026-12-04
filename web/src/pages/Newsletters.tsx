@@ -65,6 +65,7 @@ import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 /* قيم قالب البريد الحرفية تعيش في `lib/newsletterTheme.ts` — نسخة طبق
    الأصل من src/services/emailTheme.ts و blockStyle.ts. لا يمكن استيراد
@@ -160,7 +161,7 @@ export default function Newsletters() {
       {/* ستة أعمدة لا تتّسع في ٣٧٥ بكسل، فيمرَّر الجدول داخل غلافه لا مع
           الصفحة — نفس ما تفعله بقيّة الجداول العريضة في المنصة. وكان
           يمدّ الصفحة أفقياً ٢١١ بكسل على الجوّال. */}
-      <div className="card table-scroll">
+      <Card className="p-6 table-scroll">
         <table className="table">
           <thead>
             <tr><th>العنوان</th><th>الحالة</th><th>الصفحة العامة</th><th>أُرسلت إلى</th><th>آخر تحديث</th><th></th></tr>
@@ -179,7 +180,7 @@ export default function Newsletters() {
             {list.length === 0 && <tr><td colSpan={6} className="muted">لم تُنشئ أي نشرة بعد. ابدأ بأول نشرة.</td></tr>}
           </tbody>
         </table>
-      </div>
+      </Card>
     </div>
   );
 }
@@ -613,20 +614,20 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
           </p>
           <div style={{ display: 'grid', gap: 'var(--space-2)', maxHeight: 'calc(var(--spacing) * 105)', overflowY: 'auto' }}>
             {proof.map((n, i) => (
-              <div key={i} className="card" style={{ padding: 'var(--space-3)' }}>
+              <Card className="p-6" key={i} style={{ padding: 'var(--space-3)' }}>
                 <div style={{ fontSize: 'var(--text-sm)', textDecoration: 'line-through', color: 'var(--muted-foreground)' }}>
                   {n.before}
                 </div>
                 <div style={{ fontSize: 'var(--text-sm)', color: 'var(--success-strong)' }}>{n.after}</div>
                 {n.why && <div className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 'var(--space-1)' }}>{n.why}</div>}
-              </div>
+              </Card>
             ))}
           </div>
         </Modal>
       )}
 
       {recovered && (
-        <div className="card" style={{ background: 'var(--warning-soft)', marginBottom: 'var(--space-3)' }}>
+        <Card className="p-6" style={{ background: 'var(--warning-soft)', marginBottom: 'var(--space-3)' }}>
           <div className="row" style={{ gap: 'var(--space-2)' }}>
             <span style={{ color: 'var(--warning-strong)', fontSize: 'var(--text-sm)' }}>
               مسودة لم تُحفظ على الخادم. استعدها أو تجاهلها.
@@ -652,12 +653,12 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
               تجاهل
             </Button>
           </div>
-        </div>
+        </Card>
       )}
 
       <div className="grid cols-2" style={{ alignItems: 'start' }}>
         {/* الإعدادات */}
-        <div className="card">
+        <Card className="p-6">
           <h4 style={{ marginTop: 0 }}>الإعدادات</h4>
           <Field className="mb-4">
             <Label>العنوان</Label>
@@ -697,7 +698,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
             <Textarea size="sm" rows={2} value={nl.excerpt || ''} onChange={(e) => field('excerpt', e.target.value)} />
           </Field>
 
-          <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
+          <Card className="p-6" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
             <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
               <strong className="icon-text" style={{ fontSize: 'var(--text-sm)' }}><Globe size={16} /> الصفحة العامة</strong>
               <div className="spacer" />
@@ -711,9 +712,9 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
               </a>
             )}
             {!nl.web_published && <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 0 }}>غير منشورة — لن تظهر للعامة.</p>}
-          </div>
+          </Card>
 
-          <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
+          <Card className="p-6" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
             <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
               <strong className="icon-text" style={{ fontSize: 'var(--text-sm)' }}><Share2 size={16} /> النشر على التواصل</strong>
               <div className="spacer" />
@@ -744,7 +745,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                       سلسلة إكس (<bdi>{social.x?.length}</bdi> تغريدة):
                     </div>
                     {(social.x || []).map((t: string, i: number) => (
-                      <div key={i} className="card" style={{ padding: 'var(--space-2)', marginBottom: 'var(--space-1)', whiteSpace: 'pre-wrap' }}>{t}</div>
+                      <Card className="p-6" key={i} style={{ padding: 'var(--space-2)', marginBottom: 'var(--space-1)', whiteSpace: 'pre-wrap' }}>{t}</Card>
                     ))}
                     {/* صياغة كل منصة مختارة، مع عدّاد حدّها — الحدّ حدُّ
                         قَبولٍ لا ذوق: تجاوزه يعني بتر المنشور أو رفضه. */}
@@ -753,17 +754,17 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                         <div className="muted row platform-row" style={{ margin: 'var(--space-2) 0 var(--space-1)' }}>
                           <PlatformIcon platform={p} size={16} /> {platformLabel(p)} — <bdi>{(social.drafts?.[p] || '').length}</bdi>/<bdi>{social.limits?.[p]}</bdi>
                         </div>
-                        <div className="card" style={{ padding: 'var(--space-2)', whiteSpace: 'pre-wrap' }}>{social.drafts?.[p]}</div>
+                        <Card className="p-6" style={{ padding: 'var(--space-2)', whiteSpace: 'pre-wrap' }}>{social.drafts?.[p]}</Card>
                       </div>
                     ))}
                   </div>
                 )}
               </>
             )}
-          </div>
+          </Card>
 
           {ab && (ab.a?.sent > 0 || ab.b?.sent > 0) && nl.subject_b && (
-            <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
+            <Card className="p-6" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
               <strong className="icon-text" style={{ fontSize: 'var(--text-sm)' }}><FlaskConical size={16} /> اختبار العنوانين</strong>
               <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: 'var(--space-1)', marginTop: 'var(--space-2)' }}>
                 <div className="row">
@@ -784,11 +785,11 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                     <Button variant="outline" onClick={() => decideAb('a')}>أ</Button>
                     <Button variant="outline" onClick={() => decideAb('b')}>ب</Button>
                   </div>}
-            </div>
+            </Card>
           )}
 
           {stats && stats.total > 0 && (
-            <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
+            <Card className="p-6" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
               <strong className="icon-text" style={{ fontSize: 'var(--text-sm)' }}><MousePointerClick size={16} /> نتائج الإرسال</strong>
               <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: 'var(--space-1)', marginTop: 'var(--space-2)' }}>
                 <div className="row"><span className="muted">مُسلَّم</span><div className="spacer" /><span>{stats.sent} من {stats.total}</span></div>
@@ -798,16 +799,16 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                 {stats.failed > 0 && <div className="row"><span className="muted">فشل</span><div className="spacer" /><Badge variant="destructive">{stats.failed}</Badge></div>}
               </div>
               <Button variant="outline" style={{ marginTop: 'var(--space-2)' }} onClick={loadStats}>تحديث النتائج</Button>
-            </div>
+            </Card>
           )}
 
           <Button variant="destructive" style={{ marginTop: 'var(--space-3)' }} onClick={() => setConfirming('remove')}>
             <Trash2 size={20} /> حذف النشرة
           </Button>
-        </div>
+        </Card>
 
         {/* المحتوى */}
-        <div className="card">
+        <Card className="p-6">
           <h4 style={{ marginTop: 0 }}>المحتوى</h4>
           <div className="row" style={{ gap: 'var(--space-2)', flexWrap: 'wrap', marginBottom: 'var(--space-3)' }}>
             <Button variant="outline" onClick={() => add({ type: 'heading', text: '', level: 2 })}><Heading2 size={20} /> عنوان</Button>
@@ -830,7 +831,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
           </div>
 
           {blocks.map((b, i) => (
-            <div key={i} className="card" style={{ padding: 'var(--space-3)', marginBottom: 'var(--space-2)' }}>
+            <Card className="p-6" key={i} style={{ padding: 'var(--space-3)', marginBottom: 'var(--space-2)' }}>
               <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
                 <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>{blockLabel(b.type)}</span>
                 {b.style && (
@@ -862,14 +863,14 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                   onChange={(style) => upd(i, { style })}
                 />
               )}
-            </div>
+            </Card>
           ))}
           {blocks.length === 0 && <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>أضف كتلاً من الأزرار أعلاه لبناء النشرة.</p>}
-        </div>
+        </Card>
       </div>
 
       {preview && (
-        <div className="card" style={{ marginTop: 'var(--space-4)' }}>
+        <Card className="p-6" style={{ marginTop: 'var(--space-4)' }}>
           <div className="row">
             <h4 className="icon-text" style={{ marginTop: 0, marginBottom: 0 }}><Mail size={16} /> معاينة البريد</h4>
             <div className="spacer" />
@@ -899,7 +900,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
               dangerouslySetInnerHTML={{ __html: preview }}
             />
           </div>
-        </div>
+        </Card>
       )}
     </div>
   );
