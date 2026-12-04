@@ -28,6 +28,7 @@ import { siteMediaRoutes } from './routes/siteMedia';
 import { emailTrackRoutes } from './routes/emailTracking';
 import { handleScheduled } from './cron';
 import { ssoGuard, ssoRoutes } from './sso';
+import { hubRoutes } from './routes/hub';
 
 const app = new Hono<{ Bindings: Env; Variables: Variables }>();
 
@@ -39,6 +40,8 @@ app.use('*', ssoGuard);
 
 const api = new Hono<{ Bindings: Env; Variables: Variables }>();
 api.route('/auth', authRoutes);
+// المركز من خادمٍ لخادم: منصات الشريط ومظهر القارئ — src/routes/hub.ts
+api.route('/hub', hubRoutes);
 api.route('/users', userRoutes);
 api.route('/permissions', permissionRoutes);
 api.route('/settings', settingsRoutes);

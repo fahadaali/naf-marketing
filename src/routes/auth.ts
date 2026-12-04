@@ -52,5 +52,12 @@ authRoutes.get('/me', async (c) => {
   const permissions = await permissionMap(c.env, user.role_name);
   // عنوان المركز لزرّ «كل المنصات» في الترويسة — من الإعداد لا رقماً في
   // الواجهة. غيابه (خادم محلي بلا مركز) يُخفي الزرّ بدل أن يشير إلى لا مكان.
-  return c.json({ user, permissions, center: c.env.AUTH_ISSUER ?? null });
+  // ومعرّف المنصة ليعلّمها شريط المنصات بأنها الحالية — كما يعيدها المركز
+  // في قائمة الشريط (docs/naf-rail.md).
+  return c.json({
+    user,
+    permissions,
+    center: c.env.AUTH_ISSUER ?? null,
+    platform: c.env.PLATFORM_ID ?? null,
+  });
 });

@@ -17,7 +17,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useAuth } from '../auth';
-import { ROLE_LABELS } from '../api';
+import { ROLE_LABELS, api } from '../api';
 import NotificationBell from './NotificationBell';
 import { NafLogo } from './brand/NafLogo';
 import {
@@ -27,17 +27,19 @@ import {
   HeaderStart,
   HeaderEnd,
   AppContent,
+  Rail,
   Sidebar,
   SidebarHeader,
   SidebarNav,
+  SidebarGroupLabel,
   ShellBackdrop,
   MenuButton,
+  PanelToggle,
   AccountMenu,
-  PlatformsLink,
   navLinkClassName,
   useShell,
+  type RailPlatform,
 } from '../naf/ui/app-shell';
-import { ThemeToggle } from '../naf/ui/theme-toggle';
 
 type NavItem = { to: string; label: string; icon: ReactNode; show?: boolean };
 /* مجموعات التنقّل الأربع — أسماؤها في `naf-terms.md` §٢، ولوحةُ التحكم
@@ -76,9 +78,32 @@ function CloseDrawerOnNavigate() {
   return null;
 }
 
+/**
+ * منصات الشريط كما يعيدها المركز عبر خادمنا (docs/naf-rail.md). تُطلب مرّة
+ * عند بناء الهيكل لا مع كل صفحة. وعند الفشل قائمةٌ فارغة: يُرسم الشريط
+ * بأوّله وآخره وحدهما، ولا نخترع قائمةً ولا نحفظ نسخةً تعوّض.
+ */
+function useRailPlatforms(): RailPlatform[] {
+  const [platforms, setPlatforms] = useState<RailPlatform[]>([]);
+  useEffect(() => {
+    let alive = true;
+    api
+      .get('/hub/rail')
+      .then((r: { platforms?: RailPlatform[] }) => {
+        if (alive && Array.isArray(r?.platforms)) setPlatforms(r.platforms);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return platforms;
+}
+
 function ShellBody({ children }: { children: ReactNode }) {
-  const { user, center, logout, can } = useAuth();
-  // شبكة المنصات جذرُ المركز. بلا مركز لا زرّ (PlatformsLink لا يعرض شيئاً).
+  const { user, center, platform, logout, can } = useAuth();
+  const platforms = useRailPlatforms();
+  // «كل المنصات» جذرُ المركز. بلا مركز لا تُعرض (homeHref فارغ).
   const platformsHref = center ? `${center.replace(/\/+$/, '')}/` : null;
   const sz = 24; // مقاس التنقّل — naf-icons.md «المقاسات»
 
@@ -140,11 +165,16 @@ function ShellBody({ children }: { children: ReactNode }) {
   return (
     <>
       <CloseDrawerOnNavigate />
-      <ShellBackdrop />
+
+      <Rail
+        homeHref={platformsHref}
+        platforms={platforms}
+        currentId={platform ?? undefined}
+        mark={<NafLogo variant="mark" onSurface="deep" className="h-full" />}
+      />
 
       <Sidebar>
         <SidebarHeader>
-          <NafLogo variant="mark" className="h-12 shrink-0" />
           <div>
             <div className="naf-sidebar-brand-name">منصة ناف</div>
             <div className="naf-sidebar-brand-sub">لإدارة التسويق</div>
@@ -153,7 +183,7 @@ function ShellBody({ children }: { children: ReactNode }) {
         <SidebarNav>
           {visible.map((g) => (
             <div key={g.key}>
-              {g.label && <div className="naf-nav-section">{g.label}</div>}
+              {g.label && <SidebarGroupLabel>{g.label}</SidebarGroupLabel>}
               {g.items.map((i) => (
                 <NavLink
                   key={i.to}
@@ -174,12 +204,11 @@ function ShellBody({ children }: { children: ReactNode }) {
         <AppHeader>
           <HeaderStart>
             <MenuButton />
+            <PanelToggle />
             <TopSearch />
           </HeaderStart>
           <HeaderEnd>
             <NotificationBell />
-            {/* «كل المنصات» قبل قائمة الحساب مباشرةً — الطريق إلى الأخوات */}
-            <PlatformsLink href={platformsHref} />
             {/* الخروج داخل القائمة لا أيقونةً مفردة بجوار الجرس: كانت
                 أيقونةً وحدها بلا نصّ، فتُقرأ سهماً غامضاً وتُنقر سهواً —
                 وإنهاء الجلسة لا رجعة فيه. */}
@@ -187,13 +216,14 @@ function ShellBody({ children }: { children: ReactNode }) {
               name={user?.name}
               email={user?.email}
               role={user ? ROLE_LABELS[user.role_name] : undefined}
-              appearance={<ThemeToggle />}
               onLogout={() => logout()}
             />
           </HeaderEnd>
         </AppHeader>
         <AppContent>{children}</AppContent>
       </AppMain>
+
+      <ShellBackdrop />
     </>
   );
 }

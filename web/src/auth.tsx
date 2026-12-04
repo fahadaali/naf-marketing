@@ -13,6 +13,8 @@ type AuthState = {
   permissions: Record<string, boolean>;
   /** عنوان المركز (`AUTH_ISSUER`) لزرّ «كل المنصات» — null حين لا مركز. */
   center: string | null;
+  /** معرّف المنصة لدى المركز (`PLATFORM_ID`) — يعلّمها شريط المنصات بأنها الحالية. */
+  platform: string | null;
   loading: boolean;
   refresh: () => Promise<void>;
   logout: () => void;
@@ -25,6 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [permissions, setPermissions] = useState<Record<string, boolean>>({});
   const [center, setCenter] = useState<string | null>(null);
+  const [platform, setPlatform] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   async function refresh() {
@@ -40,6 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(me.user);
       setPermissions(me.permissions || {});
       setCenter(me.center || null);
+      setPlatform(me.platform || null);
     } catch {
       setUser(null);
     } finally {
@@ -78,7 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const can = (key: string) => !!permissions[key];
 
   return (
-    <AuthContext.Provider value={{ user, permissions, center, loading, refresh, logout, can }}>
+    <AuthContext.Provider value={{ user, permissions, center, platform, loading, refresh, logout, can }}>
       {children}
     </AuthContext.Provider>
   );
