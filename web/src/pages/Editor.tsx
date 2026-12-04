@@ -24,7 +24,9 @@ import {
   LayoutTemplate,
   History,
   RefreshCw,
+  CircleAlert,
 } from 'lucide-react';
+import { Alert } from '../naf/ui/alert';
 import { api, formatRiyadh } from '../api';
 import StatusBadge from '../components/StatusBadge';
 import { useAuth } from '../auth';
@@ -448,14 +450,15 @@ export default function Editor() {
         <h1 className="page-title">{postId ? 'تعديل المحتوى' : 'محتوى جديد'}</h1>
         <StatusBadge status={effStatus} />
         <div className="spacer" />
-        {msg && <span className="ok">{msg}</span>}
-        {err && <span className="err">{err}</span>}
+        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
+        {err && <span className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></span>}
       </div>
 
       {status === 'rejected' && rejectReason && (
-        <div className="card" style={{ borderColor: 'var(--destructive)', marginBottom: 'var(--space-4)', background: 'var(--destructive-soft)' }}>
-          <strong className="err">سبب الرفض:</strong> {rejectReason}
-        </div>
+        <Alert variant="destructive" style={{ marginBottom: 'var(--space-4)' }}>
+          <CircleX size={20} aria-hidden="true" />
+          <div><strong>سبب الرفض:</strong> {rejectReason}</div>
+        </Alert>
       )}
 
       <div className="grid editor-grid">
@@ -668,8 +671,11 @@ export default function Editor() {
                       const { ar, ltr } = splitProviderReason(s.error);
                       return (
                         <div className={s.status === 'published' ? 'muted' : 'err'} style={{ fontSize: 'var(--text-xs)' }}>
-                          <bdi>{ltr ? `${ar}:` : ar}</bdi>
-                          {ltr && <div dir="ltr">{ltr}</div>}
+                          {s.status !== 'published' && <CircleAlert size={16} aria-hidden="true" />}
+                          <div>
+                            <bdi>{ltr ? `${ar}:` : ar}</bdi>
+                            {ltr && <div dir="ltr">{ltr}</div>}
+                          </div>
                         </div>
                       );
                     })()}
@@ -962,7 +968,7 @@ function AIModal({ platforms, tones, onClose, onResult }: { platforms: string[];
           </select>
         </div>
       </div>
-      {err && <p className="err">{err}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       <button className="btn gold" onClick={run} disabled={busy || !topic}>
         <Sparkles size={20} /> {busy ? 'جارٍ التوليد…' : 'توليد وحقن في المحرر'}
       </button>
@@ -1036,7 +1042,7 @@ function MediaGenModal({
           </select>
         </div>
       </div>
-      {err && <p className="err">{err}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       <button className="btn gold" onClick={run} disabled={!file || !!busy}>
         <Sparkles size={20} /> {busy || 'توليد وحقن في المحرر'}
       </button>
@@ -1114,7 +1120,7 @@ function AIMediaModal({
           placeholder={kind === 'image' ? 'مثال: مكتب محاماة عصري بإضاءة دافئة' : 'مثال: لقطة قصيرة لمبنى مكاتب عصري عند الغروب'}
         />
       </div>
-      {err && <p className="err">{err}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       {busy && !err && (
         <p className="muted" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
           <Loader size={16} className="spin" /> {status}
@@ -1252,7 +1258,7 @@ function KBModal({
         </>
       )}
 
-      {err && <p className="err" style={{ marginTop: 'var(--space-3)' }}>{err}</p>}
+      {err && <p className="err" style={{ marginTop: 'var(--space-3)' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
     </Modal>
   );
 }
@@ -1358,8 +1364,8 @@ function TemplatesModal({
           <input className="input" style={{ flex: 1 }} placeholder="اسم القالب" value={name} onChange={(e) => setName(e.target.value)} />
           <button className="btn ghost sm" onClick={saveCurrent}>حفظ</button>
         </div>
-        {err && <p className="err">{err}</p>}
-        {msg && <p className="ok">{msg}</p>}
+        {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+        {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
       </div>
 
       <div className="field">

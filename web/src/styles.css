@@ -171,8 +171,16 @@ a:hover { text-decoration: underline; }
 .icon-text { display: inline-flex; align-items: center; gap: var(--space-1); }
 .spacer { flex: 1; }
 .muted { color: var(--muted-foreground); }
-.err { color: var(--destructive); font-size: var(--text-sm); }
-.ok { color: var(--success); font-size: var(--text-sm); }
+/* رسالة الحقل ونتيجة الإجراء: أيقونة ونصّ معاً، فاللون وحده لا يحمل المعنى
+   (§٦). الأيقونة CircleAlert للفشل وCheck للنجاح، والنصّ في <span> يُقرأ
+   كاملاً بلا أيقونته. واللون من ‎--*-strong‎: الرسالة نصٌّ صغير، والدرجة
+   القوية هي المقيسة لتجاوز 4.5:1 في الوضعين. وFieldMessage من السجلّ يحلّ
+   محلّ هذا كلّه حين يصدر v2.8.0. */
+.err, .ok { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-sm); }
+p.err, p.ok, div.err { display: flex; }
+.err { color: var(--destructive-strong); }
+.ok { color: var(--success-strong); }
+.err > svg, .ok > svg { flex-shrink: 0; }
 h3, h4 { letter-spacing: -0.01em; }
 
 /* ===== المحرر الغني ===== */

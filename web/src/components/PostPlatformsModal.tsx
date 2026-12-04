@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Pencil, Save } from 'lucide-react';
+import { Pencil, Save, CircleAlert } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import Modal from './Modal';
@@ -132,7 +132,7 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
           labelledBy="post-platforms-label"
         />
       </div>
-      {err && <p className="err">{err}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       {msg && <p className="muted" role="status">{msg}</p>}
       <div className="row">
         {can('content.schedule') && (

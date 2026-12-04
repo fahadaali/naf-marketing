@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import {
   ArrowUpDown, ChevronDown, CheckSquare, Archive, FileOutput,
   LayoutGrid, Plus, Search, Table2,
+  Check,
+  CircleAlert,
 } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -192,8 +194,8 @@ export default function Campaigns() {
       </div>
       <p className="page-sub">كل حملة ومدّتها وتقدّمها وأداؤها أمام مستهدفها.</p>
 
-      {msg && <p className="ok">{msg}</p>}
-      {err && <p className="err">{err}</p>}
+      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
 
       {/* شرائح الحالة — تصفيةٌ سريعة، والعدد مع كلٍّ. */}
       <div className="row toolbar-row">

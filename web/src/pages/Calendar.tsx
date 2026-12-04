@@ -1,4 +1,4 @@
-import { ChevronRight, ChevronLeft, Import, Plus } from 'lucide-react';
+import { ChevronRight, ChevronLeft, Import, Plus, Check, CircleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, formatRiyadh, displayStatus, STATUS_LABELS } from '../api';
@@ -129,8 +129,8 @@ export default function Calendar() {
           />
         )}
         <div className="spacer" />
-        {msg && <span className="ok">{msg}</span>}
-        {err && <span className="err">{err}</span>}
+        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
+        {err && <span className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></span>}
         <button className="btn ghost sm" onClick={() => setYm(shiftMonth(ym, -1))}><ChevronRight size={20} /> السابق</button>
         <strong style={{ minWidth: 'calc(var(--spacing) * 35)', textAlign: 'center' }}>{monthLabel}</strong>
         <button className="btn ghost sm" onClick={() => setYm(shiftMonth(ym, 1))}>التالي <ChevronLeft size={20} /></button>

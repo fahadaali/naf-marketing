@@ -1,7 +1,8 @@
 import { isolate } from '../lib/format';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, Check, CircleAlert, TriangleAlert } from 'lucide-react';
+import { Alert } from '../naf/ui/alert';
 import { ConnectionBadge } from '../components/StateBadge';
 import { api, ROLE_LABELS, formatRiyadh } from '../api';
 import { useAuth } from '../auth';
@@ -192,8 +193,8 @@ function Feeds() {
         <input className="input" style={{ flex: 1 }} placeholder="عنوان (اختياري)" value={title} onChange={(e) => setTitle(e.target.value)} />
         <button className="btn" onClick={add}><Plus size={20} /> إضافة</button>
       </div>
-      {err && <p className="err">{err}</p>}
-      {msg && <p className="ok">{msg}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
       <div className="table-scroll">
         <table className="table">
           <thead><tr><th>العنوان</th><th>الرابط</th><th>أُضيفت</th><th></th></tr></thead>
@@ -316,7 +317,7 @@ function Platforms() {
           <input className="input" style={{ flex: 1 }} placeholder="الاسم بالعربية" value={customLabel} onChange={(e) => setCustomLabel(e.target.value)} />
           <button className="btn ghost" onClick={addCustom}><Plus size={20} /> إضافة</button>
         </div>
-        {err && <p className="err" style={{ marginTop: 'var(--space-2)' }}>{err}</p>}
+        {err && <p className="err" style={{ marginTop: 'var(--space-2)' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       </div>
 
       <div className="field">
@@ -330,7 +331,7 @@ function Platforms() {
       {provider === 'ayrshare' && <ProviderWebhook />}
       {provider === 'ayrshare' && <AutoResponse />}
 
-      {msg && <p className="ok">{msg}</p>}
+      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
       <button className="btn" onClick={save}>حفظ الإعدادات</button>
     </div>
   );
@@ -449,7 +450,7 @@ function AutoResponse() {
         يُرسل لكل من يراسل حسابات الشركة على فيسبوك وإنستغرام وإكس، ولا يتكرّر للمُراسِل نفسه قبل المدة المختارة.
         وكل محادثةٍ يُرسل فيها تُحتسب محادثةً نشطة في فاتورة Ayrshare.
       </p>
-      {err && <p className="err">{err}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       {loaded && (
         <>
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)', fontSize: 'var(--text-sm)', cursor: 'pointer' }}>
@@ -469,7 +470,7 @@ function AutoResponse() {
               {AUTO_WAIT_OPTIONS.map(([sec, label]) => <option key={sec} value={sec}>{label}</option>)}
             </select>
           </div>
-          {msg && <p className="ok">{msg}</p>}
+          {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
           <button className="btn sm" onClick={save} disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'حفظ'}</button>
         </>
       )}
@@ -551,8 +552,8 @@ function ContentPillars() {
         </div>
       </div>
 
-      {err && <p className="err">{err}</p>}
-      {msg && <p className="ok">{msg}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
       <button type="button" className="btn" onClick={save}>حفظ</button>
     </div>
   );
@@ -631,8 +632,8 @@ function AITones() {
         </div>
       </div>
 
-      {err && <p className="err">{err}</p>}
-      {msg && <p className="ok">{msg}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
       <button className="btn" onClick={save}>حفظ النبرات</button>
     </div>
   );
@@ -683,7 +684,7 @@ function PlatformPrompts() {
           />
         </div>
       ))}
-      {msg && <p className="ok">{msg}</p>}
+      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
       {enabled.length > 0 && <button className="btn" onClick={save}>حفظ توجيهات المنصات</button>}
     </div>
   );
@@ -733,7 +734,7 @@ function AIMediaProviders() {
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         مزوّد الفيديو التجريبي (Mock) يُثبت أن الربط جاهز لكنه لا يُنتج فيديو حقيقياً — اختر Runway (أو مزوّداً آخر لاحقاً) وأضف مفتاحه لتفعيل التوليد الفعلي.
       </p>
-      {msg && <p className="ok">{msg}</p>}
+      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
       <button className="btn" onClick={save}>حفظ إعدادات التوليد</button>
     </div>
   );
@@ -808,7 +809,12 @@ function NotificationSettings() {
         <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>حالة المزوّد</span>
         {email && <ConnectionBadge kind="configured" on={email.configured} />}
       </div>
-      {email && !email.configured && <p className="err" style={{ fontSize: 'var(--text-xs)' }}>{email.reason}</p>}
+      {email && !email.configured && (
+        <Alert variant="warning" style={{ marginBottom: 'var(--space-3)' }}>
+          <TriangleAlert size={20} aria-hidden="true" />
+          <div>{email.reason}</div>
+        </Alert>
+      )}
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         مفتاح Resend يُضبط عبر Cloudflare Secrets (<code>EMAIL_PROVIDER_API_KEY</code>) ولا يُدار من هنا.
       </p>
@@ -858,7 +864,7 @@ function NotificationSettings() {
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         إن بقي محتوى في مرحلة المراجعة أو الاعتماد النهائي دون حركة لهذه المدة، يُرسل تنبيه تلقائي للمسؤولين عن تلك المرحلة.
       </p>
-      {msg && <p className="ok">{msg}</p>}
+      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
       <button className="btn" onClick={save}>حفظ إعدادات الإشعارات</button>
     </div>
   );
@@ -948,7 +954,7 @@ function Integrations() {
         </p>
       </div>
 
-      {msg && <p className="ok">{msg}</p>}
+      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
       <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
         <button className="btn" onClick={save}>حفظ إعدادات بيسكامب</button>
         <button className="btn ghost" onClick={resync} disabled={!status?.mgmt_set}>إعادة مزامنة المحتوى</button>
@@ -1003,7 +1009,10 @@ function IntegrationHealth() {
 
       {/* الحسابات وحالة ربطها بمنصات المنصة */}
       {h.accounts_error ? (
-        <p className="err" style={{ fontSize: 'var(--text-xs)' }}>تعذّر جلب الحسابات: {h.accounts_error}</p>
+        <Alert variant="destructive" style={{ marginBottom: 'var(--space-3)' }}>
+          <CircleAlert size={20} aria-hidden="true" />
+          <div>تعذّر جلب الحسابات: <bdi>{h.accounts_error}</bdi></div>
+        </Alert>
       ) : (
         <div style={{ marginBottom: 'var(--space-3)' }}>
           <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-1)' }}>الحسابات المربوطة لدى المزوّد</div>

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Modal from './Modal';
+import { CircleAlert } from 'lucide-react';
 
 /* تأكيدٌ في نافذة المنصة لا في مربّع المتصفح.
 
@@ -80,7 +81,7 @@ export function FieldModal({
             autoFocus
           />
           {hint && <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>{hint}</p>}
-          {error && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>{error}</p>}
+          {error && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}><CircleAlert size={16} aria-hidden="true" /><span>{error}</span></p>}
         </div>
         <div className="row" style={{ gap: 'var(--space-2)' }}>
           <div className="spacer" />

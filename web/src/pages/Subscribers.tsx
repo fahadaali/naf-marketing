@@ -1,6 +1,6 @@
 import { formatNumber, isolate } from '../lib/format';
 import { useEffect, useState } from 'react';
-import { Plus, Upload, Trash2, UserMinus, RotateCcw, Search } from 'lucide-react';
+import { Plus, Upload, Trash2, UserMinus, RotateCcw, Search, Check, CircleAlert } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { SubscriptionBadge } from '../components/StateBadge';
 import Modal from '../components/Modal';
@@ -81,7 +81,7 @@ export default function Subscribers() {
           <p className="page-sub" style={{ margin: 0 }}>قائمة النشرة البريدية مع سجل الموافقة</p>
         </div>
         <div className="spacer" />
-        {msg && <span className="ok">{msg}</span>}
+        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
         <button className="btn ghost" onClick={() => setImporting((v) => !v)}><Upload size={20} /> استيراد</button>
         <button className="btn" onClick={openAdd}><Plus size={20} /> إضافة</button>
       </div>
@@ -177,7 +177,7 @@ export default function Subscribers() {
                 onChange={(e) => setAddForm({ ...addForm, name: e.target.value })}
               />
             </div>
-            {addErr && <p className="err" style={{ fontSize: 'var(--text-xs)' }}>{addErr}</p>}
+            {addErr && <p className="err" style={{ fontSize: 'var(--text-xs)' }}><CircleAlert size={16} aria-hidden="true" /><span>{addErr}</span></p>}
             <div className="row" style={{ gap: 'var(--space-2)' }}>
               <div className="spacer" />
               <button type="button" className="btn ghost" onClick={() => setAdding(false)}>إلغاء</button>

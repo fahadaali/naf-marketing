@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   LayoutTemplate, FilePlus2, Import, FileJson, FileCode2, Trash2, Save, FileOutput,
+  Check,
+  CircleAlert,
 } from 'lucide-react';
 import { api } from '../api';
 import { isolate } from '../lib/format';
@@ -188,8 +190,8 @@ export function NewNewsletterModal({
         />
       </div>
 
-      {note && <p className="ok" style={{ fontSize: 'var(--text-xs)' }}>{note}</p>}
-      {err && <p className="err" style={{ fontSize: 'var(--text-xs)' }}>{err}</p>}
+      {note && <p className="ok" style={{ fontSize: 'var(--text-xs)' }}><Check size={16} aria-hidden="true" /><span>{note}</span></p>}
+      {err && <p className="err" style={{ fontSize: 'var(--text-xs)' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
 
       <div className="row" style={{ gap: 'var(--space-2)', marginTop: 'var(--space-4)' }}>
         <div className="spacer" />
@@ -275,7 +277,7 @@ export function TemplatesModal({
             <FileOutput size={20} /> تصدير قالب
           </a>
         </div>
-        {err && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}>{err}</p>}
+        {err && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       </div>
 
       <div className="field">

@@ -221,3 +221,27 @@
 
 - **أصناف `styles.css` التي تعيد بناء مكوّنات السجلّ** (`.btn` و`.input` و`.select` و`.textarea` و`.modal` و`.table` و`.badge` و`.card`) — أُصلحت فيها قواعد 2.0 وحدها، واستبدالها بمكوّنات السجلّ ترحيلٌ لاحق.
 - ~~`.swatch[aria-pressed]`~~ — حُسم بعد كتابة هذا القسم: علامة `Check` داخل المربّع المختار (naf-ui v2.6.0).
+
+### رسائل الحقول ونتائج الإجراءات — حُسمت
+
+كانت `.err` و`.ok` لوناً على نصّ وحده، و§٦ تمنع حمل المعنى باللون. صارت كلٌّ منها أيقونةً ونصّاً:
+`CircleAlert` («فشل» في `naf-icons.md`) لـ`.err`، و`Check` لـ`.ok`، بمقاس 16 و`aria-hidden`، والنصّ في `span`
+يُقرأ كاملاً بلا أيقونته. والحاوية `inline-flex` بمحاذاةٍ وسطى وفاصل `--space-1`، واللون من `--destructive-strong`
+و`--success-strong` (الدرجة المقيسة لتجاوز 4.5:1 للنصّ الصغير في الوضعين). سبعةٌ وخمسون موضعاً، منها طول النصّ
+الزائد في `PlatformVariants.tsx` وسبب فشل الموعد في `Editor.tsx` (الأيقونة فيهما مع حالة الخطأ وحدها).
+و`FieldMessage` من السجلّ يحلّ محلّ هذا حين يصدر v2.8.0.
+
+**وسبعة مواضع لم تكن رسالة حقل بل تنبيه صفحة أو قسم، فصارت `Alert` من السجلّ (v2.7.0):**
+
+| الموضع | النوع | الأيقونة |
+|---|---|---|
+| `web/src/pages/Editor.tsx` — سبب الرفض | `destructive` | `CircleX` («مرفوض») |
+| `web/src/pages/Dashboard.tsx` — تعذّر تحميل اللوحة | `destructive` + «إعادة المحاولة» | `CircleAlert` |
+| `web/src/pages/Dashboard.tsx` — تعذّر تحميل المحتوى | `destructive` + «إعادة المحاولة» | `CircleAlert` |
+| `web/src/pages/Queue.tsx` | `destructive` + «إعادة المحاولة» | `CircleAlert` |
+| `web/src/pages/analytics/panels.tsx` — أداء الفريق | `destructive` + «إعادة المحاولة» | `CircleAlert` |
+| `web/src/pages/Settings.tsx` — البريد غير مضبوط | `warning` | `TriangleAlert` |
+| `web/src/pages/Settings.tsx` — تعذّر جلب الحسابات | `destructive` | `CircleAlert` |
+
+ولوحة المؤشرات في `Dashboard.tsx` لم يكن لها زرّ إعادة محاولة، فاستُخرج تحميلها في دالة `loadBoard` يناديها
+الزرّ كما ينادي زرّ المحتوى `loadPosts`.

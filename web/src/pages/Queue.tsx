@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { api, formatRiyadh } from '../api';
 import StatusBadge from '../components/StatusBadge';
 import { PlatformIcons, platformsOf } from '../platforms';
+import { CircleAlert } from 'lucide-react';
+import { Alert } from '../naf/ui/alert';
 
 // طابور الاعتماد — المنشورات بانتظار مراجعة/اعتماد.
 export default function Queue() {
@@ -26,10 +28,13 @@ export default function Queue() {
       <p className="page-sub">المحتوى المنتظر للمراجعة أو الاعتماد النهائي</p>
 
       {err && (
-        <div className="card" style={{ marginBottom: 'var(--space-3)' }}>
-          <p className="err" style={{ margin: 0 }}>{err}</p>
-          <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={load}>إعادة المحاولة</button>
-        </div>
+        <Alert variant="destructive" style={{ marginBottom: 'var(--space-3)' }}>
+          <CircleAlert size={20} aria-hidden="true" />
+          <div>
+            <div>{err}</div>
+            <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={load}>إعادة المحاولة</button>
+          </div>
+        </Alert>
       )}
 
       <div className="card">

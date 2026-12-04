@@ -1,7 +1,7 @@
 import { isolate } from '../lib/format';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { RefreshCw, Sparkles, FilePlus2 } from 'lucide-react';
+import { RefreshCw, Sparkles, FilePlus2, Check } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { useAuth } from '../auth';
 
@@ -61,7 +61,7 @@ export default function News() {
           <p className="page-sub" style={{ margin: 0 }}>أخبار من خلاصات RSS المعتمدة</p>
         </div>
         <div className="spacer" />
-        {msg && <span className="ok">{msg}</span>}
+        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
         {can('settings.manage') && <button className="btn ghost" onClick={refresh}><RefreshCw size={20} /> تحديث الآن</button>}
       </div>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, Eye, EyeOff, RefreshCw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye, EyeOff, RefreshCw, Check } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { formatDate, formatNumber, isolate } from '../lib/format';
@@ -253,7 +253,7 @@ export default function Analytics() {
           </p>
         </div>
         <div className="spacer" />
-        {msg && <span className="ok">{msg}</span>}
+        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
         {canManage && (
           <button className="btn ghost" onClick={syncNow}><RefreshCw size={20} /> سحب الآن</button>
         )}

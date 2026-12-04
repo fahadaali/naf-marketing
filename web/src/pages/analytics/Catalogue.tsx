@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CalendarCheck, Compass, Gauge, Megaphone, Save } from 'lucide-react';
+import { CalendarCheck, Compass, Gauge, Megaphone, Save, Check } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { api, formatRiyadh } from '../../api';
 import { formatNumber } from '../../lib/format';
@@ -294,7 +294,7 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
           <CalendarCheck size={20} /> تسجيل المراجعة
         </button>
         <div className="spacer" />
-        {msg && <span className="ok">{msg}</span>}
+        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
       </div>
     </Modal>
   );

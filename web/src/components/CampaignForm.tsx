@@ -4,6 +4,7 @@ import Modal from './Modal';
 import { DateRangePicker } from './DatePicker';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { parsePlatforms } from '../campaigns';
+import { CircleAlert } from 'lucide-react';
 
 /* نموذج الحملة — واحدٌ للإنشاء والتعديل.
 
@@ -190,7 +191,7 @@ export default function CampaignForm({
         </div>
       </div>
 
-      {err && <p className="err">{err}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
 
       <div className="row">
         <div className="spacer" />

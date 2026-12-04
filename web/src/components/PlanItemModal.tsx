@@ -5,7 +5,7 @@ import { DayPicker } from './DatePicker';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { EMPTY_PLAN, pillarsFrom, planPayload, type PlanDraft } from '../planning';
 import { lockedState, type PlatformState } from '../postPlatforms';
-import { CalendarClock, CircleX, Loader, Send, TriangleAlert, type LucideIcon } from 'lucide-react';
+import { CalendarClock, CircleX, Loader, Send, TriangleAlert, type LucideIcon, CircleAlert } from 'lucide-react';
 
 /* حال المنصة على رقاقتها — أيقونةٌ ولونٌ ونصٌّ للقارئ الآلي، لا لونٌ وحده. والأيقونات
    من naf-icons: «مجدول» و«متأخر» و«منشور» من دورة حياة المحتوى، و«فاشل» من الإرسال،
@@ -216,7 +216,7 @@ export default function PlanItemModal({
         <input id="plan-new-title" className="input" value={title} onChange={(e) => setTitle(e.target.value)} autoFocus />
       </div>
       <PlanFields draft={draft} onChange={setDraft} options={options} idPrefix="plan-new" />
-      {err && <p className="err">{err}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       <div className="row">
         <div className="spacer" />
         <button type="button" className="btn ghost" onClick={onClose}>إلغاء</button>
