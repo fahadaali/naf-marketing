@@ -444,7 +444,7 @@ export default function Editor() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 12 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
         <h1 className="page-title">{postId ? 'تعديل المحتوى' : 'محتوى جديد'}</h1>
         <StatusBadge status={effStatus} />
         <div className="spacer" />
@@ -546,7 +546,7 @@ export default function Editor() {
           {/* إجراءات دورة الحياة */}
           <div className="card" style={{ marginBottom: 14 }}>
             <h4 style={{ marginTop: 0 }}>الإجراءات</h4>
-            <div className="grid" style={{ gap: 8 }}>
+            <div className="grid" style={{ gap: 'var(--space-2)' }}>
               {['draft', 'rejected'].includes(status) && can('content.submit') && postId && hasText && (
                 <button className="btn" onClick={() => doAction('submit')}><Send size={20} /> إرسال للمراجعة</button>
               )}
@@ -612,7 +612,7 @@ export default function Editor() {
                 // «متأخر» للمعلّق وحده: الفاشل فات موعده دائماً، وكان يُعرض «متأخراً» فيخفي أنه رُفض
                 const late = s.status === 'pending' && new Date(s.scheduled_at).getTime() < Date.now();
                 return (
-                  <div key={s.id} style={{ marginBottom: 8 }}>
+                  <div key={s.id} style={{ marginBottom: 'var(--space-2)' }}>
                     {/* المنصة والشارة والإجراء في سطر، والموعد تحته: البطاقة ضيّقة، وكان
                         السطر الواحد يلتفّ في موضعٍ يختلف من منصةٍ إلى منصة */}
                     <div className="row" style={{ fontSize: 'var(--text-xs)', flexWrap: 'nowrap' }}>
@@ -707,7 +707,7 @@ export default function Editor() {
                 <div className="spacer" />
                 <span className="muted" style={{ fontSize: 'var(--text-xs)' }}><bdi>{versions.length}</bdi> نسخة</span>
               </div>
-              <button className="btn ghost sm" style={{ marginTop: 8 }} onClick={() => setShowVersions(true)}>
+              <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={() => setShowVersions(true)}>
                 <History size={20} /> عرض واستعادة
               </button>
             </div>
@@ -718,7 +718,7 @@ export default function Editor() {
             <div className="card" style={{ marginBottom: notes.length ? 14 : 0 }}>
               <h4 style={{ marginTop: 0 }}>سجل الاعتماد</h4>
               {approvals.map((a) => (
-                <div key={a.id} style={{ fontSize: 'var(--text-xs)', marginBottom: 8, borderInlineStart: '2px solid var(--border)', paddingInlineStart: 8 }}>
+                <div key={a.id} style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)', borderInlineStart: '2px solid var(--border)', paddingInlineStart: 'var(--space-2)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>{a.actor_name} <ArrowLeft size={16} /> <StatusBadge status={a.to_status} /></div>
                   {a.note && <div className="muted">{a.note}</div>}
                   <div className="muted">{formatRiyadh(a.created_at)}</div>
@@ -743,7 +743,7 @@ export default function Editor() {
                 </button>
               </div>
               {notes.map((n) => (
-                <div key={n.id} style={{ fontSize: 'var(--text-xs)', marginBottom: 8, borderInlineStart: '2px solid var(--border)', paddingInlineStart: 8 }}>
+                <div key={n.id} style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)', borderInlineStart: '2px solid var(--border)', paddingInlineStart: 'var(--space-2)' }}>
                   <div><strong>{n.author_name || 'بيسكامب'}</strong></div>
                   <div className="muted">{n.body}</div>
                   <div className="muted">{formatRiyadh(n.created_at)}</div>
@@ -1203,8 +1203,8 @@ function KBModal({
         <>
           <div className="field">
             <label>اختر ملفاً من مركز المعرفة</label>
-            <div style={{ maxHeight: 200, overflow: 'auto', border: '1px solid var(--border)', borderRadius: 'var(--radius)' }}>
-              {files.length === 0 && <p className="muted" style={{ padding: 12 }}>لا مرفقات في هذا المحتوى. أضف أول مرفق.</p>}
+            <div style={{ maxHeight: 200, overflow: 'auto', border: '1px solid var(--border)', borderRadius: 'var(--radius-row)' }}>
+              {files.length === 0 && <p className="muted" style={{ padding: 'var(--space-3)' }}>لا مرفقات في هذا المحتوى. أضف أول مرفق.</p>}
               {files.map((f) => (
                 <div
                   key={`${f.type}-${f.id}`}
@@ -1366,7 +1366,7 @@ function TemplatesModal({
         <label>القوالب المتاحة</label>
         <div style={{ maxHeight: 300, overflow: 'auto' }}>
           {templates.map((t) => (
-            <div key={t.id} className="row" style={{ padding: '8px 0', borderBottom: '1px solid var(--border)' }}>
+            <div key={t.id} className="row" style={{ padding: 'var(--space-2) 0', borderBottom: '1px solid var(--border)' }}>
               <div>
                 <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>{t.name}</div>
                 <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>{t.creator_name}</div>

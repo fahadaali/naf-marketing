@@ -61,11 +61,7 @@ a:hover { text-decoration: underline; }
 }
 /* العرض والارتفاع محدودان بالشاشة: 320 ثابتةً كانت تخرج عن الشاشات
    الأضيق منها، وقائمةٌ بطول 340 لا تتّسع لها شاشةٌ أفقية قصيرة. */
-.notif-menu { width: min(320px, calc(100vw - 2 * var(--space-2))); padding: var(--space-2); }
-.notif-list {
-  max-height: min(340px, calc(100dvh - var(--shell-header) - var(--space-9) - var(--space-6)));
-  overflow: auto; overscroll-behavior: contain;
-}
+.notif-panel { padding: var(--space-2); }
 .notif-item { padding: var(--space-2) var(--space-2); border-radius: var(--radius-row); cursor: pointer; margin-bottom: 2px; }
 .notif-item:hover { background: var(--accent); }
 
@@ -401,9 +397,9 @@ h3, h4 { letter-spacing: -0.01em; }
 
 /* ===== المودال / الحوار ===== */
 .modal-overlay {
-  /* الغطاء كما في حوار السجلّ (naf-ui dialog: bg-foreground/40) — بلا تمويه
-     مكتوب: الزجاج للحوار نفسه لا لما تحته. */
-  position: fixed; inset: 0; background: color-mix(in oklab, var(--foreground) 40%, transparent);
+  /* الغطاء ‎--overlay‎ من الثيم — بلا تمويه: لا رمز تمويهٍ للغطاء في السجلّ،
+     والزجاج للحوار نفسه لا لما تحته. */
+  position: fixed; inset: 0; background: var(--overlay);
   display: flex; align-items: center; justify-content: center; z-index: 50; padding: var(--space-5);
   animation: fade .12s ease;
 }
@@ -644,7 +640,7 @@ h3, h4 { letter-spacing: -0.01em; }
 
 /* ===== نافذة استعراض الوسائط ===== */
 .mv-overlay {
-  position: fixed; inset: 0; background: color-mix(in oklab, var(--foreground) 70%, transparent);
+  position: fixed; inset: 0; background: var(--overlay);
   z-index: 70; display: flex; align-items: center; justify-content: center; padding: var(--space-6); animation: fade .12s ease;
 }
 .mv-box {

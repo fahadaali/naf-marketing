@@ -73,7 +73,7 @@ function Protected({
 }) {
   const { user, loading, can } = useAuth();
   const location = useLocation();
-  if (loading) return <div style={{ padding: 40, textAlign: 'center' }}>جارٍ التحميل…</div>;
+  if (loading) return <div style={{ padding: 'var(--space-10)', textAlign: 'center' }}>جارٍ التحميل…</div>;
   if (!user) return <Navigate to="/login" state={{ from: location }} replace />;
   const allowed = permission
     ? (Array.isArray(permission) ? permission : [permission]).some(can)
@@ -90,7 +90,7 @@ function Protected({
      التحميل والانتظار. */
   return (
     <Layout>
-      <Suspense fallback={<p className="muted" style={{ padding: 40, textAlign: 'center' }}>جارٍ التحميل…</p>}>
+      <Suspense fallback={<p className="muted" style={{ padding: 'var(--space-10)', textAlign: 'center' }}>جارٍ التحميل…</p>}>
         {children}
       </Suspense>
     </Layout>

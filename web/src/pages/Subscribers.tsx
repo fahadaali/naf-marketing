@@ -75,7 +75,7 @@ export default function Subscribers() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 16 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
         <div>
           <h1 className="page-title">المشتركون</h1>
           <p className="page-sub" style={{ margin: 0 }}>قائمة النشرة البريدية مع سجل الموافقة</p>
@@ -86,7 +86,7 @@ export default function Subscribers() {
         <button className="btn" onClick={openAdd}><Plus size={20} /> إضافة</button>
       </div>
 
-      <div className="grid cols-4" style={{ marginBottom: 16 }}>
+      <div className="grid cols-4" style={{ marginBottom: 'var(--space-4)' }}>
         <Stat label="الإجمالي" value={counts.total || 0} />
         <Stat label="نشط" value={counts.active || 0} />
         <Stat label="ألغى الاشتراك" value={counts.unsubscribed || 0} />
@@ -94,22 +94,22 @@ export default function Subscribers() {
       </div>
 
       {importing && (
-        <div className="card" style={{ marginBottom: 16 }}>
+        <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
           <h4 style={{ marginTop: 0 }}>استيراد مشتركين</h4>
           <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 0 }}>
             سطر لكل مشترك بصيغة: <code>email@example.com, الاسم</code> — المكرّر يُتخطّى تلقائياً.
           </p>
           <textarea className="input" rows={6} value={importText} onChange={(e) => setImportText(e.target.value)}
                     placeholder={'ahmed@example.com, أحمد\nsara@example.com, سارة'} />
-          <div className="row" style={{ marginTop: 8 }}>
+          <div className="row" style={{ marginTop: 'var(--space-2)' }}>
             <button className="btn" onClick={doImport}>استيراد</button>
             <button className="btn ghost" onClick={() => setImporting(false)}>إلغاء</button>
           </div>
         </div>
       )}
 
-      <div className="card" style={{ marginBottom: 12 }}>
-        <div className="row" style={{ gap: 8 }}>
+      <div className="card" style={{ marginBottom: 'var(--space-3)' }}>
+        <div className="row" style={{ gap: 'var(--space-2)' }}>
           <div className="seg">
             <button className={status === '' ? 'on' : ''} onClick={() => setStatus('')}>الكل</button>
             <button className={status === 'active' ? 'on' : ''} onClick={() => setStatus('active')}>نشط</button>

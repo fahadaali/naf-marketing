@@ -33,7 +33,7 @@ export default function Search() {
       <h1 className="page-title">البحث</h1>
       <p className="page-sub">بحث نصي كامل عبر كل المحتوى وخلاصة الأخبار</p>
 
-      <form className="row" onSubmit={submit} style={{ marginBottom: 20, maxWidth: 480 }}>
+      <form className="row" onSubmit={submit} style={{ marginBottom: 'var(--space-5)', maxWidth: 480 }}>
         <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="اكتب كلمات البحث…" />
         <button className="btn"><SearchIcon size={20} /> بحث</button>
       </form>

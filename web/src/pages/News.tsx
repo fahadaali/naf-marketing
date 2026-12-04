@@ -55,7 +55,7 @@ export default function News() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 16 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
         <div>
           <h1 className="page-title">خلاصة الأخبار</h1>
           <p className="page-sub" style={{ margin: 0 }}>أخبار من خلاصات RSS المعتمدة</p>
@@ -68,7 +68,7 @@ export default function News() {
       <div className="grid cols-2">
         {news.map((n) => (
           <div className="card" key={n.id}>
-            <div className="row" style={{ marginBottom: 4 }}>
+            <div className="row" style={{ marginBottom: 'var(--space-1)' }}>
               <span className="badge gray">{n.feed_title || 'RSS'}</span>
               <div className="spacer" />
               <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>{formatRiyadh(n.published_at || n.created_at)}</span>

@@ -133,7 +133,7 @@ export function PipelineStatus({ data }: { data: DashboardData | null }) {
       <h4 style={{ marginTop: 0 }}>حالة خط الإنتاج</h4>
       <div className="row">
         {(data?.pipeline || []).map((s) => (
-          <div key={s.status} style={{ marginInlineEnd: 12 }}>
+          <div key={s.status} style={{ marginInlineEnd: 'var(--space-3)' }}>
             <StatusBadge status={s.status} />
             <strong style={{ marginInlineStart: 6 }}><bdi>{formatNumber(s.count)}</bdi></strong>
           </div>
@@ -156,7 +156,7 @@ export function StaleAlerts() {
   if (!alerts.length) return null;
 
   return (
-    <div className="card" style={{ marginTop: 16, borderColor: 'var(--warning)' }}>
+    <div className="card" style={{ marginTop: 'var(--space-4)', borderColor: 'var(--warning)' }}>
       <h4 style={{ marginTop: 0 }} className="row"><TriangleAlert size={16} /> محتوى متأخر بحاجة لمتابعة</h4>
       <div className="table-scroll">
         <table className="table">
@@ -191,16 +191,16 @@ export function TeamPerformance() {
 
   if (err) {
     return (
-      <div className="card" style={{ marginTop: 16 }}>
+      <div className="card" style={{ marginTop: 'var(--space-4)' }}>
         <h4 style={{ marginTop: 0 }}>أداء الفريق</h4>
         <p className="err" style={{ margin: 0 }}>{err}</p>
-        <button className="btn ghost sm" style={{ marginTop: 8 }} onClick={load}>إعادة المحاولة</button>
+        <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={load}>إعادة المحاولة</button>
       </div>
     );
   }
 
   return (
-    <div className="grid cols-2" style={{ marginTop: 16 }}>
+    <div className="grid cols-2" style={{ marginTop: 'var(--space-4)' }}>
       <div className="card">
         <h4 style={{ marginTop: 0 }}>إنتاجية الكتّاب</h4>
         {(perf?.writers || []).map((w: any) => (
@@ -255,7 +255,7 @@ export function ReputationCard() {
   const trend: any[] = rep.trend || [];
 
   return (
-    <div className="card" style={{ marginBottom: 16 }}>
+    <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
       <h4 style={{ marginTop: 0 }}>السمعة والتقييمات</h4>
       <div className="grid cols-4" style={{ marginBottom: 14 }}>
         <div className="card stat"><div className="num"><RatingValue value={t.avg_rating} size={16} /></div><div className="label">متوسط التقييم</div></div>
@@ -266,7 +266,7 @@ export function ReputationCard() {
 
       <div className="grid cols-2">
         <div>
-          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 8 }}>توزيع النجوم</div>
+          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)' }}>توزيع النجوم</div>
           {[5, 4, 3, 2, 1].map((star) => {
             const n = dist.find((d) => Number(d.rating) === star)?.count || 0;
             return (
@@ -282,7 +282,7 @@ export function ReputationCard() {
           })}
         </div>
         <div>
-          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 8 }}>اتجاه المتوسط الشهري</div>
+          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)' }}>اتجاه المتوسط الشهري</div>
           {trend.length === 0 && (
             <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>العيّنة لا تكفي للاستنتاج. تزداد الدقّة كلما اتّسعت البيانات.</p>
           )}
@@ -319,7 +319,7 @@ export function HeatmapLink() {
   if (!url) return null;
 
   return (
-    <div className="card" style={{ marginBottom: 16 }}>
+    <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
       <div className="row">
         <h4 style={{ margin: 0 }}>خريطة الحرارة</h4>
         <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>
@@ -358,7 +358,7 @@ export function BestTimesCard({ platform }: { platform: string }) {
   const maxHour = Math.max(1, ...topHours.map((h) => h.avg_engagement || 0));
 
   return (
-    <div className="card" style={{ marginBottom: 16 }}>
+    <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
       <div className="row">
         <h4 style={{ marginTop: 0, marginBottom: 0 }}>أفضل أوقات النشر</h4>
         <div className="spacer" />
@@ -373,7 +373,7 @@ export function BestTimesCard({ platform }: { platform: string }) {
       )}
       <div className="grid cols-2" style={{ marginTop: 10 }}>
         <div>
-          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 8 }}>حسب اليوم</div>
+          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)' }}>حسب اليوم</div>
           {days.map((d) => (
             <div key={d.day} style={{ marginBottom: 6 }}>
               <div className="row" style={{ fontSize: 'var(--text-xs)' }}>
@@ -386,7 +386,7 @@ export function BestTimesCard({ platform }: { platform: string }) {
           ))}
         </div>
         <div>
-          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 8 }}>أفضل الساعات</div>
+          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)' }}>أفضل الساعات</div>
           {topHours.map((h) => (
             <div key={h.hour} style={{ marginBottom: 6 }}>
               <div className="row" style={{ fontSize: 'var(--text-xs)' }}>

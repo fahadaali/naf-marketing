@@ -227,7 +227,7 @@ export default function Comments() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 16 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
         <div>
           <h1 className="page-title">التعليقات والرسائل</h1>
           <p className="page-sub" style={{ margin: 0 }}>تعليقات ورسائل وإشارات وتقييمات على منصات التواصل</p>
@@ -268,7 +268,7 @@ export default function Comments() {
         </div>
       </div>
 
-      <div className="grid" style={{ gap: 12 }}>
+      <div className="grid" style={{ gap: 'var(--space-3)' }}>
         {comments.map((c) => {
           const caps = parseCaps(c.capabilities_json);
           const km = kindMeta(c.kind);
@@ -289,18 +289,18 @@ export default function Comments() {
           const canReply = caps.can_reply !== false;
           return (
             <div className="card" key={c.id} style={c.is_hidden ? { opacity: 0.6 } : undefined}>
-              <div className="row" style={{ marginBottom: 8 }}>
+              <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
                 <PlatformIcon platform={c.platform} size={16} />
                 <div>
-                  <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     {c.author_name}
                     {c.rating != null && <RatingScale value={c.rating} size={16} />}
                   </div>
                   <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>
-                    {platformLabel(c.platform)} · <span className="row" style={{ display: 'inline-flex', gap: 4 }}>{km.icon} {km.label}</span>
+                    {platformLabel(c.platform)} · <span className="row" style={{ display: 'inline-flex', gap: 'var(--space-1)' }}>{km.icon} {km.label}</span>
                     {c.is_hidden ? ' · (مخفي)' : ''}
                     {c.post_title && (c.post_url
-                      ? <> · <a href={c.post_url} target="_blank" rel="noreferrer" className="row" style={{ display: 'inline-flex', gap: 4 }}>
+                      ? <> · <a href={c.post_url} target="_blank" rel="noreferrer" className="row" style={{ display: 'inline-flex', gap: 'var(--space-1)' }}>
                           {c.post_title} <ExternalLink size={16} aria-hidden="true" />
                         </a></>
                       : ` · ${c.post_title}`)}
@@ -359,7 +359,7 @@ export default function Comments() {
                               {!onlyAttachment && e.body}
                               {atts.map((a, j) => (
                                 <div key={j}>
-                                  <a href={a.url} target="_blank" rel="noreferrer" className="row" style={{ display: 'inline-flex', gap: 4 }}>
+                                  <a href={a.url} target="_blank" rel="noreferrer" className="row" style={{ display: 'inline-flex', gap: 'var(--space-1)' }}>
                                     {attachmentLabel(a.type)} <ExternalLink size={16} aria-hidden="true" />
                                   </a>
                                 </div>
@@ -375,7 +375,7 @@ export default function Comments() {
 
               {c.reply_body && replyInThread && editing[c.id] === undefined ? null : c.reply_body && editing[c.id] === undefined ? (
                 <div className="card" style={{ background: 'var(--primary-soft)', padding: 10 }}>
-                  <div className="row" style={{ marginBottom: 4 }}>
+                  <div className="row" style={{ marginBottom: 'var(--space-1)' }}>
                     <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>
                       {external ? 'ردّ من خارج المنصة' : <>ردّ {c.replier_name || ''}</>}
                       {c.replied_at && <> — {formatRiyadh(c.replied_at)}</>}
@@ -422,7 +422,7 @@ export default function Comments() {
               ) : (
                 <div>
                   {sugg.length > 0 && (
-                    <div className="grid" style={{ gap: 6, marginBottom: 8 }}>
+                    <div className="grid" style={{ gap: 6, marginBottom: 'var(--space-2)' }}>
                       {sugg.map((s, i) => (
                         <button key={i} className="suggest-chip" onClick={() => setReplyDrafts((d) => ({ ...d, [c.id]: s }))} title="استخدام هذا الاقتراح">
                           <Sparkles size={20} style={{ flexShrink: 0, opacity: 0.7 }} /> <span>{s}</span>

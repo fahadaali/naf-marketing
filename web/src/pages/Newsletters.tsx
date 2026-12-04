@@ -94,7 +94,7 @@ export default function Newsletters() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 16 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
         <div>
           <h1 className="page-title">النشرات والمقالات</h1>
           <p className="page-sub" style={{ margin: 0 }}>
@@ -427,7 +427,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 16 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
         <button className="btn ghost sm" onClick={onBack}><ArrowRight size={20} /> رجوع</button>
         <h1 className="page-title" style={{ margin: 0, fontSize: 'var(--text-xl)' }}>{nl.title}</h1>
         <div className="spacer" />
@@ -458,7 +458,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
 
       {nl.status === 'scheduled' && nl.scheduled_at && (
         <p className="muted" style={{ fontSize: 'var(--text-sm)', marginTop: 0 }}>
-          <CalendarClock size={16} style={{ verticalAlign: -2, marginInlineEnd: 4 }} />
+          <CalendarClock size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} />
           مجدول — {formatRiyadh(nl.scheduled_at)}
         </p>
       )}
@@ -572,7 +572,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                   {n.before}
                 </div>
                 <div style={{ fontSize: 'var(--text-sm)', color: 'var(--success-strong)' }}>{n.after}</div>
-                {n.why && <div className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 4 }}>{n.why}</div>}
+                {n.why && <div className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 'var(--space-1)' }}>{n.why}</div>}
               </div>
             ))}
           </div>
@@ -580,8 +580,8 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
       )}
 
       {recovered && (
-        <div className="card" style={{ background: 'var(--warning-soft)', marginBottom: 12 }}>
-          <div className="row" style={{ gap: 8 }}>
+        <div className="card" style={{ background: 'var(--warning-soft)', marginBottom: 'var(--space-3)' }}>
+          <div className="row" style={{ gap: 'var(--space-2)' }}>
             <span style={{ color: 'var(--warning-strong)', fontSize: 'var(--text-sm)' }}>
               مسودة لم تُحفظ على الخادم. استعدها أو تجاهلها.
             </span>
@@ -628,7 +628,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
             <input className="input" value={nl.subject_b || ''} onChange={(e) => field('subject_b', e.target.value)}
                    placeholder="اتركه فارغاً لتعطيل اختبار العنوانين" />
             {nl.subject_b && (
-              <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '4px 0 0' }}>
+              <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>
                 تُرسل عيّنة {nl.ab_percent || 20}% بالعنوان البديل، ثم تعتمد الأفضل فتحاً.
               </p>
             )}
@@ -655,7 +655,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
 
           <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 10 }}>
             <div className="row" style={{ marginBottom: 6 }}>
-              <strong style={{ fontSize: 'var(--text-sm)' }}><Globe size={16} style={{ verticalAlign: -2, marginInlineEnd: 4 }} /> الصفحة العامة</strong>
+              <strong style={{ fontSize: 'var(--text-sm)' }}><Globe size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> الصفحة العامة</strong>
               <div className="spacer" />
               <button className="btn sm ghost" disabled={saving} onClick={() => save({ web_published: nl.web_published ? 0 : 1 })}>
                 {nl.web_published ? 'إلغاء النشر' : 'نشر الصفحة'}
@@ -671,7 +671,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
 
           <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 10 }}>
             <div className="row" style={{ marginBottom: 6 }}>
-              <strong style={{ fontSize: 'var(--text-sm)' }}><Share2 size={16} style={{ verticalAlign: -2, marginInlineEnd: 4 }} /> النشر على التواصل</strong>
+              <strong style={{ fontSize: 'var(--text-sm)' }}><Share2 size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> النشر على التواصل</strong>
               <div className="spacer" />
               <button className="btn sm ghost" onClick={loadSocial}>معاينة الصياغة</button>
             </div>
@@ -682,7 +682,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
               <>
                 {/* المنصات من الخادم لا مكتوبةً هنا: هو من يعرف أيّها
                     تقبل منشوراً نصّياً وأيّها يحتاج وسيطاً. */}
-                <div className="row" style={{ gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
+                <div className="row" style={{ gap: 'var(--space-3)', marginBottom: 'var(--space-2)', flexWrap: 'wrap' }}>
                   {(social?.targets || ['x', 'linkedin']).map((p: string) => (
                     <label key={p} className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', gap: 6, cursor: 'pointer', alignItems: 'center' }}>
                       <input type="checkbox" checked={!!socialPick[p]}
@@ -696,11 +696,11 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                 </div>
                 {social && (
                   <div style={{ fontSize: 'var(--text-xs)' }}>
-                    <div className="muted" style={{ marginBottom: 4 }}>
+                    <div className="muted" style={{ marginBottom: 'var(--space-1)' }}>
                       سلسلة إكس (<bdi>{social.x?.length}</bdi> تغريدة):
                     </div>
                     {(social.x || []).map((t: string, i: number) => (
-                      <div key={i} className="card" style={{ padding: 8, marginBottom: 4, whiteSpace: 'pre-wrap' }}>{t}</div>
+                      <div key={i} className="card" style={{ padding: 'var(--space-2)', marginBottom: 'var(--space-1)', whiteSpace: 'pre-wrap' }}>{t}</div>
                     ))}
                     {/* صياغة كل منصة مختارة، مع عدّاد حدّها — الحدّ حدُّ
                         قَبولٍ لا ذوق: تجاوزه يعني بتر المنشور أو رفضه. */}
@@ -709,7 +709,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                         <div className="muted row platform-row" style={{ margin: 'var(--space-2) 0 var(--space-1)' }}>
                           <PlatformIcon platform={p} size={16} /> {platformLabel(p)} — <bdi>{(social.drafts?.[p] || '').length}</bdi>/<bdi>{social.limits?.[p]}</bdi>
                         </div>
-                        <div className="card" style={{ padding: 8, whiteSpace: 'pre-wrap' }}>{social.drafts?.[p]}</div>
+                        <div className="card" style={{ padding: 'var(--space-2)', whiteSpace: 'pre-wrap' }}>{social.drafts?.[p]}</div>
                       </div>
                     ))}
                   </div>
@@ -720,8 +720,8 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
 
           {ab && (ab.a?.sent > 0 || ab.b?.sent > 0) && nl.subject_b && (
             <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 10 }}>
-              <strong style={{ fontSize: 'var(--text-sm)' }}><FlaskConical size={16} style={{ verticalAlign: -2, marginInlineEnd: 4 }} /> اختبار العنوانين</strong>
-              <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: 4, marginTop: 8 }}>
+              <strong style={{ fontSize: 'var(--text-sm)' }}><FlaskConical size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> اختبار العنوانين</strong>
+              <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: 'var(--space-1)', marginTop: 'var(--space-2)' }}>
                 <div className="row">
                   <span className="muted">(أ) {nl.subject}</span><div className="spacer" />
                   <span>{ab.a.open_rate}% ({ab.a.opened}/{ab.a.sent})</span>
@@ -732,10 +732,10 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                 </div>
               </div>
               {nl.ab_winner
-                ? <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '8px 0 0' }}>
+                ? <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}>
                     اعتُمد العنوان {nl.ab_winner === 'b' ? '(ب)' : '(أ)'} لبقية القائمة.
                   </p>
-                : <div className="row" style={{ gap: 6, marginTop: 8 }}>
+                : <div className="row" style={{ gap: 6, marginTop: 'var(--space-2)' }}>
                     <button className="btn sm" onClick={() => decideAb()}>اعتماد الأفضل آلياً</button>
                     <button className="btn sm ghost" onClick={() => decideAb('a')}>أ</button>
                     <button className="btn sm ghost" onClick={() => decideAb('b')}>ب</button>
@@ -745,19 +745,19 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
 
           {stats && stats.total > 0 && (
             <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 10 }}>
-              <strong style={{ fontSize: 'var(--text-sm)' }}><MousePointerClick size={16} style={{ verticalAlign: -2, marginInlineEnd: 4 }} /> نتائج الإرسال</strong>
-              <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: 4, marginTop: 8 }}>
+              <strong style={{ fontSize: 'var(--text-sm)' }}><MousePointerClick size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> نتائج الإرسال</strong>
+              <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: 'var(--space-1)', marginTop: 'var(--space-2)' }}>
                 <div className="row"><span className="muted">مُسلَّم</span><div className="spacer" /><span>{stats.sent} من {stats.total}</span></div>
                 <div className="row"><span className="muted">فُتحت</span><div className="spacer" /><span>{stats.opened} ({pct(stats.opened, stats.sent)}%)</span></div>
                 <div className="row"><span className="muted">نُقر فيها</span><div className="spacer" /><span>{stats.clicked} ({pct(stats.clicked, stats.sent)}%)</span></div>
                 {stats.queued > 0 && <div className="row"><span className="muted">بانتظار الإرسال</span><div className="spacer" /><span>{stats.queued}</span></div>}
                 {stats.failed > 0 && <div className="row"><span className="muted">فشل</span><div className="spacer" /><span className="badge red">{stats.failed}</span></div>}
               </div>
-              <button className="btn ghost sm" style={{ marginTop: 8 }} onClick={loadStats}>تحديث النتائج</button>
+              <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={loadStats}>تحديث النتائج</button>
             </div>
           )}
 
-          <button className="btn danger sm" style={{ marginTop: 12 }} onClick={() => setConfirming('remove')}>
+          <button className="btn danger sm" style={{ marginTop: 'var(--space-3)' }} onClick={() => setConfirming('remove')}>
             <Trash2 size={20} /> حذف النشرة
           </button>
         </div>
@@ -765,7 +765,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
         {/* المحتوى */}
         <div className="card">
           <h4 style={{ marginTop: 0 }}>المحتوى</h4>
-          <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
+          <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginBottom: 'var(--space-3)' }}>
             <button className="btn sm ghost" onClick={() => add({ type: 'heading', text: '', level: 2 })}><Heading2 size={20} /> عنوان</button>
             <button className="btn sm ghost" onClick={() => add({ type: 'text', text: '' })}><Type size={20} /> فقرة</button>
             <button className="btn sm ghost" onClick={() => add({ type: 'image', url: '' })}><ImageIcon size={20} /> صورة</button>
@@ -786,7 +786,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
           </div>
 
           {blocks.map((b, i) => (
-            <div key={i} className="card" style={{ padding: 10, marginBottom: 8 }}>
+            <div key={i} className="card" style={{ padding: 10, marginBottom: 'var(--space-2)' }}>
               <div className="row" style={{ marginBottom: 6 }}>
                 <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>{blockLabel(b.type)}</span>
                 {b.style && (
@@ -826,9 +826,9 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
       </div>
 
       {preview && (
-        <div className="card" style={{ marginTop: 16 }}>
+        <div className="card" style={{ marginTop: 'var(--space-4)' }}>
           <div className="row">
-            <h4 style={{ marginTop: 0, marginBottom: 0 }}><Mail size={16} style={{ verticalAlign: -2, marginInlineEnd: 4 }} /> معاينة البريد</h4>
+            <h4 style={{ marginTop: 0, marginBottom: 0 }}><Mail size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> معاينة البريد</h4>
             <div className="spacer" />
             <button className="btn sm ghost" onClick={() => setPreview('')}>إغلاق</button>
           </div>
@@ -840,14 +840,14 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
               يبنيان الرسالة فعلاً. وتتبع سمة النشرة: الغلاف يُصبغ في
               الخادم أيضاً، ومعاينةٌ ببطاقةٍ بيضاء حول متنٍ فاتح تُخفي
               عن الكاتب أن رسالته لا تُقرأ. */}
-          <div style={{ background: previewTheme.pageBackground, padding: 20, marginTop: 10, borderRadius: 'var(--radius)' }}>
+          <div style={{ background: previewTheme.pageBackground, padding: 'var(--space-5)', marginTop: 10, borderRadius: 'var(--radius-row)' }}>
             <div
               style={{
                 background: previewTheme.cardBackground,
                 color: previewTheme.text,
                 fontFamily: EMAIL.fontStack,
                 fontSize: BODY_PX[previewTheme.size],
-                padding: 28,
+                padding: 'var(--space-7)',
                 borderRadius: RADIUS_PX[previewTheme.radius],
                 border: `1px solid ${previewTheme.border}`,
                 maxWidth: WIDTH_PX[previewTheme.width],
@@ -942,7 +942,7 @@ function InlineField({ value, rows, placeholder, onChange }: {
           }}
         />
       </div>
-      {err && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: '4px 0 0' }}>{err}</p>}
+      {err && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>{err}</p>}
     </div>
   );
 }
@@ -992,7 +992,7 @@ function ImageFields({ block, onChange }: { block: Extract<Block, { type: 'image
 
   return (
     <div className="grid" style={{ gap: 6 }}>
-      <div className="row" style={{ gap: 8 }}>
+      <div className="row" style={{ gap: 'var(--space-2)' }}>
         <button className="btn sm ghost" type="button" onClick={() => setPicking(true)}>
           <Images size={20} /> مكتبة الوسائط
         </button>
@@ -1000,7 +1000,7 @@ function ImageFields({ block, onChange }: { block: Extract<Block, { type: 'image
           <img
             src={src}
             alt=""
-            style={{ height: 40, width: 60, objectFit: 'cover', borderRadius: 'var(--radius)', border: '1px solid var(--border)' }}
+            style={{ height: 40, width: 60, objectFit: 'cover', borderRadius: 'var(--radius-control)', border: '1px solid var(--border)' }}
           />
         )}
         <div className="spacer" />
@@ -1036,7 +1036,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
   switch (block.type) {
     case 'heading':
       return (
-        <div className="row" style={{ gap: 8 }}>
+        <div className="row" style={{ gap: 'var(--space-2)' }}>
           <input className="input" style={{ flex: 1 }} placeholder="نص العنوان" value={block.text}
                  onChange={(e) => onChange({ text: e.target.value })} />
           <select className="select" style={{ maxWidth: 110 }} value={block.level || 2}
@@ -1053,7 +1053,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
       return <ImageFields block={block} onChange={onChange} />;
     case 'button':
       return (
-        <div className="row" style={{ gap: 8 }}>
+        <div className="row" style={{ gap: 'var(--space-2)' }}>
           <input className="input" style={{ flex: 1 }} placeholder="نص الزر" value={block.text}
                  onChange={(e) => onChange({ text: e.target.value })} />
           <input className="input" style={{ flex: 2 }} placeholder="https://…" value={block.url}
@@ -1072,7 +1072,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
     case 'callout':
       return (
         <div className="grid" style={{ gap: 6 }}>
-          <div className="row" style={{ gap: 8 }}>
+          <div className="row" style={{ gap: 'var(--space-2)' }}>
             <select
               className="select"
               style={{ maxWidth: 140 }}
@@ -1166,7 +1166,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
 
     case 'columns':
       return (
-        <div className="grid cols-2" style={{ gap: 8 }}>
+        <div className="grid cols-2" style={{ gap: 'var(--space-2)' }}>
           <InlineField value={block.start} rows={3} placeholder="العمود الأول"
                        onChange={(start) => onChange({ start })} />
           <InlineField value={block.end} rows={3} placeholder="العمود الثاني"
@@ -1230,7 +1230,7 @@ function MediaRefFields({ block, onChange, accept, titlePlaceholder, hideTitle }
 
   return (
     <div className="grid" style={{ gap: 6 }}>
-      <div className="row" style={{ gap: 8 }}>
+      <div className="row" style={{ gap: 'var(--space-2)' }}>
         <button className="btn sm ghost" type="button" disabled={busy} onClick={() => fileRef.current?.click()}>
           <Upload size={20} /> {busy ? 'جارٍ الرفع…' : 'رفع'}
         </button>
@@ -1259,7 +1259,7 @@ function ChecklistFields({ block, onChange }: { block: Extract<Block, { type: 'c
   return (
     <div className="grid" style={{ gap: 6 }}>
       {items.map((it, i) => (
-        <div className="row" key={i} style={{ gap: 8 }}>
+        <div className="row" key={i} style={{ gap: 'var(--space-2)' }}>
           <input type="checkbox" checked={!!it.done} onChange={(e) => set(i, { done: e.target.checked })}
                  aria-label={`البند ${i + 1} منجز`} />
           <input className="input" style={{ flex: 1 }} placeholder="نصّ البند" value={it.text}

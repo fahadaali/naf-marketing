@@ -109,7 +109,7 @@ export default function Calendar() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 16 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
         <h1 className="page-title">التقويم</h1>
         <div className="seg">
           <button type="button" className={layer === 'plan' ? 'on' : ''} aria-pressed={layer === 'plan'} onClick={() => setLayer('plan')}>خطة المحتوى</button>

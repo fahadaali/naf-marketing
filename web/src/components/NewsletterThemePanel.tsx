@@ -47,7 +47,7 @@ export default function NewsletterThemePanel({
             />
           ))}
         </div>
-        <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '8px 0 0', lineHeight: 1.8 }}>
+        <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0', lineHeight: 1.8 }}>
           الألوان المخصّصة تصل كما هي في البريد وفي الصفحة العامة، ولا تتبدّل مع وضع القارئ.
         </p>
       </div>
@@ -101,7 +101,7 @@ export default function NewsletterThemePanel({
           يصل المشترك أبداً. */}
       <div className="field" style={{ marginTop: 'var(--space-4)' }}>
         <label>المعاينة</label>
-        <div style={{ background: theme.pageBackground, padding: 'var(--space-4)', borderRadius: 'var(--radius)' }}>
+        <div style={{ background: theme.pageBackground, padding: 'var(--space-4)', borderRadius: 'var(--radius-row)' }}>
           <div
             style={{
               background: theme.cardBackground,
@@ -118,7 +118,7 @@ export default function NewsletterThemePanel({
             <div style={{ color: theme.heading, fontWeight: 700, fontSize: BODY_PX[theme.size] * 1.35 }}>
               عنوان النشرة
             </div>
-            <p style={{ margin: '8px 0' }}>
+            <p style={{ margin: 'var(--space-2) 0' }}>
               فقرة من المتن، وفيها <span style={{ color: theme.link, textDecoration: 'underline' }}>رابط</span>.
             </p>
             <span
@@ -127,7 +127,7 @@ export default function NewsletterThemePanel({
                 background: theme.buttonBackground,
                 color: theme.buttonText,
                 borderRadius: RADIUS_PX[theme.radius],
-                padding: '8px 16px',
+                padding: 'var(--space-2) var(--space-4)',
                 fontWeight: 600,
                 fontSize: BODY_PX[theme.size] * 0.9,
               }}

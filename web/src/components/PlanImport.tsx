@@ -173,7 +173,7 @@ export default function PlanImportModal({ onClose, onDone }: {
         hidden
         onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile(f); }}
       />
-      <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+      <div className="row" style={{ gap: 'var(--space-2)', flexWrap: 'wrap' }}>
         <button type="button" className="btn ghost" onClick={() => fileRef.current?.click()}><Upload size={20} /> اختيار ملف</button>
         <Popover
           render={({ toggle }) => (
@@ -201,7 +201,7 @@ export default function PlanImportModal({ onClose, onDone }: {
         </div>
       )}
       {err && <p className="err">{err}</p>}
-      <button type="button" className="btn" style={{ marginTop: 12 }} disabled={!items.length || busy} onClick={submit}>
+      <button type="button" className="btn" style={{ marginTop: 'var(--space-3)' }} disabled={!items.length || busy} onClick={submit}>
         <Import size={20} /> {items.length ? <>استيراد <bdi>{items.length}</bdi> عنصراً</> : 'استيراد'}
       </button>
     </Modal>

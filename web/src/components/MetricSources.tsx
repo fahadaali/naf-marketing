@@ -114,7 +114,7 @@ export default function MetricSources() {
   }
 
   return (
-    <div className="card" style={{ marginTop: 16 }}>
+    <div className="card" style={{ marginTop: 'var(--space-4)' }}>
       <div className="row">
         <h3 style={{ margin: 0 }}>مصادر المؤشرات</h3>
         <div className="spacer" />
@@ -125,7 +125,7 @@ export default function MetricSources() {
       </p>
 
       {rows.map((i) => (
-        <div key={i.key} className="card" style={{ marginTop: 12 }}>
+        <div key={i.key} className="card" style={{ marginTop: 'var(--space-3)' }}>
           <div className="row">
             <strong>{INTEGRATION_LABELS[i.key] ?? i.key}</strong>
             <StateChip i={i} />
@@ -156,7 +156,7 @@ export default function MetricSources() {
 
           {/* عمر الرقم: آخر سحبٍ نجح، وسببُ العطل إن وقع */}
           {i.is_enabled && (
-            <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '4px 0 0' }}>
+            <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>
               {i.last_ok_at
                 ? <>آخر سحبٍ ناجح <bdi>{formatRiyadh(i.last_ok_at)}</bdi></>
                 : 'لم يُسحب بعد'}
@@ -165,7 +165,7 @@ export default function MetricSources() {
           )}
 
           {canLink && i.fields.length > 0 && (
-            <div className="row" style={{ alignItems: 'flex-end', gap: 12, marginTop: 10 }}>
+            <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)', marginTop: 10 }}>
               {i.fields.map((f) => (
                 <div className="field" key={f.key} style={{ margin: 0, minWidth: 180 }}>
                   <label htmlFor={`${i.key}-${f.key}`}>{f.label}</label>
@@ -208,7 +208,7 @@ export default function MetricSources() {
       ))}
 
       {contract && (
-        <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 12 }}>
+        <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 'var(--space-3)' }}>
           المصادر التي لا واجهة موحّدة لها تُنادى بعقدٍ واحد، وردّها: <bdi>{contract}</bdi>
         </p>
       )}

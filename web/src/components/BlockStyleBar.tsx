@@ -62,7 +62,7 @@ export default function BlockStyleBar({
 
   return (
     <div className="style-bar">
-      <span className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+      <span className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', alignItems: 'center', gap: 'var(--space-1)' }}>
         <Palette size={16} /> التخصيص
       </span>
 

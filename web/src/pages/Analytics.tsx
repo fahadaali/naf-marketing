@@ -245,7 +245,7 @@ export default function Analytics() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 16 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
         <div>
           <h1 className="page-title">التحليلات</h1>
           <p className="page-sub" style={{ margin: 0 }}>
@@ -260,8 +260,8 @@ export default function Analytics() {
       </div>
 
       {/* الفترة — تحكم كل رقم في الشاشة، فتسبق التبويبات */}
-      <div className="card" style={{ marginBottom: 16 }}>
-        <div className="row" style={{ gap: 16, alignItems: 'flex-end' }}>
+      <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+        <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>
           <div className="field" style={{ margin: 0 }}>
             <label>الفترة</label>
             <div className="seg">
