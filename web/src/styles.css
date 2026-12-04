@@ -80,8 +80,8 @@ a:hover { text-decoration: underline; }
 .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
 .grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 
-.page-title { font-size: var(--text-2xl); font-weight: 700; margin: 0 0 var(--space-1); letter-spacing: -0.02em; }
-.page-sub { color: var(--muted-foreground); margin: 0 0 var(--space-6); font-size: var(--text-sm); }
+/* ترويسة الصفحة PageHeader من السجلّ (web/src/naf/ui/page-header.tsx)؛
+   .page-title و.page-sub المحليّان أُزيلا. */
 
 /* ===== الأزرار =====
    الأزرار كلّها Button من السجلّ (web/src/naf/ui/button.tsx) بارتفاع md. أصناف

@@ -7,6 +7,7 @@ import { useAuth } from '../auth';
 import { Button } from '../naf/ui/button';
 import { Badge } from '../naf/ui/badge';
 import { FieldMessage } from '../naf/ui/field';
+import { PageHeader } from '../naf/ui/page-header';
 
 // خلاصة الأخبار — عرض العناصر المجلوبة مع «تحويل إلى مسودة» وخيار الصياغة عبر Claude.
 export default function News() {
@@ -58,15 +59,17 @@ export default function News() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
-        <div>
-          <h1 className="page-title">خلاصة الأخبار</h1>
-          <p className="page-sub" style={{ margin: 0 }}>أخبار من خلاصات RSS المعتمدة</p>
-        </div>
-        <div className="spacer" />
-        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
-        {can('settings.manage') && <Button variant="outline" onClick={refresh}><RefreshCw size={20} /> تحديث الآن</Button>}
-      </div>
+      <PageHeader
+        title="خلاصة الأخبار"
+        description="أخبار من خلاصات RSS المعتمدة"
+        actions={
+          <>
+            {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+            {can('settings.manage') && <Button variant="outline" onClick={refresh}><RefreshCw size={20} /> تحديث الآن</Button>}
+          </>
+        }
+        className="mb-4"
+      />
 
       <div className="grid cols-2">
         {news.map((n) => (

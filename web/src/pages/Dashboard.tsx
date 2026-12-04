@@ -9,6 +9,7 @@ import { useAuth } from '../auth';
 import { CircleAlert } from 'lucide-react';
 import { Alert } from '../naf/ui/alert';
 import { Button } from '../naf/ui/button';
+import { PageHeader } from '../naf/ui/page-header';
 
 /* لوحة التحكم — اللوحة المختصرة أوّلاً ثم خطّ الإنتاج ثم أحدث المحتوى.
 
@@ -93,8 +94,7 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1 className="page-title">مرحباً، {user?.name}</h1>
-      <p className="page-sub">نظرة عامة على المؤشرات القيادية وخط إنتاج المحتوى</p>
+      <PageHeader title={<>مرحباً، {user?.name}</>} description="نظرة عامة على المؤشرات القيادية وخط إنتاج المحتوى" className="mb-6" />
 
       {can('analytics.view') && (
         <section style={{ marginBottom: 'var(--space-6)' }}>

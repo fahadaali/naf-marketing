@@ -17,6 +17,7 @@ import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { Textarea } from '../naf/ui/textarea';
+import { PageHeader } from '../naf/ui/page-header';
 
 export default function Settings() {
   const { can } = useAuth();
@@ -43,7 +44,7 @@ export default function Settings() {
 
   return (
     <div>
-      <h1 className="page-title">الإعدادات والمستخدمون</h1>
+      <PageHeader title="الإعدادات والمستخدمون" className="mb-4" />
       <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
         {tabs.map((t) => (
           <Button key={t.id} variant={tab === t.id ? 'default' : 'outline'} onClick={() => setTab(t.id)}>{t.label}</Button>

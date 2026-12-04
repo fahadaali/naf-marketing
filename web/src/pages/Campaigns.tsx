@@ -30,6 +30,7 @@ import { Checkbox } from '../naf/ui/checkbox';
 import { FieldMessage } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
+import { PageHeader } from '../naf/ui/page-header';
 
 /* قائمة الحملات.
 
@@ -193,16 +194,20 @@ export default function Campaigns() {
 
   return (
     <div>
-      <div className="row">
-        <h1 className="page-title">الحملات</h1>
-        <div className="spacer" />
-        {canWrite && (
-          <Button onClick={() => setShowNew(true)}>
-            <Plus size={20} /> حملة جديدة
-          </Button>
-        )}
-      </div>
-      <p className="page-sub">كل حملة ومدّتها وتقدّمها وأداؤها أمام مستهدفها.</p>
+      <PageHeader
+        title="الحملات"
+        description="كل حملة ومدّتها وتقدّمها وأداؤها أمام مستهدفها."
+        actions={
+          <>
+            {canWrite && (
+              <Button onClick={() => setShowNew(true)}>
+                <Plus size={20} /> حملة جديدة
+              </Button>
+            )}
+          </>
+        }
+        className="mb-6"
+      />
 
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       {err && <FieldMessage tone="error">{err}</FieldMessage>}

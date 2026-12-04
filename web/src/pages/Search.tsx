@@ -5,6 +5,7 @@ import { PlatformIcons, platformsOf } from '../platforms';
 import { api } from '../api';
 import { Button } from '../naf/ui/button';
 import { Input } from '../naf/ui/input';
+import { PageHeader } from '../naf/ui/page-header';
 
 // بحث نصي كامل عبر المحتوى وخلاصة الأخبار (FTS5)
 export default function Search() {
@@ -32,8 +33,7 @@ export default function Search() {
 
   return (
     <div>
-      <h1 className="page-title">البحث</h1>
-      <p className="page-sub">بحث نصي كامل عبر كل المحتوى وخلاصة الأخبار</p>
+      <PageHeader title="البحث" description="بحث نصي كامل عبر كل المحتوى وخلاصة الأخبار" className="mb-6" />
 
       <form className="row" onSubmit={submit} style={{ marginBottom: 'var(--space-5)', maxWidth: 'calc(var(--spacing) * 120)' }}>
         <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="اكتب كلمات البحث…" />

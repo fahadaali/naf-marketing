@@ -17,6 +17,7 @@ import {
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Select } from '../naf/ui/select';
+import { PageHeader } from '../naf/ui/page-header';
 
 /* ============================================================
    التحليلات — مبنيّةٌ على «دليل مؤشرات التسويق والتحليل».
@@ -248,19 +249,19 @@ export default function Analytics() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
-        <div>
-          <h1 className="page-title">التحليلات</h1>
-          <p className="page-sub" style={{ margin: 0 }}>
-            عشر طبقات — من الوصول إلى الإيراد. والفئة تُقرأ مع الرقم.
-          </p>
-        </div>
-        <div className="spacer" />
-        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
-        {canManage && (
-          <Button variant="outline" onClick={syncNow}><RefreshCw size={20} /> سحب الآن</Button>
-        )}
-      </div>
+      <PageHeader
+        title="التحليلات"
+        description="عشر طبقات — من الوصول إلى الإيراد. والفئة تُقرأ مع الرقم."
+        actions={
+          <>
+            {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+            {canManage && (
+              <Button variant="outline" onClick={syncNow}><RefreshCw size={20} /> سحب الآن</Button>
+            )}
+          </>
+        }
+        className="mb-4"
+      />
 
       {/* الفترة — تحكم كل رقم في الشاشة، فتسبق التبويبات */}
       <div className="card" style={{ marginBottom: 'var(--space-4)' }}>

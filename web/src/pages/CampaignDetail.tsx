@@ -33,6 +33,7 @@ import { Badge } from '../naf/ui/badge';
 import { Checkbox } from '../naf/ui/checkbox';
 import { FieldMessage } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
+import { PageHeader } from '../naf/ui/page-header';
 
 /* صفحة الحملة.
 
@@ -177,38 +178,41 @@ export default function CampaignDetail() {
     <div>
       <BackLink onClick={() => navigate('/campaigns')} />
 
-      <div className="row">
-        <h1 className="page-title">{campaign.name}</h1>
-        <CampaignBadge state={campaign.status} />
-        <div className="spacer" />
-        {canWrite && (
-          <>
-            <Button variant="outline" onClick={() => setShowEdit(true)}>
-              <Pencil size={20} /> تعديل
-            </Button>
-            <Button variant="outline" onClick={duplicate}>
-              <CopyPlus size={20} /> إنشاء نسخة
-            </Button>
-            {/* الانتقالات ghost و«إضافة محتوى» وحدها بارزة: §٦ تجعل الإبراز
-                واحداً في المشهد، والفعل المتكرّر أولى به من فعلٍ يقع مرّة. */}
-            {transitions.filter((t) => t !== 'archived').map((t) => (
-              <Button variant="outline" key={t} onClick={() => changeStatus(t)}>
-                {TRANSITION_LABEL[t] || CAMPAIGN_STATUS_LABELS[t]}
+      <PageHeader
+        title={<span className="inline-flex flex-wrap items-center gap-3">{campaign.name}<CampaignBadge state={campaign.status} /></span>}
+        className="mb-6"
+      >
+        <div className="row">
+          <div className="spacer" />
+          {canWrite && (
+            <>
+              <Button variant="outline" onClick={() => setShowEdit(true)}>
+                <Pencil size={20} /> تعديل
               </Button>
-            ))}
-            {transitions.includes('archived') && (
-              <Button variant="outline" onClick={() => setConfirmArchive(true)}>
-                <Archive size={20} /> أرشفة
+              <Button variant="outline" onClick={duplicate}>
+                <CopyPlus size={20} /> إنشاء نسخة
               </Button>
-            )}
-            {campaign.status === 'archived' && transitions.includes('completed') && (
-              <Button variant="outline" onClick={() => changeStatus('completed')}>
-                <RotateCcw size={20} /> استعادة
-              </Button>
-            )}
-          </>
-        )}
-      </div>
+              {/* الانتقالات ghost و«إضافة محتوى» وحدها بارزة: §٦ تجعل الإبراز
+                  واحداً في المشهد، والفعل المتكرّر أولى به من فعلٍ يقع مرّة. */}
+              {transitions.filter((t) => t !== 'archived').map((t) => (
+                <Button variant="outline" key={t} onClick={() => changeStatus(t)}>
+                  {TRANSITION_LABEL[t] || CAMPAIGN_STATUS_LABELS[t]}
+                </Button>
+              ))}
+              {transitions.includes('archived') && (
+                <Button variant="outline" onClick={() => setConfirmArchive(true)}>
+                  <Archive size={20} /> أرشفة
+                </Button>
+              )}
+              {campaign.status === 'archived' && transitions.includes('completed') && (
+                <Button variant="outline" onClick={() => changeStatus('completed')}>
+                  <RotateCcw size={20} /> استعادة
+                </Button>
+              )}
+            </>
+          )}
+        </div>
+      </PageHeader>
 
       <div className="row meta-row page-back">
         <span className="muted">
