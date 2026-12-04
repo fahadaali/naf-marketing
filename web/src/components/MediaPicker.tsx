@@ -73,8 +73,8 @@ export default function MediaPicker({ onPick, onClose }: {
       {loading && <p className="muted">جارٍ التحميل…</p>}
 
       {!loading && items.length === 0 && (
-        <p className="muted" style={{ fontSize: 'var(--text-sm)' }}>
-          <Images size={20} style={{ verticalAlign: -4, marginInlineEnd: 'var(--space-2)' }} />
+        <p className="muted icon-text" style={{ fontSize: 'var(--text-sm)', gap: 'var(--space-2)' }}>
+          <Images size={20} />
           لا صورة في المكتبة بعد. ارفع أول صورة.
         </p>
       )}

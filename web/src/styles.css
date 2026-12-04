@@ -165,6 +165,10 @@ a:hover { text-decoration: underline; }
 .stat .label { color: var(--muted-foreground); font-size: var(--text-xs); margin-top: 2px; }
 
 .row { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+/* أيقونةٌ ونصّ في سطرٍ واحد — المحاذاة بالمرن لا بإزاحة الأيقونة.
+   كانت `verticalAlign: -2` و`-3` و`-4` على الأيقونة نفسها: رقمٌ يُختار بالعين
+   لخطٍّ بعينه، فيختلّ مع كل مقاسٍ أو خطٍّ آخر. */
+.icon-text { display: inline-flex; align-items: center; gap: var(--space-1); }
 .spacer { flex: 1; }
 .muted { color: var(--muted-foreground); }
 .err { color: var(--destructive); font-size: var(--text-sm); }

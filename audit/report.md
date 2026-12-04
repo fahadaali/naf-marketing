@@ -221,16 +221,24 @@
 | `gridTemplateColumns` | `repeat(auto-fill, minmax(120px, 1fr))` | 1 | `web/src/components/MediaPicker.tsx:83` |
 | `gridTemplateColumns` | `repeat(auto-fill, minmax(160px, 1fr))` | 1 | `web/src/pages/Settings.tsx:273` |
 
-### حيل المحاذاة الرأسية — 13 قيمة
+### حيل المحاذاة الرأسية — حُسمت
 
-`verticalAlign` سالبٌ بالبكسل يُنزل أيقونةً إلى خطّ النصّ داخل سطرٍ نصّي. يبقى الآن، ويُستبدل عند ترحيل المكوّنات
-إلى مكوّنات السجلّ — حيث تُحاذى الأيقونة بالمرن (flex) لا بالإزاحة.
+المواضع الثلاثة عشر عولجت كلّها: حُذفت `verticalAlign` السالبة، وصارت الأيقونة ونصّها في حاويةٍ
+`inline-flex` بمحاذاةٍ وسطى وفاصلٍ من السلّم (الصنف `.icon-text` في `web/src/styles.css`). وطُبّقت المحاذاة على
+العنصر القائم نفسه حيث وُجد (`strong` و`h4` و`a` و`p` و`b`)، وغُلّف النصّ مع أيقونته في `span` حيث كانت الأيقونة
+وسط جملة.
 
-| الخاصية | القيمة | العدد | المواضع |
-|---|---|---|---|
-| `verticalAlign` | `-4` | 1 | `web/src/components/MediaPicker.tsx:77` |
-| `verticalAlign` | `-3` | 3 | `web/src/components/NewsletterTemplates.tsx:178` · `web/src/components/NewsletterTemplates.tsx:180` · `web/src/pages/Newsletters.tsx:794` |
-| `verticalAlign` | `-2` | 9 | `web/src/pages/Editor.tsx:499` · `web/src/pages/Editor.tsx:1196` · `web/src/pages/Newsletters.tsx:461` · `web/src/pages/Newsletters.tsx:658` · `web/src/pages/Newsletters.tsx:666` · `web/src/pages/Newsletters.tsx:674` · `web/src/pages/Newsletters.tsx:723` · `web/src/pages/Newsletters.tsx:748` · `web/src/pages/Newsletters.tsx:831` |
+والحيلة لم تكن تعمل أصلاً منذ Tailwind v4: إعادة الضبط فيه تجعل `svg` كتلةً (`display: block`)، فكانت الأيقونة
+تنزل إلى سطرٍ وحدها فوق نصّها مهما كانت الإزاحة.
+
+**تُركت عمداً — لغرضٍ غير محاذاة الأيقونة بالنصّ:**
+
+| الموضع | ما فيه | لماذا لم يُمسّ |
+|---|---|---|
+| `web/src/styles.css` — `.top-search-icon` و`.search-inline > svg` | `top: 50%` و`translateY(-50%)` | توسيطُ أيقونةٍ موضوعة داخل حقل إدخال، لا محاذاتها بنصّ |
+| `web/src/styles.css` — `.gantt-point` | `top: 50%` و`translateY(-50%)` | موضعُ نقطةٍ على خطّ الزمن |
+| `web/src/styles.css` — `.btn:active` | `translateY(0.5px)` | أثرُ الضغط على الزرّ |
+| `web/src/pages/PostsList.tsx:285` | أيقونة بحثٍ `position: absolute` و`top: var(--space-3)` داخل الحقل | ثقةٌ منخفضة: إزاحةٌ يدوية لأيقونةٍ داخل حقل — نظيرُ `.search-inline` القائم، لكن علاجها غيرُ علاج هذه الدفعة |
 
 ### وما سواها مؤجَّلٌ كذلك
 
