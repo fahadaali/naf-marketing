@@ -305,21 +305,6 @@ h3, h4 { letter-spacing: -0.01em; }
 .tpl-card .tpl-name { font-weight: 600; font-size: var(--text-sm); }
 .tpl-card .tpl-desc { color: var(--muted-foreground); font-size: var(--text-xs); line-height: 1.7; }
 
-/* ===== تسجيل الدخول ===== */
-.auth-wrap {
-  /* بلا خلفية خاصة: ألوان الخلفية من الثيم (body::before) — منصةٌ لا ترسم
-     خلفيتها (CLAUDE.md §٦). */
-  display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: var(--space-5);
-}
-.auth-card {
-  background: var(--card); padding: var(--space-9); border-radius: var(--radius-card); width: 400px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-xl);
-}
-.auth-brand { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); }
-.auth-card h1 { font-size: var(--text-xl); text-align: center; margin: 0; }
-.auth-card p.sub { text-align: center; color: var(--muted-foreground); margin: var(--space-1) 0 var(--space-6); font-size: var(--text-sm); }
-
 /* ===== التقويم ===== */
 /* أعمدةٌ لا يوسّعها محتواها: بـ1fr وحده كان عنوانٌ طويل يمدّ عموده فتخرج الشبكة
    عن شاشة الجوال. والعنوان يُقصّ بثلاث نقاط داخل عموده. */
@@ -397,7 +382,6 @@ h3, h4 { letter-spacing: -0.01em; }
 /* شريط أدوات الصفحة، وقياسات تتكرّر في صفحات الحملة. */
 .toolbar { margin-bottom: var(--space-4); padding: var(--space-4); }
 .toolbar-row { margin-top: var(--space-3); }
-.stack-sm > * + * { margin-top: var(--space-3); }
 .page-back { margin-bottom: var(--space-3); }
 .section-gap { margin-top: var(--space-6); }
 .meta-row { font-size: var(--text-xs); }
@@ -624,8 +608,6 @@ button.gantt-bar { display: flex; }
    حلقة واحدة من var(--ring) لكل ما يُنقَل إليه بلوحة المفاتيح، فتتبع
    الثيم في الوضعين ولا تختلف من عنصر لآخر.
    الحقول و.rte لها حلقاتها أعلاه (حلقة داخلية تناسب الإطار)، وButton من السجلّ يرسم حلقته بنفسه. */
-.nav-link:focus-visible,
-.icon-btn:focus-visible,
 .notif-item:focus-visible,
 .rte-toolbar button:focus-visible,
 .cal-event:focus-visible,

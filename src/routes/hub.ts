@@ -3,7 +3,7 @@ import type { Env, Variables } from '../types';
 
 /* ═══ طلبات المنصة إلى مركز الهوية (naf-id) ═══
 
-   عقدان من السجلّ (fahadaali/naf-ui#v2.13.0):
+   عقدان من السجلّ (fahadaali/naf-ui#v2.14.0):
      - قائمة منصات الشريط — `docs/naf-rail.md`
      - مظهر القارئ — `docs/naf-appearance.md`
 

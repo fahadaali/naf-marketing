@@ -43,9 +43,9 @@ import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell } from '../naf/ui/table';
-import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../naf/ui/dropdown-menu';
 import { FilterChip } from '../naf/ui/filter-chip';
+import { SegmentedControl } from '../naf/ui/segmented-control';
 
 // تاريخ العنصر بصيغة YYYY-MM-DD بتوقيت الرياض (للفلترة الزمنية)
 function riyadhYMD(iso: string): string {
@@ -354,11 +354,21 @@ export default function ContentManagement() {
         </div>
 
         <div className="row" style={{ marginTop: 'var(--space-3)' }}>
-          <div className={tabListClassName()}>
-            <button type="button" className={tabLinkClassName(view === 'table')} aria-pressed={view === 'table'} onClick={() => setView('table')}><Table2 size={20} /> جدول</button>
-            <button type="button" className={tabLinkClassName(view === 'kanban')} aria-pressed={view === 'kanban'} onClick={() => setView('kanban')}><LayoutGrid size={20} /> كانبان</button>
-            <button type="button" className={tabLinkClassName(view === 'gantt')} aria-pressed={view === 'gantt'} onClick={() => setView('gantt')}><GanttChart size={20} /> جانت</button>
-            <button type="button" className={tabLinkClassName(view === 'workload')} aria-pressed={view === 'workload'} onClick={() => setView('workload')}><Grid3x3 size={20} /> حجم العمل</button>
+          {/* العروض الأربعة لا تسع شاشة 375 — فيمرَّر المبدّل وحده أفقياً بعرض
+              خياراته، ولا يلتفّ اسمٌ على سطرين ولا تخرج الصفحة عن الشاشة. */}
+          <div className="max-w-full overflow-x-auto">
+            <SegmentedControl
+              aria-label="طريقة العرض"
+              className="w-max"
+              value={view}
+              onValueChange={setView}
+              options={[
+                { value: 'table', label: 'جدول', icon: Table2 },
+                { value: 'kanban', label: 'كانبان', icon: LayoutGrid },
+                { value: 'gantt', label: 'جانت', icon: GanttChart },
+                { value: 'workload', label: 'حجم العمل', icon: Grid3x3 },
+              ]}
+            />
           </div>
           <div className="spacer" />
           <span className="muted" style={{ fontSize: 'var(--text-xs)' }}><bdi>{filtered.length}</bdi> عنصر</span>

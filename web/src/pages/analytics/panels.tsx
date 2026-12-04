@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ExternalLink, TriangleAlert, CircleAlert } from 'lucide-react';
 import { Alert } from '../../naf/ui/alert';
 import { api, formatRiyadh } from '../../api';
-import { formatNumber } from '../../lib/format';
+import { formatNumber, formatPercent } from '../../lib/format';
 import StatusBadge from '../../components/StatusBadge';
 import Bar from '../../components/Bar';
 import { RatingValue } from '../../components/Rating';
@@ -14,6 +14,7 @@ import { Button } from '../../naf/ui/button';
 import { Badge } from '../../naf/ui/badge';
 import { Card } from '../../naf/ui/card';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../../naf/ui/table';
+import { StatCard } from '../../naf/ui/stat-card';
 
 /** رقمٌ لم يُعلنه المزوّد يُعرض «—» لا صفراً — الغياب ليس صفراً. */
 function numOrDash(v: number | null | undefined) {
@@ -268,10 +269,10 @@ export function ReputationCard() {
     <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
       <h4 style={{ marginTop: 0 }}>السمعة والتقييمات</h4>
       <div className="grid cols-4" style={{ marginBottom: 'var(--space-4)' }}>
-        <Card className="p-6 stat"><div className="num"><RatingValue value={t.avg_rating} size={16} /></div><div className="label">متوسط التقييم</div></Card>
-        <Card className="p-6 stat"><div className="num"><bdi>{formatNumber(t.count)}</bdi></div><div className="label">عدد التقييمات</div></Card>
-        <Card className="p-6 stat"><div className="num"><bdi>{formatNumber(t.negative)}</bdi></div><div className="label">تقييمات سلبية</div></Card>
-        <Card className="p-6 stat"><div className="num"><bdi>{t.reply_rate}%</bdi></div><div className="label">نسبة الرد على التقييمات</div></Card>
+        <StatCard label="متوسط التقييم" value={<RatingValue value={t.avg_rating} size={16} />} />
+        <StatCard label="عدد التقييمات" value={formatNumber(t.count)} />
+        <StatCard label="تقييمات سلبية" value={formatNumber(t.negative)} />
+        <StatCard label="نسبة الرد على التقييمات" value={formatPercent(t.reply_rate)} />
       </div>
 
       <div className="grid cols-2">

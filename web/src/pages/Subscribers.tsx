@@ -12,8 +12,8 @@ import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
-import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
 import { StatCard } from '../naf/ui/stat-card';
+import { SegmentedControl } from '../naf/ui/segmented-control';
 
 const SOURCE_AR: Record<string, string> = {
   article_page: 'صفحة مقالة', manual: 'إضافة يدوية', import: 'استيراد',
@@ -121,11 +121,19 @@ export default function Subscribers() {
 
       <Card className="p-6" style={{ marginBottom: 'var(--space-3)' }}>
         <div className="row" style={{ gap: 'var(--space-2)' }}>
-          <div className={tabListClassName()}>
-            <button className={tabLinkClassName(status === '')} onClick={() => setStatus('')}>الكل</button>
-            <button className={tabLinkClassName(status === 'active')} onClick={() => setStatus('active')}>نشط</button>
-            <button className={tabLinkClassName(status === 'unsubscribed')} onClick={() => setStatus('unsubscribed')}>ملغى</button>
-          </div>
+          {/* ألفاظ «حالات الاشتراك البريدي» بأعيانها، وما تعرضه الشاشة منها: البطاقات
+              فوقها تعدّ النشط والملغي والمرتدّ — naf-terms.md «أسماء المجموعات». */}
+          <SegmentedControl
+            aria-label="حالة الاشتراك"
+            value={status}
+            onValueChange={setStatus}
+            options={[
+              { value: '', label: 'كل الحالات' },
+              { value: 'active', label: 'نشط' },
+              { value: 'unsubscribed', label: 'ألغى الاشتراك' },
+              { value: 'bounced', label: 'مرتدّ' },
+            ]}
+          />
           <div className="spacer" />
           <Input style={{ maxWidth: 'calc(var(--spacing) * 65)' }} placeholder="بحث بالبريد أو الاسم…"
                  value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && load()} />
