@@ -6,6 +6,7 @@ import StatusBadge from './StatusBadge';
 import { PlatformIcons, platformsOf } from '../platforms';
 import { SCHEDULING_STATUSES } from '../postPlatforms';
 import { KANBAN_COLS } from '../contentFlow';
+import { Badge } from '../naf/ui/badge';
 
 export { moveAction, opensScheduling } from '../contentFlow';
 
@@ -96,7 +97,7 @@ export default function PostKanban({
                 <div className="kanban-card-title">{p.title}</div>
                 <div className="row kanban-card-meta">
                   <span className="muted">{SOURCE_LABELS[p.source] || p.source}</span>
-                  {showCampaign && p.campaign_name && <span className="badge gray">{p.campaign_name}</span>}
+                  {showCampaign && p.campaign_name && <Badge>{p.campaign_name}</Badge>}
                   <div className="spacer" />
                   <span className="muted">{p.author_name}</span>
                 </div>

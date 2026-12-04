@@ -5,6 +5,8 @@ import { api, formatRiyadh } from '../api';
 import { useAuth } from '../auth';
 import { INTEGRATION_LABELS, SYNC_STATUS_LABELS } from '../metrics';
 import { Button } from '../naf/ui/button';
+import type { BadgeVariant } from '../api';
+import { Badge } from '../naf/ui/badge';
 
 /* مصادر المؤشرات — ثمانيةٌ تُعرض كلُّها ولو لم تُربط.
 
@@ -34,23 +36,23 @@ const STATUS_ICON: Record<string, LucideIcon> = {
   sync_failed: CircleAlert,
 };
 
-const STATUS_BADGE: Record<string, string> = {
-  ok: 'green',
-  never_synced: 'gray',
-  sync_failed: 'red',
+const STATUS_BADGE: Record<string, BadgeVariant> = {
+  ok: 'success',
+  never_synced: 'default',
+  sync_failed: 'destructive',
 };
 
 /** شارة حالة السحب — تُعرض هنا وفي «مصادر الأرقام» بالمفردات والأيقونات نفسها. */
 export function SyncStateChip({ enabled, status }: { enabled: boolean; status: string }) {
   if (!enabled) {
-    return <span className="badge gray"><Link2Off size={16} /> غير مربوط</span>;
+    return <Badge><Link2Off size={16} /> غير مربوط</Badge>;
   }
   const Icon = STATUS_ICON[status] ?? CircleHelp;
   return (
-    <span className={`badge ${STATUS_BADGE[status] ?? 'gray'}`}>
+    <Badge variant={STATUS_BADGE[status] ?? 'default'}>
       <Icon size={16} />
       {SYNC_STATUS_LABELS[status] ?? status}
-    </span>
+    </Badge>
   );
 }
 

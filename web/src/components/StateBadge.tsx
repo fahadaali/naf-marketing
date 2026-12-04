@@ -19,30 +19,32 @@ import {
   UserMinus,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import type { BadgeVariant } from '../api';
+import { Badge } from '../naf/ui/badge';
 
 /* شارات الحالات المسجّلة في naf-icons.md#v1.4.0 — لون وأيقونة ونص معاً.
    أربع مجموعات: الاشتراك البريدي، والإرسال البريدي، والربط والتفعيل،
    وحالات الحملة. */
 
-type State = { label: string; badge: string; icon: LucideIcon };
+type State = { label: string; badge: BadgeVariant; icon: LucideIcon };
 
 const SUBSCRIPTION: Record<string, State> = {
-  active: { label: 'نشط', badge: 'green', icon: CircleCheck },
-  pending: { label: 'بانتظار التأكيد', badge: 'amber', icon: Clock },
-  unsubscribed: { label: 'ألغى الاشتراك', badge: 'gray', icon: UserMinus },
-  bounced: { label: 'مرتدّ', badge: 'red', icon: MailX },
+  active: { label: 'نشط', badge: 'success', icon: CircleCheck },
+  pending: { label: 'بانتظار التأكيد', badge: 'warning', icon: Clock },
+  unsubscribed: { label: 'ألغى الاشتراك', badge: 'default', icon: UserMinus },
+  bounced: { label: 'مرتدّ', badge: 'destructive', icon: MailX },
 };
 
 /* «قيد الإرسال» و«أُرسلت» و«فاشل» من جدول الإرسال البريدي.
    و«مسودة» و«مجدول» و«مؤرشف» من جدول دورة حياة المحتوى — النشرة تمرّ
    بالحالتين، فالمصطلح والأيقونة واللون من الجدول الذي يخصّ كلاً منها. */
 const DELIVERY: Record<string, State> = {
-  draft: { label: 'مسودة', badge: 'gray', icon: FilePen },
-  scheduled: { label: 'مجدول', badge: 'blue', icon: CalendarClock },
-  sending: { label: 'قيد الإرسال', badge: 'blue', icon: Loader },
-  sent: { label: 'أُرسلت', badge: 'green', icon: MailCheck },
-  archived: { label: 'مؤرشف', badge: 'gray', icon: Archive },
-  failed: { label: 'فاشل', badge: 'red', icon: CircleX },
+  draft: { label: 'مسودة', badge: 'default', icon: FilePen },
+  scheduled: { label: 'مجدول', badge: 'info', icon: CalendarClock },
+  sending: { label: 'قيد الإرسال', badge: 'info', icon: Loader },
+  sent: { label: 'أُرسلت', badge: 'success', icon: MailCheck },
+  archived: { label: 'مؤرشف', badge: 'default', icon: Archive },
+  failed: { label: 'فاشل', badge: 'destructive', icon: CircleX },
 };
 
 /* حالات الحملة. طرفاها تقويمان: مدّةٌ حُدّدت ولم تبدأ، ومدّةٌ انقضت.
@@ -51,36 +53,36 @@ const DELIVERY: Record<string, State> = {
    فثلاثُ علاماتٍ خضراء متطابقة تُلغي الفرق الذي وُجدت الأيقونة لتقوله.
    و«مكتملة» blue لا green — الاكتمال انقضاءُ مدّةٍ لا حكمٌ بالنجاح. */
 const CAMPAIGN: Record<string, State> = {
-  planned: { label: 'مخطّطة', badge: 'gray', icon: CalendarRange },
-  active: { label: 'نشطة', badge: 'green', icon: CirclePlay },
-  completed: { label: 'مكتملة', badge: 'blue', icon: CalendarX2 },
-  archived: { label: 'مؤرشفة', badge: 'gray', icon: Archive },
+  planned: { label: 'مخطّطة', badge: 'default', icon: CalendarRange },
+  active: { label: 'نشطة', badge: 'success', icon: CirclePlay },
+  completed: { label: 'مكتملة', badge: 'info', icon: CalendarX2 },
+  archived: { label: 'مؤرشفة', badge: 'default', icon: Archive },
 };
 
 /** ثنائيات الربط والتفعيل — النوع يحدّد المصطلح، والقيمة تحدّد الجهة. */
 const CONNECTION: Record<string, [State, State]> = {
   enabled: [
-    { label: 'مفعّل', badge: 'green', icon: CircleCheck },
-    { label: 'معطّل', badge: 'gray', icon: CircleSlash },
+    { label: 'مفعّل', badge: 'success', icon: CircleCheck },
+    { label: 'معطّل', badge: 'default', icon: CircleSlash },
   ],
   configured: [
-    { label: 'مضبوط', badge: 'green', icon: ShieldCheck },
-    { label: 'غير مضبوط', badge: 'red', icon: ShieldAlert },
+    { label: 'مضبوط', badge: 'success', icon: ShieldCheck },
+    { label: 'غير مضبوط', badge: 'destructive', icon: ShieldAlert },
   ],
   linked: [
-    { label: 'مربوط', badge: 'green', icon: Link2 },
-    { label: 'غير مربوط', badge: 'gray', icon: Link2Off },
+    { label: 'مربوط', badge: 'success', icon: Link2 },
+    { label: 'غير مربوط', badge: 'default', icon: Link2Off },
   ],
 };
 
 function render(state: State | undefined, fallback: string, size: number) {
-  if (!state) return <span className="badge gray">{fallback}</span>;
+  if (!state) return <Badge>{fallback}</Badge>;
   const Icon = state.icon;
   return (
-    <span className={`badge ${state.badge}`}>
+    <Badge variant={state.badge}>
       <Icon size={size} />
       {state.label}
-    </span>
+    </Badge>
   );
 }
 

@@ -27,6 +27,7 @@ import { DateRangePicker } from '../components/DatePicker';
 import { Popover } from '../components/Popover';
 import { saveText } from '../lib/download';
 import { Button } from '../naf/ui/button';
+import { Badge } from '../naf/ui/badge';
 
 // تاريخ العنصر بصيغة YYYY-MM-DD بتوقيت الرياض (للفلترة الزمنية)
 function riyadhYMD(iso: string): string {
@@ -39,8 +40,8 @@ function riyadhYMD(iso: string): string {
 
 // لون شريط مخطّط جانت — رمز كامل لا مكوّنات hsl.
 const BADGE_COLOR: Record<string, string> = {
-  gray: 'var(--muted-foreground)', blue: 'var(--info)', amber: 'var(--warning)',
-  green: 'var(--success)', red: 'var(--destructive)',
+  default: 'var(--muted-foreground)', info: 'var(--info)', warning: 'var(--warning)',
+  success: 'var(--success)', destructive: 'var(--destructive)',
 };
 const statusColor = (st: string) => BADGE_COLOR[STATUS_BADGE[st]] || 'var(--muted-foreground)';
 
@@ -516,7 +517,7 @@ function TableView({ rows, sel, toggleSel, allSelected, selectAll, sortKey, sort
               <td><StatusBadge status={displayStatus(p)} /></td>
               <td className="muted"><bdi>{SOURCE_LABELS[p.source] || p.source}</bdi></td>
               {/* الشكل تصنيفٌ لا حالة: شارةٌ بلا لون ولا أيقونة — naf-icons «التصنيف ليس حالة» */}
-              <td><span className="badge outline">{FORMAT_LABELS[p.format || p.content_type] || p.format || p.content_type}</span></td>
+              <td><Badge variant="outline">{FORMAT_LABELS[p.format || p.content_type] || p.format || p.content_type}</Badge></td>
               <td className="muted">{p.campaign_name || '—'}</td>
               <td className="muted">{p.author_name}</td>
               <td className="muted">{p.planned_on ? <bdi>{formatDate(dayDate(p.planned_on))}</bdi> : '—'}</td>

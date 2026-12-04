@@ -28,6 +28,7 @@ import { highlightMarks, highlightClean } from '../lib/markHighlight';
 import { parseMarks, applyCleanEdit } from '../lib/markSource';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { Button } from '../naf/ui/button';
+import { Badge } from '../naf/ui/badge';
 
 /* قيم قالب البريد الحرفية تعيش في `lib/newsletterTheme.ts` — نسخة طبق
    الأصل من src/services/emailTheme.ts و blockStyle.ts. لا يمكن استيراد
@@ -752,7 +753,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                 <div className="row"><span className="muted">فُتحت</span><div className="spacer" /><span>{stats.opened} ({pct(stats.opened, stats.sent)}%)</span></div>
                 <div className="row"><span className="muted">نُقر فيها</span><div className="spacer" /><span>{stats.clicked} ({pct(stats.clicked, stats.sent)}%)</span></div>
                 {stats.queued > 0 && <div className="row"><span className="muted">بانتظار الإرسال</span><div className="spacer" /><span>{stats.queued}</span></div>}
-                {stats.failed > 0 && <div className="row"><span className="muted">فشل</span><div className="spacer" /><span className="badge red">{stats.failed}</span></div>}
+                {stats.failed > 0 && <div className="row"><span className="muted">فشل</span><div className="spacer" /><Badge variant="destructive">{stats.failed}</Badge></div>}
               </div>
               <Button variant="outline" style={{ marginTop: 'var(--space-2)' }} onClick={loadStats}>تحديث النتائج</Button>
             </div>

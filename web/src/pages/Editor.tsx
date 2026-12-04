@@ -47,6 +47,7 @@ import { PlanFields, usePlanOptions } from '../components/PlanItemModal';
 import { EMPTY_PLAN, planFromPost, planPayload, riyadhToday, type PlanDraft } from '../planning';
 import { platformChanges, platformStates, SCHEDULING_STATUSES } from '../postPlatforms';
 import { Button } from '../naf/ui/button';
+import { Badge } from '../naf/ui/badge';
 
 /* رسالة النجاح تحمل اسم الإجراء نفسه، على صيغة «تم + المصدر»
    من naf-terms.md §4. الزر الذي يقول «رفض» ينتج «تم الرفض». */
@@ -474,7 +475,7 @@ export default function Editor() {
             <div className="field">
               <label>مصدر المحتوى</label>
               <div className="row">
-                <span className="badge gray"><PenLine size={16} /> يدوي (اكتب أدناه)</span>
+                <Badge><PenLine size={16} /> يدوي (اكتب أدناه)</Badge>
                 {can('ai.generate') && (
                   <Button type="button" onClick={() => setShowAI(true)}>
                     <Sparkles size={20} /> توليد بالذكاء الاصطناعي
@@ -623,13 +624,12 @@ export default function Editor() {
                       <PlatformIcon platform={s.platform} size={16} />
                       <span>{platformLabel(s.platform, platLabels)}</span>
                       <div className="spacer" />
-                      <span
-                        className={`badge ${
-                          s.deleted_at ? 'gray' : s.status === 'published' ? 'green' : s.status === 'failed' ? 'red' : late ? 'red' : 'gray'
-                        }`}
+                      <Badge variant={
+                          s.deleted_at ? 'default' : s.status === 'published' ? 'success' : s.status === 'failed' ? 'destructive' : late ? 'destructive' : 'default'
+                        }
                       >
                         {s.deleted_at ? 'محذوف' : late ? 'متأخر' : SCHED_STATUS[s.status]}
-                      </span>
+                      </Badge>
                       {/* المنشور يُحذف من منصته لمن ينشر الآن — وما حُذف يبقى سطره بشارته */}
                       {s.status === 'published' && !s.deleted_at && s.provider_post_id && can('content.approve_final') && (
                         <Button variant="outline" size="icon-md"

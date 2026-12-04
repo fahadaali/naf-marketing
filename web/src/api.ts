@@ -1,4 +1,8 @@
+import type { BadgeProps } from './naf/ui/badge';
 import { formatDate, formatTime } from './lib/format';
+
+/** متغيّرات Badge من السجلّ — قيم خرائط الحالات تُكتب بها مباشرة. */
+export type BadgeVariant = NonNullable<BadgeProps['variant']>;
 // عميل API موحّد — كل النداءات تمر عبر Workers (لا مفاتيح في المتصفح).
 
 /* ═══ الفرعان اللذان بدونهما تُعطَّل اللوحة صامتةً ═══
@@ -119,18 +123,19 @@ export const FORMAT_LABELS: Record<string, string> = {
   article: 'مقال',
 };
 
-export const STATUS_BADGE: Record<string, string> = {
-  idea: 'gray',
-  draft: 'gray',
-  pending_marketing: 'amber',
-  pending_gm: 'amber',
-  approved: 'green',
-  scheduled: 'blue',
-  late: 'red',
-  partial: 'blue',
-  published: 'green',
-  archived: 'gray',
-  rejected: 'red',
+/** متغيّر Badge لكل حالة — naf-icons.md «الحالات». */
+export const STATUS_BADGE: Record<string, BadgeVariant> = {
+  idea: 'default',
+  draft: 'default',
+  pending_marketing: 'warning',
+  pending_gm: 'warning',
+  approved: 'success',
+  scheduled: 'info',
+  late: 'destructive',
+  partial: 'info',
+  published: 'success',
+  archived: 'default',
+  rejected: 'destructive',
 };
 
 /**

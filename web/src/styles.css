@@ -120,22 +120,9 @@ a:hover { text-decoration: underline; }
 .table tbody tr:hover td { background: color-mix(in oklab, var(--muted) 50%, transparent); }
 .table tbody tr:last-child td { border-bottom: none; }
 
-/* ===== الشارات ===== */
-.badge {
-  display: inline-flex; align-items: center; gap: var(--space-1);
-  padding: var(--space-1) var(--space-3); border-radius: 999px; font-size: var(--text-xs); font-weight: 600;
-  border: 1px solid transparent;
-}
-/* النصّ والأيقونة بالرمز `-strong` لا بالأساسي: الشارة نصّها --text-xs
-   بوزن 600، ورمزُ الحالة على خلفيته -soft يبلغ ٣٫٧–٣٫٨:١ — دون AA لهذا
-   المقاس. والرموز -strong هي الدرجةُ نفسها عند لمعان مقيس ليتجاوز ٤٫٥:١
-   في الوضعين، فلا يُغمَّق لون حالة يدوياً لبلوغ التباين. CLAUDE.md §٦.
-   والخلفية تبقى -soft: المصلَح هو المقدّمة وحدها. */
-.badge.gray   { background: var(--muted); color: var(--muted-foreground); }
-.badge.blue   { background: var(--info-soft); color: var(--info-strong); }
-.badge.amber  { background: var(--warning-soft); color: var(--warning-strong); }
-.badge.green  { background: var(--success-soft); color: var(--success-strong); }
-.badge.red    { background: var(--destructive-soft); color: var(--destructive-strong); }
+/* ===== الشارات =====
+   الشارات كلّها Badge من السجلّ (web/src/naf/ui/badge.tsx)، ومتغيّرها من خرائط
+   الحالات في api.ts وmetrics.ts وcampaigns.ts. أصناف .badge المحلية أُزيلت. */
 
 /* ===== المؤشرات ===== */
 .stat .num { font-size: var(--text-3xl); font-weight: 700; letter-spacing: -0.02em; }
@@ -945,8 +932,6 @@ button.metric-card:hover .metric-spark { opacity: 1; }
 /* مبدّل العرض يُنقل إليه بلوحة المفاتيح كبقيّة الأزرار — §٤ */
 .seg button:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }
 .cal-plan-head .platform-row { margin-bottom: 0; }
-/* الشكل تصنيفٌ لا حالة: حدٌّ ونصّ بلا لون — المتغيّر outline في سجلّ الشارة */
-.badge.outline { background: transparent; border-color: var(--border); color: var(--foreground); }
 /* مبدّل العروض الأربعة يُمرَّر أفقياً على الشاشة الضيّقة بدل أن يخرج عنها */
 .seg-scroll { max-width: 100%; overflow-x: auto; }
 /* «حجم العمل»: سطر «التوزيع حسب» فوق الجدول، وأسبوعُ الصفّ في سطرٍ واحد */
@@ -960,9 +945,6 @@ button.metric-card:hover .metric-spark { opacity: 1; }
 .workload tfoot th, .workload tfoot td { border-top: 2px solid var(--border); }
 /* قائمةٌ منسدلة بعرض خياراتها في شريط المرشّحات، لا بعرضٍ مكتوب */
 .select.fit { width: auto; }
-/* الشارة سطرٌ واحد في الجدول: بعمودَي الخطة ضاق العمود فانكسرت «بانتظار المراجعة»
-   و«منشور نصي» على سطرين بحدٍّ مستدير. والجدول يُمرَّر داخل بطاقته. */
-.table .badge { white-space: nowrap; }
 
 /* معاينة الاستيراد: عناوين أوّل عشرين صفّاً في صندوقٍ يُمرَّر */
 .import-preview {

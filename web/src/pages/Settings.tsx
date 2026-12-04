@@ -11,6 +11,7 @@ import { DEFAULT_TONES, type Tone } from '../tones';
 import { PILLAR_MAX, pillarsFrom } from '../planning';
 import MetricSources from '../components/MetricSources';
 import { Button } from '../naf/ui/button';
+import { Badge } from '../naf/ui/badge';
 
 export default function Settings() {
   const { can } = useAuth();
@@ -302,10 +303,10 @@ function Platforms() {
           <label>منصات مخصّصة</label>
           <div className="row">
             {customEnabled.map((k) => (
-              <span key={k} className="badge gray" style={{ gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)' }}>
+              <Badge key={k} style={{ gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)' }}>
                 <PlatformIcon platform={k} size={16} /> {platformLabel(k, labels)}
                 <button type="button" className="row-link" title="حذف" onClick={() => removeCustom(k)}><Trash2 size={16} /></button>
-              </span>
+              </Badge>
             ))}
           </div>
         </div>
@@ -1045,7 +1046,7 @@ function IntegrationHealth() {
           <div className="spacer" />
           <span>
             <bdi>{L.schedules_pending}</bdi> بانتظار
-            {L.schedules_failed > 0 && <span className="badge red" style={{ marginInlineStart: 'var(--space-2)' }}><bdi>{L.schedules_failed}</bdi> فاشل</span>}
+            {L.schedules_failed > 0 && <Badge variant="destructive" style={{ marginInlineStart: 'var(--space-2)' }}><bdi>{L.schedules_failed}</bdi> فاشل</Badge>}
           </span>
         </div>
       </div>

@@ -20,6 +20,7 @@ import {
   type AssetInfo, type MediaSpecs, type Variant,
 } from '../mediaPlan';
 import { Button } from '../naf/ui/button';
+import { Badge } from '../naf/ui/badge';
 
 export type VariantRow = Variant & { body_override?: string | null; first_comment?: string | null; options_json?: string | null };
 
@@ -363,12 +364,12 @@ export default function PlatformVariants({
                           </button>
                           <figcaption className="pv-badges">
                             {it.frame ? (
-                              <span className="badge blue">مُكيّفة إلى <bdi>{ratioLabel(it.frame)}</bdi></span>
+                              <Badge variant="info">مُكيّفة إلى <bdi>{ratioLabel(it.frame)}</bdi></Badge>
                             ) : mime.startsWith('image/') && it.asset?.width ? (
-                              <span className="badge gray">كما هي</span>
+                              <Badge>كما هي</Badge>
                             ) : null}
-                            {mode && <span className="badge blue">{mode}</span>}
-                            {isDocumentAsset(it.asset) && <span className="badge blue">منشور مستند</span>}
+                            {mode && <Badge variant="info">{mode}</Badge>}
+                            {isDocumentAsset(it.asset) && <Badge variant="info">منشور مستند</Badge>}
                           </figcaption>
                         </figure>
                       );
@@ -378,8 +379,8 @@ export default function PlatformVariants({
                 {plan.needsVideo && (
                   <p className="pv-note">
                     {plan.videoReady
-                      ? <span className="badge green">مقطع مولّد من الصورة</span>
-                      : <span className="badge amber">يُجهَّز مقطعاً عند النشر</span>}
+                      ? <Badge variant="success">مقطع مولّد من الصورة</Badge>
+                      : <Badge variant="warning">يُجهَّز مقطعاً عند النشر</Badge>}
                     <span className="muted"> تيك توك لا يقبل منشوراً بصورةٍ واحدة، فتُنشر الصورة مقطعاً مدته <bdi>5</bdi> ثوانٍ.</span>
                   </p>
                 )}
