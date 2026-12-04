@@ -74,7 +74,7 @@ export default function News() {
               <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>{formatRiyadh(n.published_at || n.created_at)}</span>
             </div>
             <a href={n.link} target="_blank" rel="noreferrer"><strong>{n.title}</strong></a>
-            <p className="muted" style={{ fontSize: 'var(--text-xs)', maxHeight: 66, overflow: 'hidden' }}>{stripHtml(n.summary)}</p>
+            <p className="muted" style={{ fontSize: 'var(--text-xs)', maxHeight: 'calc(var(--spacing) * 17)', overflow: 'hidden' }}>{stripHtml(n.summary)}</p>
             <div className="row">
               {n.converted_post_id ? (
                 <span className="badge green">حوّل إلى مسودة</span>

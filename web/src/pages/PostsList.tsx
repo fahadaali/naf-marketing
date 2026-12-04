@@ -281,11 +281,11 @@ export default function ContentManagement() {
       {/* شريط الأدوات */}
       <div className="card" style={{ marginBottom: 'var(--space-4)', padding: 'var(--space-4)' }}>
         <div className="row">
-          <div style={{ position: 'relative', flex: 1, minWidth: 200 }}>
-            <Search size={16} style={{ position: 'absolute', insetInlineStart: 'var(--space-3)', top: 'var(--space-3)', color: 'var(--muted-foreground)' }} />
-            <input className="input" style={{ paddingInlineStart: 'var(--space-9)' }} placeholder="بحث في العنوان والمحتوى…" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <div className="search-inline">
+            <Search size={16} aria-hidden="true" />
+            <input className="input" placeholder="بحث في العنوان والمحتوى…" value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
-          <select className="select" style={{ width: 150 }} value={fSource} onChange={(e) => setFSource(e.target.value)}>
+          <select className="select" style={{ width: 'calc(var(--spacing) * 38)' }} value={fSource} onChange={(e) => setFSource(e.target.value)}>
             <option value="">كل المصادر</option>
             {Object.entries(SOURCE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
@@ -293,11 +293,11 @@ export default function ContentManagement() {
             <option value="">كل الأشكال</option>
             {Object.entries(FORMAT_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
-          <select className="select" style={{ width: 160 }} value={fCampaign} onChange={(e) => setFCampaign(e.target.value)}>
+          <select className="select" style={{ width: 'calc(var(--spacing) * 40)' }} value={fCampaign} onChange={(e) => setFCampaign(e.target.value)}>
             <option value="">كل الحملات</option>
             {campaigns.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
-          <select className="select" style={{ width: 150 }} value={fAuthor} onChange={(e) => setFAuthor(e.target.value)}>
+          <select className="select" style={{ width: 'calc(var(--spacing) * 38)' }} value={fAuthor} onChange={(e) => setFAuthor(e.target.value)}>
             <option value="">كل الكُتّاب</option>
             {authors.map((a) => <option key={a} value={a}>{a}</option>)}
           </select>
@@ -483,7 +483,7 @@ function TableView({ rows, sel, toggleSel, allSelected, selectAll, sortKey, sort
       <table className="table">
         <thead>
           <tr>
-            <th style={{ width: 36 }}><input type="checkbox" className="chk" checked={allSelected} onChange={selectAll} /></th>
+            <th style={{ width: 'calc(var(--spacing) * 9)' }}><input type="checkbox" className="chk" checked={allSelected} onChange={selectAll} /></th>
             <Sort k="title" label="العنوان" />
             <Sort k="status" label="الحالة" />
             <th>المصدر</th>
@@ -563,7 +563,7 @@ function GanttView({ rows, navigate }: any) {
     <div className="gantt">
       <div className="gantt-head">
         <div className="gantt-label" style={{ background: 'color-mix(in oklab, var(--muted) 50%, transparent)' }}>المحتوى</div>
-        <div className="gantt-track" style={{ height: 26 }}>
+        <div className="gantt-track" style={{ height: 'calc(var(--spacing) * 7)' }}>
           {ticks.map((t, i) => <div key={i} className="gantt-tick" style={{ insetInlineStart: `${t.left}%` }}>{t.label}</div>)}
         </div>
       </div>

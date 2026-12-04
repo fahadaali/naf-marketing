@@ -65,7 +65,7 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
     <>
       <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
         <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-4)' }}>
-          <div className="field" style={{ margin: 0, minWidth: 200 }}>
+          <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 50)' }}>
             <label htmlFor="cat-layer">الطبقة</label>
             <select id="cat-layer" className="select" value={layer} onChange={(e) => setLayer(e.target.value)}>
               <option value="">كل الطبقات</option>
@@ -260,7 +260,7 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
             )}
           </div>
         )}
-        <div className="field" style={{ margin: 0, flex: 1, minWidth: 160 }}>
+        <div className="field" style={{ margin: 0, flex: 1, minWidth: 'calc(var(--spacing) * 40)' }}>
           <label htmlFor="mv-note">ملاحظة</label>
           <input id="mv-note" className="input" value={note} onChange={(e) => setNote(e.target.value)} />
         </div>
@@ -270,15 +270,15 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
       {/* المرجعية ثلاث: مقارنةٌ زمنية تُحسب، ومستهدفٌ نلتزم به، ومعيارٌ
           عليه القطاع. والقرار رابعٌ يسأل السؤال قبل أن يُجمع الرقم. */}
       <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
-        <div className="field" style={{ margin: 0, maxWidth: 140 }}>
+        <div className="field" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 35)' }}>
           <label htmlFor="mv-target">{REFERENCE_LABELS.target}</label>
           <input id="mv-target" className="input" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} />
         </div>
-        <div className="field" style={{ margin: 0, maxWidth: 160 }}>
+        <div className="field" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 40)' }}>
           <label htmlFor="mv-benchmark">{REFERENCE_LABELS.benchmark}</label>
           <input id="mv-benchmark" className="input" inputMode="decimal" value={benchmark} onChange={(e) => setBenchmark(e.target.value)} />
         </div>
-        <div className="field" style={{ margin: 0, flex: 1, minWidth: 200 }}>
+        <div className="field" style={{ margin: 0, flex: 1, minWidth: 'calc(var(--spacing) * 50)' }}>
           <label htmlFor="mv-decision">{REFERENCE_LABELS.decision}</label>
           <input id="mv-decision" className="input" value={decision} onChange={(e) => setDecision(e.target.value)} />
         </div>

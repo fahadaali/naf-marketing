@@ -565,7 +565,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
           <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 0 }}>
             <bdi>{proof.length}</bdi> ملاحظة. صحّحها في الكتل بنفسك — لا تُطبَّق تلقائياً.
           </p>
-          <div style={{ display: 'grid', gap: 'var(--space-2)', maxHeight: 420, overflowY: 'auto' }}>
+          <div style={{ display: 'grid', gap: 'var(--space-2)', maxHeight: 'calc(var(--spacing) * 105)', overflowY: 'auto' }}>
             {proof.map((n, i) => (
               <div key={i} className="card" style={{ padding: 'var(--space-3)' }}>
                 <div style={{ fontSize: 'var(--text-sm)', textDecoration: 'line-through', color: 'var(--muted-foreground)' }}>
@@ -1000,7 +1000,7 @@ function ImageFields({ block, onChange }: { block: Extract<Block, { type: 'image
           <img
             src={src}
             alt=""
-            style={{ height: 40, width: 60, objectFit: 'cover', borderRadius: 'var(--radius-control)', border: '1px solid var(--border)' }}
+            style={{ height: 'calc(var(--spacing) * 10)', width: 'calc(var(--spacing) * 15)', objectFit: 'cover', borderRadius: 'var(--radius-control)', border: '1px solid var(--border)' }}
           />
         )}
         <div className="spacer" />
@@ -1039,7 +1039,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
         <div className="row" style={{ gap: 'var(--space-2)' }}>
           <input className="input" style={{ flex: 1 }} placeholder="نص العنوان" value={block.text}
                  onChange={(e) => onChange({ text: e.target.value })} />
-          <select className="select" style={{ maxWidth: 110 }} value={block.level || 2}
+          <select className="select" style={{ maxWidth: 'calc(var(--spacing) * 28)' }} value={block.level || 2}
                   onChange={(e) => onChange({ level: Number(e.target.value) })}>
             <option value={2}>رئيسي</option>
             <option value={3}>فرعي</option>
@@ -1075,7 +1075,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
           <div className="row" style={{ gap: 'var(--space-2)' }}>
             <select
               className="select"
-              style={{ maxWidth: 140 }}
+              style={{ maxWidth: 'calc(var(--spacing) * 35)' }}
               value={block.tone || 'primary'}
               onChange={(e) => onChange({ tone: e.target.value as CalloutTone })}
             >
@@ -1309,7 +1309,7 @@ function TableFields({ block, onChange }: { block: Extract<Block, { type: 'table
                   <td key={ci} style={{ padding: 'var(--space-1)' }}>
                     <input
                       className="input"
-                      style={{ minWidth: 90, fontWeight: block.header && ri === 0 ? 600 : 400 }}
+                      style={{ minWidth: 'calc(var(--spacing) * 23)', fontWeight: block.header && ri === 0 ? 600 : 400 }}
                       value={r[ci] ?? ''}
                       onChange={(e) => setCell(ri, ci, e.target.value)}
                       aria-label={`صف ${ri + 1} عمود ${ci + 1}`}

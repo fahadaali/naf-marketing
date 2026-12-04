@@ -116,7 +116,7 @@ export default function Subscribers() {
             <button className={status === 'unsubscribed' ? 'on' : ''} onClick={() => setStatus('unsubscribed')}>ملغى</button>
           </div>
           <div className="spacer" />
-          <input className="input" style={{ maxWidth: 260 }} placeholder="بحث بالبريد أو الاسم…"
+          <input className="input" style={{ maxWidth: 'calc(var(--spacing) * 65)' }} placeholder="بحث بالبريد أو الاسم…"
                  value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && load()} />
           <button className="btn ghost sm" onClick={load}><Search size={20} /></button>
         </div>

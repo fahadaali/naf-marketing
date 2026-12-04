@@ -64,7 +64,7 @@ export default function ColorField({
         )}
       >
         {({ close }) => (
-          <div className="card" style={{ width: 232, padding: 'var(--space-3)', boxShadow: 'var(--shadow-xl)' }}>
+          <div className="card" style={{ width: 'calc(var(--spacing) * 58)', padding: 'var(--space-3)', boxShadow: 'var(--shadow-xl)' }}>
             <div
               role="group"
               aria-label={label}
@@ -149,7 +149,7 @@ export function ColorPickButton({
       )}
     >
       {({ close }) => (
-        <div className="card" style={{ width: 232, padding: 'var(--space-3)', boxShadow: 'var(--shadow-xl)' }}>
+        <div className="card" style={{ width: 'calc(var(--spacing) * 58)', padding: 'var(--space-3)', boxShadow: 'var(--shadow-xl)' }}>
           <div role="group" aria-label={label}
                style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 'var(--space-1)' }}>
             {SWATCHES.map((s) => (

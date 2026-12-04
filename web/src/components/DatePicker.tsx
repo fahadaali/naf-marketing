@@ -209,7 +209,7 @@ function TimeInput({ value, onChange }: { value: string; onChange: (t: string) =
   return (
     <input
       className="input"
-      style={{ width: 130 }}
+      style={{ width: 'calc(var(--spacing) * 33)' }}
       type="text"
       inputMode="numeric"
       dir="ltr"

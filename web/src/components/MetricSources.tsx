@@ -167,7 +167,7 @@ export default function MetricSources() {
           {canLink && i.fields.length > 0 && (
             <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
               {i.fields.map((f) => (
-                <div className="field" key={f.key} style={{ margin: 0, minWidth: 180 }}>
+                <div className="field" key={f.key} style={{ margin: 0, minWidth: 'calc(var(--spacing) * 45)' }}>
                   <label htmlFor={`${i.key}-${f.key}`}>{f.label}</label>
                   <input
                     id={`${i.key}-${f.key}`}

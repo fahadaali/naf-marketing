@@ -132,7 +132,7 @@ export default function Calendar() {
         {msg && <span className="ok">{msg}</span>}
         {err && <span className="err">{err}</span>}
         <button className="btn ghost sm" onClick={() => setYm(shiftMonth(ym, -1))}><ChevronRight size={20} /> السابق</button>
-        <strong style={{ minWidth: 140, textAlign: 'center' }}>{monthLabel}</strong>
+        <strong style={{ minWidth: 'calc(var(--spacing) * 35)', textAlign: 'center' }}>{monthLabel}</strong>
         <button className="btn ghost sm" onClick={() => setYm(shiftMonth(ym, 1))}>التالي <ChevronLeft size={20} /></button>
       </div>
 
