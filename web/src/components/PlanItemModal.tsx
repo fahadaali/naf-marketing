@@ -79,7 +79,7 @@ export function PlatformChips({
             <PlatformIcon platform={p} size={20} /> {platformLabel(p, labels)}
             {mark && (
               <span className={`badge ${mark.tone}`} title={mark.label}>
-                <mark.icon size={13} aria-hidden="true" />
+                <mark.icon size={16} aria-hidden="true" />
                 <span className="sr-only">{mark.label}</span>
               </span>
             )}

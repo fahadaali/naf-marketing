@@ -85,12 +85,12 @@ function render(state: State | undefined, fallback: string, size: number) {
 }
 
 /** حالة مشترك في النشرة البريدية. */
-export function SubscriptionBadge({ state, size = 13 }: { state: string; size?: number }) {
+export function SubscriptionBadge({ state, size = 16 }: { state: string; size?: number }) {
   return render(SUBSCRIPTION[state], state, size);
 }
 
 /** حالة نشرة بريدية من حيث الإرسال. */
-export function DeliveryBadge({ state, size = 13 }: { state: string; size?: number }) {
+export function DeliveryBadge({ state, size = 16 }: { state: string; size?: number }) {
   return render(DELIVERY[state], state, size);
 }
 
@@ -98,7 +98,7 @@ export function DeliveryBadge({ state, size = 13 }: { state: string; size?: numb
 export function ConnectionBadge({
   kind,
   on,
-  size = 13,
+  size = 16,
 }: {
   kind: keyof typeof CONNECTION;
   on: boolean;

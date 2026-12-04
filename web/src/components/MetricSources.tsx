@@ -42,12 +42,12 @@ const STATUS_BADGE: Record<string, string> = {
 /** شارة حالة السحب — تُعرض هنا وفي «مصادر الأرقام» بالمفردات والأيقونات نفسها. */
 export function SyncStateChip({ enabled, status }: { enabled: boolean; status: string }) {
   if (!enabled) {
-    return <span className="badge gray"><Link2Off size={13} /> غير مربوط</span>;
+    return <span className="badge gray"><Link2Off size={16} /> غير مربوط</span>;
   }
   const Icon = STATUS_ICON[status] ?? CircleHelp;
   return (
     <span className={`badge ${STATUS_BADGE[status] ?? 'gray'}`}>
-      <Icon size={13} />
+      <Icon size={16} />
       {SYNC_STATUS_LABELS[status] ?? status}
     </span>
   );

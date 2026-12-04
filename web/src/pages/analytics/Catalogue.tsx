@@ -107,7 +107,7 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
                     <td className="muted">{layerLabel(d.layer)}</td>
                     <td>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-                        <Icon size={14} aria-hidden="true" />
+                        <Icon size={16} aria-hidden="true" />
                         {CLASS_LABELS[d.class]}
                       </span>
                     </td>
