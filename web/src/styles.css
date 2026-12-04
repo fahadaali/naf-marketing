@@ -33,7 +33,12 @@ body {
   a { color: var(--primary); text-decoration: none; }
   a:hover { text-decoration: underline; }
 }
-::selection { background: color-mix(in oklab, var(--primary) 20%, transparent); }
+/* التحديد ‎--selection‎ معتمٌ بنصّه ‎--selection-foreground‎ — CLAUDE.md §٦: حالةٌ غير
+   التظليل المحفوظ، ومعتمةٌ لتبقى مقروءة فوق البطاقة والفقاعة والتظليل معاً.
+   والثيم لا يرسم ::selection بنفسه، فهي هنا في base. */
+@layer base {
+  ::selection { background: var(--selection); color: var(--selection-foreground); }
+}
 
 /* شريط تمرير رقيق */
 * { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
