@@ -79,7 +79,7 @@ function TargetChip({ m }: { m: MetricReading }) {
   return (
     <TargetBadge
       status={targetStatus(m.value, m.target_value, m.target_direction, m.target_min, m.target_max)}
-      size={13}
+      size={16}
     />
   );
 }
@@ -102,7 +102,7 @@ function TrendChip({ m, series }: { m: MetricReading; series?: number[] }) {
           label={`مسار ${m.name_ar} عبر آخر ${formatNumber(series.length)} فترة`}
         />
       )}
-      <Icon size={14} aria-hidden="true" />
+      <Icon size={16} aria-hidden="true" />
       <span className="sr-only">{TREND_LABELS[trend]}</span>
       {change !== null && <bdi>{Math.abs(change)}%</bdi>}
     </span>
@@ -189,7 +189,7 @@ export default function MetricCard({
     <>
       <div className="row metric-head">
         <span className="metric-class" title={CLASS_LABELS[m.class]}>
-          <ClassIcon size={14} aria-hidden="true" />
+          <ClassIcon size={16} aria-hidden="true" />
           <span className="sr-only">{CLASS_LABELS[m.class]}</span>
         </span>
         <span className="metric-name">{m.name_ar}</span>
@@ -231,7 +231,7 @@ export default function MetricCard({
             كأخيه المراجَع أمس. */}
         {m.review_due && (
           <span className="badge gray">
-            <CalendarSync size={13} />
+            <CalendarSync size={16} />
             {REFERENCE_LABELS.review_due}
           </span>
         )}

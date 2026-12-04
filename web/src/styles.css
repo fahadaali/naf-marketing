@@ -717,13 +717,13 @@ h3, h4 { letter-spacing: -0.01em; }
 .dp-time { margin-top: var(--space-3); border-top: 1px solid var(--border); padding-top: var(--space-3); }
 
 /* ===== drag-drop kanban ===== */
-.kanban-col.dragover { outline: 2px dashed var(--primary); outline-offset: -2px; background: var(--primary-soft); }
+.kanban-col.dragover { outline: var(--focus-ring-width) dashed var(--primary); outline-offset: calc(var(--focus-ring-width) * -1); background: var(--primary-soft); }
 .kanban-card { transition: box-shadow .1s; }
 .kanban-card.dragging { opacity: .5; }
 /* «خطة المحتوى»: البطاقة تُسحب إلى يومٍ آخر فيتغيّر يومها المستهدف */
 .cal-event.plan[draggable="true"] { cursor: grab; }
 .cal-event.dragging { opacity: .5; }
-.cal-cell.dragover { outline: 2px dashed var(--primary); outline-offset: -2px; background: var(--primary-soft); }
+.cal-cell.dragover { outline: var(--focus-ring-width) dashed var(--primary); outline-offset: calc(var(--focus-ring-width) * -1); background: var(--primary-soft); }
 .kanban-card[draggable='true'] { cursor: grab; }
 
 /* ===== progress bar ===== */
@@ -801,12 +801,12 @@ button.gantt-bar { display: flex; }
 .tab:focus-visible,
 .row-link:focus-visible,
 .table tbody tr:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width) solid var(--ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* صفوف الجداول: الحلقة الخارجية تُقصّ داخل جدول له overflow، فتُرسم داخلية */
-.table tbody tr:focus-visible { outline-offset: -2px; }
+.table tbody tr:focus-visible { outline-offset: calc(var(--focus-ring-offset) * -1); }
 
 /* ===== الاتجاهية: قلب الأيقونات الاتجاهية =====
    الكتلتان انتقلتا إلى `naf-app-shell.css` في السجلّ. كانتا هنا وحدهما

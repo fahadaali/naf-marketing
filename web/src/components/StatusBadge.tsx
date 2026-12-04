@@ -33,7 +33,7 @@ const STATUS_ICON: Record<string, LucideIcon> = {
 
 export default function StatusBadge({
   status,
-  size = 13,
+  size = 16,
   iconOnly = false,
 }: {
   status: string;

@@ -201,7 +201,7 @@ export default function Calendar() {
                       onClick={() => navigate(`/editor/${p.id}`)}
                     >
                       <span className="row platform-row cal-plan-head">
-                        <StatusBadge status={ds} size={13} iconOnly />
+                        <StatusBadge status={ds} size={16} iconOnly />
                         <PlatformIcons platforms={platformsOf(p)} custom={labels} />
                       </span>
                       <span className="cal-event-title">{p.title}</span>
