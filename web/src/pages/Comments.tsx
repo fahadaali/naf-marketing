@@ -6,7 +6,7 @@ import { api, formatRiyadh } from '../api';
 import { RatingScale } from '../components/Rating';
 import { PlatformIcon, platformLabel } from '../platforms';
 import ConfirmModal from '../components/ConfirmModal';
-import { DateRangePicker } from '../components/DatePicker';
+import { DateRangePicker } from '../naf/ui/date-picker';
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
@@ -433,9 +433,9 @@ export default function Comments() {
                   {sugg.length > 0 && (
                     <div className="grid" style={{ gap: 'var(--space-2)', marginBottom: 'var(--space-2)' }}>
                       {sugg.map((s, i) => (
-                        <button key={i} className="suggest-chip" onClick={() => setReplyDrafts((d) => ({ ...d, [c.id]: s }))} title="استخدام هذا الاقتراح">
-                          <Sparkles size={20} style={{ flexShrink: 0, opacity: 0.7 }} /> <span>{s}</span>
-                        </button>
+                        <Button key={i} variant="outline" className="h-auto w-full justify-start whitespace-normal py-2 text-start" onClick={() => setReplyDrafts((d) => ({ ...d, [c.id]: s }))} title="استخدام هذا الاقتراح">
+                          <Sparkles size={20} aria-hidden="true" /> <span>{s}</span>
+                        </Button>
                       ))}
                     </div>
                   )}

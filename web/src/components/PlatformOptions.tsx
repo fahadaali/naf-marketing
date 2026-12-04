@@ -5,7 +5,7 @@
 
 import { useRef, useState } from 'react';
 import { Trash2, Upload } from 'lucide-react';
-import { DateTimePicker } from './DatePicker';
+import { DateTimePicker } from '../naf/ui/date-picker';
 import { uploadMedia } from '../mediaUpload';
 import { Button } from '../naf/ui/button';
 import { Checkbox } from '../naf/ui/checkbox';

@@ -98,7 +98,7 @@ button.card {
 /* ===== الجداول ===== */
 /* أرقام جدولية — naf-terms §5 و CLAUDE.md §8: أعمدة الأرقام تصطفّ.
    الجداول من Table في السجلّ وهو tabular-nums على جذره؛ وهذا لما سواها. */
-.chip-stat b, .gantt-tick, .cal-day {
+.gantt-tick, .cal-day {
   font-variant-numeric: tabular-nums;
 }
 /* الجداول Table من السجلّ (web/src/naf/ui/table.tsx)؛ قواعد .table المحلية أُزيلت. */
@@ -358,37 +358,13 @@ h3, h4 { letter-spacing: -0.01em; }
    النوافذ المنبثقة Dialog من السجلّ عبر الغلاف web/src/components/Modal.tsx؛
    .modal-overlay و.modal المحليّان أُزيلا. */
 @keyframes fade { from { opacity: 0; } }
-@keyframes spin { to { transform: rotate(360deg); } }
-.spin { animation: spin 1s linear infinite; }
 @keyframes pop { from { opacity: 0; transform: scale(.97) translateY(4px); } }
 
 /* ===== مبدّل العرض والتبويبات =====
    من naf-tabs في السجلّ: Tabs للأقسام ذات اللوحات، وtabListClassName
    وtabLinkClassName لمبدّلات العرض والمرشّحات. .seg و.metric-tabs أُزيلا. */
-.count-pill {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px;
-  padding: 0 var(--space-1); border-radius: var(--radius-control); background: color-mix(in oklab, var(--muted-foreground) 18%, transparent);
-  color: inherit; font-size: var(--text-xs); font-weight: 700;
-}
-.suggest-chip {
-  display: inline-flex; align-items: flex-start; gap: var(--space-2); text-align: start; width: 100%;
-  border: 1px solid var(--border); background: color-mix(in oklab, var(--muted) 40%, transparent);
-  color: var(--foreground); font-family: inherit; font-size: var(--text-xs); line-height: 1.5;
-  padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); cursor: pointer; transition: background 0.12s, border-color 0.12s;
-}
-.suggest-chip:hover { background: var(--primary-soft); border-color: color-mix(in oklab, var(--primary) 40%, transparent); }
 
 /* ===== قائمة منسدلة ===== */
-.menu {
-  background: var(--popover); border: 1px solid var(--border); border-radius: var(--radius-card);
-  box-shadow: var(--shadow-lg); padding: var(--space-2); min-width: 180px;
-}
-.menu button {
-  display: flex; align-items: center; gap: var(--space-2); width: 100%; text-align: start;
-  background: transparent; border: none; color: var(--foreground); font-family: inherit;
-  font-size: var(--text-sm); padding: var(--space-2) var(--space-3); border-radius: var(--radius-row); cursor: pointer;
-}
-.menu button:hover { background: var(--accent); }
 
 /* ===== checkbox ===== */
 
@@ -400,13 +376,6 @@ h3, h4 { letter-spacing: -0.01em; }
 }
 
 /* ===== بطاقات إحصاء صغيرة قابلة للنقر ===== */
-.chip-stat {
-  display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); cursor: pointer;
-  border: 1px solid var(--border); background: var(--card); font-size: var(--text-xs); font-weight: 600;
-}
-.chip-stat:hover { border-color: var(--primary); }
-.chip-stat.on { background: var(--primary-soft); border-color: var(--primary); }
-.chip-stat b { font-size: var(--text-sm); }
 
 /* حقل بحثٍ داخل شريط أدوات — الأيقونة داخل الحقل، بلا إزاحةٍ خام. */
 .search-inline { position: relative; flex: 1; min-width: calc(var(--spacing) * 50); }
@@ -647,10 +616,8 @@ h3, h4 { letter-spacing: -0.01em; }
 .kanban-card[draggable='true'] { cursor: grab; }
 
 /* ===== progress bar ===== */
-.bar-track { height: 8px; background: var(--muted); border-radius: 999px; overflow: hidden; }
 /* كان تدرّجاً بزاوية 90deg — اتجاه فيزيائي لا ينقلب في RTL — ويمزج
    رمز مخطّطات. صار لوناً واحداً من الرمز الأساسي. */
-.bar-fill { height: 8px; background: var(--primary); border-radius: 999px; }
 
 /* الشريط كان يضيق هنا إلى رصيف 68 بكسل بلا نصّ ويبقى ظاهراً — يقتطع
    من 375 بكسل ولا يخفى. صار درجاً ينزلق من السجلّ على النقطة نفسها.
@@ -670,7 +637,6 @@ button.row-link,
 button.card,
 button.cal-event,
 button.kanban-card,
-button.chip-stat,
 button.dp-trigger,
 button.gantt-bar,
 button.notif-item {
@@ -707,7 +673,6 @@ button.gantt-bar { display: flex; }
 .icon-btn:focus-visible,
 .notif-item:focus-visible,
 .rte-toolbar button:focus-visible,
-.chip-stat:focus-visible,
 .cal-event:focus-visible,
 .kanban-card:focus-visible,
 .gantt-bar:focus-visible,

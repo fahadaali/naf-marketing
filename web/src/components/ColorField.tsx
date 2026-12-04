@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { Check, Eraser, Pipette } from 'lucide-react';
 import { Popover } from './Popover';
+import { Popover as RegistryPopover, PopoverTrigger, PopoverContent } from '../naf/ui/popover';
 import { EMAIL, SWATCHES, hexColor, paletteGradient } from '../lib/newsletterTheme';
 import { Button } from '../naf/ui/button';
 import { Card } from '../naf/ui/card';
@@ -39,16 +40,14 @@ export default function ColorField({
 }) {
   const inputId = useId();
   const current = hexColor(value);
+  const [open, setOpen] = useState(false);
 
   return (
     <div className={className} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-      <Popover
-        render={({ toggle, open }) => (
+      <RegistryPopover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
           <Button variant="outline"
             type="button"
-            aria-haspopup="dialog"
-            aria-expanded={open}
-            onClick={toggle}
             title={label}
           >
             {/* شريطٌ متعدّد الألوان حين لا لون مختار: مربّعٌ بلون
@@ -62,63 +61,60 @@ export default function ColorField({
             />
             {label}
           </Button>
-        )}
-      >
-        {({ close }) => (
-          <Card className="p-6" style={{ width: 'calc(var(--spacing) * 58)', padding: 'var(--space-3)', boxShadow: 'var(--shadow-xl)' }}>
-            <div
-              role="group"
-              aria-label={label}
-              style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 'var(--space-1)' }}
-            >
-              {SWATCHES.map((s) => (
-                <button
-                  key={s.value}
-                  type="button"
-                  className="swatch"
-                  aria-label={s.label}
-                  title={s.label}
-                  aria-pressed={current === s.value}
-                  style={{ background: s.value }}
-                  onClick={() => { onChange(s.value); close(); }}
-                >
-                  {/* «اللون المختار في اللوحة» = Check (naf-icons.md، أدوات النصّ):
-                      علامةٌ داخل المربّع لا حلقةٌ حوله — الحلقة شكلُ التركيز. والاسم
-                      لقارئ الشاشة في aria-label، والحال في aria-pressed. */}
-                  {current === s.value && (
-                    <span className="swatch-check" aria-hidden="true">
-                      <Check size={16} />
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
+        </PopoverTrigger>
+        <PopoverContent style={{ width: 'calc(var(--spacing) * 58)' }}>
+          <div
+            role="group"
+            aria-label={label}
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 'var(--space-1)' }}
+          >
+            {SWATCHES.map((s) => (
+              <button
+                key={s.value}
+                type="button"
+                className="swatch"
+                aria-label={s.label}
+                title={s.label}
+                aria-pressed={current === s.value}
+                style={{ background: s.value }}
+                onClick={() => { onChange(s.value); setOpen(false); }}
+              >
+                {/* «اللون المختار في اللوحة» = Check (naf-icons.md، أدوات النصّ):
+                    علامةٌ داخل المربّع لا حلقةٌ حوله — الحلقة شكلُ التركيز. والاسم
+                    لقارئ الشاشة في aria-label، والحال في aria-pressed. */}
+                {current === s.value && (
+                  <span className="swatch-check" aria-hidden="true">
+                    <Check size={16} />
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
 
-            <label htmlFor={inputId} className="pick-row">
-              <Pipette size={16} aria-hidden="true" />
-              <span>لون آخر</span>
-              <div className="spacer" />
-              <input
-                id={inputId}
-                type="color"
-                className="color-input"
-                /* منتقي المتصفح يشترط قيمة، فيبدأ من سطح البطاقة حين
-                   لا يكون هناك لون مختار — القيمة من المرآة لا مكتوبة. */
-                value={current || EMAIL.card}
-                onChange={(e) => onChange(hexColor(e.target.value))}
-              />
-            </label>
+          <label htmlFor={inputId} className="pick-row">
+            <Pipette size={16} aria-hidden="true" />
+            <span>لون آخر</span>
+            <div className="spacer" />
+            <input
+              id={inputId}
+              type="color"
+              className="color-input"
+              /* منتقي المتصفح يشترط قيمة، فيبدأ من سطح البطاقة حين
+                 لا يكون هناك لون مختار — القيمة من المرآة لا مكتوبة. */
+              value={current || EMAIL.card}
+              onChange={(e) => onChange(hexColor(e.target.value))}
+            />
+          </label>
 
-            <Button variant="outline"
-              type="button"
-              style={{ marginTop: 'var(--space-2)', width: '100%' }}
-              onClick={() => { onChange(''); close(); }}
-            >
-              <Eraser size={16} /> الافتراضي
-            </Button>
-          </Card>
-        )}
-      </Popover>
+          <Button variant="outline"
+            type="button"
+            style={{ marginTop: 'var(--space-2)', width: '100%' }}
+            onClick={() => { onChange(''); setOpen(false); }}
+          >
+            <Eraser size={16} /> الافتراضي
+          </Button>
+        </PopoverContent>
+      </RegistryPopover>
     </div>
   );
 }

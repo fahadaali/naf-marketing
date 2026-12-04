@@ -19,8 +19,6 @@ import {
   ChevronLeft,
   Image as ImageIcon,
   Video,
-  Loader,
-  LoaderCircle,
   LayoutTemplate,
   History,
   RefreshCw,
@@ -53,6 +51,7 @@ import { Select } from '../naf/ui/select';
 import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { Spinner } from '../naf/ui/spinner';
 
 /* رسالة النجاح تحمل اسم الإجراء نفسه، على صيغة «تم + المصدر»
    من naf-terms.md §4. الزر الذي يقول «رفض» ينتج «تم الرفض». */
@@ -585,7 +584,7 @@ export default function Editor() {
               )}
               {status === 'scheduled' && can('content.approve_final') && schedules.some((s) => ['pending', 'failed'].includes(s.status)) && (
                 <Button variant="success" onClick={publishNow} disabled={publishing} aria-busy={publishing}>
-                  {publishing ? <LoaderCircle size={20} className="spin" /> : <Rocket size={20} />} نشر الآن
+                  {publishing ? <Spinner /> : <Rocket size={20} />} نشر الآن
                 </Button>
               )}
               {status === 'published' && can('content.approve_final') && (
@@ -750,7 +749,7 @@ export default function Editor() {
                   disabled={syncingNotes}
                   title="تحديث التعليقات من بيسكامب الآن"
                 >
-                  <RefreshCw size={20} className={syncingNotes ? 'spin' : ''} />
+                  <RefreshCw size={20} className={syncingNotes ? 'animate-spin motion-reduce:animate-none' : ''} />
                 </button>
               </div>
               {notes.map((n) => (
@@ -1127,7 +1126,7 @@ function AIMediaModal({
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {busy && !err && (
         <p className="muted" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-          <Loader size={16} className="spin" /> {status}
+          <Spinner className="size-4" /> {status}
         </p>
       )}
       <Button onClick={run} disabled={busy || !prompt.trim()}>

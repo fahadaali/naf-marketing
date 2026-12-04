@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api, FORMAT_LABELS } from '../api';
 import Modal from './Modal';
-import { DayPicker } from './DatePicker';
+import { DatePicker } from '../naf/ui/date-picker';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { EMPTY_PLAN, pillarsFrom, planPayload, type PlanDraft } from '../planning';
 import { lockedState, type PlatformState } from '../postPlatforms';
@@ -130,7 +130,7 @@ export function PlanFields({
     <>
       <Field className="mb-4">
         <Label htmlFor={id('day')}>يوم النشر المستهدف</Label>
-        <DayPicker id={id('day')} value={draft.planned_on} onChange={(v) => set('planned_on', v)} placeholder="بلا يوم محدّد" disabled={disabled} />
+        <DatePicker id={id('day')} value={draft.planned_on} onChange={(v) => set('planned_on', v)} placeholder="بلا يوم محدّد" disabled={disabled} />
       </Field>
 
       <Field className="mb-4">

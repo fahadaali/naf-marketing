@@ -315,10 +315,12 @@ function Platforms() {
           <Label>منصات مخصّصة</Label>
           <div className="row">
             {customEnabled.map((k) => (
-              <Badge key={k} style={{ gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)' }}>
-                <PlatformIcon platform={k} size={16} /> {platformLabel(k, labels)}
-                <button type="button" className="row-link" title="حذف" onClick={() => removeCustom(k)}><Trash2 size={16} /></button>
-              </Badge>
+              <span key={k} className="inline-flex items-center gap-1">
+                <Badge><PlatformIcon platform={k} size={16} /> {platformLabel(k, labels)}</Badge>
+                <Button variant="ghost" size="icon-sm" title="حذف" aria-label={`حذف ${platformLabel(k, labels)}`} onClick={() => removeCustom(k)}>
+                  <Trash2 size={16} aria-hidden="true" />
+                </Button>
+              </span>
             ))}
           </div>
         </Field>

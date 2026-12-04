@@ -399,3 +399,32 @@
 **فرقٌ يلمسه المستخدم:** شريط تبويبات الطبقات في التحليلات صار سطحاً مكتوماً بتبويبٍ مرفوع بدل خطٍّ تحته وتبويبٍ ملوّن
 `--primary-soft`؛ وأزرار التبويب ‎32px‎ بنصّ `text-sm`. وتبويبات الإعدادات صارت شريطاً واحداً يمرّر أفقياً على الجوال بدل
 أزرارٍ تلتفّ على سطرين.
+
+### العناصر الجديدة (v2.8.0) — حُسمت إلا ما يلي
+
+| قبل | بعد |
+|---|---|
+| `DayPicker` و`DateRangePicker` و`DateTimePicker` من `components/DatePicker.tsx` (9 مواضع) | من `date-picker` في السجلّ؛ `DayPicker` ← `DatePicker` و`placeholder` إلزامي فيه، وحقل الوقت بلا `Clock` |
+| قوائم `.menu` داخل `Popover` المحلي (4: تصدير المحتوى، تصدير الحملات، تصدير الخطة، تنزيل القالب) | `DropdownMenu` من السجلّ |
+| `Popover` المحلي في `ColorField` | `Popover` من السجلّ |
+| `Bar` (11 موضعاً) | `Progress` من السجلّ عبر `Bar.tsx` |
+| `.spin` (3) | `Spinner` (اثنان)، و`animate-spin` على `RefreshCw` في زرّ مزامنة الملاحظات |
+| `.chip-stat` (4) | `FilterChip` بعدده في `count` |
+| `.count-pill` في الكتالوج | `Badge` |
+| `.suggest-chip` في الردود المقترحة | `Button variant="outline"` بنصٍّ يلتفّ |
+| شارة المنصة المخصّصة وفي داخلها زرّ حذف | `Badge` للاسم، وبجوارها `Button variant="ghost" size="icon-sm"` بـ`Trash2` و`aria-label` فيه اسم المنصة |
+
+وأُزيلت `.menu` و`.spin` و`.chip-stat` و`.count-pill` و`.suggest-chip` و`.bar-track`/`.bar-fill`. وأُضيفت
+`@radix-ui/react-popover` و`@radix-ui/react-dropdown-menu`.
+
+**فرقٌ في السلوك يلمسه المستخدم:** القوائم تُفتح بالأسهم وتُغلق بـEsc، والتركيز يدخلها (`role="menu"`/`menuitem`)؛
+والمنتقيات والمنبثقات تُغلق بـEsc وتعود بالتركيز. وشرائح الحالة 32px بنصّ `text-sm`.
+
+**بقي للقرار:**
+- `components/DatePicker.tsx` لم يعد مستعملاً، وقواعد `.dp-*` في `styles.css` له وحده. حذفُ ملفٍّ يحتاج إذن المستخدم،
+  فبقي كما هو حتى يُؤذن.
+- `components/Popover.tsx` بقي لزرّ اللون المصغّر في شريط تنسيق النشرة (`ColorPickButton`): يمنع `mousedown` ليُبقي
+  تحديد النصّ في المحرّر، و`Popover` من Radix ينقل التركيز إلى اللوحة عند الفتح فيضيع التحديد. نقلُه يحتاج
+  `onOpenAutoFocus` يُلغى وفحصاً في المحرّر نفسه.
+- `Bar` مخفيّ عن قارئ الشاشة (`aria-hidden`) بـ`aria-label` فارغ: كل شريطٍ تكرارٌ لرقمٍ مكتوب بجواره، و`Progress`
+  يشترط اسماً ولا مصطلح مسجّلاً يصلح للمواضع الأحد عشر.

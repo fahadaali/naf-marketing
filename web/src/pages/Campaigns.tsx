@@ -18,8 +18,7 @@ import { saveText } from '../lib/download';
 import { CampaignBadge } from '../components/StateBadge';
 import { PlatformIcons, platformLabel, sortPlatforms } from '../platforms';
 import ConfirmModal from '../components/ConfirmModal';
-import { Popover } from '../components/Popover';
-import { DateRangePicker } from '../components/DatePicker';
+import { DateRangePicker } from '../naf/ui/date-picker';
 import Bar from '../components/Bar';
 import CampaignForm from '../components/CampaignForm';
 import {
@@ -34,6 +33,8 @@ import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
 import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../naf/ui/dropdown-menu';
+import { FilterChip } from '../naf/ui/filter-chip';
 
 /* قائمة الحملات.
 
@@ -217,24 +218,22 @@ export default function Campaigns() {
 
       {/* شرائح الحالة — تصفيةٌ سريعة، والعدد مع كلٍّ. */}
       <div className="row toolbar-row">
-        <button
-          type="button"
-          className={`chip-stat ${fStatus === '' ? 'on' : ''}`}
-          aria-pressed={fStatus === ''}
+        <FilterChip
+          pressed={fStatus === ''}
+          count={formatNumber(campaigns.filter((c) => c.status !== 'archived').length)}
           onClick={() => setFStatus('')}
         >
-          الكل <b><bdi>{formatNumber(campaigns.filter((c) => c.status !== 'archived').length)}</bdi></b>
-        </button>
+          الكل
+        </FilterChip>
         {CAMPAIGN_STATUSES.filter((s) => counts[s]).map((s) => (
-          <button
-            type="button"
+          <FilterChip
             key={s}
-            className={`chip-stat ${fStatus === s ? 'on' : ''}`}
-            aria-pressed={fStatus === s}
+            pressed={fStatus === s}
+            count={formatNumber(counts[s])}
             onClick={() => setFStatus(fStatus === s ? '' : s)}
           >
-            <CampaignBadge state={s} /> <b><bdi>{formatNumber(counts[s])}</bdi></b>
-          </button>
+            <CampaignBadge state={s} />
+          </FilterChip>
         ))}
       </div>
 
@@ -271,21 +270,18 @@ export default function Campaigns() {
           </div>
           <div className="spacer" />
           <span className="muted meta-row"><bdi>{formatNumber(filtered.length)}</bdi> حملة</span>
-          <Popover
-            render={({ toggle }) => (
-              <Button variant="outline" onClick={toggle}>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline">
                 <FileOutput size={20} /> تصدير <ChevronDown size={20} />
               </Button>
-            )}
-          >
-            {({ close }) => (
-              <div className="menu">
-                <button onClick={() => { doExport('csv'); close(); }}>CSV (إكسل)</button>
-                <button onClick={() => { doExport('json'); close(); }}>JSON</button>
-                <button onClick={() => { doExport('md'); close(); }}>Markdown</button>
-              </div>
-            )}
-          </Popover>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem onSelect={() => doExport('csv')}>CSV (إكسل)</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => doExport('json')}>JSON</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => doExport('md')}>Markdown</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </Card>
 
