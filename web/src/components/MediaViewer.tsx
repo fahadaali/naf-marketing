@@ -1,18 +1,15 @@
-import { useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import { Download, Trash2, X } from 'lucide-react';
 import type { MediaInfo } from '../mediaEmbed';
 import { Button } from '../naf/ui/button';
+import { Dialog, DialogClose, DialogContent, DialogTitle } from '../naf/ui/dialog';
 
 // نافذة استعراض عائمة فوق المحتوى: صور/فيديو/صوت/PDF مباشرةً، مع أزرار تنزيل وإغلاق.
 // و«حذف» حين يُفتح من محررٍ قابل للتعديل: يُزال الوسيط من المحتوى ليُرفق غيره مكانه.
+//
+// Dialog من السجلّ بعرضٍ أوسع وبلا حشو: العارض يحتاج مساحته، ورأسه وجسمه
+// وشريطه يضع كلٌّ منها حشوه. ومن المكوّن: Esc وحبس التركيز والغطاء والوقوف
+// عند هامش الشاشة. و‎max-w-4xl‎ (896) أقرب درجةٍ إلى العرض السابق (920).
 export function MediaViewer({ media, onClose, onDelete }: { media: MediaInfo; onClose: () => void; onDelete?: () => void }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
-
   const { url, name, kind } = media;
   let body;
   if (kind === 'image') body = <img src={url} className="mv-media" alt={name} />;
@@ -21,10 +18,10 @@ export function MediaViewer({ media, onClose, onDelete }: { media: MediaInfo; on
   else if (kind === 'pdf') body = <iframe src={url} className="mv-pdf" title={name} />;
   else body = <div className="mv-file">لا يمكن استعراض هذا النوع مباشرةً في المتصفح — استخدم زر التنزيل.</div>;
 
-  return createPortal(
-    <div className="mv-overlay" onClick={onClose}>
-      <div className="mv-box" onClick={(e) => e.stopPropagation()}>
-        <div className="mv-head">{name}</div>
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent aria-describedby={undefined} className="max-w-4xl gap-0 overflow-hidden p-0">
+        <DialogTitle className="mv-head"><bdi>{name}</bdi></DialogTitle>
         <div className="mv-body">{body}</div>
         <div className="mv-bar">
           <Button asChild><a href={`${url}?download=1`} download={name}>
@@ -35,12 +32,13 @@ export function MediaViewer({ media, onClose, onDelete }: { media: MediaInfo; on
               <Trash2 size={20} /> حذف
             </Button>
           )}
-          <Button variant="outline" onClick={onClose}>
-            <X size={20} /> إغلاق
-          </Button>
+          <DialogClose asChild>
+            <Button variant="outline">
+              <X size={20} /> إغلاق
+            </Button>
+          </DialogClose>
         </div>
-      </div>
-    </div>,
-    document.body,
+      </DialogContent>
+    </Dialog>
   );
 }
