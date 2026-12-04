@@ -130,7 +130,7 @@ h3, h4 { letter-spacing: -0.01em; }
 /* ===== المحرر الغني ===== */
 .rte-toolbar {
   display: flex; gap: var(--space-1); flex-wrap: wrap; padding: var(--space-2);
-  background: color-mix(in oklab, var(--muted) 50%, transparent); border: 1px solid var(--border);
+  background: var(--surface-inset); border: 1px solid var(--border);
   border-bottom: none; border-radius: var(--radius-control) var(--radius-control) 0 0;
 }
 .rte-toolbar button {
@@ -212,11 +212,11 @@ h3, h4 { letter-spacing: -0.01em; }
 
 /* حرفُ العلامة يخفت ولا يختفي: من يبحث عنه يجده، ومن يقرأ لا يراه.
    ولا `font-size` ولا `font-weight` هنا — انظر التعليق أعلاه. */
-.mk-syn { color: color-mix(in oklab, var(--muted-foreground) 55%, transparent); }
+.mk-syn { color: var(--muted-foreground); }
 /* غامقٌ بظلّ نصّ لا بثقل خط: الثقل يوسّع الحرف فيزيح ما بعده. */
 .mk-b { text-shadow: 0 0 0.4px currentColor; }
 .mk-u { text-decoration: underline; text-underline-offset: 2px; }
-.mk-i { color: color-mix(in oklab, var(--foreground) 85%, transparent); }
+.mk-i { color: var(--foreground); }
 .mk-link { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ===== تخصيص مظهر الكتلة =====
@@ -227,7 +227,7 @@ h3, h4 { letter-spacing: -0.01em; }
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
   padding: var(--space-2); margin-top: var(--space-2);
   border: 1px dashed var(--border); border-radius: var(--radius-row);
-  background: color-mix(in oklab, var(--muted) 40%, transparent);
+  background: var(--surface-inset);
 }
 .style-pick { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--muted-foreground); }
 
@@ -325,7 +325,7 @@ h3, h4 { letter-spacing: -0.01em; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2); }
 .cal-head { text-align: center; font-weight: 600; color: var(--muted-foreground); font-size: var(--text-xs); padding: var(--space-2) 0; }
 .cal-cell { min-height: 96px; border: 1px solid var(--border); border-radius: var(--radius-row); padding: var(--space-2); background: var(--card); font-size: var(--text-xs); }
-.cal-cell.other { background: color-mix(in oklab, var(--muted) 40%, transparent); opacity: .6; }
+.cal-cell.other { background: var(--surface-inset); opacity: .6; }
 .cal-day { font-weight: 600; color: var(--muted-foreground); margin-bottom: var(--space-1); }
 .cal-event {
   /* عنوان الموعد نصّ --text-xs على خلفية -soft — الرمز -strong. §٦ */
@@ -344,7 +344,7 @@ h3, h4 { letter-spacing: -0.01em; }
 
 /* ===== Kanban ===== */
 .kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-3); }
-.kanban-col { background: color-mix(in oklab, var(--muted) 50%, transparent); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-3); }
+.kanban-col { background: var(--surface-inset); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-3); }
 .kanban-col h4 { margin: 0 0 var(--space-3); font-size: var(--text-xs); }
 .kanban-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-row); padding: var(--space-3); margin-bottom: var(--space-2); font-size: var(--text-xs); cursor: pointer; transition: border-color .1s; }
 .kanban-card:hover { border-color: var(--primary); }
@@ -379,7 +379,7 @@ h3, h4 { letter-spacing: -0.01em; }
 /* ===== شريط الإجراءات المجمّعة ===== */
 .bulkbar {
   display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4);
-  background: var(--primary-soft); border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent); border-radius: var(--radius-row);
+  background: var(--primary-soft); border: 1px solid var(--primary); border-radius: var(--radius-row);
   font-size: var(--text-sm);
 }
 
@@ -451,7 +451,7 @@ h3, h4 { letter-spacing: -0.01em; }
   padding: 0 var(--space-2); color: var(--primary-foreground); font-size: var(--text-xs); font-weight: 600; white-space: nowrap; overflow: hidden; cursor: pointer;
   box-shadow: var(--shadow-sm);
 }
-.gantt-head { display: flex; background: color-mix(in oklab, var(--muted) 50%, transparent); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
+.gantt-head { display: flex; background: var(--surface-inset); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; }
 .gantt-tick { position: absolute; top: 0; bottom: 0; border-inline-start: 1px dashed var(--border); font-size: var(--text-xs); color: var(--muted-foreground); padding: var(--space-1) var(--space-1) 0; }
 .gantt-today { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--destructive); z-index: 1; }
 
