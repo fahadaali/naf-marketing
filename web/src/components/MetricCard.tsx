@@ -10,6 +10,7 @@ import {
   type MetricClass, type MetricUnit, type TargetDirection, type Trend, type ValueSource,
 } from '../metrics';
 import { Badge } from '../naf/ui/badge';
+import { Card } from '../naf/ui/card';
 
 /* بطاقة مؤشر — الرقم وفئته وحالته أمام مستهدفه واتجاهه معاً.
 
@@ -257,7 +258,7 @@ export default function MetricCard({
     </>
   );
 
-  if (!onPick) return <div className="card metric-card">{body}</div>;
+  if (!onPick) return <Card className="p-6 metric-card">{body}</Card>;
   return (
     <button type="button" className="card metric-card" onClick={() => onPick(m)}>
       {body}

@@ -18,6 +18,7 @@ import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 export default function Settings() {
   const { can } = useAuth();
@@ -87,7 +88,7 @@ function Users() {
   }
 
   return (
-    <div className="card">
+    <Card className="p-6">
       <div className="row" style={{ marginBottom: 'var(--space-1)' }}>
         <h3 style={{ margin: 0 }}>المستخدمون</h3>
       </div>
@@ -117,7 +118,7 @@ function Users() {
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -141,7 +142,7 @@ function Permissions() {
   }
 
   return (
-    <div className="card">
+    <Card className="p-6">
       <h3 style={{ marginTop: 0 }}>مصفوفة الصلاحيات</h3>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>التعديل يسري فوراً على كل العمليات (يُتحقق منه على الخادم).</p>
       <div className="table-scroll">
@@ -164,7 +165,7 @@ function Permissions() {
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -194,7 +195,7 @@ function Feeds() {
   async function del(id: string) { await api.del(`/rss/feeds/${id}`); load(); }
 
   return (
-    <div className="card">
+    <Card className="p-6">
       <h3 style={{ marginTop: 0 }}>خلاصات RSS</h3>
       <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
         <Input style={{ flex: 2 }} placeholder="رابط الخلاصة https://..." value={url} onChange={(e) => setUrl(e.target.value)} />
@@ -219,7 +220,7 @@ function Feeds() {
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -274,7 +275,7 @@ function Platforms() {
   const customEnabled = enabled.filter((k) => !KNOWN_PLATFORMS.includes(k));
 
   return (
-    <div className="card">
+    <Card className="p-6">
       <h3 style={{ marginTop: 0 }}>المنصات والمزوّد</h3>
 
       <Field className="mb-4">
@@ -341,7 +342,7 @@ function Platforms() {
 
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button onClick={save}>حفظ الإعدادات</Button>
-    </div>
+    </Card>
   );
 }
 
@@ -386,7 +387,7 @@ function ProviderWebhook() {
   }
 
   return (
-    <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 'var(--space-3)' }}>
+    <Card className="p-6" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 'var(--space-3)' }}>
       <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
         <strong style={{ fontSize: 'var(--text-sm)' }}>الاستقبال الفوري (Webhook)</strong>
         <div className="spacer" />
@@ -403,7 +404,7 @@ function ProviderWebhook() {
           <Button variant="outline" onClick={() => remove(h.id)} disabled={busy}>حذف</Button>
         </div>
       ))}
-    </div>
+    </Card>
   );
 }
 
@@ -452,7 +453,7 @@ function AutoResponse() {
   }
 
   return (
-    <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 'var(--space-3)' }}>
+    <Card className="p-6" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 'var(--space-3)' }}>
       <strong style={{ fontSize: 'var(--text-sm)' }}>الرد التلقائي على الرسائل الخاصة</strong>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         يُرسل لكل من يراسل حسابات الشركة على فيسبوك وإنستغرام وإكس، ولا يتكرّر للمُراسِل نفسه قبل المدة المختارة.
@@ -482,7 +483,7 @@ function AutoResponse() {
           <Button onClick={save} disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'حفظ'}</Button>
         </>
       )}
-    </div>
+    </Card>
   );
 }
 
@@ -521,7 +522,7 @@ function ContentPillars() {
   }
 
   return (
-    <div className="card">
+    <Card className="p-6">
       <h3 style={{ marginTop: 0 }}>السلاسل</h3>
       {pillars.length === 0 ? (
         <p className="muted">لا سلاسل بعد. أضف أول سلسلة.</p>
@@ -561,7 +562,7 @@ function ContentPillars() {
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button type="button" onClick={save}>حفظ</Button>
-    </div>
+    </Card>
   );
 }
 
@@ -602,14 +603,14 @@ function AITones() {
   }
 
   return (
-    <div className="card">
+    <Card className="p-6">
       <h3 style={{ marginTop: 0 }}>نبرات الذكاء الاصطناعي</h3>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         لكل نبرة برومبت يُرسَل لوكيل الذكاء الاصطناعي عند التوليد. عدّل النص أو أضف/احذف نبرات حسب حاجتك.
       </p>
 
       {tones.map((t, i) => (
-        <div className="card" key={i} style={{ marginBottom: 'var(--space-3)', background: 'color-mix(in oklab, var(--muted) 35%, transparent)' }}>
+        <Card className="p-6" key={i} style={{ marginBottom: 'var(--space-3)', background: 'color-mix(in oklab, var(--muted) 35%, transparent)' }}>
           <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
             <Field className="mb-4" style={{ margin: 0, width: 'calc(var(--spacing) * 55)' }}>
               <Label>الاسم المعروض</Label>
@@ -626,7 +627,7 @@ function AITones() {
             <Label>البرومبت (توجيه النبرة للذكاء الاصطناعي)</Label>
             <Textarea size="md" value={t.prompt} onChange={(e) => update(i, 'prompt', e.target.value)} />
           </Field>
-        </div>
+        </Card>
       ))}
 
       <Field className="mb-4">
@@ -641,7 +642,7 @@ function AITones() {
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button onClick={save}>حفظ النبرات</Button>
-    </div>
+    </Card>
   );
 }
 
@@ -671,7 +672,7 @@ function PlatformPrompts() {
   }
 
   return (
-    <div className="card">
+    <Card className="p-6">
       <h3 style={{ marginTop: 0 }}>توجيهات المنصات للتوليد</h3>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         توجيه خاص لكل منصة يُرسَل لوكيل الذكاء الاصطناعي مع النبرة عند التوليد (مثل حد الأحرف للإكس أو الوسوم لإنستغرام).
@@ -690,7 +691,7 @@ function PlatformPrompts() {
       ))}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       {enabled.length > 0 && <Button onClick={save}>حفظ توجيهات المنصات</Button>}
-    </div>
+    </Card>
   );
 }
 
@@ -714,7 +715,7 @@ function AIMediaProviders() {
   }
 
   return (
-    <div className="card">
+    <Card className="p-6">
       <h3 style={{ marginTop: 0 }}>توليد الصور والفيديو بالذكاء الاصطناعي</h3>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         اختر مزوّد التوليد؛ مفاتيحه تُضبط عبر Cloudflare Secrets (<code>IMAGE_PROVIDER_API_KEY</code>، <code>VIDEO_PROVIDER_API_KEY</code>) ولا تُدار من هنا.
@@ -740,7 +741,7 @@ function AIMediaProviders() {
       </p>
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button onClick={save}>حفظ إعدادات التوليد</Button>
-    </div>
+    </Card>
   );
 }
 
@@ -790,7 +791,7 @@ function NotificationSettings() {
   }
 
   return (
-    <div className="card">
+    <Card className="p-6">
       <h3 style={{ marginTop: 0 }}>الإشعارات</h3>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         الإشعارات داخل التطبيق (جرس الإشعارات) مفعّلة دائماً — تصل تلقائياً عند وصول محتوى لدورك في الاعتماد،
@@ -823,7 +824,7 @@ function NotificationSettings() {
         مفتاح Resend يُضبط عبر Cloudflare Secrets (<code>EMAIL_PROVIDER_API_KEY</code>) ولا يُدار من هنا.
       </p>
 
-      <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)', marginBottom: 'var(--space-3)' }}>
+      <Card className="p-6" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)', marginBottom: 'var(--space-3)' }}>
         <strong style={{ fontSize: 'var(--text-sm)' }}>النشرة والمقالات</strong>
         <div className="grid cols-2" style={{ marginTop: 'var(--space-2)' }}>
           <Field className="mb-4">
@@ -854,7 +855,7 @@ function NotificationSettings() {
             </Field>
           </div>
         )}
-      </div>
+      </Card>
       <Field className="mb-4" style={{ maxWidth: 'calc(var(--spacing) * 60)' }}>
         <Label>تنبيه المحتوى المتأخر بعد (أيام)</Label>
         <Input
@@ -869,7 +870,7 @@ function NotificationSettings() {
       </p>
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button onClick={save}>حفظ إعدادات الإشعارات</Button>
-    </div>
+    </Card>
   );
 }
 
@@ -912,14 +913,14 @@ function Integrations() {
   }
 
   return (
-    <div className="card">
+    <Card className="p-6">
       <h3 style={{ marginTop: 0 }}>تكامل بيسكامب — «مركز المعرفة»</h3>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         اربط مشروع «مركز المعرفة» في بيسكامب لتوليد المحتوى من ملفاته. المفاتيح السرية (client id/secret/refresh token)
         تُضبط عبر Cloudflare Secrets؛ هنا تضبط معرّف الحساب والمشروع فقط.
       </p>
 
-      <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 'var(--space-4)' }}>
+      <Card className="p-6" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 'var(--space-4)' }}>
         <div className="row">
           <span>حالة الاتصال بالمفاتيح السرية:</span>
           <ConnectionBadge kind="configured" on={!!status?.configured} />
@@ -930,7 +931,7 @@ function Integrations() {
             يمكنك الحصول على refresh token عبر فتح <code>/api/basecamp/oauth/start</code> بعد ضبط client id/secret.
           </p>
         )}
-      </div>
+      </Card>
 
       <div className="grid cols-2">
         <Field className="mb-4">
@@ -980,7 +981,7 @@ function Integrations() {
         <Button variant="outline" onClick={runReport} disabled={!status?.mgmt_set}>رفع التقرير الآن إلى بيسكامب</Button>
         <Button asChild variant="outline"><a href={`/api/basecamp/report/download?period=${reportPeriod}&format=${reportFormat}`}>تنزيل التقرير (معاينة)</a></Button>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -1003,7 +1004,7 @@ function IntegrationHealth() {
   const fmt = (t: string | null) => (t ? formatRiyadh(t) : '—');
 
   return (
-    <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 'var(--space-3)' }}>
+    <Card className="p-6" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 'var(--space-3)' }}>
       <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
         <strong style={{ fontSize: 'var(--text-sm)' }}>صحّة التكامل</strong>
         <div className="spacer" />
@@ -1052,6 +1053,6 @@ function IntegrationHealth() {
           </span>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }

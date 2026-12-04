@@ -18,6 +18,7 @@ import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 /* ============================================================
    التحليلات — مبنيّةٌ على «دليل مؤشرات التسويق والتحليل».
@@ -204,7 +205,7 @@ export default function Analytics() {
     if (!PROVIDER_PANEL_LAYERS.has(tab)) return null;
     return (
       <>
-        <div className="card" style={{ margin: 'var(--space-4) 0' }}>
+        <Card className="p-6" style={{ margin: 'var(--space-4) 0' }}>
           <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>
             <Field className="mb-4" style={{ margin: 0 }}>
               <Label>نطاق ألواح المنصة</Label>
@@ -225,7 +226,7 @@ export default function Analytics() {
               </Select>
             </Field>
           </div>
-        </div>
+        </Card>
 
         {tab === 'reach' && (
           <div className="grid cols-2">
@@ -264,7 +265,7 @@ export default function Analytics() {
       />
 
       {/* الفترة — تحكم كل رقم في الشاشة، فتسبق التبويبات */}
-      <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+      <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
         <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>
           <Field className="mb-4" style={{ margin: 0 }}>
             <Label>الفترة</Label>
@@ -292,7 +293,7 @@ export default function Analytics() {
             </div>
           )}
         </div>
-      </div>
+      </Card>
 
       {/* من أين يأتي كل رقم — قبل التبويبات لأنها تخصّ كل رقمٍ فيها */}
       {!isCatalogue && <DataSources period={period} start={start} refreshKey={sourcesKey} />}
@@ -324,9 +325,9 @@ export default function Analytics() {
           {loading ? (
             <p className="muted">جارٍ التحميل…</p>
           ) : linked.length === 0 ? (
-            <div className="card">
+            <Card className="p-6">
               <p className="muted" style={{ margin: 0 }}>لا مؤشر في هذه الطبقة بعد. اربط مصدراً أو سجّل أول قيمة.</p>
-            </div>
+            </Card>
           ) : (
             <div className="grid cols-3">
               {linked.map((m) => (

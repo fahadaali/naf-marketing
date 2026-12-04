@@ -5,6 +5,7 @@ import { Field, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 const ACTION_LABELS: Record<string, string> = {
   login: 'تسجيل دخول',
@@ -51,7 +52,7 @@ export default function Audit() {
     <div>
       <PageHeader title="سجل التدقيق" description="من فعل ماذا ومتى — الإجراءات الإدارية والحساسة على المنصة" className="mb-6" />
 
-      <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+      <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
         <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>
           <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 50)' }}>
             <Label>نوع الإجراء</Label>
@@ -68,9 +69,9 @@ export default function Audit() {
           </Field>
           <Button variant="outline" onClick={load}>بحث</Button>
         </div>
-      </div>
+      </Card>
 
-      <div className="card">
+      <Card className="p-6">
         {loading && <p className="muted">جارٍ التحميل…</p>}
         {!loading && (
           <div className="table-scroll">
@@ -91,7 +92,7 @@ export default function Audit() {
             </table>
           </div>
         )}
-      </div>
+      </Card>
     </div>
   );
 }

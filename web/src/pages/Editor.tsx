@@ -52,6 +52,7 @@ import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 /* رسالة النجاح تحمل اسم الإجراء نفسه، على صيغة «تم + المصدر»
    من naf-terms.md §4. الزر الذي يقول «رفض» ينتج «تم الرفض». */
@@ -472,7 +473,7 @@ export default function Editor() {
 
       <div className="grid editor-grid">
         {/* المحرر */}
-        <div className="card">
+        <Card className="p-6">
           <Field className="mb-4">
             <Label>العنوان</Label>
             <Input value={title} onChange={(e) => setTitle(e.target.value)} disabled={readOnly} />
@@ -536,13 +537,13 @@ export default function Editor() {
           {!readOnly && (
             <Button onClick={saveAll}><Save size={20} /> حفظ المسودة</Button>
           )}
-        </div>
+        </Card>
 
         {/* اللوحة الجانبية */}
         <div>
           {/* خطة المحتوى: يومه المستهدف ومنصاته وشكله ومسؤوله وسلسلته وحملته وملخّصه.
               تُحفظ مع المحتوى بزرّ الحفظ نفسه. */}
-          <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+          <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
             <h4 style={{ marginTop: 0 }}>خطة المحتوى</h4>
             <PlanFields
               draft={plan}
@@ -553,10 +554,10 @@ export default function Editor() {
               assigneeName={assigneeName}
               states={states}
             />
-          </div>
+          </Card>
 
           {/* إجراءات دورة الحياة */}
-          <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+          <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
             <h4 style={{ marginTop: 0 }}>الإجراءات</h4>
             <div className="grid" style={{ gap: 'var(--space-2)' }}>
               {['draft', 'rejected'].includes(status) && can('content.submit') && postId && hasText && (
@@ -594,7 +595,7 @@ export default function Editor() {
                 <Button variant="destructive" onClick={() => setConfirming({ kind: 'delete' })}><Trash2 size={20} /> حذف المحتوى</Button>
               )}
             </div>
-          </div>
+          </Card>
 
           {/* غلاف المقطع — يظهر حين يكون وسيط المحتوى مقطعاً واحداً */}
           {postId && can('draft.edit') && (
@@ -618,7 +619,7 @@ export default function Editor() {
 
           {/* الجداول */}
           {(schedules.length > 0 || unscheduled.length > 0) && (
-            <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+            <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
               <h4 style={{ marginTop: 0 }}>مواعيد النشر</h4>
               {schedules.map((s) => {
                 // «متأخر» للمعلّق وحده: الفاشل فات موعده دائماً، وكان يُعرض «متأخراً» فيخفي أنه رُفض
@@ -706,12 +707,12 @@ export default function Editor() {
                   )}
                 </div>
               ))}
-            </div>
+            </Card>
           )}
 
           {/* سجل النسخ */}
           {versions.length > 0 && (
-            <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+            <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
               <div className="row">
                 <h4 style={{ marginTop: 0, marginBottom: 0 }}>سجل النسخ</h4>
                 <div className="spacer" />
@@ -720,12 +721,12 @@ export default function Editor() {
               <Button variant="outline" style={{ marginTop: 'var(--space-2)' }} onClick={() => setShowVersions(true)}>
                 <History size={20} /> عرض واستعادة
               </Button>
-            </div>
+            </Card>
           )}
 
           {/* سجل الموافقات */}
           {approvals.length > 0 && (
-            <div className="card" style={{ marginBottom: notes.length ? 14 : 0 }}>
+            <Card className="p-6" style={{ marginBottom: notes.length ? 14 : 0 }}>
               <h4 style={{ marginTop: 0 }}>سجل الاعتماد</h4>
               {approvals.map((a) => (
                 <div key={a.id} style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)', borderInlineStart: '2px solid var(--border)', paddingInlineStart: 'var(--space-2)' }}>
@@ -734,12 +735,12 @@ export default function Editor() {
                   <div className="muted">{formatRiyadh(a.created_at)}</div>
                 </div>
               ))}
-            </div>
+            </Card>
           )}
 
           {/* ملاحظات مستوردة من تعليقات بطاقة بيسكامب (ربط عكسي) — تظهر لأي منشور مرتبط ببطاقة */}
           {(basecampSynced || notes.length > 0) && (
-            <div className="card">
+            <Card className="p-6">
               <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
                 <h4 style={{ margin: 0 }}>ملاحظات بيسكامب</h4>
                 <div className="spacer" />
@@ -760,7 +761,7 @@ export default function Editor() {
                 </div>
               ))}
               {notes.length === 0 && <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 0 }}>لا توجد تعليقات بعد. اضغط التحديث لجلب أحدث تعليقات بيسكامب.</p>}
-            </div>
+            </Card>
           )}
         </div>
       </div>
@@ -1200,12 +1201,12 @@ function KBModal({
       {loading && <p className="muted">جارٍ التحميل…</p>}
 
       {!loading && (!status?.configured || !status?.project_set) && (
-        <div className="card" style={{ background: 'var(--warning-soft)' }}>
+        <Card className="p-6" style={{ background: 'var(--warning-soft)' }}>
           <p style={{ margin: 0 }}>
             لم يُضبط تكامل بيسكامب بعد. اذهب إلى <b className="icon-text">الإعدادات<ChevronLeft size={16} />التكاملات</b> لضبط معرّف الحساب والمشروع،
             واضبط الأسرار عبر Cloudflare. عندها ستظهر ملفات «مركز المعرفة» هنا.
           </p>
-        </div>
+        </Card>
       )}
 
       {!loading && status?.configured && status?.project_set && (
@@ -1286,7 +1287,7 @@ function VersionsModal({
     <Modal title="سجل النسخ" onClose={onClose}>
       <div style={{ maxHeight: 'calc(var(--spacing) * 100)', overflow: 'auto' }}>
         {versions.map((v) => (
-          <div key={v.id} className="card" style={{ marginBottom: 'var(--space-3)' }}>
+          <Card className="p-6" key={v.id} style={{ marginBottom: 'var(--space-3)' }}>
             <div className="row">
               <div>
                 <div style={{ fontWeight: 600 }}>{v.title}</div>
@@ -1311,7 +1312,7 @@ function VersionsModal({
                 </div>
               </div>
             )}
-          </div>
+          </Card>
         ))}
         {versions.length === 0 && <p className="muted">لا نسخ سابقة بعد. تُحفظ نسخة مع كل تعديل.</p>}
       </div>

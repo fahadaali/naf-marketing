@@ -6,6 +6,7 @@ import { api } from '../api';
 import { Button } from '../naf/ui/button';
 import { Input } from '../naf/ui/input';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 // بحث نصي كامل عبر المحتوى وخلاصة الأخبار (FTS5)
 export default function Search() {
@@ -44,7 +45,7 @@ export default function Search() {
 
       {!loading && sp.get('q') && (
         <div className="grid cols-2">
-          <div className="card">
+          <Card className="p-6">
             <h3 style={{ marginTop: 0 }}>المحتوى ({posts.length})</h3>
             {posts.map((p) => (
               <button type="button" key={p.id} className="row-link" style={{ padding: 'var(--space-2) 0', borderBottom: '1px solid var(--border)' }} onClick={() => navigate(`/editor/${p.id}`)}>
@@ -54,8 +55,8 @@ export default function Search() {
               </button>
             ))}
             {posts.length === 0 && <p className="muted">لا نتائج مطابقة لبحثك. جرّب كلمات أخرى.</p>}
-          </div>
-          <div className="card">
+          </Card>
+          <Card className="p-6">
             <h3 style={{ marginTop: 0 }}>الأخبار ({news.length})</h3>
             {news.map((n) => (
               <div key={n.id} style={{ padding: 'var(--space-2) 0', borderBottom: '1px solid var(--border)' }}>
@@ -64,7 +65,7 @@ export default function Search() {
               </div>
             ))}
             {news.length === 0 && <p className="muted">لا نتائج مطابقة لبحثك. جرّب كلمات أخرى.</p>}
-          </div>
+          </Card>
         </div>
       )}
     </div>

@@ -42,6 +42,7 @@ import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 // تاريخ العنصر بصيغة YYYY-MM-DD بتوقيت الرياض (للفلترة الزمنية)
 function riyadhYMD(iso: string): string {
@@ -299,7 +300,7 @@ export default function ContentManagement() {
       </div>
 
       {/* شريط الأدوات */}
-      <div className="card" style={{ marginBottom: 'var(--space-4)', padding: 'var(--space-4)' }}>
+      <Card className="p-6" style={{ marginBottom: 'var(--space-4)', padding: 'var(--space-4)' }}>
         <div className="row">
           <div className="search-inline">
             <Search size={16} aria-hidden="true" />
@@ -377,7 +378,7 @@ export default function ContentManagement() {
           {can('draft.edit') && <Button variant="outline" onClick={() => { setMsg(''); setShowAddIdea(true); }}><Plus size={20} /> إضافة فكرة</Button>}
           {can('draft.edit') && <Button onClick={() => navigate('/editor')}><Plus size={20} /> محتوى جديد</Button>}
         </div>
-      </div>
+      </Card>
 
       {/* شريط الإجراءات المجمّعة */}
       {sel.size > 0 && (
@@ -498,7 +499,7 @@ function TableView({ rows, sel, toggleSel, allSelected, selectAll, sortKey, sort
     </th>
   );
   return (
-    <div className="card" style={{ padding: 0, overflow: 'auto' }}>
+    <Card className="p-6" style={{ padding: 0, overflow: 'auto' }}>
       <table className="table">
         <thead>
           <tr>
@@ -546,7 +547,7 @@ function TableView({ rows, sel, toggleSel, allSelected, selectAll, sortKey, sort
           {rows.length === 0 && <tr><td colSpan={11} className="muted" style={{ textAlign: 'center', padding: 'var(--space-6)' }}>لا نتائج مطابقة لبحثك. جرّب كلمات أخرى.</td></tr>}
         </tbody>
       </table>
-    </div>
+    </Card>
   );
 }
 
@@ -561,7 +562,7 @@ function GanttView({ rows, navigate }: any) {
     })
     .sort((a: any, b: any) => a._s - b._s);
 
-  if (items.length === 0) return <div className="card muted" style={{ textAlign: 'center' }}>لا محتوى مجدول لعرضه على المخطّط الزمني. جدوِل أول محتوى.</div>;
+  if (items.length === 0) return <Card className="p-6 muted" style={{ textAlign: 'center' }}>لا محتوى مجدول لعرضه على المخطّط الزمني. جدوِل أول محتوى.</Card>;
 
   const min = Math.min(...items.map((i: any) => i._s));
   const max = Math.max(...items.map((i: any) => i._e), Date.now());
@@ -685,7 +686,7 @@ function WorkloadView({ rows, range }: { rows: any[]; range: { from?: string; to
   const grandTotal = weeks.reduce((n, w) => n + w.total, 0);
 
   return (
-    <div className="card workload">
+    <Card className="p-6 workload">
       <div className="row workload-bar">
         <label htmlFor="workload-by">التوزيع حسب</label>
         <Select wrapperClassName="w-auto" id="workload-by" value={by} onChange={(e) => setBy(e.target.value as Breakdown)}>
@@ -727,7 +728,7 @@ function WorkloadView({ rows, range }: { rows: any[]; range: { from?: string; to
           </table>
         </div>
       )}
-    </div>
+    </Card>
   );
 }
 

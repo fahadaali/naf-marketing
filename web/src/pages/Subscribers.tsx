@@ -10,6 +10,7 @@ import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
+import { Card } from '../naf/ui/card';
 
 const SOURCE_AR: Record<string, string> = {
   article_page: 'صفحة مقالة', manual: 'إضافة يدوية', import: 'استيراد',
@@ -101,7 +102,7 @@ export default function Subscribers() {
       </div>
 
       {importing && (
-        <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+        <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
           <h4 style={{ marginTop: 0 }}>استيراد مشتركين</h4>
           <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 0 }}>
             سطر لكل مشترك بصيغة: <code>email@example.com, الاسم</code> — المكرّر يُتخطّى تلقائياً.
@@ -112,10 +113,10 @@ export default function Subscribers() {
             <Button onClick={doImport}>استيراد</Button>
             <Button variant="outline" onClick={() => setImporting(false)}>إلغاء</Button>
           </div>
-        </div>
+        </Card>
       )}
 
-      <div className="card" style={{ marginBottom: 'var(--space-3)' }}>
+      <Card className="p-6" style={{ marginBottom: 'var(--space-3)' }}>
         <div className="row" style={{ gap: 'var(--space-2)' }}>
           <div className="seg">
             <button className={status === '' ? 'on' : ''} onClick={() => setStatus('')}>الكل</button>
@@ -127,9 +128,9 @@ export default function Subscribers() {
                  value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && load()} />
           <Button variant="outline" size="icon-md" aria-label="بحث" onClick={load}><Search size={20} aria-hidden="true" /></Button>
         </div>
-      </div>
+      </Card>
 
-      <div className="card">
+      <Card className="p-6">
         <div className="table-scroll">
           <table className="table">
             <thead>
@@ -155,7 +156,7 @@ export default function Subscribers() {
             </tbody>
           </table>
         </div>
-      </div>
+      </Card>
 
       {adding && (
         <Modal title="مشترك جديد" onClose={() => setAdding(false)}>
@@ -208,9 +209,9 @@ export default function Subscribers() {
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="card stat">
+    <Card className="p-6 stat">
       <div className="num"><bdi>{formatNumber(value)}</bdi></div>
       <div className="label">{label}</div>
-    </div>
+    </Card>
   );
 }

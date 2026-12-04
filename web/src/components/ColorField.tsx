@@ -3,6 +3,7 @@ import { Check, Eraser, Pipette } from 'lucide-react';
 import { Popover } from './Popover';
 import { EMAIL, SWATCHES, hexColor, paletteGradient } from '../lib/newsletterTheme';
 import { Button } from '../naf/ui/button';
+import { Card } from '../naf/ui/card';
 
 /* منتقي لون: مربّعات اللوحة المسجّلة أولاً، ثم لونٌ حرّ من منتقي
    المتصفح، ثم «الافتراضي» للعودة.
@@ -64,7 +65,7 @@ export default function ColorField({
         )}
       >
         {({ close }) => (
-          <div className="card" style={{ width: 'calc(var(--spacing) * 58)', padding: 'var(--space-3)', boxShadow: 'var(--shadow-xl)' }}>
+          <Card className="p-6" style={{ width: 'calc(var(--spacing) * 58)', padding: 'var(--space-3)', boxShadow: 'var(--shadow-xl)' }}>
             <div
               role="group"
               aria-label={label}
@@ -115,7 +116,7 @@ export default function ColorField({
             >
               <Eraser size={16} /> الافتراضي
             </Button>
-          </div>
+          </Card>
         )}
       </Popover>
     </div>
@@ -148,7 +149,7 @@ export function ColorPickButton({
       )}
     >
       {({ close }) => (
-        <div className="card" style={{ width: 'calc(var(--spacing) * 58)', padding: 'var(--space-3)', boxShadow: 'var(--shadow-xl)' }}>
+        <Card className="p-6" style={{ width: 'calc(var(--spacing) * 58)', padding: 'var(--space-3)', boxShadow: 'var(--shadow-xl)' }}>
           <div role="group" aria-label={label}
                style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 'var(--space-1)' }}>
             {SWATCHES.map((s) => (
@@ -186,7 +187,7 @@ export function ColorPickButton({
                   onClick={() => { onPick(''); close(); }}>
             <Eraser size={16} /> الافتراضي
           </Button>
-        </div>
+        </Card>
       )}
     </Popover>
   );

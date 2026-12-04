@@ -9,6 +9,7 @@ import type { BadgeVariant } from '../api';
 import { Badge } from '../naf/ui/badge';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
+import { Card } from '../naf/ui/card';
 
 /* مصادر المؤشرات — ثمانيةٌ تُعرض كلُّها ولو لم تُربط.
 
@@ -119,7 +120,7 @@ export default function MetricSources() {
   }
 
   return (
-    <div className="card" style={{ marginTop: 'var(--space-4)' }}>
+    <Card className="p-6" style={{ marginTop: 'var(--space-4)' }}>
       <div className="row">
         <h3 style={{ margin: 0 }}>مصادر المؤشرات</h3>
         <div className="spacer" />
@@ -130,7 +131,7 @@ export default function MetricSources() {
       </p>
 
       {rows.map((i) => (
-        <div key={i.key} className="card" style={{ marginTop: 'var(--space-3)' }}>
+        <Card className="p-6" key={i.key} style={{ marginTop: 'var(--space-3)' }}>
           <div className="row">
             <strong>{INTEGRATION_LABELS[i.key] ?? i.key}</strong>
             <StateChip i={i} />
@@ -208,7 +209,7 @@ export default function MetricSources() {
               </label></Button>
             </div>
           )}
-        </div>
+        </Card>
       ))}
 
       {contract && (
@@ -216,6 +217,6 @@ export default function MetricSources() {
           المصادر التي لا واجهة موحّدة لها تُنادى بعقدٍ واحد، وردّها: <bdi>{contract}</bdi>
         </p>
       )}
-    </div>
+    </Card>
   );
 }

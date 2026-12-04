@@ -14,6 +14,7 @@ import { Button } from '../../naf/ui/button';
 import { Field, FieldMessage, Label } from '../../naf/ui/field';
 import { Input } from '../../naf/ui/input';
 import { Select } from '../../naf/ui/select';
+import { Card } from '../../naf/ui/card';
 
 /* دليل المؤشرات — كلُّ ما يُقاس، بمصدره ودوريته ومستهدفه.
 
@@ -67,7 +68,7 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
 
   return (
     <>
-      <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+      <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
         <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-4)' }}>
           <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 50)' }}>
             <Label htmlFor="cat-layer">الطبقة</Label>
@@ -83,11 +84,11 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
             <bdi>{formatNumber(shown.length)}</bdi> مؤشراً
           </span>
         </div>
-      </div>
+      </Card>
 
       {msg && <p className="muted">{msg}</p>}
 
-      <div className="card">
+      <Card className="p-6">
         <div className="table-scroll">
           <table className="table">
             <thead>
@@ -143,7 +144,7 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
             </tbody>
           </table>
         </div>
-      </div>
+      </Card>
 
       {/* المفتاح على المؤشر: اللوح يبدأ حقوله من `def` مرّةً واحدة عند تركيبه،
           فبلا مفتاحٍ يبقى مستهدفُ المؤشر السابق مكتوباً في خانة التالي. */}

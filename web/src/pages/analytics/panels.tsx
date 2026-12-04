@@ -12,6 +12,7 @@ import { INTEGRATION_LABELS } from '../../metrics';
 import { PlatformIcon, platformLabel } from '../../platforms';
 import { Button } from '../../naf/ui/button';
 import { Badge } from '../../naf/ui/badge';
+import { Card } from '../../naf/ui/card';
 
 /** رقمٌ لم يُعلنه المزوّد يُعرض «—» لا صفراً — الغياب ليس صفراً. */
 function numOrDash(v: number | null | undefined) {
@@ -43,7 +44,7 @@ export function PlatformBreakdown({ data }: { data: DashboardData | null }) {
   const rows = data?.byPlatform || [];
   const max = Math.max(1, ...rows.map((p) => p.impressions || 0));
   return (
-    <div className="card">
+    <Card className="p-6">
       <h4 style={{ marginTop: 0 }}>الأداء حسب المنصة</h4>
       {rows.map((p) => (
         <div key={p.platform} style={{ marginBottom: 'var(--space-3)' }}>
@@ -59,7 +60,7 @@ export function PlatformBreakdown({ data }: { data: DashboardData | null }) {
         </div>
       ))}
       {rows.length === 0 && <p className="muted">لا تحليلات بعد. انشر محتوى ثم اسحب التحليلات.</p>}
-    </div>
+    </Card>
   );
 }
 
@@ -67,7 +68,7 @@ export function CampaignPerformance({ data }: { data: DashboardData | null }) {
   const rows = data?.campaigns || [];
   const max = Math.max(1, ...rows.map((c) => c.impressions || 0));
   return (
-    <div className="card">
+    <Card className="p-6">
       <h4 style={{ marginTop: 0 }}>أداء الحملات</h4>
       {rows.map((c) => (
         <div key={c.id} style={{ marginBottom: 'var(--space-3)' }}>
@@ -82,14 +83,14 @@ export function CampaignPerformance({ data }: { data: DashboardData | null }) {
         </div>
       ))}
       {rows.length === 0 && <p className="muted">لا حملة لها بيانات بعد. اربط المحتوى بحملة لتظهر هنا.</p>}
-    </div>
+    </Card>
   );
 }
 
 export function TopPosts({ data }: { data: DashboardData | null }) {
   const rows = data?.topPosts || [];
   return (
-    <div className="card">
+    <Card className="p-6">
       <h4 style={{ marginTop: 0 }}>أفضل المنشورات</h4>
       <div className="table-scroll">
         <table className="table">
@@ -126,13 +127,13 @@ export function TopPosts({ data }: { data: DashboardData | null }) {
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
   );
 }
 
 export function PipelineStatus({ data }: { data: DashboardData | null }) {
   return (
-    <div className="card">
+    <Card className="p-6">
       <h4 style={{ marginTop: 0 }}>حالة خط الإنتاج</h4>
       <div className="row">
         {(data?.pipeline || []).map((s) => (
@@ -143,7 +144,7 @@ export function PipelineStatus({ data }: { data: DashboardData | null }) {
         ))}
         {(data?.pipeline || []).length === 0 && <p className="muted">لا محتوى بعد. ابدأ بأول محتوى.</p>}
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -159,7 +160,7 @@ export function StaleAlerts() {
   if (!alerts.length) return null;
 
   return (
-    <div className="card" style={{ marginTop: 'var(--space-4)', borderColor: 'var(--warning)' }}>
+    <Card className="p-6" style={{ marginTop: 'var(--space-4)', borderColor: 'var(--warning)' }}>
       <h4 style={{ marginTop: 0 }} className="row"><TriangleAlert size={16} /> محتوى متأخر بحاجة لمتابعة</h4>
       <div className="table-scroll">
         <table className="table">
@@ -175,7 +176,7 @@ export function StaleAlerts() {
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -194,7 +195,7 @@ export function TeamPerformance() {
 
   if (err) {
     return (
-      <div className="card" style={{ marginTop: 'var(--space-4)' }}>
+      <Card className="p-6" style={{ marginTop: 'var(--space-4)' }}>
         <h4 style={{ marginTop: 0 }}>أداء الفريق</h4>
         <Alert variant="destructive">
           <CircleAlert size={20} aria-hidden="true" />
@@ -203,13 +204,13 @@ export function TeamPerformance() {
             <Button variant="outline" style={{ marginTop: 'var(--space-2)' }} onClick={load}>إعادة المحاولة</Button>
           </div>
         </Alert>
-      </div>
+      </Card>
     );
   }
 
   return (
     <div className="grid cols-2" style={{ marginTop: 'var(--space-4)' }}>
-      <div className="card">
+      <Card className="p-6">
         <h4 style={{ marginTop: 0 }}>إنتاجية الكتّاب</h4>
         {(perf?.writers || []).map((w: any) => (
           <div key={w.id} style={{ marginBottom: 'var(--space-3)' }}>
@@ -224,9 +225,9 @@ export function TeamPerformance() {
           </div>
         ))}
         {(perf?.writers || []).length === 0 && <p className="muted">لا أداء مسجّل بعد. انشر محتوى ليظهر هنا.</p>}
-      </div>
+      </Card>
 
-      <div className="card">
+      <Card className="p-6">
         <h4 style={{ marginTop: 0 }}>سرعة اعتماد المراجعين والمديرين</h4>
         <div className="table-scroll">
           <table className="table">
@@ -245,7 +246,7 @@ export function TeamPerformance() {
             </tbody>
           </table>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }
@@ -263,13 +264,13 @@ export function ReputationCard() {
   const trend: any[] = rep.trend || [];
 
   return (
-    <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+    <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
       <h4 style={{ marginTop: 0 }}>السمعة والتقييمات</h4>
       <div className="grid cols-4" style={{ marginBottom: 'var(--space-4)' }}>
-        <div className="card stat"><div className="num"><RatingValue value={t.avg_rating} size={16} /></div><div className="label">متوسط التقييم</div></div>
-        <div className="card stat"><div className="num"><bdi>{formatNumber(t.count)}</bdi></div><div className="label">عدد التقييمات</div></div>
-        <div className="card stat"><div className="num"><bdi>{formatNumber(t.negative)}</bdi></div><div className="label">تقييمات سلبية</div></div>
-        <div className="card stat"><div className="num"><bdi>{t.reply_rate}%</bdi></div><div className="label">نسبة الرد على التقييمات</div></div>
+        <Card className="p-6 stat"><div className="num"><RatingValue value={t.avg_rating} size={16} /></div><div className="label">متوسط التقييم</div></Card>
+        <Card className="p-6 stat"><div className="num"><bdi>{formatNumber(t.count)}</bdi></div><div className="label">عدد التقييمات</div></Card>
+        <Card className="p-6 stat"><div className="num"><bdi>{formatNumber(t.negative)}</bdi></div><div className="label">تقييمات سلبية</div></Card>
+        <Card className="p-6 stat"><div className="num"><bdi>{t.reply_rate}%</bdi></div><div className="label">نسبة الرد على التقييمات</div></Card>
       </div>
 
       <div className="grid cols-2">
@@ -312,7 +313,7 @@ export function ReputationCard() {
           </div>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -327,7 +328,7 @@ export function HeatmapLink() {
   if (!url) return null;
 
   return (
-    <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+    <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
       <div className="row">
         <h4 style={{ margin: 0 }}>خريطة الحرارة</h4>
         <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>
@@ -338,7 +339,7 @@ export function HeatmapLink() {
           <ExternalLink size={20} /> فتح خريطة الحرارة
         </a></Button>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -366,7 +367,7 @@ export function BestTimesCard({ platform }: { platform: string }) {
   const maxHour = Math.max(1, ...topHours.map((h) => h.avg_engagement || 0));
 
   return (
-    <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+    <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
       <div className="row">
         <h4 style={{ marginTop: 0, marginBottom: 0 }}>أفضل أوقات النشر</h4>
         <div className="spacer" />
@@ -412,7 +413,7 @@ export function BestTimesCard({ platform }: { platform: string }) {
           )}
         </div>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -514,7 +515,7 @@ export function DataSources({ period, start, refreshKey }: { period: string; sta
   const expanded = open ?? needsAttention;
 
   return (
-    <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+    <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
       <button type="button" className="row row-link" aria-expanded={expanded} onClick={() => setOpen(!expanded)}>
         <h4 style={{ margin: 0 }}>مصادر الأرقام</h4>
         <div className="spacer" />
@@ -606,6 +607,6 @@ export function DataSources({ period, start, refreshKey }: { period: string; sta
           </ul>
         </>
       )}
-    </div>
+    </Card>
   );
 }
