@@ -121,11 +121,13 @@ export default function ColorField({
    والتسمية تبقى في `aria-label` و`title` — زرٌّ بلا اسمٍ مقروء لا
    يجده قارئ الشاشة. */
 export function ColorPickButton({
-  icon, label, onPick,
+  icon, label, onPick, swatches = SWATCHES,
 }: {
   icon: JSX.Element;
   label: string;
   onPick: (hex: string) => void;
+  /** اللوحة المعروضة — التظليل يمرّر `HIGHLIGHT_SWATCHES` الهادئة وحدها. */
+  swatches?: { value: string; label: string }[];
 }) {
   const customId = useId();
   const [custom, setCustom] = useState<string>(EMAIL.primary);
@@ -143,7 +145,7 @@ export function ColorPickButton({
                 className="color-btn"
                 onMouseDown={(e) => e.preventDefault()}>
           {icon}
-          <span aria-hidden="true" className="swatch-bar" style={{ background: paletteGradient(90) }} />
+          <span aria-hidden="true" className="swatch-bar" style={{ background: paletteGradient(90, swatches) }} />
         </button>
       </PopoverTrigger>
       <PopoverContent
@@ -153,7 +155,7 @@ export function ColorPickButton({
       >
         <div role="group" aria-label={label}
              style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 'var(--space-1)' }}>
-          {SWATCHES.map((s) => (
+          {swatches.map((s) => (
             <button key={s.value} type="button" className="swatch" aria-label={s.label} title={s.label}
                     style={{ background: s.value }}
                     onMouseDown={(e) => e.preventDefault()}

@@ -103,13 +103,23 @@ export const SWATCHES: { value: string; label: string }[] = [
   { value: EMAIL.background, label: 'رمادي فاتح' },
 ];
 
+/* لوحة التظليل — الألوان الهادئة وحدها من `SWATCHES` نفسها، لا قائمةٌ ثانية
+   بقيمها. التظليل خلفيةٌ تحت متن البريد (`EMAIL.foreground`، ‎#333‎) ولا يغيّر
+   لون النصّ، فالتظليل الداكن يُسقط التباين تحت 4.5:1 — قِيس 1.32:1 مع
+   «معلومة داكن» — وهذا ما يصل المشترك. ولون النصّ يبقى باللوحة كاملة.
+   اختبارٌ في test/highlightSwatches.test.ts يحرس الحدّ. */
+const HIGHLIGHT_VALUES: string[] = [
+  EMAIL.primarySoft, EMAIL.infoSoft, EMAIL.warningSoft, EMAIL.muted, EMAIL.card, EMAIL.background,
+];
+export const HIGHLIGHT_SWATCHES = SWATCHES.filter((s) => HIGHLIGHT_VALUES.includes(s.value));
+
 /* شريط اللوحة الذي يعلن «هنا ألوان»: مربّعٌ بلون واحد لا يقول ذلك.
    ويُبنى من `SWATCHES` نفسها لا يُكتب بيده — فالشريط الذي يعلن اللوحة
    لا يجوز أن يخالفها بعد تغييرٍ فيها. والقيم محتوىً كقيم المربّعات،
    فتصل عبر `style` سطرياً كما تصل هناك. */
-export function paletteGradient(deg: number): string {
-  const stops = SWATCHES.map((s, i) => {
-    const at = Math.round((i / (SWATCHES.length - 1)) * 100);
+export function paletteGradient(deg: number, swatches: { value: string }[] = SWATCHES): string {
+  const stops = swatches.map((s, i) => {
+    const at = Math.round((i / (swatches.length - 1)) * 100);
     return `${s.value} ${at}%`;
   });
   return `linear-gradient(${deg}deg, ${stops.join(', ')})`;
