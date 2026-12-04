@@ -1,4 +1,4 @@
-/* من سجلّ ناف: fahadaali/naf-ui#v2.10.0 — العنصر «naf-logo».
+/* من سجلّ ناف: fahadaali/naf-ui#v2.13.0 — العنصر «naf-logo».
    منقول كما هو عدا مسار استيراد cn. لا تعدّل هذا الملف. */
 
 import * as React from "react"
