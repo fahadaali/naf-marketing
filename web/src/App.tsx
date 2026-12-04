@@ -43,7 +43,7 @@ function NoPermission() {
   return (
     <main className="min-h-full grid place-items-center p-6">
       <div className="grid justify-items-center gap-4 max-w-prose text-center">
-        <Lock className="text-muted-foreground" size={40} aria-hidden="true" />
+        <Lock className="text-muted-foreground" size={24} aria-hidden="true" />
         <p className="text-base text-muted-foreground" role="status">
           لا تملك صلاحية الوصول لهذه الصفحة
         </p>
