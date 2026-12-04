@@ -116,34 +116,34 @@ export default function Calendar() {
     <div>
       <PageHeader
         title="التقويم"
+        actions={
+          <>
+            <div className={tabListClassName()}>
+              <button type="button" className={tabLinkClassName(layer === 'plan')} aria-pressed={layer === 'plan'} onClick={() => setLayer('plan')}>خطة المحتوى</button>
+              <button type="button" className={tabLinkClassName(layer === 'schedule')} aria-pressed={layer === 'schedule'} onClick={() => setLayer('schedule')}>مواعيد النشر</button>
+            </div>
+            {layer === 'plan' && (
+              <span className="muted cal-count"><bdi>{planned.length}</bdi> عنصراً في هذا الشهر</span>
+            )}
+            {/* استيراد الخطة وتصدير الشهر المعروض بقالب الاستيراد — naf-terms «قالب الاستيراد» */}
+            {canAdd && (
+              <Button variant="outline" type="button" onClick={() => { setMsg(''); setImporting(true); }}><Import size={20} /> استيراد</Button>
+            )}
+            {layer === 'plan' && (
+              <PlanExportMenu
+                disabled={planned.length === 0}
+                onExport={(fmt) => exportPlanFile(planned, fmt, `content-plan-${ym.year}-${String(ym.month).padStart(2, '0')}`, labels)}
+              />
+            )}
+            {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+            {err && <FieldMessage tone="error">{err}</FieldMessage>}
+            <Button variant="outline" onClick={() => setYm(shiftMonth(ym, -1))}><ChevronRight size={20} /> السابق</Button>
+            <strong style={{ minWidth: 'calc(var(--spacing) * 35)', textAlign: 'center' }}>{monthLabel}</strong>
+            <Button variant="outline" onClick={() => setYm(shiftMonth(ym, 1))}>التالي <ChevronLeft size={20} /></Button>
+          </>
+        }
         className="mb-4"
-      >
-        <div className="row">
-          <div className={tabListClassName()}>
-            <button type="button" className={tabLinkClassName(layer === 'plan')} aria-pressed={layer === 'plan'} onClick={() => setLayer('plan')}>خطة المحتوى</button>
-            <button type="button" className={tabLinkClassName(layer === 'schedule')} aria-pressed={layer === 'schedule'} onClick={() => setLayer('schedule')}>مواعيد النشر</button>
-          </div>
-          {layer === 'plan' && (
-            <span className="muted cal-count"><bdi>{planned.length}</bdi> عنصراً في هذا الشهر</span>
-          )}
-          {/* استيراد الخطة وتصدير الشهر المعروض بقالب الاستيراد — naf-terms «قالب الاستيراد» */}
-          {canAdd && (
-            <Button variant="outline" type="button" onClick={() => { setMsg(''); setImporting(true); }}><Import size={20} /> استيراد</Button>
-          )}
-          {layer === 'plan' && (
-            <PlanExportMenu
-              disabled={planned.length === 0}
-              onExport={(fmt) => exportPlanFile(planned, fmt, `content-plan-${ym.year}-${String(ym.month).padStart(2, '0')}`, labels)}
-            />
-          )}
-          <div className="spacer" />
-          {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
-          {err && <FieldMessage tone="error">{err}</FieldMessage>}
-          <Button variant="outline" onClick={() => setYm(shiftMonth(ym, -1))}><ChevronRight size={20} /> السابق</Button>
-          <strong style={{ minWidth: 'calc(var(--spacing) * 35)', textAlign: 'center' }}>{monthLabel}</strong>
-          <Button variant="outline" onClick={() => setYm(shiftMonth(ym, 1))}>التالي <ChevronLeft size={20} /></Button>
-        </div>
-      </PageHeader>
+      />
 
       <Card className="p-6">
         {layer === 'plan' && truncated && <p className="muted cal-note">النطاق أوسع من أن يُعرض كاملاً. ضيّق النطاق الزمني.</p>}

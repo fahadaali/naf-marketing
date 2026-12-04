@@ -474,35 +474,35 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
       </div>
       <PageHeader
         title={nl.title}
+        actions={
+          <>
+            <AutosaveState state={auto} />
+            {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+            <Button variant="outline" disabled={proofing} onClick={proofread}>
+              <SpellCheck size={20} /> {proofing ? 'جارٍ التدقيق…' : 'تدقيق لغوي'}
+            </Button>
+            <Button variant="outline" onClick={() => setShowTheme(true)}>
+              <Palette size={20} /> سمة النشرة
+            </Button>
+            <Button variant="outline" onClick={() => setShowTemplates(true)}>
+              <LayoutTemplate size={20} /> القوالب
+            </Button>
+            <Button variant="outline" onClick={showPreview}><Eye size={20} /> معاينة</Button>
+            <Button variant="outline" onClick={() => setExporting(true)}><FileOutput size={20} /> تصدير</Button>
+            <Button variant="outline" onClick={() => setTesting(true)}><Mail size={20} /> اختبار</Button>
+            {nl.status === 'scheduled' ? (
+              <Button variant="outline" onClick={cancelSchedule}><CalendarClock size={20} /> إلغاء الجدولة</Button>
+            ) : nl.status === 'draft' ? (
+              <Button variant="outline" onClick={() => setScheduling(true)}><CalendarClock size={20} /> جدولة الإرسال</Button>
+            ) : null}
+            {['draft', 'scheduled'].includes(nl.status) && (
+              <Button onClick={() => setConfirming('send')}><Send size={20} /> إرسال للمشتركين</Button>
+                )}
+                <Button disabled={saving} onClick={() => save()}><Save size={20} /> {saving ? 'جارٍ الحفظ…' : 'حفظ'}</Button>
+          </>
+        }
         className="mb-4"
-      >
-        <div className="row">
-          <div className="spacer" />
-          <AutosaveState state={auto} />
-          {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
-          <Button variant="outline" disabled={proofing} onClick={proofread}>
-            <SpellCheck size={20} /> {proofing ? 'جارٍ التدقيق…' : 'تدقيق لغوي'}
-          </Button>
-          <Button variant="outline" onClick={() => setShowTheme(true)}>
-            <Palette size={20} /> سمة النشرة
-          </Button>
-          <Button variant="outline" onClick={() => setShowTemplates(true)}>
-            <LayoutTemplate size={20} /> القوالب
-          </Button>
-          <Button variant="outline" onClick={showPreview}><Eye size={20} /> معاينة</Button>
-          <Button variant="outline" onClick={() => setExporting(true)}><FileOutput size={20} /> تصدير</Button>
-          <Button variant="outline" onClick={() => setTesting(true)}><Mail size={20} /> اختبار</Button>
-          {nl.status === 'scheduled' ? (
-            <Button variant="outline" onClick={cancelSchedule}><CalendarClock size={20} /> إلغاء الجدولة</Button>
-          ) : nl.status === 'draft' ? (
-            <Button variant="outline" onClick={() => setScheduling(true)}><CalendarClock size={20} /> جدولة الإرسال</Button>
-          ) : null}
-          {['draft', 'scheduled'].includes(nl.status) && (
-            <Button onClick={() => setConfirming('send')}><Send size={20} /> إرسال للمشتركين</Button>
-              )}
-              <Button disabled={saving} onClick={() => save()}><Save size={20} /> {saving ? 'جارٍ الحفظ…' : 'حفظ'}</Button>
-        </div>
-      </PageHeader>
+      />
 
       {nl.status === 'scheduled' && nl.scheduled_at && (
         <p className="muted icon-text" style={{ fontSize: 'var(--text-sm)', marginTop: 0 }}>

@@ -70,9 +70,9 @@ a:hover { text-decoration: underline; }
    وحدُّ العرض رمز مسجَّل (--page-wide). */
 
 /* ===== البطاقات =====
-   البطاقة Card من السجلّ (web/src/naf/ui/card.tsx) بحشو p-6. وبقي هذا الصنف
-   لبطاقتين هما زرّان (MetricCard وبلاطة المنصة في الإعدادات): Card في السجلّ
-   عنصر div بلا asChild، فلا يصير زرّاً. قرارٌ مفتوح في audit/report.md §٨. */
+   البطاقة Card من السجلّ (web/src/naf/ui/card.tsx) بحشو p-6، والبطاقة الزرّ
+   Card asChild. وبقي هذا الصنف لـMetricCard وحده: غلافٌ محليّ معتمد، محتواه
+   فقرات وخطّ اتجاه لا تصحّ داخل StatCard زرّاً. */
 button.card {
   background: var(--card); border: 1px solid var(--border);
   border-radius: var(--radius-card); padding: var(--space-5);
