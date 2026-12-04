@@ -269,9 +269,7 @@ export default function Analytics() {
       {/* الفترة — تحكم كل رقم في الشاشة، فتسبق التبويبات */}
       <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
         <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>
-          {/* min-w-0: حقلٌ في صفٍّ مرن يأخذ عرض محتواه، فيُفيض الصفحة عند 375 —
-              والمبدّل يمرَّر داخل حدوده بنفسه منذ السجلّ v2.15.0 */}
-          <Field className="mb-4 min-w-0" style={{ margin: 0 }}>
+          <Field className="mb-4" style={{ margin: 0 }}>
             <Label>الفترة</Label>
             <SegmentedControl
               aria-label="الفترة"
