@@ -64,6 +64,7 @@ import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { Textarea } from '../naf/ui/textarea';
+import { PageHeader } from '../naf/ui/page-header';
 
 /* قيم قالب البريد الحرفية تعيش في `lib/newsletterTheme.ts` — نسخة طبق
    الأصل من src/services/emailTheme.ts و blockStyle.ts. لا يمكن استيراد
@@ -133,17 +134,17 @@ export default function Newsletters() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
-        <div>
-          <h1 className="page-title">النشرات والمقالات</h1>
-          <p className="page-sub" style={{ margin: 0 }}>
-            اكتب مرة واحدة، وانشر بريداً للمشتركين وصفحةً عامة على الموقع · <bdi>{activeSubs}</bdi> مشترك نشط
-          </p>
-        </div>
-        <div className="spacer" />
-        {msg && <FieldMessage tone="error">{msg}</FieldMessage>}
-        <Button onClick={() => setCreating(true)}><Plus size={20} /> نشرة جديدة</Button>
-      </div>
+      <PageHeader
+        title="النشرات والمقالات"
+        description={<>اكتب مرة واحدة، وانشر بريداً للمشتركين وصفحةً عامة على الموقع · <bdi>{activeSubs}</bdi> مشترك نشط</>}
+        actions={
+          <>
+            {msg && <FieldMessage tone="error">{msg}</FieldMessage>}
+            <Button onClick={() => setCreating(true)}><Plus size={20} /> نشرة جديدة</Button>
+          </>
+        }
+        className="mb-4"
+      />
 
       {/* الإنشاء في نافذة المنصة لا في مربّع المتصفح: `prompt` يفتح
           مربّعاً معلّقاً بأعلى النافذة بخطّ النظام وأزراره بلغة
@@ -466,34 +467,40 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
+      <div className="row page-back">
         <Button variant="outline" onClick={onBack}><ArrowRight size={20} /> رجوع</Button>
-        <h1 className="page-title" style={{ margin: 0, fontSize: 'var(--text-xl)' }}>{nl.title}</h1>
-        <div className="spacer" />
-        <AutosaveState state={auto} />
-        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
-        <Button variant="outline" disabled={proofing} onClick={proofread}>
-          <SpellCheck size={20} /> {proofing ? 'جارٍ التدقيق…' : 'تدقيق لغوي'}
-        </Button>
-        <Button variant="outline" onClick={() => setShowTheme(true)}>
-          <Palette size={20} /> سمة النشرة
-        </Button>
-        <Button variant="outline" onClick={() => setShowTemplates(true)}>
-          <LayoutTemplate size={20} /> القوالب
-        </Button>
-        <Button variant="outline" onClick={showPreview}><Eye size={20} /> معاينة</Button>
-        <Button variant="outline" onClick={() => setExporting(true)}><FileOutput size={20} /> تصدير</Button>
-        <Button variant="outline" onClick={() => setTesting(true)}><Mail size={20} /> اختبار</Button>
-        {nl.status === 'scheduled' ? (
-          <Button variant="outline" onClick={cancelSchedule}><CalendarClock size={20} /> إلغاء الجدولة</Button>
-        ) : nl.status === 'draft' ? (
-          <Button variant="outline" onClick={() => setScheduling(true)}><CalendarClock size={20} /> جدولة الإرسال</Button>
-        ) : null}
-        {['draft', 'scheduled'].includes(nl.status) && (
-          <Button onClick={() => setConfirming('send')}><Send size={20} /> إرسال للمشتركين</Button>
-        )}
-        <Button disabled={saving} onClick={() => save()}><Save size={20} /> {saving ? 'جارٍ الحفظ…' : 'حفظ'}</Button>
       </div>
+      <PageHeader
+        title={nl.title}
+        className="mb-4"
+      >
+        <div className="row">
+          <div className="spacer" />
+          <AutosaveState state={auto} />
+          {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+          <Button variant="outline" disabled={proofing} onClick={proofread}>
+            <SpellCheck size={20} /> {proofing ? 'جارٍ التدقيق…' : 'تدقيق لغوي'}
+          </Button>
+          <Button variant="outline" onClick={() => setShowTheme(true)}>
+            <Palette size={20} /> سمة النشرة
+          </Button>
+          <Button variant="outline" onClick={() => setShowTemplates(true)}>
+            <LayoutTemplate size={20} /> القوالب
+          </Button>
+          <Button variant="outline" onClick={showPreview}><Eye size={20} /> معاينة</Button>
+          <Button variant="outline" onClick={() => setExporting(true)}><FileOutput size={20} /> تصدير</Button>
+          <Button variant="outline" onClick={() => setTesting(true)}><Mail size={20} /> اختبار</Button>
+          {nl.status === 'scheduled' ? (
+            <Button variant="outline" onClick={cancelSchedule}><CalendarClock size={20} /> إلغاء الجدولة</Button>
+          ) : nl.status === 'draft' ? (
+            <Button variant="outline" onClick={() => setScheduling(true)}><CalendarClock size={20} /> جدولة الإرسال</Button>
+          ) : null}
+          {['draft', 'scheduled'].includes(nl.status) && (
+            <Button onClick={() => setConfirming('send')}><Send size={20} /> إرسال للمشتركين</Button>
+              )}
+              <Button disabled={saving} onClick={() => save()}><Save size={20} /> {saving ? 'جارٍ الحفظ…' : 'حفظ'}</Button>
+        </div>
+      </PageHeader>
 
       {nl.status === 'scheduled' && nl.scheduled_at && (
         <p className="muted icon-text" style={{ fontSize: 'var(--text-sm)', marginTop: 0 }}>

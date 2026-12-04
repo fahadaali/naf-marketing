@@ -11,6 +11,7 @@ import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
+import { PageHeader } from '../naf/ui/page-header';
 
 // إدارة التعليقات والرسائل والإشارات والتقييمات — مزامنة من المزوّد مع الرد والاقتراحات الذكية والإشراف.
 type Caps = Record<string, boolean>;
@@ -231,15 +232,17 @@ export default function Comments() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
-        <div>
-          <h1 className="page-title">التعليقات والرسائل</h1>
-          <p className="page-sub" style={{ margin: 0 }}>تعليقات ورسائل وإشارات وتقييمات على منصات التواصل</p>
-        </div>
-        <div className="spacer" />
-        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
-        <Button variant="outline" onClick={refresh}><RefreshCw size={20} /> جلب الآن</Button>
-      </div>
+      <PageHeader
+        title="التعليقات والرسائل"
+        description="تعليقات ورسائل وإشارات وتقييمات على منصات التواصل"
+        actions={
+          <>
+            {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+            <Button variant="outline" onClick={refresh}><RefreshCw size={20} /> جلب الآن</Button>
+          </>
+        }
+        className="mb-4"
+      />
 
       <SyncLine sync={sync} />
 

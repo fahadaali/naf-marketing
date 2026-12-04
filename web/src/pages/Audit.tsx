@@ -4,6 +4,7 @@ import { Button } from '../naf/ui/button';
 import { Field, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
+import { PageHeader } from '../naf/ui/page-header';
 
 const ACTION_LABELS: Record<string, string> = {
   login: 'تسجيل دخول',
@@ -48,8 +49,7 @@ export default function Audit() {
 
   return (
     <div>
-      <h1 className="page-title">سجل التدقيق</h1>
-      <p className="page-sub">من فعل ماذا ومتى — الإجراءات الإدارية والحساسة على المنصة</p>
+      <PageHeader title="سجل التدقيق" description="من فعل ماذا ومتى — الإجراءات الإدارية والحساسة على المنصة" className="mb-6" />
 
       <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
         <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>

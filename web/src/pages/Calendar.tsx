@@ -15,6 +15,7 @@ import {
 } from '../planning';
 import { Button } from '../naf/ui/button';
 import { FieldMessage } from '../naf/ui/field';
+import { PageHeader } from '../naf/ui/page-header';
 
 type Layer = 'plan' | 'schedule';
 const LAYER_KEY = 'naf-calendar-layer';
@@ -111,32 +112,36 @@ export default function Calendar() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
-        <h1 className="page-title">التقويم</h1>
-        <div className="seg">
-          <button type="button" className={layer === 'plan' ? 'on' : ''} aria-pressed={layer === 'plan'} onClick={() => setLayer('plan')}>خطة المحتوى</button>
-          <button type="button" className={layer === 'schedule' ? 'on' : ''} aria-pressed={layer === 'schedule'} onClick={() => setLayer('schedule')}>مواعيد النشر</button>
+      <PageHeader
+        title="التقويم"
+        className="mb-4"
+      >
+        <div className="row">
+          <div className="seg">
+            <button type="button" className={layer === 'plan' ? 'on' : ''} aria-pressed={layer === 'plan'} onClick={() => setLayer('plan')}>خطة المحتوى</button>
+            <button type="button" className={layer === 'schedule' ? 'on' : ''} aria-pressed={layer === 'schedule'} onClick={() => setLayer('schedule')}>مواعيد النشر</button>
+          </div>
+          {layer === 'plan' && (
+            <span className="muted cal-count"><bdi>{planned.length}</bdi> عنصراً في هذا الشهر</span>
+          )}
+          {/* استيراد الخطة وتصدير الشهر المعروض بقالب الاستيراد — naf-terms «قالب الاستيراد» */}
+          {canAdd && (
+            <Button variant="outline" type="button" onClick={() => { setMsg(''); setImporting(true); }}><Import size={20} /> استيراد</Button>
+          )}
+          {layer === 'plan' && (
+            <PlanExportMenu
+              disabled={planned.length === 0}
+              onExport={(fmt) => exportPlanFile(planned, fmt, `content-plan-${ym.year}-${String(ym.month).padStart(2, '0')}`, labels)}
+            />
+          )}
+          <div className="spacer" />
+          {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+          {err && <FieldMessage tone="error">{err}</FieldMessage>}
+          <Button variant="outline" onClick={() => setYm(shiftMonth(ym, -1))}><ChevronRight size={20} /> السابق</Button>
+          <strong style={{ minWidth: 'calc(var(--spacing) * 35)', textAlign: 'center' }}>{monthLabel}</strong>
+          <Button variant="outline" onClick={() => setYm(shiftMonth(ym, 1))}>التالي <ChevronLeft size={20} /></Button>
         </div>
-        {layer === 'plan' && (
-          <span className="muted cal-count"><bdi>{planned.length}</bdi> عنصراً في هذا الشهر</span>
-        )}
-        {/* استيراد الخطة وتصدير الشهر المعروض بقالب الاستيراد — naf-terms «قالب الاستيراد» */}
-        {canAdd && (
-          <Button variant="outline" type="button" onClick={() => { setMsg(''); setImporting(true); }}><Import size={20} /> استيراد</Button>
-        )}
-        {layer === 'plan' && (
-          <PlanExportMenu
-            disabled={planned.length === 0}
-            onExport={(fmt) => exportPlanFile(planned, fmt, `content-plan-${ym.year}-${String(ym.month).padStart(2, '0')}`, labels)}
-          />
-        )}
-        <div className="spacer" />
-        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
-        {err && <FieldMessage tone="error">{err}</FieldMessage>}
-        <Button variant="outline" onClick={() => setYm(shiftMonth(ym, -1))}><ChevronRight size={20} /> السابق</Button>
-        <strong style={{ minWidth: 'calc(var(--spacing) * 35)', textAlign: 'center' }}>{monthLabel}</strong>
-        <Button variant="outline" onClick={() => setYm(shiftMonth(ym, 1))}>التالي <ChevronLeft size={20} /></Button>
-      </div>
+      </PageHeader>
 
       <div className="card">
         {layer === 'plan' && truncated && <p className="muted cal-note">النطاق أوسع من أن يُعرض كاملاً. ضيّق النطاق الزمني.</p>}

@@ -6,6 +6,7 @@ import { PlatformIcons, platformsOf } from '../platforms';
 import { CircleAlert } from 'lucide-react';
 import { Alert } from '../naf/ui/alert';
 import { Button } from '../naf/ui/button';
+import { PageHeader } from '../naf/ui/page-header';
 
 // طابور الاعتماد — المنشورات بانتظار مراجعة/اعتماد.
 export default function Queue() {
@@ -25,8 +26,7 @@ export default function Queue() {
 
   return (
     <div>
-      <h1 className="page-title">طابور الاعتماد</h1>
-      <p className="page-sub">المحتوى المنتظر للمراجعة أو الاعتماد النهائي</p>
+      <PageHeader title="طابور الاعتماد" description="المحتوى المنتظر للمراجعة أو الاعتماد النهائي" className="mb-6" />
 
       {err && (
         <Alert variant="destructive" style={{ marginBottom: 'var(--space-3)' }}>

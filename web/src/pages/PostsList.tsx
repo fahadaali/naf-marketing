@@ -41,6 +41,7 @@ import { Checkbox } from '../naf/ui/checkbox';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
+import { PageHeader } from '../naf/ui/page-header';
 
 // تاريخ العنصر بصيغة YYYY-MM-DD بتوقيت الرياض (للفلترة الزمنية)
 function riyadhYMD(iso: string): string {
@@ -269,15 +270,17 @@ export default function ContentManagement() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
-        <div>
-          <h1 className="page-title">إدارة المحتوى</h1>
-          <p className="page-sub" style={{ margin: 0 }}>عرض وتتبّع ومعالجة كل المحتوى في مختلف مراحله</p>
-        </div>
-        <div className="spacer" />
-        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
-        {err && <FieldMessage tone="error">{err}</FieldMessage>}
-      </div>
+      <PageHeader
+        title="إدارة المحتوى"
+        description="عرض وتتبّع ومعالجة كل المحتوى في مختلف مراحله"
+        actions={
+          <>
+            {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+            {err && <FieldMessage tone="error">{err}</FieldMessage>}
+          </>
+        }
+        className="mb-2"
+      />
 
       {/* شرائح الحالة (فلترة سريعة) */}
       <div className="row" style={{ margin: 'var(--space-4) 0' }}>

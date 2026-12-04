@@ -51,6 +51,7 @@ import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { Textarea } from '../naf/ui/textarea';
+import { PageHeader } from '../naf/ui/page-header';
 
 /* رسالة النجاح تحمل اسم الإجراء نفسه، على صيغة «تم + المصدر»
    من naf-terms.md §4. الزر الذي يقول «رفض» ينتج «تم الرفض». */
@@ -451,13 +452,16 @@ export default function Editor() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
-        <h1 className="page-title">{postId ? 'تعديل المحتوى' : 'محتوى جديد'}</h1>
-        <StatusBadge status={effStatus} />
-        <div className="spacer" />
-        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
-        {err && <FieldMessage tone="error">{err}</FieldMessage>}
-      </div>
+      <PageHeader
+        title={<span className="inline-flex flex-wrap items-center gap-3">{postId ? 'تعديل المحتوى' : 'محتوى جديد'}<StatusBadge status={effStatus} /></span>}
+        actions={
+          <>
+            {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+            {err && <FieldMessage tone="error">{err}</FieldMessage>}
+          </>
+        }
+        className="mb-3"
+      />
 
       {status === 'rejected' && rejectReason && (
         <Alert variant="destructive" style={{ marginBottom: 'var(--space-4)' }}>

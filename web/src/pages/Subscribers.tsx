@@ -9,6 +9,7 @@ import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Textarea } from '../naf/ui/textarea';
+import { PageHeader } from '../naf/ui/page-header';
 
 const SOURCE_AR: Record<string, string> = {
   article_page: 'صفحة مقالة', manual: 'إضافة يدوية', import: 'استيراد',
@@ -79,16 +80,18 @@ export default function Subscribers() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
-        <div>
-          <h1 className="page-title">المشتركون</h1>
-          <p className="page-sub" style={{ margin: 0 }}>قائمة النشرة البريدية مع سجل الموافقة</p>
-        </div>
-        <div className="spacer" />
-        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
-        <Button variant="outline" onClick={() => setImporting((v) => !v)}><Upload size={20} /> استيراد</Button>
-        <Button onClick={openAdd}><Plus size={20} /> إضافة</Button>
-      </div>
+      <PageHeader
+        title="المشتركون"
+        description="قائمة النشرة البريدية مع سجل الموافقة"
+        actions={
+          <>
+            {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+            <Button variant="outline" onClick={() => setImporting((v) => !v)}><Upload size={20} /> استيراد</Button>
+            <Button onClick={openAdd}><Plus size={20} /> إضافة</Button>
+          </>
+        }
+        className="mb-4"
+      />
 
       <div className="grid cols-4" style={{ marginBottom: 'var(--space-4)' }}>
         <Stat label="الإجمالي" value={counts.total || 0} />
