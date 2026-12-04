@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { api, STATUS_LABELS, STATUS_BADGE, IDEA_NO_TEXT, displayStatus } from '../api';
 import { useAuth } from '../auth';
-import { formatDate, formatNumber, isolate } from '../lib/format';
+import { formatDate, formatNumber, isolate, formatPercent } from '../lib/format';
 import { targetStatus } from '../metrics';
 import type { TargetStatus } from '../metrics';
 import { CampaignBadge } from '../components/StateBadge';
@@ -35,7 +35,8 @@ import { FieldMessage } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
-import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
+import { SegmentedControl } from '../naf/ui/segmented-control';
+import { StatCard } from '../naf/ui/stat-card';
 
 /* صفحة الحملة.
 
@@ -267,14 +268,15 @@ export default function CampaignDetail() {
       </Card>
 
       <div className="row section-gap">
-        <div className={tabListClassName()}>
-          <button className={tabLinkClassName(view === 'board')} onClick={() => setView('board')}>
-            <LayoutGrid size={20} /> كانبان
-          </button>
-          <button className={tabLinkClassName(view === 'timeline')} onClick={() => setView('timeline')}>
-            <GanttChart size={20} /> جانت
-          </button>
-        </div>
+        <SegmentedControl
+          aria-label="طريقة العرض"
+          value={view}
+          onValueChange={setView}
+          options={[
+            { value: 'board', label: 'كانبان', icon: LayoutGrid },
+            { value: 'timeline', label: 'جانت', icon: GanttChart },
+          ]}
+        />
         <div className="spacer" />
         {canWrite && (
           <Button onClick={() => setShowAdd(true)}>
@@ -379,10 +381,7 @@ function Performance({ rollup }: { rollup: any }) {
         <Kpi label="الظهور" value={t.impressions || 0} target={targets.target_impressions} />
         <Kpi label="التفاعل" value={t.engagement || 0} target={targets.target_engagement} />
         <Kpi label="الوصول" value={t.reach || 0} target={null} />
-        <Card className="p-6 stat">
-          <div className="num"><bdi>{formatNumber(t.engagement_rate || 0)}%</bdi></div>
-          <div className="label">معدل التفاعل</div>
-        </Card>
+        <StatCard label="معدل التفاعل" value={formatPercent(t.engagement_rate || 0)} />
       </div>
 
       {!hasNumbers && (
@@ -416,21 +415,19 @@ function Kpi({ label, value, target }: { label: string; value: number; target: n
   const status: TargetStatus = targetStatus(value, target ?? null, 'higher_better', null, null);
   const pct = target ? Math.round((value / target) * 100) : null;
   return (
-    <Card className="p-6 stat">
-      <div className="num"><bdi>{formatNumber(value)}</bdi></div>
-      <div className="label">{label}</div>
-      <div className="target-line">
-        <TargetBadge status={status} />
-      </div>
+    /* StatCard للرقم وتسميته وشارة موضعه من المستهدف، وما تحته — النسبة
+       وشريطها — خارجه: سطر StatCard الثانوي فقرةٌ لا تحمل الشريط. */
+    <div className="flex flex-col gap-2">
+      <StatCard label={label} value={formatNumber(value)} hint={<TargetBadge status={status} />} />
       {target != null && (
         <div className="target-line">
           <span className="muted meta-row">
-            <bdi>{formatNumber(pct || 0)}%</bdi> من المستهدف <bdi>{formatNumber(target)}</bdi>
+            <bdi>{formatPercent(pct || 0)}</bdi> من المستهدف <bdi>{formatNumber(target)}</bdi>
           </span>
           <Bar value={value} max={target} />
         </div>
       )}
-    </Card>
+    </div>
   );
 }
 
@@ -547,7 +544,7 @@ function AddPostsModal({
 
   return (
     <Modal title="إضافة محتوى إلى الحملة" onClose={onClose}>
-      <div className="search-inline field">
+      <div className="search-inline mb-4">
         <Input placeholder="بحث في العنوان…" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       <div className="pick-list">

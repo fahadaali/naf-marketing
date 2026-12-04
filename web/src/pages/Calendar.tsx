@@ -17,7 +17,7 @@ import { Button } from '../naf/ui/button';
 import { FieldMessage } from '../naf/ui/field';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
-import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
+import { SegmentedControl } from '../naf/ui/segmented-control';
 
 type Layer = 'plan' | 'schedule';
 const LAYER_KEY = 'naf-calendar-layer';
@@ -118,10 +118,15 @@ export default function Calendar() {
         title="التقويم"
         actions={
           <>
-            <div className={tabListClassName()}>
-              <button type="button" className={tabLinkClassName(layer === 'plan')} aria-pressed={layer === 'plan'} onClick={() => setLayer('plan')}>خطة المحتوى</button>
-              <button type="button" className={tabLinkClassName(layer === 'schedule')} aria-pressed={layer === 'schedule'} onClick={() => setLayer('schedule')}>مواعيد النشر</button>
-            </div>
+            <SegmentedControl
+              aria-label="طبقة التقويم"
+              value={layer}
+              onValueChange={setLayer}
+              options={[
+                { value: 'plan', label: 'خطة المحتوى' },
+                { value: 'schedule', label: 'مواعيد النشر' },
+              ]}
+            />
             {layer === 'plan' && (
               <span className="muted cal-count"><bdi>{planned.length}</bdi> عنصراً في هذا الشهر</span>
             )}

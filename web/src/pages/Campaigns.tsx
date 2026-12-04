@@ -32,9 +32,9 @@ import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
-import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../naf/ui/dropdown-menu';
 import { FilterChip } from '../naf/ui/filter-chip';
+import { SegmentedControl } from '../naf/ui/segmented-control';
 
 /* قائمة الحملات.
 
@@ -260,14 +260,15 @@ export default function Campaigns() {
         </div>
 
         <div className="row toolbar-row">
-          <div className={tabListClassName()}>
-            <button className={tabLinkClassName(view === 'table')} onClick={() => setView('table')}>
-              <Table2 size={20} /> جدول
-            </button>
-            <button className={tabLinkClassName(view === 'kanban')} onClick={() => setView('kanban')}>
-              <LayoutGrid size={20} /> كانبان
-            </button>
-          </div>
+          <SegmentedControl
+            aria-label="طريقة العرض"
+            value={view}
+            onValueChange={setView}
+            options={[
+              { value: 'table', label: 'جدول', icon: Table2 },
+              { value: 'kanban', label: 'كانبان', icon: LayoutGrid },
+            ]}
+          />
           <div className="spacer" />
           <span className="muted meta-row"><bdi>{formatNumber(filtered.length)}</bdi> حملة</span>
           <DropdownMenu>

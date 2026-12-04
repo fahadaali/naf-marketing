@@ -6,7 +6,6 @@ import {
 import type { Align, BlockStyle, RadiusStep, SizeStep, Weight } from '../lib/newsletterTheme';
 import { Button } from '../naf/ui/button';
 import { Select } from '../naf/ui/select';
-import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
 
 /* شريط تخصيص الكتلة. يظهر بطيّه لا مفتوحاً: سبعة عشر نوعَ كتلةٍ
    بشريطٍ مفتوحٍ لكلٍّ منها تجعل المحرر جدارَ أزرار، والكاتب في أغلب
@@ -74,19 +73,23 @@ export default function BlockStyleBar({
       {has('border') && <ColorField label="لون الحدّ" value={s.border} onChange={(border) => set({ border })} />}
 
       {has('align') && (
-        <div className={tabListClassName()} role="group" aria-label="محاذاة">
+        /* المحاذاة زرُّ تشغيل يُلغى بنقرة ثانية فيعود النصّ إلى محاذاته الأصلية —
+           أزرار Button بمقاس icon-sm مع aria-pressed، لا اختيارٌ مقطّع ولا خيار
+           «بلا» (naf-terms.md «أسماء المجموعات»). والمضغوط outline: سطحٌ وحدّ كالعريض والمائل في شريط التنسيق. */
+        <div className="inline-flex items-center gap-1" role="group" aria-label="محاذاة">
           {ALIGNS.map((a) => (
-            <button
+            <Button
               key={a.value}
               type="button"
-              className={tabLinkClassName(s.align === a.value)}
+              size="icon-sm"
+              variant={s.align === a.value ? 'outline' : 'ghost'}
               aria-pressed={s.align === a.value}
               title={ALIGN_LABEL[a.value]}
               aria-label={ALIGN_LABEL[a.value]}
               onClick={() => set({ align: s.align === a.value ? undefined : a.value })}
             >
               {a.icon}
-            </button>
+            </Button>
           ))}
         </div>
       )}

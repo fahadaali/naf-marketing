@@ -19,7 +19,8 @@ import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
-import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '../naf/ui/tabs';
+import { SegmentedControl } from '../naf/ui/segmented-control';
 
 /* ============================================================
    التحليلات — مبنيّةٌ على «دليل مؤشرات التسويق والتحليل».
@@ -270,13 +271,12 @@ export default function Analytics() {
         <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>
           <Field className="mb-4" style={{ margin: 0 }}>
             <Label>الفترة</Label>
-            <div className={tabListClassName()}>
-              {PERIODS.map((p) => (
-                <button key={p} type="button" className={tabLinkClassName(period === p)} onClick={() => pickPeriod(p)}>
-                  {PERIOD_LABELS[p]}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              aria-label="الفترة"
+              value={period}
+              onValueChange={pickPeriod}
+              options={PERIODS.map((p) => ({ value: p, label: PERIOD_LABELS[p] }))}
+            />
           </Field>
           <div className="spacer" />
           {/* الفترات الماضية محفوظةٌ بأرقامها — تُبلغ بالسابق، ويعود التالي حتى الجارية */}
@@ -299,83 +299,81 @@ export default function Analytics() {
       {/* من أين يأتي كل رقم — قبل التبويبات لأنها تخصّ كل رقمٍ فيها */}
       {!isCatalogue && <DataSources period={period} start={start} refreshKey={sourcesKey} />}
 
-      <nav className={tabListClassName('mb-5')} aria-label="طبقات التحليل">
-        {LAYERS.map((l) => (
-          <button
-            key={l.key}
-            type="button"
-            className={tabLinkClassName(tab === l.key)}
-            aria-current={tab === l.key ? 'page' : undefined}
-            onClick={() => { setTab(l.key); setShowUnlinked(false); }}
-          >
-            {l.label}
-          </button>
-        ))}
-      </nav>
 
-      {isCatalogue ? (
-        <Catalogue canManage={canManage} period={period} start={start} onChanged={loadMetrics} />
-      ) : (
-        <>
-          {isBoard && (
-            <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 0 }}>
-              عشرة أرقام تُراجَع أسبوعياً. وما عداها في تبويبات الطبقات، يُراجَع شهرياً أو ربعياً.
-            </p>
-          )}
-
-          {loading ? (
-            <p className="muted">جارٍ التحميل…</p>
-          ) : linked.length === 0 ? (
-            <Card className="p-6">
-              <p className="muted" style={{ margin: 0 }}>لا مؤشر في هذه الطبقة بعد. اربط مصدراً أو سجّل أول قيمة.</p>
-            </Card>
+      {/* طبقات التحليلات اثنتا عشرة وجهةً يُنتقل بينها — Tabs من السجلّ
+          (naf-terms.md «أسماء المجموعات»). واللوحة لوحة الطبقة الحالية. */}
+      <Tabs value={tab} onValueChange={(v) => { setTab(v as typeof tab); setShowUnlinked(false); }}>
+        <TabsList aria-label="طبقات التحليل">
+          {LAYERS.map((l) => (
+            <TabsTrigger key={l.key} value={l.key}>{l.label}</TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsContent value={tab}>
+          {isCatalogue ? (
+            <Catalogue canManage={canManage} period={period} start={start} onChanged={loadMetrics} />
           ) : (
-            <div className="grid cols-3">
-              {linked.map((m) => (
-                <MetricCard key={m.key} m={m} series={series[m.key]?.map((p) => p.value)} />
-              ))}
-            </div>
-          )}
-
-          {/* ألواح المنصة — فلاترها الخاصة تظهر معها لا فوق الشاشة كلها */}
-          {PANEL_LAYERS.has(tab) && (
             <>
-              {!panelsUnlinked && providerPanels()}
-
-              {tab === 'engagement' && (
-                <div style={{ marginTop: 'var(--space-4)' }}>
-                  <HeatmapLink />
-                </div>
+              {isBoard && (
+                <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 0 }}>
+                  عشرة أرقام تُراجَع أسبوعياً. وما عداها في تبويبات الطبقات، يُراجَع شهرياً أو ربعياً.
+                </p>
               )}
 
-              {tab === 'cost' && (
-                <Spend canManage={canManage} period={period} start={start} onSaved={loadMetrics} />
-              )}
-
-              {tab === 'operations' && (
-                <div style={{ marginTop: 'var(--space-4)' }}>
-                  <PipelineStatus data={dash} />
-                  <StaleAlerts />
-                  <TeamPerformance />
-                </div>
-              )}
-            </>
-          )}
-
-          {!loading && (unlinked.length > 0 || panelsUnlinked) && (
-            <UnlinkedToggle count={unlinked.length} open={showUnlinked} onToggle={() => setShowUnlinked((o) => !o)}>
-              {unlinked.length > 0 && (
+              {loading ? (
+                <p className="muted">جارٍ التحميل…</p>
+              ) : linked.length === 0 ? (
+                <Card className="p-6">
+                  <p className="muted" style={{ margin: 0 }}>لا مؤشر في هذه الطبقة بعد. اربط مصدراً أو سجّل أول قيمة.</p>
+                </Card>
+              ) : (
                 <div className="grid cols-3">
-                  {unlinked.map((m) => (
+                  {linked.map((m) => (
                     <MetricCard key={m.key} m={m} series={series[m.key]?.map((p) => p.value)} />
                   ))}
                 </div>
               )}
-              {panelsUnlinked && providerPanels()}
-            </UnlinkedToggle>
+
+              {/* ألواح المنصة — فلاترها الخاصة تظهر معها لا فوق الشاشة كلها */}
+              {PANEL_LAYERS.has(tab) && (
+                <>
+                  {!panelsUnlinked && providerPanels()}
+
+                  {tab === 'engagement' && (
+                    <div style={{ marginTop: 'var(--space-4)' }}>
+                      <HeatmapLink />
+                    </div>
+                  )}
+
+                  {tab === 'cost' && (
+                    <Spend canManage={canManage} period={period} start={start} onSaved={loadMetrics} />
+                  )}
+
+                  {tab === 'operations' && (
+                    <div style={{ marginTop: 'var(--space-4)' }}>
+                      <PipelineStatus data={dash} />
+                      <StaleAlerts />
+                      <TeamPerformance />
+                    </div>
+                  )}
+                </>
+              )}
+
+              {!loading && (unlinked.length > 0 || panelsUnlinked) && (
+                <UnlinkedToggle count={unlinked.length} open={showUnlinked} onToggle={() => setShowUnlinked((o) => !o)}>
+                  {unlinked.length > 0 && (
+                    <div className="grid cols-3">
+                      {unlinked.map((m) => (
+                        <MetricCard key={m.key} m={m} series={series[m.key]?.map((p) => p.value)} />
+                      ))}
+                    </div>
+                  )}
+                  {panelsUnlinked && providerPanels()}
+                </UnlinkedToggle>
+              )}
+            </>
           )}
-        </>
-      )}
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
