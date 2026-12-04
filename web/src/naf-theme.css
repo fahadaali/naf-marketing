@@ -178,6 +178,11 @@
   --highlight-foreground: oklch(0.2100 0.0250 262.0000);
   --selection: oklch(0.8300 0.0700 250.0000);
   --selection-foreground: oklch(0.2100 0.0250 262.0000);
+  /* التحديد فوق طبقة: الاستثناء الوحيد من «التحديد معتم». محرّرٌ نصُّه
+     شفّاف فوق طبقةٍ تلوّن ما يُكتب (تمييز الصياغة، التظليل) — التحديد المعتم
+     يحجب الطبقة وهي ما يُقرأ، فيُرى صندوقٌ بلا نصّ. هذا مشتقّ من ‎--selection‎
+     نفسه فيتبع الوضعين ولا يبتعد عن لونه، ولا يُستعمل في غير ذلك المحرّر. */
+  --selection-overlay: color-mix(in oklab, var(--selection) 45%, transparent);
 
   /* [جديد] السطح العميق — سطح دلاليّ داكن يحمل نصاً فاتحاً: خلفيات الصفحات
      خارج البطاقة، وأغلفة الشرائح وفواصلها وختامها.
@@ -686,6 +691,7 @@
   --color-highlight-foreground: var(--highlight-foreground);
   --color-selection: var(--selection);
   --color-selection-foreground: var(--selection-foreground);
+  --color-selection-overlay: var(--selection-overlay);
   --shadow-elevated: var(--shadow-elevated);
   --color-overlay: var(--overlay);
   /* المنحنى وحده يُصرَّح هنا: Tailwind يولّد منه `ease-soft`. والمُدَد
