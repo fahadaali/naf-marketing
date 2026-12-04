@@ -6,7 +6,11 @@
 // حدّ النصّ العادي في WCAG: 4.5:1.
 
 import { describe, it, expect } from 'vitest';
-import { EMAIL, HIGHLIGHT_SWATCHES, SWATCHES } from '../web/src/lib/newsletterTheme';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { EMAIL, HIGHLIGHT_PICKER, HIGHLIGHT_SWATCHES, SWATCHES } from '../web/src/lib/newsletterTheme';
+
+const WEB = join(__dirname, '..', 'web', 'src');
 
 function luminance(hex: string): number {
   const n = parseInt(hex.slice(1), 16);
@@ -37,4 +41,24 @@ describe('لوحة التظليل', () => {
   it('لوحة لون النصّ تبقى كاملة', () => {
     expect(SWATCHES).toHaveLength(14);
   });
+
+  /* «لون آخر» منتقي المتصفح الحرّ — يعيد الداكن من الباب الخلفي. الاختبارات
+     هنا بلا DOM، فيُقرأ المصدر كما في nativeDialogs.test.ts. */
+  it('منتقي التظليل بلا منتقٍ حرّ، ولون النصّ يبقى به', () => {
+    expect(HIGHLIGHT_PICKER.allowCustom).toBe(false);
+    expect(HIGHLIGHT_PICKER.swatches).toBe(HIGHLIGHT_SWATCHES);
+
+    const toolbar = readFileSync(join(WEB, 'components', 'InlineToolbar.tsx'), 'utf8');
+    const highlight = toolbar.split('\n').find((l) => l.includes('label="تظليل"')) || '';
+    expect(highlight).toContain('{...HIGHLIGHT_PICKER}');
+    const text = toolbar.split('\n').find((l) => l.includes('label="لون النصّ"')) || '';
+    expect(text).not.toContain('allowCustom');
+
+    const field = readFileSync(join(WEB, 'components', 'ColorField.tsx'), 'utf8');
+    const picker = field.slice(field.indexOf('export function ColorPickButton'));
+    const gate = picker.indexOf('{allowCustom && (');
+    expect(gate).toBeGreaterThan(-1);
+    expect(picker.indexOf('type="color"')).toBeGreaterThan(gate);
+  });
 });
+

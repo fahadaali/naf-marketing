@@ -113,11 +113,17 @@ const HIGHLIGHT_VALUES: string[] = [
 ];
 export const HIGHLIGHT_SWATCHES = SWATCHES.filter((s) => HIGHLIGHT_VALUES.includes(s.value));
 
+/* منتقي التظليل كاملاً: لوحته الهادئة، وبلا «لون آخر» — منتقي المتصفح الحرّ
+   يعيد الألوان الداكنة من الباب الخلفي. ولون النصّ يبقى بالمنتقي الحرّ.
+   وما وصل الخادمَ أو المعاينة من تظليلٍ خارج اللوحة يُعرض كما هو: المسودات
+   القديمة لا تُحوَّل بصمت. */
+export const HIGHLIGHT_PICKER = { swatches: HIGHLIGHT_SWATCHES, allowCustom: false } as const;
+
 /* شريط اللوحة الذي يعلن «هنا ألوان»: مربّعٌ بلون واحد لا يقول ذلك.
    ويُبنى من `SWATCHES` نفسها لا يُكتب بيده — فالشريط الذي يعلن اللوحة
    لا يجوز أن يخالفها بعد تغييرٍ فيها. والقيم محتوىً كقيم المربّعات،
    فتصل عبر `style` سطرياً كما تصل هناك. */
-export function paletteGradient(deg: number, swatches: { value: string }[] = SWATCHES): string {
+export function paletteGradient(deg: number, swatches: readonly { value: string }[] = SWATCHES): string {
   const stops = swatches.map((s, i) => {
     const at = Math.round((i / (swatches.length - 1)) * 100);
     return `${s.value} ${at}%`;

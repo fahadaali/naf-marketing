@@ -6,7 +6,7 @@ import { FieldModal } from './ConfirmModal';
 import { ColorPickButton } from './ColorField';
 import { parseMarks, applyCleanEdit, wrapClean, clearColorIn, toSource } from '../lib/markSource';
 import type { Parsed } from '../lib/markSource';
-import { HIGHLIGHT_SWATCHES } from '../lib/newsletterTheme';
+import { HIGHLIGHT_PICKER } from '../lib/newsletterTheme';
 
 /* شريط تنسيق فوق حقل نصّي عادي (textarea) لا فوق contentEditable.
 
@@ -166,7 +166,7 @@ export default function InlineToolbar({
       {/* «تظليل» لا «لون الخلفية»: الثانية مسجّلة لسطح الكتلة كلِّه
           (`PaintBucket`)، وهذه لكلماتٍ بعينها — naf-terms.md §١٤. */}
       <ColorPickButton icon={<Baseline size={20} />} label="لون النصّ" onPick={(hex) => applyColor('c', hex)} />
-      <ColorPickButton icon={<Highlighter size={20} />} label="تظليل" swatches={HIGHLIGHT_SWATCHES} onPick={(hex) => applyColor('h', hex)} />
+      <ColorPickButton icon={<Highlighter size={20} />} label="تظليل" {...HIGHLIGHT_PICKER} onPick={(hex) => applyColor('h', hex)} />
 
       <div className="spacer" />
 
