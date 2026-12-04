@@ -19,6 +19,7 @@ import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
 
 /* ============================================================
    التحليلات — مبنيّةٌ على «دليل مؤشرات التسويق والتحليل».
@@ -269,9 +270,9 @@ export default function Analytics() {
         <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>
           <Field className="mb-4" style={{ margin: 0 }}>
             <Label>الفترة</Label>
-            <div className="seg">
+            <div className={tabListClassName()}>
               {PERIODS.map((p) => (
-                <button key={p} type="button" className={period === p ? 'on' : ''} onClick={() => pickPeriod(p)}>
+                <button key={p} type="button" className={tabLinkClassName(period === p)} onClick={() => pickPeriod(p)}>
                   {PERIOD_LABELS[p]}
                 </button>
               ))}
@@ -298,12 +299,12 @@ export default function Analytics() {
       {/* من أين يأتي كل رقم — قبل التبويبات لأنها تخصّ كل رقمٍ فيها */}
       {!isCatalogue && <DataSources period={period} start={start} refreshKey={sourcesKey} />}
 
-      <nav className="metric-tabs" aria-label="طبقات التحليل">
+      <nav className={tabListClassName('mb-5')} aria-label="طبقات التحليل">
         {LAYERS.map((l) => (
           <button
             key={l.key}
             type="button"
-            className={tab === l.key ? 'on' : ''}
+            className={tabLinkClassName(tab === l.key)}
             aria-current={tab === l.key ? 'page' : undefined}
             onClick={() => { setTab(l.key); setShowUnlinked(false); }}
           >

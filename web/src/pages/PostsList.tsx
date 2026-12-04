@@ -44,6 +44,7 @@ import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell } from '../naf/ui/table';
+import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
 
 // تاريخ العنصر بصيغة YYYY-MM-DD بتوقيت الرياض (للفلترة الزمنية)
 function riyadhYMD(iso: string): string {
@@ -353,11 +354,11 @@ export default function ContentManagement() {
         </div>
 
         <div className="row" style={{ marginTop: 'var(--space-3)' }}>
-          <div className="seg seg-scroll">
-            <button type="button" className={view === 'table' ? 'on' : ''} aria-pressed={view === 'table'} onClick={() => setView('table')}><Table2 size={20} /> جدول</button>
-            <button type="button" className={view === 'kanban' ? 'on' : ''} aria-pressed={view === 'kanban'} onClick={() => setView('kanban')}><LayoutGrid size={20} /> كانبان</button>
-            <button type="button" className={view === 'gantt' ? 'on' : ''} aria-pressed={view === 'gantt'} onClick={() => setView('gantt')}><GanttChart size={20} /> جانت</button>
-            <button type="button" className={view === 'workload' ? 'on' : ''} aria-pressed={view === 'workload'} onClick={() => setView('workload')}><Grid3x3 size={20} /> حجم العمل</button>
+          <div className={tabListClassName()}>
+            <button type="button" className={tabLinkClassName(view === 'table')} aria-pressed={view === 'table'} onClick={() => setView('table')}><Table2 size={20} /> جدول</button>
+            <button type="button" className={tabLinkClassName(view === 'kanban')} aria-pressed={view === 'kanban'} onClick={() => setView('kanban')}><LayoutGrid size={20} /> كانبان</button>
+            <button type="button" className={tabLinkClassName(view === 'gantt')} aria-pressed={view === 'gantt'} onClick={() => setView('gantt')}><GanttChart size={20} /> جانت</button>
+            <button type="button" className={tabLinkClassName(view === 'workload')} aria-pressed={view === 'workload'} onClick={() => setView('workload')}><Grid3x3 size={20} /> حجم العمل</button>
           </div>
           <div className="spacer" />
           <span className="muted" style={{ fontSize: 'var(--text-xs)' }}><bdi>{filtered.length}</bdi> عنصر</span>

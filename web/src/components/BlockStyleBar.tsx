@@ -6,6 +6,7 @@ import {
 import type { Align, BlockStyle, RadiusStep, SizeStep, Weight } from '../lib/newsletterTheme';
 import { Button } from '../naf/ui/button';
 import { Select } from '../naf/ui/select';
+import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
 
 /* شريط تخصيص الكتلة. يظهر بطيّه لا مفتوحاً: سبعة عشر نوعَ كتلةٍ
    بشريطٍ مفتوحٍ لكلٍّ منها تجعل المحرر جدارَ أزرار، والكاتب في أغلب
@@ -73,12 +74,12 @@ export default function BlockStyleBar({
       {has('border') && <ColorField label="لون الحدّ" value={s.border} onChange={(border) => set({ border })} />}
 
       {has('align') && (
-        <div className="seg" role="group" aria-label="محاذاة">
+        <div className={tabListClassName()} role="group" aria-label="محاذاة">
           {ALIGNS.map((a) => (
             <button
               key={a.value}
               type="button"
-              className={s.align === a.value ? 'on' : ''}
+              className={tabLinkClassName(s.align === a.value)}
               aria-pressed={s.align === a.value}
               title={ALIGN_LABEL[a.value]}
               aria-label={ALIGN_LABEL[a.value]}

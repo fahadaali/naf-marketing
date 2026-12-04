@@ -12,6 +12,8 @@ import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
+import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
+import { StatCard } from '../naf/ui/stat-card';
 
 const SOURCE_AR: Record<string, string> = {
   article_page: 'صفحة مقالة', manual: 'إضافة يدوية', import: 'استيراد',
@@ -96,10 +98,10 @@ export default function Subscribers() {
       />
 
       <div className="grid cols-4" style={{ marginBottom: 'var(--space-4)' }}>
-        <Stat label="الإجمالي" value={counts.total || 0} />
-        <Stat label="نشط" value={counts.active || 0} />
-        <Stat label="ألغى الاشتراك" value={counts.unsubscribed || 0} />
-        <Stat label="مرتدّ" value={counts.bounced || 0} />
+        <StatCard label="الإجمالي" value={formatNumber(counts.total || 0)} />
+        <StatCard label="نشط" value={formatNumber(counts.active || 0)} />
+        <StatCard label="ألغى الاشتراك" value={formatNumber(counts.unsubscribed || 0)} />
+        <StatCard label="مرتدّ" value={formatNumber(counts.bounced || 0)} />
       </div>
 
       {importing && (
@@ -119,10 +121,10 @@ export default function Subscribers() {
 
       <Card className="p-6" style={{ marginBottom: 'var(--space-3)' }}>
         <div className="row" style={{ gap: 'var(--space-2)' }}>
-          <div className="seg">
-            <button className={status === '' ? 'on' : ''} onClick={() => setStatus('')}>الكل</button>
-            <button className={status === 'active' ? 'on' : ''} onClick={() => setStatus('active')}>نشط</button>
-            <button className={status === 'unsubscribed' ? 'on' : ''} onClick={() => setStatus('unsubscribed')}>ملغى</button>
+          <div className={tabListClassName()}>
+            <button className={tabLinkClassName(status === '')} onClick={() => setStatus('')}>الكل</button>
+            <button className={tabLinkClassName(status === 'active')} onClick={() => setStatus('active')}>نشط</button>
+            <button className={tabLinkClassName(status === 'unsubscribed')} onClick={() => setStatus('unsubscribed')}>ملغى</button>
           </div>
           <div className="spacer" />
           <Input style={{ maxWidth: 'calc(var(--spacing) * 65)' }} placeholder="بحث بالبريد أو الاسم…"
@@ -208,11 +210,3 @@ export default function Subscribers() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <Card className="p-6 stat">
-      <div className="num"><bdi>{formatNumber(value)}</bdi></div>
-      <div className="label">{label}</div>
-    </Card>
-  );
-}
