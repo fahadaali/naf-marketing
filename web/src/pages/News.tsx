@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { RefreshCw, Sparkles, FilePlus2, Check } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { useAuth } from '../auth';
+import { Button } from '../naf/ui/button';
 
 // خلاصة الأخبار — عرض العناصر المجلوبة مع «تحويل إلى مسودة» وخيار الصياغة عبر Claude.
 export default function News() {
@@ -62,7 +63,7 @@ export default function News() {
         </div>
         <div className="spacer" />
         {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
-        {can('settings.manage') && <button className="btn ghost" onClick={refresh}><RefreshCw size={20} /> تحديث الآن</button>}
+        {can('settings.manage') && <Button variant="outline" onClick={refresh}><RefreshCw size={20} /> تحديث الآن</Button>}
       </div>
 
       <div className="grid cols-2">
@@ -80,13 +81,13 @@ export default function News() {
                 <span className="badge green">حوّل إلى مسودة</span>
               ) : can('draft.edit') ? (
                 <>
-                  <button className="btn ghost sm" disabled={!!busy} onClick={() => toDraft(n, false)}>
+                  <Button variant="outline" disabled={!!busy} onClick={() => toDraft(n, false)}>
                     <FilePlus2 size={20} /> تحويل إلى مسودة
-                  </button>
+                  </Button>
                   {can('ai.generate') && (
-                    <button className="btn gold sm" disabled={busy === n.id} onClick={() => toDraft(n, true)}>
+                    <Button disabled={busy === n.id} onClick={() => toDraft(n, true)}>
                       <Sparkles size={20} /> {busy === n.id ? '…' : 'صياغة ثم تحويل'}
-                    </button>
+                    </Button>
                   )}
                 </>
               ) : null}

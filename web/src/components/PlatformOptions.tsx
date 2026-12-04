@@ -7,6 +7,7 @@ import { useRef, useState } from 'react';
 import { Trash2, Upload } from 'lucide-react';
 import { DateTimePicker } from './DatePicker';
 import { uploadMedia } from '../mediaUpload';
+import { Button } from '../naf/ui/button';
 
 export type PlatformOptionsValue = {
   thread?: boolean;
@@ -193,14 +194,14 @@ export default function PlatformOptions({
                   <option value="en">الإنجليزية</option>
                 </select>
                 {/* حذفُ المرفق قبل النشر — `Trash2` كما في `naf-icons.md`، و`X` للإغلاق وحده */}
-                <button type="button" className="btn sm ghost" aria-label="حذف ملف الترجمة" onClick={() => set({ subtitle: undefined })}>
+                <Button variant="outline" size="icon-md" type="button" aria-label="حذف ملف الترجمة" onClick={() => set({ subtitle: undefined })}>
                   <Trash2 size={16} />
-                </button>
+                </Button>
               </div>
             ) : (
-              <button type="button" className="btn sm ghost" disabled={uploading} onClick={() => fileRef.current?.click()}>
+              <Button variant="outline" type="button" disabled={uploading} onClick={() => fileRef.current?.click()}>
                 <Upload size={16} /> {uploading ? 'جارٍ الرفع…' : 'رفع ملف ترجمة'}
-              </button>
+              </Button>
             )}
             <p className="muted po-hint">ملف <bdi>SRT</bdi> أو <bdi>SBV</bdi> بتوقيت المقطع.</p>
           </div>

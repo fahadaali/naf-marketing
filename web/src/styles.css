@@ -82,32 +82,9 @@ a:hover { text-decoration: underline; }
 .page-title { font-size: var(--text-2xl); font-weight: 700; margin: 0 0 var(--space-1); letter-spacing: -0.02em; }
 .page-sub { color: var(--muted-foreground); margin: 0 0 var(--space-6); font-size: var(--text-sm); }
 
-/* ===== الأزرار ===== */
-.btn {
-  display: inline-flex; align-items: center; gap: var(--space-2); justify-content: center;
-  background: var(--primary); color: var(--primary-foreground); border: 1px solid transparent;
-  border-radius: var(--radius-control); padding: var(--space-2) var(--space-4); font-size: var(--text-sm); font-weight: 600; cursor: pointer;
-  font-family: inherit; transition: all .12s; white-space: nowrap;
-}
-.btn:hover { background: color-mix(in oklab, var(--primary) 90%, transparent); }
-.btn:active { transform: translateY(0.5px); }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }
-.btn svg { flex-shrink: 0; }
-
-.btn.ghost { background: transparent; color: var(--foreground); border-color: var(--border); }
-.btn.ghost:hover { background: var(--accent); }
-.btn.danger { background: var(--destructive); color: var(--destructive-foreground); }
-.btn.danger:hover { background: color-mix(in oklab, var(--destructive) 90%, transparent); }
-.btn.success { background: var(--success); color: var(--success-foreground); }
-.btn.success:hover { background: color-mix(in oklab, var(--success) 90%, transparent); }
-/* زر مميّز (ذكاء اصطناعي/إجراء خاص).
-   كان تدرّجاً يمزج --primary برمز مخطّطات --chart-4: معالجة بصرية غير
-   مسجّلة، ورموز chart-* للمخطّطات لا لعناصر الواجهة (CLAUDE.md §6).
-   صار الزر الأساسي نفسه؛ التمييز يأتي من الأيقونة والنص لا من لون ثانٍ. */
-.btn.gold { background: var(--primary); color: var(--primary-foreground); }
-.btn.gold:hover { background: color-mix(in oklab, var(--primary) 90%, transparent); }
-.btn.sm { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); border-radius: var(--radius-control); gap: var(--space-1); }
+/* ===== الأزرار =====
+   الأزرار كلّها Button من السجلّ (web/src/naf/ui/button.tsx) بارتفاع md. أصناف
+   .btn المحلية أُزيلت: كانت نظاماً موازياً للمكوّن (CLAUDE.md §١). */
 
 /* ===== الحقول ===== */
 .input, .select, .textarea {
@@ -790,7 +767,7 @@ button.gantt-bar { display: flex; }
    CLAUDE.md §4: «كل عنصر تفاعلي يحتاج حالة :focus-visible ظاهرة».
    حلقة واحدة من var(--ring) لكل ما يُنقَل إليه بلوحة المفاتيح، فتتبع
    الثيم في الوضعين ولا تختلف من عنصر لآخر.
-   الحقول و.btn و.rte لها حلقاتها أعلاه (حلقة داخلية تناسب الإطار). */
+   الحقول و.rte لها حلقاتها أعلاه (حلقة داخلية تناسب الإطار)، وButton من السجلّ يرسم حلقته بنفسه. */
 .nav-link:focus-visible,
 .icon-btn:focus-visible,
 .notif-item:focus-visible,

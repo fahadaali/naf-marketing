@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { Check, Eraser, Pipette } from 'lucide-react';
 import { Popover } from './Popover';
 import { EMAIL, SWATCHES, hexColor, paletteGradient } from '../lib/newsletterTheme';
+import { Button } from '../naf/ui/button';
 
 /* منتقي لون: مربّعات اللوحة المسجّلة أولاً، ثم لونٌ حرّ من منتقي
    المتصفح، ثم «الافتراضي» للعودة.
@@ -42,9 +43,8 @@ export default function ColorField({
     <div className={className} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
       <Popover
         render={({ toggle, open }) => (
-          <button
+          <Button variant="outline"
             type="button"
-            className="btn sm ghost"
             aria-haspopup="dialog"
             aria-expanded={open}
             onClick={toggle}
@@ -60,7 +60,7 @@ export default function ColorField({
               style={{ background: current || paletteGradient(135) }}
             />
             {label}
-          </button>
+          </Button>
         )}
       >
         {({ close }) => (
@@ -108,14 +108,13 @@ export default function ColorField({
               />
             </label>
 
-            <button
+            <Button variant="outline"
               type="button"
-              className="btn sm ghost"
               style={{ marginTop: 'var(--space-2)', width: '100%' }}
               onClick={() => { onChange(''); close(); }}
             >
               <Eraser size={16} /> الافتراضي
-            </button>
+            </Button>
           </div>
         )}
       </Popover>
@@ -170,23 +169,23 @@ export function ColorPickButton({
             <input id={customId} type="color" className="color-input"
                    value={custom} onChange={(e) => setCustom(hexColor(e.target.value) || EMAIL.primary)} />
           </label>
-          <button type="button" className="btn sm ghost"
+          <Button variant="outline" type="button"
                   style={{ marginTop: 'var(--space-2)', width: '100%' }}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => { onPick(custom); close(); }}>
             تطبيق
-          </button>
+          </Button>
 
           {/* الطريق المعلومة للعودة. `naf-terms.md` §١٤: «الافتراضي»
               خيارٌ ظاهر في **كل** قائمة لون لا غيابُ خيار — ومن لوّن
               كلمةً بلا هذا الخيار يصير تراجعُه تخميناً. ولا يُكتب «بلا
               لون»: اللون قائم دائماً، والافتراضي لونُ السمة لا العدم. */}
-          <button type="button" className="btn sm ghost"
+          <Button variant="outline" type="button"
                   style={{ marginTop: 'var(--space-2)', width: '100%' }}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => { onPick(''); close(); }}>
             <Eraser size={16} /> الافتراضي
-          </button>
+          </Button>
         </div>
       )}
     </Popover>

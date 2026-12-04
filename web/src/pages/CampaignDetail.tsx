@@ -22,6 +22,7 @@ import CampaignForm from '../components/CampaignForm';
 import { Money } from '../components/Money';
 import { PlatformIcon, PlatformIcons, platformLabel, platformsOf } from '../platforms';
 import { CAMPAIGN_STATUS_LABELS, daysRemaining, parsePlatforms } from '../campaigns';
+import { Button } from '../naf/ui/button';
 
 /* صفحة الحملة.
 
@@ -172,28 +173,28 @@ export default function CampaignDetail() {
         <div className="spacer" />
         {canWrite && (
           <>
-            <button className="btn ghost sm" onClick={() => setShowEdit(true)}>
+            <Button variant="outline" onClick={() => setShowEdit(true)}>
               <Pencil size={20} /> تعديل
-            </button>
-            <button className="btn ghost sm" onClick={duplicate}>
+            </Button>
+            <Button variant="outline" onClick={duplicate}>
               <CopyPlus size={20} /> إنشاء نسخة
-            </button>
+            </Button>
             {/* الانتقالات ghost و«إضافة محتوى» وحدها بارزة: §٦ تجعل الإبراز
                 واحداً في المشهد، والفعل المتكرّر أولى به من فعلٍ يقع مرّة. */}
             {transitions.filter((t) => t !== 'archived').map((t) => (
-              <button key={t} className="btn ghost sm" onClick={() => changeStatus(t)}>
+              <Button variant="outline" key={t} onClick={() => changeStatus(t)}>
                 {TRANSITION_LABEL[t] || CAMPAIGN_STATUS_LABELS[t]}
-              </button>
+              </Button>
             ))}
             {transitions.includes('archived') && (
-              <button className="btn ghost sm" onClick={() => setConfirmArchive(true)}>
+              <Button variant="outline" onClick={() => setConfirmArchive(true)}>
                 <Archive size={20} /> أرشفة
-              </button>
+              </Button>
             )}
             {campaign.status === 'archived' && transitions.includes('completed') && (
-              <button className="btn ghost sm" onClick={() => changeStatus('completed')}>
+              <Button variant="outline" onClick={() => changeStatus('completed')}>
                 <RotateCcw size={20} /> استعادة
-              </button>
+              </Button>
             )}
           </>
         )}
@@ -260,9 +261,9 @@ export default function CampaignDetail() {
         </div>
         <div className="spacer" />
         {canWrite && (
-          <button className="btn sm" onClick={() => setShowAdd(true)}>
+          <Button onClick={() => setShowAdd(true)}>
             <Plus size={20} /> إضافة محتوى
-          </button>
+          </Button>
         )}
       </div>
 
@@ -275,9 +276,9 @@ export default function CampaignDetail() {
             onMove={onMovePost}
             onPlatforms={can('content.schedule') ? (p) => setPlatformsFor(p.id) : undefined}
             cardAction={canWrite ? (p) => (
-              <button className="btn ghost sm" onClick={() => unlink(p.id)}>
+              <Button variant="outline" onClick={() => unlink(p.id)}>
                 <FolderMinus size={16} /> إزالة من الحملة
-              </button>
+              </Button>
             ) : undefined}
           />
         ) : (
@@ -341,9 +342,9 @@ export default function CampaignDetail() {
 /* «رجوع» بـ ArrowRight: الخريطة تختار الاسم بمظهره في RTL، وهو الأصل. */
 function BackLink({ onClick }: { onClick: () => void }) {
   return (
-    <button type="button" className="btn ghost sm page-back" onClick={onClick}>
+    <Button variant="outline" type="button" className="page-back" onClick={onClick}>
       <ArrowRight size={20} /> رجوع
-    </button>
+    </Button>
   );
 }
 
@@ -559,8 +560,8 @@ function AddPostsModal({
       {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       <div className="row">
         <div className="spacer" />
-        <button className="btn ghost" onClick={onClose}>إلغاء</button>
-        <button className="btn" disabled={!sel.size || busy} onClick={apply}>إضافة</button>
+        <Button variant="outline" onClick={onClose}>إلغاء</Button>
+        <Button disabled={!sel.size || busy} onClick={apply}>إضافة</Button>
       </div>
     </Modal>
   );

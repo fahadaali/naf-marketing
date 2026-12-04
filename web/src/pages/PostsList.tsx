@@ -26,6 +26,7 @@ import ConfirmModal, { FieldModal } from '../components/ConfirmModal';
 import { DateRangePicker } from '../components/DatePicker';
 import { Popover } from '../components/Popover';
 import { saveText } from '../lib/download';
+import { Button } from '../naf/ui/button';
 
 // تاريخ العنصر بصيغة YYYY-MM-DD بتوقيت الرياض (للفلترة الزمنية)
 function riyadhYMD(iso: string): string {
@@ -342,10 +343,10 @@ export default function ContentManagement() {
           </div>
           <div className="spacer" />
           <span className="muted" style={{ fontSize: 'var(--text-xs)' }}><bdi>{filtered.length}</bdi> عنصر</span>
-          {can('draft.edit') && <button className="btn ghost sm" onClick={() => setShowImport(true)}><Import size={20} /> استيراد</button>}
+          {can('draft.edit') && <Button variant="outline" onClick={() => setShowImport(true)}><Import size={20} /> استيراد</Button>}
           <Popover
             render={({ toggle }) => (
-              <button className="btn ghost sm" onClick={toggle}><FileOutput size={20} /> تصدير <ChevronDown size={20} /></button>
+              <Button variant="outline" onClick={toggle}><FileOutput size={20} /> تصدير <ChevronDown size={20} /></Button>
             )}
           >
             {({ close }) => (
@@ -357,8 +358,8 @@ export default function ContentManagement() {
               </div>
             )}
           </Popover>
-          {can('draft.edit') && <button className="btn ghost sm" onClick={() => { setMsg(''); setShowAddIdea(true); }}><Plus size={20} /> إضافة فكرة</button>}
-          {can('draft.edit') && <button className="btn sm" onClick={() => navigate('/editor')}><Plus size={20} /> محتوى جديد</button>}
+          {can('draft.edit') && <Button variant="outline" onClick={() => { setMsg(''); setShowAddIdea(true); }}><Plus size={20} /> إضافة فكرة</Button>}
+          {can('draft.edit') && <Button onClick={() => navigate('/editor')}><Plus size={20} /> محتوى جديد</Button>}
         </div>
       </div>
 
@@ -368,10 +369,10 @@ export default function ContentManagement() {
           <CheckSquare size={16} />
           <span>محدّد: {sel.size}</span>
           <div className="spacer" />
-          {can('content.schedule') && <button className="btn ghost sm" onClick={() => setShowAssign(true)}><FolderInput size={20} /> نقل إلى حملة</button>}
-          <button className="btn ghost sm" onClick={() => doExport('xlsx')}><FileOutput size={20} /> تصدير المحدد</button>
-          <button className="btn danger sm" onClick={askBulkDelete}><Trash2 size={20} /> حذف</button>
-          <button className="btn ghost sm" onClick={() => setSel(new Set())}>إلغاء</button>
+          {can('content.schedule') && <Button variant="outline" onClick={() => setShowAssign(true)}><FolderInput size={20} /> نقل إلى حملة</Button>}
+          <Button variant="outline" onClick={() => doExport('xlsx')}><FileOutput size={20} /> تصدير المحدد</Button>
+          <Button variant="destructive" onClick={askBulkDelete}><Trash2 size={20} /> حذف</Button>
+          <Button variant="outline" onClick={() => setSel(new Set())}>إلغاء</Button>
         </div>
       )}
 
@@ -460,7 +461,7 @@ export default function ContentManagement() {
               {campaigns.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </div>
-          <button className="btn" onClick={() => bulkAssign((document.getElementById('assign-camp') as HTMLSelectElement).value)}>تطبيق</button>
+          <Button onClick={() => bulkAssign((document.getElementById('assign-camp') as HTMLSelectElement).value)}>تطبيق</Button>
         </Modal>
       )}
     </div>
@@ -522,7 +523,7 @@ function TableView({ rows, sel, toggleSel, allSelected, selectAll, sortKey, sort
               <td className="muted">{p.assignee_name || '—'}</td>
               <td className="muted">{formatRiyadh(p.updated_at)}</td>
               <td onClick={(e) => e.stopPropagation()}>
-                {canDelete(p) && <button className="btn danger sm" title="حذف" onClick={() => onDelete(p.id)}><Trash2 size={20} /></button>}
+                {canDelete(p) && <Button variant="destructive" size="icon-md" title="حذف" onClick={() => onDelete(p.id)}><Trash2 size={20} /></Button>}
               </td>
             </tr>
           ))}

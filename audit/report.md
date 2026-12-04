@@ -245,3 +245,25 @@
 
 ولوحة المؤشرات في `Dashboard.tsx` لم يكن لها زرّ إعادة محاولة، فاستُخرج تحميلها في دالة `loadBoard` يناديها
 الزرّ كما ينادي زرّ المحتوى `loadPosts`.
+
+### الأزرار — حُسمت
+
+أصناف `.btn` المحلية كانت نظاماً موازياً لـ`Button` من السجلّ، فصارت الأزرار كلّها `Button` (v2.8.0)
+في 246 موضعاً، وأُزيلت قواعد `.btn` من `web/src/styles.css`. التحويل بقرارٍ معتمد:
+
+| قبل | بعد |
+|---|---|
+| `.btn` و`.btn.sm` | `size="md"` (40) — لا `sm` في هذه الدفعة |
+| `.ghost` | `variant="outline"` |
+| `.danger` | `variant="destructive"` |
+| `.gold` | `variant="default"` — كان الزرّ الأساسي نفسه منذ أُزيل تدرّجه |
+| `.success` | `variant="success"` |
+| زرّ الأيقونة وحدها | `size="icon-md"` |
+| زرّ التبديل (`btn sm` + `ghost` حين لا يُختار) | `variant={selected ? 'default' : 'outline'}` |
+| `Link` و`a` و`label` بصنف `.btn` | `<Button asChild>` يلفّ العنصر نفسه |
+
+`naf-icon-btn` في الغلاف بقي كما هو. وزرّ البحث في `Subscribers.tsx` كان أيقونةً بلا اسم، فأخذ
+`aria-label="بحث"`. وأُضيفت `@radix-ui/react-slot` تبعيةً لـ`Button`.
+
+**فرقٌ يلمسه المستخدم:** الأزرار الصغيرة (`.btn.sm`، نحو 32px بنصّ `--text-xs`) صارت 40px بنصّ `--text-base`،
+وأيقوناتها 20 بدل 16 (`Button` يضبط مقاس الأيقونة). الصفوف الكثيفة بالأزرار أطول قليلاً.

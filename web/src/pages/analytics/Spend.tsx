@@ -5,6 +5,7 @@ import { formatNumber } from '../../lib/format';
 import { Money } from '../../components/Money';
 import { SOURCE_LABELS, spendChannelOptions } from '../../metrics';
 import { PlatformIcon, spendChannelLabel, usePlatformLabels } from '../../platforms';
+import { Button } from '../../naf/ui/button';
 
 /* الإنفاق الإعلاني — تقف عليه الطبقة الخامسة كلها.
 
@@ -125,7 +126,7 @@ export default function Spend({ canManage, period, start, onSaved }: {
             <label htmlFor="sp-clicks">النقرات</label>
             <input id="sp-clicks" className="input" inputMode="numeric" value={form.clicks} onChange={(e) => setForm({ ...form, clicks: e.target.value })} />
           </div>
-          <button className="btn" disabled={busy} onClick={save}><Save size={20} /> حفظ</button>
+          <Button disabled={busy} onClick={save}><Save size={20} /> حفظ</Button>
           <div className="spacer" />
           {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
         </div>

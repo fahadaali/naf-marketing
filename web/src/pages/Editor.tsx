@@ -46,6 +46,7 @@ import { splitProviderReason } from '../providerReason';
 import { PlanFields, usePlanOptions } from '../components/PlanItemModal';
 import { EMPTY_PLAN, planFromPost, planPayload, riyadhToday, type PlanDraft } from '../planning';
 import { platformChanges, platformStates, SCHEDULING_STATUSES } from '../postPlatforms';
+import { Button } from '../naf/ui/button';
 
 /* رسالة النجاح تحمل اسم الإجراء نفسه، على صيغة «تم + المصدر»
    من naf-terms.md §4. الزر الذي يقول «رفض» ينتج «تم الرفض». */
@@ -475,28 +476,28 @@ export default function Editor() {
               <div className="row">
                 <span className="badge gray"><PenLine size={16} /> يدوي (اكتب أدناه)</span>
                 {can('ai.generate') && (
-                  <button className="btn gold sm" type="button" onClick={() => setShowAI(true)}>
+                  <Button type="button" onClick={() => setShowAI(true)}>
                     <Sparkles size={20} /> توليد بالذكاء الاصطناعي
-                  </button>
+                  </Button>
                 )}
                 {can('ai.generate') && (
-                  <button className="btn ghost sm" type="button" onClick={() => setShowKB(true)}>
+                  <Button variant="outline" type="button" onClick={() => setShowKB(true)}>
                     <BookOpen size={20} /> مركز المعرفة
-                  </button>
+                  </Button>
                 )}
                 {can('ai.generate') && (
-                  <button className="btn ghost sm" type="button" onClick={() => setShowMediaGen(true)}>
+                  <Button variant="outline" type="button" onClick={() => setShowMediaGen(true)}>
                     <ImagePlus size={20} /> توليد من وسيط
-                  </button>
+                  </Button>
                 )}
                 {can('ai.generate') && (
-                  <button className="btn ghost sm" type="button" onClick={() => setShowAIMedia(true)}>
+                  <Button variant="outline" type="button" onClick={() => setShowAIMedia(true)}>
                     <Sparkles size={20} /> توليد صورة/فيديو بالذكاء الاصطناعي
-                  </button>
+                  </Button>
                 )}
-                <button className="btn ghost sm" type="button" onClick={() => setShowTemplates(true)}>
+                <Button variant="outline" type="button" onClick={() => setShowTemplates(true)}>
                   <LayoutTemplate size={20} /> القوالب
-                </button>
+                </Button>
               </div>
               <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}>
                 لإرفاق وسيط: ضع المؤشر في المكان المطلوب واضغط <span className="icon-text">زر المشبك <Paperclip size={16} /></span> في شريط أدوات المحرر — يُدرَج الوسيط في موضعه (صورة/صوت/فيديو/PDF/وورد/إكسل)، ويمكن اختيار عدّة ملفات معاً فتُدرج بترتيبها. واضغط على الوسيط لاحقاً لاستعراضه.
@@ -525,7 +526,7 @@ export default function Editor() {
           </div>
 
           {!readOnly && (
-            <button className="btn" onClick={saveAll}><Save size={20} /> حفظ المسودة</button>
+            <Button onClick={saveAll}><Save size={20} /> حفظ المسودة</Button>
           )}
         </div>
 
@@ -551,18 +552,18 @@ export default function Editor() {
             <h4 style={{ marginTop: 0 }}>الإجراءات</h4>
             <div className="grid" style={{ gap: 'var(--space-2)' }}>
               {['draft', 'rejected'].includes(status) && can('content.submit') && postId && hasText && (
-                <button className="btn" onClick={() => doAction('submit')}><Send size={20} /> إرسال للمراجعة</button>
+                <Button onClick={() => doAction('submit')}><Send size={20} /> إرسال للمراجعة</Button>
               )}
               {status === 'pending_marketing' && can('content.review') && (
                 <>
-                  {canApprove && <button className="btn success" onClick={() => doAction('approve')}><Check size={20} /> اعتماد التسويق</button>}
-                  <button className="btn danger" onClick={() => setShowReject(true)}><CircleX size={20} /> رفض</button>
+                  {canApprove && <Button variant="success" onClick={() => doAction('approve')}><Check size={20} /> اعتماد التسويق</Button>}
+                  <Button variant="destructive" onClick={() => setShowReject(true)}><CircleX size={20} /> رفض</Button>
                 </>
               )}
               {status === 'pending_gm' && can('content.approve_final') && (
                 <>
-                  {canApprove && <button className="btn success" onClick={() => doAction('approve')}><Check size={20} /> اعتماد نهائي</button>}
-                  <button className="btn danger" onClick={() => setShowReject(true)}><CircleX size={20} /> رفض</button>
+                  {canApprove && <Button variant="success" onClick={() => doAction('approve')}><Check size={20} /> اعتماد نهائي</Button>}
+                  <Button variant="destructive" onClick={() => setShowReject(true)}><CircleX size={20} /> رفض</Button>
                 </>
               )}
               {['pending_marketing', 'pending_gm'].includes(status) && !canApprove && (
@@ -571,18 +572,18 @@ export default function Editor() {
                 </p>
               )}
               {(['approved', 'scheduled'].includes(status) || (status === 'published' && canScheduleMore)) && can('content.schedule') && (
-                <button className="btn gold" onClick={() => setShowSchedule(true)}><CalendarClock size={20} /> جدولة النشر</button>
+                <Button onClick={() => setShowSchedule(true)}><CalendarClock size={20} /> جدولة النشر</Button>
               )}
               {status === 'scheduled' && can('content.approve_final') && schedules.some((s) => ['pending', 'failed'].includes(s.status)) && (
-                <button className="btn success" onClick={publishNow} disabled={publishing} aria-busy={publishing}>
+                <Button variant="success" onClick={publishNow} disabled={publishing} aria-busy={publishing}>
                   {publishing ? <LoaderCircle size={20} className="spin" /> : <Rocket size={20} />} نشر الآن
-                </button>
+                </Button>
               )}
               {status === 'published' && can('content.approve_final') && (
-                <button className="btn ghost" onClick={() => doAction('archive')}><Archive size={20} /> أرشفة</button>
+                <Button variant="outline" onClick={() => doAction('archive')}><Archive size={20} /> أرشفة</Button>
               )}
               {postId && (can('content.approve_final') || (['draft', 'rejected'].includes(status))) && (
-                <button className="btn danger" onClick={() => setConfirming({ kind: 'delete' })}><Trash2 size={20} /> حذف المحتوى</button>
+                <Button variant="destructive" onClick={() => setConfirming({ kind: 'delete' })}><Trash2 size={20} /> حذف المحتوى</Button>
               )}
             </div>
           </div>
@@ -631,36 +632,33 @@ export default function Editor() {
                       </span>
                       {/* المنشور يُحذف من منصته لمن ينشر الآن — وما حُذف يبقى سطره بشارته */}
                       {s.status === 'published' && !s.deleted_at && s.provider_post_id && can('content.approve_final') && (
-                        <button
-                          className="btn sm ghost"
+                        <Button variant="outline" size="icon-md"
                           title={`حذف من ${platformLabel(s.platform, platLabels)}`}
                           aria-label={`حذف من ${platformLabel(s.platform, platLabels)}`}
                           onClick={() => setConfirming({ kind: 'deletePublished', id: s.id, platform: s.platform })}
                         >
                           <Trash2 size={20} />
-                        </button>
+                        </Button>
                       )}
                       {/* الإلغاء متاح للمعلّق والفاشل فقط — المنشور فعلاً لا يُلغى من هنا */}
                       {/* المتعثّر يُجدوَل من سطره، فلا يُعاد معه ما سواه */}
                       {s.status === 'failed' && can('content.schedule') && (
-                        <button
-                          className="btn sm ghost"
+                        <Button variant="outline" size="icon-md"
                           title="جدولة النشر"
                           aria-label={`جدولة النشر على ${platformLabel(s.platform, platLabels)}`}
                           onClick={() => setScheduleFor([s.platform])}
                         >
                           <CalendarClock size={20} />
-                        </button>
+                        </Button>
                       )}
                       {['pending', 'failed'].includes(s.status) && can('content.schedule') && (
-                        <button
-                          className="btn sm ghost"
+                        <Button variant="outline" size="icon-md"
                           title="إلغاء الجدولة"
                           aria-label={`إلغاء الجدولة على ${platformLabel(s.platform, platLabels)}`}
                           onClick={() => setConfirming({ kind: 'cancelSchedule', id: s.id })}
                         >
                           <Trash2 size={20} />
-                        </button>
+                        </Button>
                       )}
                     </div>
                     <div className="muted" style={{ fontSize: 'var(--text-xs)' }}><bdi>{formatRiyadh(s.scheduled_at)}</bdi></div>
@@ -690,14 +688,13 @@ export default function Editor() {
                   {can('content.schedule') && !publishedOn.includes(p) && (
                     <>
                       <div className="spacer" />
-                      <button
-                        className="btn sm ghost"
+                      <Button variant="outline" size="icon-md"
                         title="جدولة النشر"
                         aria-label={`جدولة النشر على ${platformLabel(p, platLabels)}`}
                         onClick={() => setScheduleFor([p])}
                       >
                         <CalendarClock size={20} />
-                      </button>
+                      </Button>
                     </>
                   )}
                 </div>
@@ -713,9 +710,9 @@ export default function Editor() {
                 <div className="spacer" />
                 <span className="muted" style={{ fontSize: 'var(--text-xs)' }}><bdi>{versions.length}</bdi> نسخة</span>
               </div>
-              <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={() => setShowVersions(true)}>
+              <Button variant="outline" style={{ marginTop: 'var(--space-2)' }} onClick={() => setShowVersions(true)}>
                 <History size={20} /> عرض واستعادة
-              </button>
+              </Button>
             </div>
           )}
 
@@ -969,9 +966,9 @@ function AIModal({ platforms, tones, onClose, onResult }: { platforms: string[];
         </div>
       </div>
       {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
-      <button className="btn gold" onClick={run} disabled={busy || !topic}>
+      <Button onClick={run} disabled={busy || !topic}>
         <Sparkles size={20} /> {busy ? 'جارٍ التوليد…' : 'توليد وحقن في المحرر'}
-      </button>
+      </Button>
     </Modal>
   );
 }
@@ -1016,10 +1013,10 @@ function MediaGenModal({
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         ارفع صورة أو ملف PDF ليحلّله Claude ويولّد منه منشوراً. الأنواع الأخرى (صوت/فيديو/وورد/إكسل) يُستفاد من اسمها كموضوع.
       </p>
-      <label className="btn ghost" style={{ cursor: 'pointer' }}>
+      <Button asChild variant="outline"><label style={{ cursor: 'pointer' }}>
         <ImagePlus size={20} /> {file ? file.name : 'اختيار وسيط'}
         <input type="file" hidden accept="image/*,application/pdf,audio/*,video/*,.doc,.docx,.xls,.xlsx" onChange={(e) => setFile(e.target.files?.[0] || null)} />
-      </label>
+      </label></Button>
       <div className="grid cols-3" style={{ marginTop: 'var(--space-4)' }}>
         <div className="field">
           <label>المنصة</label>
@@ -1043,9 +1040,9 @@ function MediaGenModal({
         </div>
       </div>
       {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
-      <button className="btn gold" onClick={run} disabled={!file || !!busy}>
+      <Button onClick={run} disabled={!file || !!busy}>
         <Sparkles size={20} /> {busy || 'توليد وحقن في المحرر'}
-      </button>
+      </Button>
     </Modal>
   );
 }
@@ -1104,12 +1101,12 @@ function AIMediaModal({
   return (
     <Modal title="توليد صورة أو فيديو بالذكاء الاصطناعي" onClose={onClose}>
       <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
-        <button type="button" className={`btn sm ${kind === 'image' ? '' : 'ghost'}`} onClick={() => setKind('image')}>
+        <Button type="button" variant={kind === 'image' ? 'default' : 'outline'} onClick={() => setKind('image')}>
           <ImageIcon size={20} /> صورة
-        </button>
-        <button type="button" className={`btn sm ${kind === 'video' ? '' : 'ghost'}`} onClick={() => setKind('video')}>
+        </Button>
+        <Button type="button" variant={kind === 'video' ? 'default' : 'outline'} onClick={() => setKind('video')}>
           <Video size={20} /> فيديو
-        </button>
+        </Button>
       </div>
       <div className="field">
         <label>وصف {kind === 'image' ? 'الصورة' : 'الفيديو'} (Prompt)</label>
@@ -1126,9 +1123,9 @@ function AIMediaModal({
           <Loader size={16} className="spin" /> {status}
         </p>
       )}
-      <button className="btn gold" onClick={run} disabled={busy || !prompt.trim()}>
+      <Button onClick={run} disabled={busy || !prompt.trim()}>
         <Sparkles size={20} /> {busy ? 'جارٍ التوليد…' : `توليد ${kind === 'image' ? 'الصورة' : 'الفيديو'} وإدراجه`}
-      </button>
+      </Button>
     </Modal>
   );
 }
@@ -1252,9 +1249,9 @@ function KBModal({
             </div>
           </div>
 
-          <button className="btn gold" onClick={generate} disabled={busy || !selected}>
+          <Button onClick={generate} disabled={busy || !selected}>
             <Sparkles size={20} /> {busy ? 'جارٍ التوليد…' : 'توليد من الملف المختار'}
-          </button>
+          </Button>
         </>
       )}
 
@@ -1291,9 +1288,9 @@ function VersionsModal({
               </div>
               <div className="spacer" />
               {confirmId !== v.id && (
-                <button className="btn ghost sm" onClick={() => setConfirmId(v.id)}>
+                <Button variant="outline" onClick={() => setConfirmId(v.id)}>
                   <History size={20} /> استعادة
-                </button>
+                </Button>
               )}
             </div>
             {confirmId === v.id && (
@@ -1303,8 +1300,8 @@ function VersionsModal({
                 </p>
                 <div className="row" style={{ gap: 'var(--space-2)' }}>
                   <div className="spacer" />
-                  <button className="btn ghost sm" onClick={() => setConfirmId(null)}>إلغاء</button>
-                  <button className="btn sm" onClick={() => { setConfirmId(null); onRestore(v.id); }}>استعادة</button>
+                  <Button variant="outline" onClick={() => setConfirmId(null)}>إلغاء</Button>
+                  <Button onClick={() => { setConfirmId(null); onRestore(v.id); }}>استعادة</Button>
                 </div>
               </div>
             )}
@@ -1362,7 +1359,7 @@ function TemplatesModal({
         <label>حفظ المحتوى الحالي كقالب جديد</label>
         <div className="row">
           <input className="input" style={{ flex: 1 }} placeholder="اسم القالب" value={name} onChange={(e) => setName(e.target.value)} />
-          <button className="btn ghost sm" onClick={saveCurrent}>حفظ</button>
+          <Button variant="outline" onClick={saveCurrent}>حفظ</Button>
         </div>
         {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
         {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
@@ -1381,13 +1378,13 @@ function TemplatesModal({
               {confirmId === t.id ? (
                 <>
                   <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>يُحذف القالب نهائياً.</span>
-                  <button className="btn ghost sm" onClick={() => setConfirmId(null)}>إلغاء</button>
-                  <button className="btn danger sm" onClick={() => remove(t.id)}>حذف</button>
+                  <Button variant="outline" onClick={() => setConfirmId(null)}>إلغاء</Button>
+                  <Button variant="destructive" onClick={() => remove(t.id)}>حذف</Button>
                 </>
               ) : (
                 <>
-                  <button className="btn sm" onClick={() => onInsert(t.body)}>إدراج</button>
-                  <button className="btn danger sm" title="حذف" onClick={() => setConfirmId(t.id)}><Trash2 size={20} /></button>
+                  <Button onClick={() => onInsert(t.body)}>إدراج</Button>
+                  <Button variant="destructive" size="icon-md" title="حذف" onClick={() => setConfirmId(t.id)}><Trash2 size={20} /></Button>
                 </>
               )}
             </div>
@@ -1407,7 +1404,7 @@ function RejectModal({ onClose, onReject }: { onClose: () => void; onReject: (re
         <label>سبب الرفض (إلزامي)</label>
         <textarea className="textarea" value={reason} onChange={(e) => setReason(e.target.value)} />
       </div>
-      <button className="btn danger" disabled={!reason.trim()} onClick={() => onReject(reason)}>تأكيد الرفض</button>
+      <Button variant="destructive" disabled={!reason.trim()} onClick={() => onReject(reason)}>تأكيد الرفض</Button>
     </Modal>
   );
 }

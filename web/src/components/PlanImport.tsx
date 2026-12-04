@@ -16,6 +16,7 @@ import { saveBlob, saveText } from '../lib/download';
 // مولّد Excel وقارئه من الخادم نفسه — مولّدٌ واحد للتقرير والقالب لا اثنان
 import { buildXlsx } from '../../../src/services/xlsx';
 import { readXlsx } from '../../../src/services/xlsxRead';
+import { Button } from '../naf/ui/button';
 
 /* استيراد خطة المحتوى وتصديرها بقالب الاستيراد — naf-terms «قالب الاستيراد».
    تتشاركه «إدارة المحتوى» وطبقة «خطة المحتوى» في التقويم. */
@@ -49,9 +50,9 @@ export function PlanExportMenu({ onExport, disabled }: { onExport: (fmt: PlanFil
   return (
     <Popover
       render={({ toggle }) => (
-        <button type="button" className="btn ghost sm" onClick={toggle} disabled={disabled}>
+        <Button variant="outline" type="button" onClick={toggle} disabled={disabled}>
           <FileOutput size={20} /> تصدير <ChevronDown size={20} />
-        </button>
+        </Button>
       )}
     >
       {({ close }) => (
@@ -174,12 +175,12 @@ export default function PlanImportModal({ onClose, onDone }: {
         onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile(f); }}
       />
       <div className="row" style={{ gap: 'var(--space-2)', flexWrap: 'wrap' }}>
-        <button type="button" className="btn ghost" onClick={() => fileRef.current?.click()}><Upload size={20} /> اختيار ملف</button>
+        <Button variant="outline" type="button" onClick={() => fileRef.current?.click()}><Upload size={20} /> اختيار ملف</Button>
         <Popover
           render={({ toggle }) => (
-            <button type="button" className="btn ghost" onClick={toggle}>
+            <Button variant="outline" type="button" onClick={toggle}>
               <Download size={20} /> تنزيل قالب الاستيراد <ChevronDown size={20} />
-            </button>
+            </Button>
           )}
         >
           {({ close }) => (
@@ -201,9 +202,9 @@ export default function PlanImportModal({ onClose, onDone }: {
         </div>
       )}
       {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
-      <button type="button" className="btn" style={{ marginTop: 'var(--space-3)' }} disabled={!items.length || busy} onClick={submit}>
+      <Button type="button" style={{ marginTop: 'var(--space-3)' }} disabled={!items.length || busy} onClick={submit}>
         <Import size={20} /> {items.length ? <>استيراد <bdi>{items.length}</bdi> عنصراً</> : 'استيراد'}
-      </button>
+      </Button>
     </Modal>
   );
 }

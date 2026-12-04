@@ -4,6 +4,7 @@ import {
   ALIGN_LABEL, SIZE_LABEL, WEIGHT_LABEL, RADIUS_LABEL, cleanStyle,
 } from '../lib/newsletterTheme';
 import type { Align, BlockStyle, RadiusStep, SizeStep, Weight } from '../lib/newsletterTheme';
+import { Button } from '../naf/ui/button';
 
 /* شريط تخصيص الكتلة. يظهر بطيّه لا مفتوحاً: سبعة عشر نوعَ كتلةٍ
    بشريطٍ مفتوحٍ لكلٍّ منها تجعل المحرر جدارَ أزرار، والكاتب في أغلب
@@ -148,9 +149,9 @@ export default function BlockStyleBar({
 
       <div className="spacer" />
       {touched && (
-        <button type="button" className="btn sm ghost" onClick={() => onChange(undefined)}>
+        <Button variant="outline" type="button" onClick={() => onChange(undefined)}>
           <Eraser size={16} /> إعادة الافتراضي
-        </button>
+        </Button>
       )}
     </div>
   );

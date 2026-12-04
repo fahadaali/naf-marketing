@@ -5,6 +5,7 @@ import StatusBadge from '../components/StatusBadge';
 import { PlatformIcons, platformsOf } from '../platforms';
 import { CircleAlert } from 'lucide-react';
 import { Alert } from '../naf/ui/alert';
+import { Button } from '../naf/ui/button';
 
 // طابور الاعتماد — المنشورات بانتظار مراجعة/اعتماد.
 export default function Queue() {
@@ -32,7 +33,7 @@ export default function Queue() {
           <CircleAlert size={20} aria-hidden="true" />
           <div>
             <div>{err}</div>
-            <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={load}>إعادة المحاولة</button>
+            <Button variant="outline" style={{ marginTop: 'var(--space-2)' }} onClick={load}>إعادة المحاولة</Button>
           </div>
         </Alert>
       )}
@@ -59,7 +60,7 @@ export default function Queue() {
                   <td>{p.author_name}</td>
                   <td><StatusBadge status={p.status} /></td>
                   <td className="muted">{formatRiyadh(p.updated_at)}</td>
-                  <td><button className="btn sm" onClick={() => navigate(`/editor/${p.id}`)}>مراجعة</button></td>
+                  <td><Button onClick={() => navigate(`/editor/${p.id}`)}>مراجعة</Button></td>
                 </tr>
               ))}
               {posts.length === 0 && !err && (

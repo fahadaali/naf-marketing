@@ -8,6 +8,7 @@ import { api } from '../api';
 import { isolate } from '../lib/format';
 import Modal from './Modal';
 import ConfirmModal from './ConfirmModal';
+import { Button } from '../naf/ui/button';
 
 /* ===== معرض القوالب =====
 
@@ -173,9 +174,9 @@ export function NewNewsletterModal({
       )}
 
       <div className="row" style={{ gap: 'var(--space-2)' }}>
-        <button type="button" className="btn ghost sm" disabled={busy} onClick={() => fileRef.current?.click()}>
+        <Button variant="outline" type="button" disabled={busy} onClick={() => fileRef.current?.click()}>
           <Import size={20} /> استيراد قالب
-        </button>
+        </Button>
         <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>
           <span className="icon-text"><FileJson size={16} /> ملف قالب ناف</span>
           {' · '}
@@ -195,8 +196,8 @@ export function NewNewsletterModal({
 
       <div className="row" style={{ gap: 'var(--space-2)', marginTop: 'var(--space-4)' }}>
         <div className="spacer" />
-        <button className="btn ghost" onClick={onClose}>إلغاء</button>
-        <button className="btn" disabled={busy} onClick={create}>إنشاء</button>
+        <Button variant="outline" onClick={onClose}>إلغاء</Button>
+        <Button disabled={busy} onClick={create}>إنشاء</Button>
       </div>
     </Modal>
   );
@@ -268,14 +269,13 @@ export function TemplatesModal({
           يُحفظ المحتوى والسمة معاً. الوسائط المرفوعة لا تُنقل مع القالب.
         </p>
         <div className="row" style={{ gap: 'var(--space-2)', marginTop: 'var(--space-2)' }}>
-          <button className="btn sm" onClick={saveAsTemplate}><Save size={20} /> حفظ كقالب</button>
-          <a
-            className="btn sm ghost"
+          <Button onClick={saveAsTemplate}><Save size={20} /> حفظ كقالب</Button>
+          <Button asChild variant="outline"><a
             href={`/api/newsletters/${newsletterId}/export.json`}
             download
           >
             <FileOutput size={20} /> تصدير قالب
-          </a>
+          </a></Button>
         </div>
         {err && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       </div>
@@ -293,9 +293,9 @@ export function TemplatesModal({
                 </div>
               </div>
               <div className="spacer" />
-              <button className="btn danger sm" aria-label={`حذف ${t.name}`} onClick={() => setRemoving(t)}>
+              <Button variant="destructive" size="icon-md" aria-label={`حذف ${t.name}`} onClick={() => setRemoving(t)}>
                 <Trash2 size={20} />
-              </button>
+              </Button>
             </div>
           ))}
           {saved.length === 0 && (

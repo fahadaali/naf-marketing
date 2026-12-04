@@ -6,6 +6,7 @@ import { PlatformIcon, platformLabel } from '../platforms';
 import { EMPTY_PLAN, pillarsFrom, planPayload, type PlanDraft } from '../planning';
 import { lockedState, type PlatformState } from '../postPlatforms';
 import { CalendarClock, CircleX, Loader, Send, TriangleAlert, type LucideIcon, CircleAlert } from 'lucide-react';
+import { Button } from '../naf/ui/button';
 
 /* حال المنصة على رقاقتها — أيقونةٌ ولونٌ ونصٌّ للقارئ الآلي، لا لونٌ وحده. والأيقونات
    من naf-icons: «مجدول» و«متأخر» و«منشور» من دورة حياة المحتوى، و«فاشل» من الإرسال،
@@ -68,10 +69,10 @@ export function PlatformChips({
         const state = states[p];
         const mark = state && state !== 'none' ? STATE_MARK[state] : null;
         return (
-          <button
+          <Button
             key={p}
             type="button"
-            className={`btn sm ${on ? '' : 'ghost'}`}
+            variant={on ? 'default' : 'outline'}
             aria-pressed={on}
             disabled={disabled || lockedState(state)}
             onClick={() => onChange(on ? selected.filter((x) => x !== p) : [...selected, p])}
@@ -83,7 +84,7 @@ export function PlatformChips({
                 <span className="sr-only">{mark.label}</span>
               </span>
             )}
-          </button>
+          </Button>
         );
       })}
     </div>
@@ -219,8 +220,8 @@ export default function PlanItemModal({
       {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       <div className="row">
         <div className="spacer" />
-        <button type="button" className="btn ghost" onClick={onClose}>إلغاء</button>
-        <button type="button" className="btn" disabled={busy} onClick={submit}>إضافة</button>
+        <Button variant="outline" type="button" onClick={onClose}>إلغاء</Button>
+        <Button type="button" disabled={busy} onClick={submit}>إضافة</Button>
       </div>
     </Modal>
   );

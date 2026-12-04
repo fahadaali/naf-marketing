@@ -8,6 +8,7 @@ import MetricCard, { type MetricReading } from '../components/MetricCard';
 import { useAuth } from '../auth';
 import { CircleAlert } from 'lucide-react';
 import { Alert } from '../naf/ui/alert';
+import { Button } from '../naf/ui/button';
 
 /* لوحة التحكم — اللوحة المختصرة أوّلاً ثم خطّ الإنتاج ثم أحدث المحتوى.
 
@@ -101,7 +102,7 @@ export default function Dashboard() {
             <h3 style={{ margin: 0 }}>التفاعل والمحتوى</h3>
             <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>هذا الأسبوع</span>
             <div className="spacer" />
-            <Link to="/analytics" className="btn ghost sm">التحليلات</Link>
+            <Button asChild variant="outline"><Link to="/analytics">التحليلات</Link></Button>
           </div>
 
           {loadingBoard ? (
@@ -111,7 +112,7 @@ export default function Dashboard() {
               <CircleAlert size={20} aria-hidden="true" />
               <div>
                 <div>{boardErr}</div>
-                <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={loadBoard}>إعادة المحاولة</button>
+                <Button variant="outline" style={{ marginTop: 'var(--space-2)' }} onClick={loadBoard}>إعادة المحاولة</Button>
               </div>
             </Alert>
           ) : board.length === 0 ? (
@@ -139,7 +140,7 @@ export default function Dashboard() {
             <CircleAlert size={20} aria-hidden="true" />
             <div>
               <div>{postsErr}</div>
-              <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={loadPosts}>إعادة المحاولة</button>
+              <Button variant="outline" style={{ marginTop: 'var(--space-2)' }} onClick={loadPosts}>إعادة المحاولة</Button>
             </div>
           </Alert>
         ) : (
@@ -161,7 +162,7 @@ export default function Dashboard() {
         <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
           <h3 style={{ margin: 0 }}>أحدث المحتوى</h3>
           <div className="spacer" />
-          <Link to="/posts" className="btn ghost sm">الكل</Link>
+          <Button asChild variant="outline"><Link to="/posts">الكل</Link></Button>
         </div>
         <div className="table-scroll">
           <table className="table">

@@ -5,6 +5,7 @@ import { api, formatRiyadh } from '../api';
 import { SubscriptionBadge } from '../components/StateBadge';
 import Modal from '../components/Modal';
 import ConfirmModal from '../components/ConfirmModal';
+import { Button } from '../naf/ui/button';
 
 const SOURCE_AR: Record<string, string> = {
   article_page: 'صفحة مقالة', manual: 'إضافة يدوية', import: 'استيراد',
@@ -82,8 +83,8 @@ export default function Subscribers() {
         </div>
         <div className="spacer" />
         {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
-        <button className="btn ghost" onClick={() => setImporting((v) => !v)}><Upload size={20} /> استيراد</button>
-        <button className="btn" onClick={openAdd}><Plus size={20} /> إضافة</button>
+        <Button variant="outline" onClick={() => setImporting((v) => !v)}><Upload size={20} /> استيراد</Button>
+        <Button onClick={openAdd}><Plus size={20} /> إضافة</Button>
       </div>
 
       <div className="grid cols-4" style={{ marginBottom: 'var(--space-4)' }}>
@@ -102,8 +103,8 @@ export default function Subscribers() {
           <textarea className="input" rows={6} value={importText} onChange={(e) => setImportText(e.target.value)}
                     placeholder={'ahmed@example.com, أحمد\nsara@example.com, سارة'} />
           <div className="row" style={{ marginTop: 'var(--space-2)' }}>
-            <button className="btn" onClick={doImport}>استيراد</button>
-            <button className="btn ghost" onClick={() => setImporting(false)}>إلغاء</button>
+            <Button onClick={doImport}>استيراد</Button>
+            <Button variant="outline" onClick={() => setImporting(false)}>إلغاء</Button>
           </div>
         </div>
       )}
@@ -118,7 +119,7 @@ export default function Subscribers() {
           <div className="spacer" />
           <input className="input" style={{ maxWidth: 'calc(var(--spacing) * 65)' }} placeholder="بحث بالبريد أو الاسم…"
                  value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && load()} />
-          <button className="btn ghost sm" onClick={load}><Search size={20} /></button>
+          <Button variant="outline" size="icon-md" aria-label="بحث" onClick={load}><Search size={20} aria-hidden="true" /></Button>
         </div>
       </div>
 
@@ -138,9 +139,9 @@ export default function Subscribers() {
                   <td className="muted">{s.consent_at ? formatRiyadh(s.consent_at) : '—'}</td>
                   <td>
                     {s.status === 'active'
-                      ? <button className="btn sm ghost" title="إلغاء الاشتراك" onClick={() => setStatusOf(s.id, 'unsubscribed')}><UserMinus size={20} /></button>
-                      : <button className="btn sm ghost" title="إعادة التفعيل" onClick={() => setStatusOf(s.id, 'active')}><RotateCcw size={20} /></button>}
-                    <button className="btn sm ghost" title="حذف" onClick={() => setRemoving(s.id)}><Trash2 size={20} /></button>
+                      ? <Button variant="outline" size="icon-md" title="إلغاء الاشتراك" onClick={() => setStatusOf(s.id, 'unsubscribed')}><UserMinus size={20} /></Button>
+                      : <Button variant="outline" size="icon-md" title="إعادة التفعيل" onClick={() => setStatusOf(s.id, 'active')}><RotateCcw size={20} /></Button>}
+                    <Button variant="outline" size="icon-md" title="حذف" onClick={() => setRemoving(s.id)}><Trash2 size={20} /></Button>
                   </td>
                 </tr>
               ))}
@@ -180,8 +181,8 @@ export default function Subscribers() {
             {addErr && <p className="err" style={{ fontSize: 'var(--text-xs)' }}><CircleAlert size={16} aria-hidden="true" /><span>{addErr}</span></p>}
             <div className="row" style={{ gap: 'var(--space-2)' }}>
               <div className="spacer" />
-              <button type="button" className="btn ghost" onClick={() => setAdding(false)}>إلغاء</button>
-              <button type="submit" className="btn">إضافة</button>
+              <Button variant="outline" type="button" onClick={() => setAdding(false)}>إلغاء</Button>
+              <Button type="submit">إضافة</Button>
             </div>
           </form>
         </Modal>

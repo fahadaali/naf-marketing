@@ -7,6 +7,7 @@ import { RatingScale } from '../components/Rating';
 import { PlatformIcon, platformLabel } from '../platforms';
 import ConfirmModal from '../components/ConfirmModal';
 import { DateRangePicker } from '../components/DatePicker';
+import { Button } from '../naf/ui/button';
 
 // إدارة التعليقات والرسائل والإشارات والتقييمات — مزامنة من المزوّد مع الرد والاقتراحات الذكية والإشراف.
 type Caps = Record<string, boolean>;
@@ -234,7 +235,7 @@ export default function Comments() {
         </div>
         <div className="spacer" />
         {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
-        <button className="btn ghost" onClick={refresh}><RefreshCw size={20} /> جلب الآن</button>
+        <Button variant="outline" onClick={refresh}><RefreshCw size={20} /> جلب الآن</Button>
       </div>
 
       <SyncLine sync={sync} />
@@ -314,21 +315,21 @@ export default function Comments() {
 
               {isComment && (caps.can_hide || caps.can_delete || caps.can_like) && (
                 <div className="row" style={{ gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
-                  {caps.can_like && <button className="btn sm ghost" disabled={busy === c.id} onClick={() => moderate(c.id, 'like')} title="إعجاب"><ThumbsUp size={20} /></button>}
+                  {caps.can_like && <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => moderate(c.id, 'like')} title="إعجاب"><ThumbsUp size={20} /></Button>}
                   {caps.can_hide && (c.is_hidden
-                    ? <button className="btn sm ghost" disabled={busy === c.id} onClick={() => moderate(c.id, 'unhide')} title="إظهار"><Eye size={20} /></button>
-                    : <button className="btn sm ghost" disabled={busy === c.id} onClick={() => moderate(c.id, 'hide')} title="إخفاء"><EyeOff size={20} /></button>)}
-                  {caps.can_delete && <button className="btn sm ghost" disabled={busy === c.id} onClick={() => setConfirming({ kind: 'comment', id: c.id })} title="حذف"><Trash2 size={20} /></button>}
+                    ? <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => moderate(c.id, 'unhide')} title="إظهار"><Eye size={20} /></Button>
+                    : <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => moderate(c.id, 'hide')} title="إخفاء"><EyeOff size={20} /></Button>)}
+                  {caps.can_delete && <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setConfirming({ kind: 'comment', id: c.id })} title="حذف"><Trash2 size={20} /></Button>}
                 </div>
               )}
 
               {thread.length > 0 && (
                 <div className="grid" style={{ gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
                   {c.kind === 'dm' && thread.length > DM_VISIBLE && !expanded[c.id] && (
-                    <button type="button" className="btn sm ghost" style={{ justifySelf: 'start' }} aria-expanded={false}
+                    <Button variant="outline" type="button" style={{ justifySelf: 'start' }} aria-expanded={false}
                       onClick={() => setExpanded((d) => ({ ...d, [c.id]: true }))}>
                       <span>عرض الرسائل السابقة (<bdi>{thread.length - DM_VISIBLE}</bdi>)</span>
-                    </button>
+                    </Button>
                   )}
                   {(c.kind === 'dm' && !expanded[c.id] ? thread.slice(-DM_VISIBLE) : thread).map((e, i) => {
                     const current = e.own && !!e.id && e.id === c.reply_provider_id && canEditReply && !!c.reply_body;
@@ -344,8 +345,8 @@ export default function Comments() {
                           <div className="spacer" />
                           {current && editing[c.id] === undefined && (
                             <>
-                              <button className="btn sm ghost" disabled={busy === c.id} onClick={() => setEditing((d) => ({ ...d, [c.id]: c.reply_body }))} title="تعديل الرد"><Pencil size={20} /></button>
-                              <button className="btn sm ghost" disabled={busy === c.id} onClick={() => setConfirming({ kind: 'reply', id: c.id })} title="حذف الرد"><Trash2 size={20} /></button>
+                              <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setEditing((d) => ({ ...d, [c.id]: c.reply_body }))} title="تعديل الرد"><Pencil size={20} /></Button>
+                              <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setConfirming({ kind: 'reply', id: c.id })} title="حذف الرد"><Trash2 size={20} /></Button>
                             </>
                           )}
                         </div>
@@ -384,8 +385,8 @@ export default function Comments() {
                     {/* التعديل/الحذف مدعومان للتعليقات والتقييمات فقط — الرسائل والإشارات لا تُعدَّل بعد الإرسال */}
                     {canEditReply && (
                       <>
-                        <button className="btn sm ghost" disabled={busy === c.id} onClick={() => setEditing((e) => ({ ...e, [c.id]: c.reply_body }))} title="تعديل الرد"><Pencil size={20} /></button>
-                        <button className="btn sm ghost" disabled={busy === c.id} onClick={() => setConfirming({ kind: 'reply', id: c.id })} title="حذف الرد"><Trash2 size={20} /></button>
+                        <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setEditing((e) => ({ ...e, [c.id]: c.reply_body }))} title="تعديل الرد"><Pencil size={20} /></Button>
+                        <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setConfirming({ kind: 'reply', id: c.id })} title="حذف الرد"><Trash2 size={20} /></Button>
                       </>
                     )}
                   </div>
@@ -398,8 +399,8 @@ export default function Comments() {
                     onChange={(e) => setEditing((d) => ({ ...d, [c.id]: e.target.value }))}
                     onKeyDown={(e) => e.key === 'Enter' && saveEdit(c.id)}
                   />
-                  <button className="btn sm" disabled={busy === c.id || !editing[c.id]?.trim()} onClick={() => saveEdit(c.id)}>حفظ</button>
-                  <button className="btn sm ghost" onClick={() => setEditing((e) => { const n = { ...e }; delete n[c.id]; return n; })}>إلغاء</button>
+                  <Button disabled={busy === c.id || !editing[c.id]?.trim()} onClick={() => saveEdit(c.id)}>حفظ</Button>
+                  <Button variant="outline" onClick={() => setEditing((e) => { const n = { ...e }; delete n[c.id]; return n; })}>إلغاء</Button>
                 </div>
               ) : c.ignored_at ? (
                 <div className="row" style={{ gap: 'var(--space-2)' }}>
@@ -407,7 +408,7 @@ export default function Comments() {
                     <BellOff size={16} aria-hidden="true" /> متجاهَل
                   </span>
                   <div className="spacer" />
-                  <button className="btn sm ghost" disabled={busy === c.id} onClick={() => setIgnored(c.id, false)}>إلغاء التجاهل</button>
+                  <Button variant="outline" disabled={busy === c.id} onClick={() => setIgnored(c.id, false)}>إلغاء التجاهل</Button>
                 </div>
               ) : !canReply ? (
                 <div className="row" style={{ gap: 'var(--space-2)' }}>
@@ -415,9 +416,9 @@ export default function Comments() {
                     الردّ على تعليقات {platformLabel(c.platform)} من تطبيقها، ويظهر هنا بعد السحب.
                   </span>
                   <div className="spacer" />
-                  <button className="btn sm ghost" disabled={busy === c.id} onClick={() => setIgnored(c.id, true)}>
+                  <Button variant="outline" disabled={busy === c.id} onClick={() => setIgnored(c.id, true)}>
                     <BellOff size={20} /> تجاهل
-                  </button>
+                  </Button>
                 </div>
               ) : (
                 <div>
@@ -439,31 +440,31 @@ export default function Comments() {
                       onChange={(e) => setReplyDrafts((d) => ({ ...d, [c.id]: e.target.value }))}
                       onKeyDown={(e) => e.key === 'Enter' && reply(c.id)}
                     />
-                    <button className="btn sm ghost" disabled={busy === `sg:${c.id}`} onClick={() => suggest(c.id)} title="اقتراحات ذكية للرد">
+                    <Button variant="outline" disabled={busy === `sg:${c.id}`} onClick={() => suggest(c.id)} title="اقتراحات ذكية للرد">
                       <Sparkles size={20} /> {busy === `sg:${c.id}` ? '…' : 'اقتراح'}
-                    </button>
+                    </Button>
                     {/* المرفق للرسالة الخاصة من Ayrshare وحدها — «Send Message» يقبله وتعليق المنشور لا */}
                     {c.kind === 'dm' && String(c.provider_comment_id || '').startsWith('ayd|') && !attached[c.id] && (
-                      <button type="button" className="btn sm ghost" disabled={busy === `at:${c.id}`}
+                      <Button variant="outline" type="button" disabled={busy === `at:${c.id}`}
                         onClick={() => { pickFor.current = c.id; fileRef.current?.click(); }}>
                         <Paperclip size={20} /> {busy === `at:${c.id}` ? 'جارٍ الرفع…' : 'إرفاق ملف'}
-                      </button>
+                      </Button>
                     )}
-                    <button className="btn sm" disabled={busy === c.id || (!replyDrafts[c.id]?.trim() && !attached[c.id])} onClick={() => reply(c.id)}>
+                    <Button disabled={busy === c.id || (!replyDrafts[c.id]?.trim() && !attached[c.id])} onClick={() => reply(c.id)}>
                       <Send size={20} /> إرسال
-                    </button>
-                    <button className="btn sm ghost" disabled={busy === c.id} onClick={() => setIgnored(c.id, true)}>
+                    </Button>
+                    <Button variant="outline" disabled={busy === c.id} onClick={() => setIgnored(c.id, true)}>
                       <BellOff size={20} /> تجاهل
-                    </button>
+                    </Button>
                   </div>
                   {attached[c.id] && (
                     <div className="row" style={{ gap: 'var(--space-2)', marginTop: 'var(--space-2)', fontSize: 'var(--text-xs)' }}>
                       <Paperclip size={16} aria-hidden="true" />
                       <bdi>{attached[c.id].filename}</bdi>
-                      <button className="btn sm ghost" title="حذف المرفق" aria-label="حذف المرفق"
+                      <Button variant="outline" size="icon-md" title="حذف المرفق" aria-label="حذف المرفق"
                         onClick={() => setAttached((d) => { const n = { ...d }; delete n[c.id]; return n; })}>
                         <Trash2 size={16} />
-                      </button>
+                      </Button>
                     </div>
                   )}
                   {isComment && canPrivate && (
@@ -488,12 +489,12 @@ export default function Comments() {
 
       {(page > 1 || hasMore) && (
         <div className="row" style={{ justifyContent: 'center', gap: 'var(--space-2)', marginTop: 'var(--space-4)' }}>
-          <button type="button" className="btn ghost sm" disabled={page === 1} onClick={() => setPage(page - 1)}>
+          <Button variant="outline" type="button" disabled={page === 1} onClick={() => setPage(page - 1)}>
             <ChevronRight size={20} className="chev-dir" aria-hidden="true" /> السابق
-          </button>
-          <button type="button" className="btn ghost sm" disabled={!hasMore} onClick={() => setPage(page + 1)}>
+          </Button>
+          <Button variant="outline" type="button" disabled={!hasMore} onClick={() => setPage(page + 1)}>
             التالي <ChevronLeft size={20} className="chev-dir" aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       )}
 

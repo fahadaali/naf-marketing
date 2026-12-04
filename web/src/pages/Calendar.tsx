@@ -13,6 +13,7 @@ import {
   type YearMonth, type DayCard, riyadhToday, monthOf, shiftMonth, monthBounds, monthCells, localDateOf,
   groupByPostDay, groupByPlannedDay, dayDate, canDropOnDay,
 } from '../planning';
+import { Button } from '../naf/ui/button';
 
 type Layer = 'plan' | 'schedule';
 const LAYER_KEY = 'naf-calendar-layer';
@@ -120,7 +121,7 @@ export default function Calendar() {
         )}
         {/* استيراد الخطة وتصدير الشهر المعروض بقالب الاستيراد — naf-terms «قالب الاستيراد» */}
         {canAdd && (
-          <button type="button" className="btn ghost sm" onClick={() => { setMsg(''); setImporting(true); }}><Import size={20} /> استيراد</button>
+          <Button variant="outline" type="button" onClick={() => { setMsg(''); setImporting(true); }}><Import size={20} /> استيراد</Button>
         )}
         {layer === 'plan' && (
           <PlanExportMenu
@@ -131,9 +132,9 @@ export default function Calendar() {
         <div className="spacer" />
         {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
         {err && <span className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></span>}
-        <button className="btn ghost sm" onClick={() => setYm(shiftMonth(ym, -1))}><ChevronRight size={20} /> السابق</button>
+        <Button variant="outline" onClick={() => setYm(shiftMonth(ym, -1))}><ChevronRight size={20} /> السابق</Button>
         <strong style={{ minWidth: 'calc(var(--spacing) * 35)', textAlign: 'center' }}>{monthLabel}</strong>
-        <button className="btn ghost sm" onClick={() => setYm(shiftMonth(ym, 1))}>التالي <ChevronLeft size={20} /></button>
+        <Button variant="outline" onClick={() => setYm(shiftMonth(ym, 1))}>التالي <ChevronLeft size={20} /></Button>
       </div>
 
       <div className="card">

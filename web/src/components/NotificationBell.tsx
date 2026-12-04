@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bell, CheckCheck } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
+import { Button } from '../naf/ui/button';
 
 // جرس الإشعارات — يُحدَّث دورياً، مع نافذة منبثقة تعرض آخر الإشعارات وزر «تعليم الكل مقروءاً».
 export default function NotificationBell() {
@@ -83,7 +84,7 @@ export default function NotificationBell() {
             <strong style={{ fontSize: 'var(--text-sm)' }}>الإشعارات</strong>
             <div className="spacer" />
             {unread > 0 && (
-              <button className="btn ghost sm" onClick={markAll}><CheckCheck size={20} /> تعليم الكل</button>
+              <Button variant="outline" onClick={markAll}><CheckCheck size={20} /> تعليم الكل</Button>
             )}
           </div>
           <div>
