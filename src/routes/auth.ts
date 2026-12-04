@@ -59,5 +59,7 @@ authRoutes.get('/me', async (c) => {
     permissions,
     center: c.env.AUTH_ISSUER ?? null,
     platform: c.env.PLATFORM_ID ?? null,
+    // المظهر من رمز المركز، يطبّقه المتصفّح قبل أول رسمٍ للهيكل.
+    appearance: c.get('appearance') ?? null,
   });
 });

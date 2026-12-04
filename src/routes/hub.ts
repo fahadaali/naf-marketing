@@ -23,6 +23,9 @@ type Bindings = { Bindings: Env; Variables: Variables };
 
 export const hubRoutes = new Hono<Bindings>();
 
+/** الأوضاع الثلاثة المسجّلة في naf-theme-toggle. */
+const THEMES = new Set(['system', 'light', 'dark']);
+
 /** ترويسة التوثيق — أو null حين لا مركز مضبوطاً (خادم محلي). */
 function hubAuth(env: Env): { base: string; header: string } | null {
   if (!env.AUTH_ISSUER || !env.PLATFORM_ID || !env.AUTH_CLIENT_SECRET) return null;
@@ -59,4 +62,41 @@ hubRoutes.get('/rail', async (c) => {
   }
   const body = (await res.json().catch(() => null)) as { platforms?: unknown } | null;
   return c.json({ platforms: Array.isArray(body?.platforms) ? body.platforms : [] });
+});
+
+/** سجلّ المظهر من الحساب — يمرّ عبر parseAppearance في المتصفّح. */
+hubRoutes.get('/appearance', async (c) => {
+  const sub = c.get('sub');
+  const res = sub ? await hubFetch(c.env, `/api/appearance?sub=${encodeURIComponent(sub)}`) : null;
+  if (!res?.ok) {
+    if (res) console.error(`naf-hub: appearance ${res.status}`);
+    return c.json({ appearance: null }, 502);
+  }
+  return c.json({ appearance: await res.json().catch(() => null) });
+});
+
+/**
+ * كتابة الوضع وحده — المنصة لا تكتب غير `theme`، والمركز يرفض ما سواه.
+ * فشلها لا يُعوَّض بنسخةٍ عندنا: الوضع مطبَّق في الصفحة، والقراءة التالية
+ * من الحساب تعيد ما فيه.
+ */
+hubRoutes.put('/appearance', async (c) => {
+  const sub = c.get('sub');
+  const body = (await c.req.json().catch(() => null)) as { theme?: unknown } | null;
+  const theme = body?.theme;
+  if (typeof theme !== 'string' || !THEMES.has(theme)) {
+    return c.json({ error: 'invalid_body' }, 400);
+  }
+  const res = sub
+    ? await hubFetch(c.env, '/api/appearance', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sub, theme }),
+      })
+    : null;
+  if (!res?.ok) {
+    if (res) console.error(`naf-hub: appearance write ${res.status}`);
+    return c.json({ ok: false }, 502);
+  }
+  return c.json({ ok: true });
 });

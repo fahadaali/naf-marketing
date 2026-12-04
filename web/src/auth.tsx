@@ -1,5 +1,12 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { api } from './api';
+import {
+  applyAppearance,
+  parseAppearance,
+  readCachedAppearance,
+  type AppearancePrefs,
+} from './naf/ui/appearance-settings';
+import type { ThemeChoice } from './naf/ui/theme-toggle';
 
 export type User = {
   id: string;
@@ -15,6 +22,10 @@ type AuthState = {
   center: string | null;
   /** معرّف المنصة لدى المركز (`PLATFORM_ID`) — يعلّمها شريط المنصات بأنها الحالية. */
   platform: string | null;
+  /** الوضع كما في حساب القارئ في naf-id — يُمرَّر إلى AccountMenu. */
+  theme: ThemeChoice;
+  /** يطبّق الوضع فوراً ثم يكتبه في الحساب. لا نسخة تُحفظ في المنصة. */
+  setTheme: (theme: ThemeChoice) => void;
   loading: boolean;
   refresh: () => Promise<void>;
   logout: () => void;
@@ -28,6 +39,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [permissions, setPermissions] = useState<Record<string, boolean>>({});
   const [center, setCenter] = useState<string | null>(null);
   const [platform, setPlatform] = useState<string | null>(null);
+  // يبدأ بما طبّقه سطر الإقلاع من نسخة المتصفّح، ثم يغلبه ما في الحساب.
+  const [appearance, setAppearance] = useState<AppearancePrefs>(() => readCachedAppearance());
+  const appearanceRef = useRef(appearance);
+  appearanceRef.current = appearance;
+
+  /* ═══ المظهر من حساب القارئ — docs/naf-appearance.md ═══
+
+     المصدر حسابه في المركز لا هذه المنصة: الوضع والزجاج وألوان الخلفية
+     سجلٌّ واحد يسري في المنصات كلها. المنصة تقرؤه وتطبّقه، وتكتب الوضع
+     وحده، ولا تحفظ نسخةً خاصة بها — ما يكتبه applyAppearance في المتصفّح
+     ذاكرةٌ مؤقتة لمنع الوميض لا مصدر. */
+  function applyAccountAppearance(value: unknown) {
+    const prefs = parseAppearance(value);
+    applyAppearance(prefs);
+    setAppearance(prefs);
+  }
+
+  async function readAccountAppearance() {
+    try {
+      const r = await api.get<{ appearance: unknown }>('/hub/appearance');
+      if (r?.appearance) applyAccountAppearance(r.appearance);
+    } catch {
+      // المركز غير متاح — يبقى المطبَّق، والقراءة التالية تعيد ما في الحساب.
+    }
+  }
+
+  function setTheme(theme: ThemeChoice) {
+    // يُطبَّق أولاً: لا ينتظر القارئ الشبكة ليرى ما اختاره. وإن فشلت الكتابة
+    // بقي مطبَّقاً في هذه الصفحة، والقراءة التالية من الحساب تعيد ما فيه.
+    const next = { ...appearanceRef.current, theme };
+    applyAppearance(next);
+    setAppearance(next);
+    api.put('/hub/appearance', { theme }).catch(() => {});
+  }
   const [loading, setLoading] = useState(true);
 
   async function refresh() {
@@ -44,6 +89,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setPermissions(me.permissions || {});
       setCenter(me.center || null);
       setPlatform(me.platform || null);
+      // الحقل `appearance` في رمز المركز ← parseAppearance ← applyAppearance،
+      // قبل أن يُرسم الهيكل (يُرسم بعد انتهاء التحميل). ورمزٌ بلا الحقل
+      // يُقرأ حسابه من المركز مباشرةً.
+      if (me.appearance) applyAccountAppearance(me.appearance);
+      else void readAccountAppearance();
     } catch {
       setUser(null);
     } finally {
@@ -54,6 +104,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     refresh();
   }, []);
+
+  // العودة إلى الصفحة تعيد قراءة الحساب: قارئٌ غيّر الوضع في منصةٍ أخرى ثم
+  // عاد يجد هذه على اختياره الجديد.
+  useEffect(() => {
+    if (!user) return;
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void readAccountAppearance();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [user]);
 
   function logout() {
     // الخروج خارج بادئة `/api` — مسجَّل قبل الحارس ليعمل لمن جلسته انتهت.
@@ -82,7 +143,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const can = (key: string) => !!permissions[key];
 
   return (
-    <AuthContext.Provider value={{ user, permissions, center, platform, loading, refresh, logout, can }}>
+    <AuthContext.Provider value={{ user, permissions, center, platform, theme: appearance.theme, setTheme, loading, refresh, logout, can }}>
       {children}
     </AuthContext.Provider>
   );
