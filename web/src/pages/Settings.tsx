@@ -20,6 +20,7 @@ import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '../naf/ui/tabs';
 
 export default function Settings() {
   const { can } = useAuth();
@@ -46,20 +47,23 @@ export default function Settings() {
 
   return (
     <div>
-      <PageHeader title="الإعدادات والمستخدمون" className="mb-4" />
-      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
-        {tabs.map((t) => (
-          <Button key={t.id} variant={tab === t.id ? 'default' : 'outline'} onClick={() => setTab(t.id)}>{t.label}</Button>
-        ))}
-      </div>
-      {tab === 'users' && <Users />}
-      {tab === 'permissions' && <Permissions />}
-      {tab === 'feeds' && <Feeds />}
-      {tab === 'platforms' && <Platforms />}
-      {tab === 'pillars' && <ContentPillars />}
-      {tab === 'ai' && <><AITones /><div style={{ height: 'calc(var(--spacing) * 4)' }} /><PlatformPrompts /><div style={{ height: 'calc(var(--spacing) * 4)' }} /><AIMediaProviders /></>}
-      {tab === 'integrations' && <><Integrations /><MetricSources /></>}
-      {tab === 'notifications' && <NotificationSettings />}
+      <Tabs value={tab} onValueChange={setTab}>
+        <PageHeader title="الإعدادات والمستخدمون">
+          <TabsList aria-label="أقسام الإعدادات">
+            {tabs.map((t) => (
+              <TabsTrigger key={t.id} value={t.id}>{t.label}</TabsTrigger>
+            ))}
+          </TabsList>
+        </PageHeader>
+        <TabsContent value="users">{tab === 'users' && <Users />}</TabsContent>
+        <TabsContent value="permissions">{tab === 'permissions' && <Permissions />}</TabsContent>
+        <TabsContent value="feeds">{tab === 'feeds' && <Feeds />}</TabsContent>
+        <TabsContent value="platforms">{tab === 'platforms' && <Platforms />}</TabsContent>
+        <TabsContent value="pillars">{tab === 'pillars' && <ContentPillars />}</TabsContent>
+        <TabsContent value="ai">{tab === 'ai' && <><AITones /><div style={{ height: 'calc(var(--spacing) * 4)' }} /><PlatformPrompts /><div style={{ height: 'calc(var(--spacing) * 4)' }} /><AIMediaProviders /></>}</TabsContent>
+        <TabsContent value="integrations">{tab === 'integrations' && <><Integrations /><MetricSources /></>}</TabsContent>
+        <TabsContent value="notifications">{tab === 'notifications' && <NotificationSettings />}</TabsContent>
+      </Tabs>
     </div>
   );
 }

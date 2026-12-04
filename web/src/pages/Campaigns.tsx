@@ -33,6 +33,7 @@ import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
+import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
 
 /* قائمة الحملات.
 
@@ -260,11 +261,11 @@ export default function Campaigns() {
         </div>
 
         <div className="row toolbar-row">
-          <div className="seg">
-            <button className={view === 'table' ? 'on' : ''} onClick={() => setView('table')}>
+          <div className={tabListClassName()}>
+            <button className={tabLinkClassName(view === 'table')} onClick={() => setView('table')}>
               <Table2 size={20} /> جدول
             </button>
-            <button className={view === 'kanban' ? 'on' : ''} onClick={() => setView('kanban')}>
+            <button className={tabLinkClassName(view === 'kanban')} onClick={() => setView('kanban')}>
               <LayoutGrid size={20} /> كانبان
             </button>
           </div>

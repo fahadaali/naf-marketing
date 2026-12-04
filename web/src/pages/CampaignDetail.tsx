@@ -35,6 +35,7 @@ import { FieldMessage } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
 
 /* صفحة الحملة.
 
@@ -266,11 +267,11 @@ export default function CampaignDetail() {
       </Card>
 
       <div className="row section-gap">
-        <div className="seg">
-          <button className={view === 'board' ? 'on' : ''} onClick={() => setView('board')}>
+        <div className={tabListClassName()}>
+          <button className={tabLinkClassName(view === 'board')} onClick={() => setView('board')}>
             <LayoutGrid size={20} /> كانبان
           </button>
-          <button className={view === 'timeline' ? 'on' : ''} onClick={() => setView('timeline')}>
+          <button className={tabLinkClassName(view === 'timeline')} onClick={() => setView('timeline')}>
             <GanttChart size={20} /> جانت
           </button>
         </div>

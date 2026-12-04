@@ -1,4 +1,4 @@
-import { isolate } from '../lib/format';
+import { formatNumber, isolate } from '../lib/format';
 import { useEffect, useRef, useState } from 'react';
 import { RefreshCw, Send, MessageCircle, Mail, AtSign, Star, EyeOff, Eye, Trash2, ThumbsUp, Lock, Sparkles, Pencil, TriangleAlert, ChevronLeft, ChevronRight, BellOff, ExternalLink, Paperclip } from 'lucide-react';
 import { uploadMedia } from '../mediaUpload';
@@ -13,6 +13,8 @@ import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
+import { Badge } from '../naf/ui/badge';
 
 // إدارة التعليقات والرسائل والإشارات والتقييمات — مزامنة من المزوّد مع الرد والاقتراحات الذكية والإشراف.
 type Caps = Record<string, boolean>;
@@ -226,8 +228,8 @@ export default function Comments() {
   }
 
   const tab = (key: Filter, label: string, n: number) => (
-    <button className={filter === key ? 'on' : ''} onClick={() => { setFilter(key); setPage(1); }}>
-      {label} <span className="count-pill">{n}</span>
+    <button className={tabLinkClassName(filter === key)} onClick={() => { setFilter(key); setPage(1); }}>
+      {label} <Badge><bdi>{formatNumber(n)}</bdi></Badge>
     </button>
   );
 
@@ -248,7 +250,7 @@ export default function Comments() {
       <SyncLine sync={sync} />
 
       <div className="row" style={{ marginBottom: 'var(--space-4)', alignItems: 'flex-end' }}>
-        <div className="seg">
+        <div className={tabListClassName()}>
           {tab('', 'الكل', counts.all)}
           {tab('0', 'بلا رد', counts.unreplied)}
           {tab('1', 'تم الرد', counts.replied)}
