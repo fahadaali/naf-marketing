@@ -354,22 +354,17 @@ export default function ContentManagement() {
         </div>
 
         <div className="row" style={{ marginTop: 'var(--space-3)' }}>
-          {/* العروض الأربعة لا تسع شاشة 375 — فيمرَّر المبدّل وحده أفقياً بعرض
-              خياراته، ولا يلتفّ اسمٌ على سطرين ولا تخرج الصفحة عن الشاشة. */}
-          <div className="max-w-full overflow-x-auto">
-            <SegmentedControl
-              aria-label="طريقة العرض"
-              className="w-max"
-              value={view}
-              onValueChange={setView}
-              options={[
-                { value: 'table', label: 'جدول', icon: Table2 },
-                { value: 'kanban', label: 'كانبان', icon: LayoutGrid },
-                { value: 'gantt', label: 'جانت', icon: GanttChart },
-                { value: 'workload', label: 'حجم العمل', icon: Grid3x3 },
-              ]}
-            />
-          </div>
+          <SegmentedControl
+            aria-label="طريقة العرض"
+            value={view}
+            onValueChange={setView}
+            options={[
+              { value: 'table', label: 'جدول', icon: Table2 },
+              { value: 'kanban', label: 'كانبان', icon: LayoutGrid },
+              { value: 'gantt', label: 'جانت', icon: GanttChart },
+              { value: 'workload', label: 'حجم العمل', icon: Grid3x3 },
+            ]}
+          />
           <div className="spacer" />
           <span className="muted" style={{ fontSize: 'var(--text-xs)' }}><bdi>{filtered.length}</bdi> عنصر</span>
           {can('draft.edit') && <Button variant="outline" onClick={() => setShowImport(true)}><Import size={20} /> استيراد</Button>}

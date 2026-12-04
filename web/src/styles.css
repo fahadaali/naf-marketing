@@ -614,7 +614,6 @@ button.gantt-bar { display: flex; }
 .kanban-card:focus-visible,
 .gantt-bar:focus-visible,
 .media-card:focus-visible,
-.tab:focus-visible,
 .row-link:focus-visible,
 .rte-input:focus-visible,
 tbody tr:focus-visible {
