@@ -29,7 +29,7 @@ Authorization: Basic base64(platformId:secret)
 ## الردّ
 
 ```json
-{ "platforms": [ { "id": "naf-legal", "name": "…", "icon": "scale", "href": "https://<المركز>/go/naf-legal" } ] }
+{ "platforms": [ { "id": "naf-legal", "name": "…", "icon": "library-big", "href": "https://<المركز>/go/naf-legal" } ] }
 ```
 
 | الحقل | معناه |
@@ -52,6 +52,7 @@ Authorization: Basic base64(platformId:secret)
 
 | الرمز | الخطأ | متى |
 |---|---|---|
+| `400` | `invalid_body` | `sub` غائب من الرابط — فحص الطلب نفسه في عقد المظهر |
 | `401` | `invalid_client` | ترويسةٌ غائبة أو سرٌّ خاطئ |
 | `403` | `access_denied` | قارئٌ غير موجود أو موقوف أو لا يدخل المنصة الطالبة — الردّ نفسه للحالات كلها، فلا يكشف وجود حساب |
 
