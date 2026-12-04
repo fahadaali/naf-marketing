@@ -5,6 +5,7 @@ import { DateTimePicker } from './DatePicker';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { ensureTikTokVideo } from '../tiktokVideo';
 import { CircleAlert } from 'lucide-react';
+import { Button } from '../naf/ui/button';
 
 export type ScheduleIssue = { platform: string; error: string };
 
@@ -69,9 +70,9 @@ export default function ScheduleModal({ postId, platforms, labels, initialPlatfo
         <label>المنصات</label>
         <div className="row">
           {platforms.map((p) => (
-            <button key={p} type="button" className={`btn sm ${selected.includes(p) ? '' : 'ghost'}`} aria-pressed={selected.includes(p)} onClick={() => toggle(p)}>
+            <Button key={p} type="button" variant={selected.includes(p) ? 'default' : 'outline'} aria-pressed={selected.includes(p)} onClick={() => toggle(p)}>
               <PlatformIcon platform={p} size={20} /> {platformLabel(p, labels)}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -81,7 +82,7 @@ export default function ScheduleModal({ postId, platforms, labels, initialPlatfo
       </div>
       {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       {busy && <p className="muted" role="status">{busy}</p>}
-      <button className="btn gold" disabled={!selected.length || !when || !!busy} onClick={submit}>تأكيد الجدولة</button>
+      <Button disabled={!selected.length || !when || !!busy} onClick={submit}>تأكيد الجدولة</Button>
     </Modal>
   );
 }

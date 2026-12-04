@@ -19,6 +19,7 @@ import {
   bodyMediaIds, platformMedia, needsAttention, ratioLabel, videoMode, isDocumentAsset,
   type AssetInfo, type MediaSpecs, type Variant,
 } from '../mediaPlan';
+import { Button } from '../naf/ui/button';
 
 export type VariantRow = Variant & { body_override?: string | null; first_comment?: string | null; options_json?: string | null };
 
@@ -311,9 +312,8 @@ export default function PlatformVariants({
                   <PlatformIcon platform={p} size={16} />
                   <span className="pv-label">{platformLabel(p, platLabels)}</span>
                   <div className="spacer" />
-                  <button
+                  <Button variant="outline"
                     type="button"
-                    className="btn sm ghost"
                     disabled={busy}
                     onClick={() => {
                       pickFor.current = p;
@@ -321,15 +321,15 @@ export default function PlatformVariants({
                     }}
                   >
                     <Upload size={16} /> رفع بديل
-                  </button>
+                  </Button>
                   {plan.source === 'variant' && (
-                    <button type="button" className="btn sm ghost" disabled={busy} onClick={() => resetMedia(p)}>
+                    <Button variant="outline" type="button" disabled={busy} onClick={() => resetMedia(p)}>
                       إعادة الافتراضي
-                    </button>
+                    </Button>
                   )}
-                  <button type="button" className="btn sm ghost" disabled={busy} onClick={() => saveText(p)}>
+                  <Button variant="outline" type="button" disabled={busy} onClick={() => saveText(p)}>
                     {busy ? 'جارٍ الحفظ…' : 'حفظ'}
-                  </button>
+                  </Button>
                 </div>
 
                 {plan.items.length > 0 && (

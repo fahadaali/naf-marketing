@@ -20,6 +20,7 @@ import CampaignForm from '../components/CampaignForm';
 import {
   CAMPAIGN_STATUSES, CAMPAIGN_STATUS_LABELS, daysRemaining, parsePlatforms,
 } from '../campaigns';
+import { Button } from '../naf/ui/button';
 
 /* قائمة الحملات.
 
@@ -187,9 +188,9 @@ export default function Campaigns() {
         <h1 className="page-title">الحملات</h1>
         <div className="spacer" />
         {canWrite && (
-          <button className="btn" onClick={() => setShowNew(true)}>
+          <Button onClick={() => setShowNew(true)}>
             <Plus size={20} /> حملة جديدة
-          </button>
+          </Button>
         )}
       </div>
       <p className="page-sub">كل حملة ومدّتها وتقدّمها وأداؤها أمام مستهدفها.</p>
@@ -256,9 +257,9 @@ export default function Campaigns() {
           <span className="muted meta-row"><bdi>{formatNumber(filtered.length)}</bdi> حملة</span>
           <Popover
             render={({ toggle }) => (
-              <button className="btn ghost sm" onClick={toggle}>
+              <Button variant="outline" onClick={toggle}>
                 <FileOutput size={20} /> تصدير <ChevronDown size={20} />
-              </button>
+              </Button>
             )}
           >
             {({ close }) => (
@@ -278,14 +279,14 @@ export default function Campaigns() {
           <span>محدّد: <bdi>{formatNumber(sel.size)}</bdi></span>
           <div className="spacer" />
           {canWrite && (
-            <button className="btn ghost sm" onClick={() => setConfirmArchive(selected())}>
+            <Button variant="outline" onClick={() => setConfirmArchive(selected())}>
               <Archive size={20} /> أرشفة
-            </button>
+            </Button>
           )}
-          <button className="btn ghost sm" onClick={() => doExport('csv')}>
+          <Button variant="outline" onClick={() => doExport('csv')}>
             <FileOutput size={20} /> تصدير المحدد
-          </button>
-          <button className="btn ghost sm" onClick={() => setSel(new Set())}>إلغاء</button>
+          </Button>
+          <Button variant="outline" onClick={() => setSel(new Set())}>إلغاء</Button>
         </div>
       )}
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, formatRiyadh } from '../api';
+import { Button } from '../naf/ui/button';
 
 const ACTION_LABELS: Record<string, string> = {
   login: 'تسجيل دخول',
@@ -62,7 +63,7 @@ export default function Audit() {
               <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="بحث باسم المستخدم…" />
             </form>
           </div>
-          <button className="btn ghost" onClick={load}>بحث</button>
+          <Button variant="outline" onClick={load}>بحث</Button>
         </div>
       </div>
 

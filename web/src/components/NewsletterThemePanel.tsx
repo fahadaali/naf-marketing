@@ -5,6 +5,7 @@ import {
   DEFAULT_THEME, RADIUS_LABEL, RADIUS_PX, SIZE_LABEL, WIDTH_LABEL, WIDTH_PX, BODY_PX, isCustomTheme,
 } from '../lib/newsletterTheme';
 import type { NewsletterTheme, RadiusStep } from '../lib/newsletterTheme';
+import { Button } from '../naf/ui/button';
 
 /* سمة النشرة: ما يحيط بالكتل لا ما بداخلها.
 
@@ -140,12 +141,12 @@ export default function NewsletterThemePanel({
 
       <div className="row" style={{ gap: 'var(--space-2)' }}>
         {custom && (
-          <button className="btn ghost" onClick={() => onChange({ ...DEFAULT_THEME })}>
+          <Button variant="outline" onClick={() => onChange({ ...DEFAULT_THEME })}>
             <Eraser size={20} /> إعادة السمة الافتراضية
-          </button>
+          </Button>
         )}
         <div className="spacer" />
-        <button className="btn" onClick={onClose}>إغلاق</button>
+        <Button onClick={onClose}>إغلاق</Button>
       </div>
     </Modal>
   );

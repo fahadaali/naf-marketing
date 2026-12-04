@@ -14,6 +14,7 @@ import {
   ReputationCard, StaleAlerts, TeamPerformance, TopPosts,
   type DashboardData,
 } from './analytics/panels';
+import { Button } from '../naf/ui/button';
 
 /* ============================================================
    التحليلات — مبنيّةٌ على «دليل مؤشرات التسويق والتحليل».
@@ -57,10 +58,10 @@ function UnlinkedToggle({
           غير مربوط{count > 0 && <> · <bdi>{formatNumber(count)}</bdi></>}
         </span>
         <div className="spacer" />
-        <button type="button" className="btn ghost sm" aria-expanded={open} onClick={onToggle}>
+        <Button variant="outline" type="button" aria-expanded={open} onClick={onToggle}>
           {open ? <EyeOff size={20} aria-hidden="true" /> : <Eye size={20} aria-hidden="true" />}
           {open ? 'إخفاء' : 'إظهار'}
-        </button>
+        </Button>
       </div>
       {open && <div className="unlinked-body">{children}</div>}
     </section>
@@ -255,7 +256,7 @@ export default function Analytics() {
         <div className="spacer" />
         {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
         {canManage && (
-          <button className="btn ghost" onClick={syncNow}><RefreshCw size={20} /> سحب الآن</button>
+          <Button variant="outline" onClick={syncNow}><RefreshCw size={20} /> سحب الآن</Button>
         )}
       </div>
 
@@ -276,15 +277,15 @@ export default function Analytics() {
           {/* الفترات الماضية محفوظةٌ بأرقامها — تُبلغ بالسابق، ويعود التالي حتى الجارية */}
           {start && (
             <div className="row" style={{ gap: 'var(--space-2)' }}>
-              <button type="button" className="btn ghost sm" disabled={!nav.previous} onClick={() => nav.previous && setStart(nav.previous)}>
+              <Button variant="outline" type="button" disabled={!nav.previous} onClick={() => nav.previous && setStart(nav.previous)}>
                 <ChevronRight size={20} className="chev-dir" aria-hidden="true" /> السابق
-              </button>
+              </Button>
               <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>
                 تبدأ <bdi>{formatDate(`${start}T12:00:00`)}</bdi> · {CADENCE_LABELS[period]}
               </span>
-              <button type="button" className="btn ghost sm" disabled={!nav.next} onClick={() => nav.next && setStart(nav.next)}>
+              <Button variant="outline" type="button" disabled={!nav.next} onClick={() => nav.next && setStart(nav.next)}>
                 التالي <ChevronLeft size={20} className="chev-dir" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
           )}
         </div>

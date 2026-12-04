@@ -10,6 +10,7 @@ import {
   spendChannelOptions, type MetricClass, type MetricUnit,
 } from '../../metrics';
 import { platformLabel, spendChannelLabel, usePlatformLabels } from '../../platforms';
+import { Button } from '../../naf/ui/button';
 
 /* دليل المؤشرات — كلُّ ما يُقاس، بمصدره ودوريته ومستهدفه.
 
@@ -127,7 +128,7 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
                     <td className="muted">{d.decision ?? '—'}</td>
                     {canManage && (
                       <td>
-                        <button type="button" className="btn sm ghost" onClick={() => setPicked(d)}>تسجيل</button>
+                        <Button variant="outline" type="button" onClick={() => setPicked(d)}>تسجيل</Button>
                       </td>
                     )}
                   </tr>
@@ -264,7 +265,7 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
           <label htmlFor="mv-note">ملاحظة</label>
           <input id="mv-note" className="input" value={note} onChange={(e) => setNote(e.target.value)} />
         </div>
-        <button className="btn" disabled={busy} onClick={saveValue}><Save size={20} /> حفظ</button>
+        <Button disabled={busy} onClick={saveValue}><Save size={20} /> حفظ</Button>
       </div>
 
       {/* المرجعية ثلاث: مقارنةٌ زمنية تُحسب، ومستهدفٌ نلتزم به، ومعيارٌ
@@ -282,7 +283,7 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
           <label htmlFor="mv-decision">{REFERENCE_LABELS.decision}</label>
           <input id="mv-decision" className="input" value={decision} onChange={(e) => setDecision(e.target.value)} />
         </div>
-        <button className="btn ghost" disabled={busy} onClick={saveTarget}><Save size={20} /> حفظ المرجعية</button>
+        <Button variant="outline" disabled={busy} onClick={saveTarget}><Save size={20} /> حفظ المرجعية</Button>
       </div>
 
       <div className="row" style={{ gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
@@ -290,9 +291,9 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
           {REFERENCE_LABELS.reviewed_at}:{' '}
           {def.reviewed_at ? <bdi>{formatRiyadh(def.reviewed_at)}</bdi> : 'لم يُراجع بعد'}
         </span>
-        <button className="btn sm ghost" disabled={busy} onClick={markReviewed}>
+        <Button variant="outline" disabled={busy} onClick={markReviewed}>
           <CalendarCheck size={20} /> تسجيل المراجعة
-        </button>
+        </Button>
         <div className="spacer" />
         {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
       </div>

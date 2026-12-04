@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Search as SearchIcon } from 'lucide-react';
 import { PlatformIcons, platformsOf } from '../platforms';
 import { api } from '../api';
+import { Button } from '../naf/ui/button';
 
 // بحث نصي كامل عبر المحتوى وخلاصة الأخبار (FTS5)
 export default function Search() {
@@ -35,7 +36,7 @@ export default function Search() {
 
       <form className="row" onSubmit={submit} style={{ marginBottom: 'var(--space-5)', maxWidth: 'calc(var(--spacing) * 120)' }}>
         <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="اكتب كلمات البحث…" />
-        <button className="btn"><SearchIcon size={20} /> بحث</button>
+        <Button><SearchIcon size={20} /> بحث</Button>
       </form>
 
       {loading && <p className="muted">جارٍ البحث…</p>}

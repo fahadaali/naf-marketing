@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { useAuth } from '../auth';
 import { INTEGRATION_LABELS, SYNC_STATUS_LABELS } from '../metrics';
+import { Button } from '../naf/ui/button';
 
 /* مصادر المؤشرات — ثمانيةٌ تُعرض كلُّها ولو لم تُربط.
 
@@ -142,9 +143,9 @@ export default function MetricSources() {
               </label>
             )}
             {canSync && i.is_enabled && (
-              <button className="btn sm ghost" disabled={busy === i.key} onClick={() => sync(i.key)}>
+              <Button variant="outline" disabled={busy === i.key} onClick={() => sync(i.key)}>
                 <RefreshCw size={20} /> سحب الآن
-              </button>
+              </Button>
             )}
           </div>
 
@@ -178,9 +179,9 @@ export default function MetricSources() {
                   />
                 </div>
               ))}
-              <button className="btn sm" disabled={busy === i.key} onClick={() => save(i.key, { config: drafts[i.key] })}>
+              <Button disabled={busy === i.key} onClick={() => save(i.key, { config: drafts[i.key] })}>
                 <Save size={20} /> حفظ
-              </button>
+              </Button>
             </div>
           )}
 
@@ -189,7 +190,7 @@ export default function MetricSources() {
               <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '0 0 var(--space-2)' }}>
                 أو ارفع ملف التصدير من منصة إدارة الشركة — يعمل دون مفتاح خدمة.
               </p>
-              <label className="btn sm ghost" style={{ cursor: 'pointer' }}>
+              <Button asChild variant="outline"><label style={{ cursor: 'pointer' }}>
                 <Upload size={20} /> رفع ملف التصدير
                 <input
                   type="file"
@@ -201,7 +202,7 @@ export default function MetricSources() {
                     e.target.value = '';
                   }}
                 />
-              </label>
+              </label></Button>
             </div>
           )}
         </div>

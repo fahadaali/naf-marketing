@@ -5,6 +5,7 @@ import { DateRangePicker } from './DatePicker';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { parsePlatforms } from '../campaigns';
 import { CircleAlert } from 'lucide-react';
+import { Button } from '../naf/ui/button';
 
 /* نموذج الحملة — واحدٌ للإنشاء والتعديل.
 
@@ -140,10 +141,10 @@ export default function CampaignForm({
           {platforms.map((p) => {
             const on = draft.target_platforms.includes(p);
             return (
-              <button
+              <Button
                 key={p}
                 type="button"
-                className={`btn sm ${on ? '' : 'ghost'}`}
+                variant={on ? 'default' : 'outline'}
                 aria-pressed={on}
                 onClick={() => set(
                   'target_platforms',
@@ -151,7 +152,7 @@ export default function CampaignForm({
                 )}
               >
                 <PlatformIcon platform={p} size={20} /> {platformLabel(p)}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -195,8 +196,8 @@ export default function CampaignForm({
 
       <div className="row">
         <div className="spacer" />
-        <button className="btn ghost" onClick={onClose}>إلغاء</button>
-        <button className="btn" disabled={!draft.name.trim() || busy} onClick={save}>حفظ</button>
+        <Button variant="outline" onClick={onClose}>إلغاء</Button>
+        <Button disabled={!draft.name.trim() || busy} onClick={save}>حفظ</Button>
       </div>
     </Modal>
   );

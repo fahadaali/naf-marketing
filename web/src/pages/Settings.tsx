@@ -10,6 +10,7 @@ import { KNOWN_PLATFORMS, PLATFORM_META, PlatformIcon, platformLabel, DEFAULT_PL
 import { DEFAULT_TONES, type Tone } from '../tones';
 import { PILLAR_MAX, pillarsFrom } from '../planning';
 import MetricSources from '../components/MetricSources';
+import { Button } from '../naf/ui/button';
 
 export default function Settings() {
   const { can } = useAuth();
@@ -39,7 +40,7 @@ export default function Settings() {
       <h1 className="page-title">الإعدادات والمستخدمون</h1>
       <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
         {tabs.map((t) => (
-          <button key={t.id} className={`btn sm ${tab === t.id ? '' : 'ghost'}`} onClick={() => setTab(t.id)}>{t.label}</button>
+          <Button key={t.id} variant={tab === t.id ? 'default' : 'outline'} onClick={() => setTab(t.id)}>{t.label}</Button>
         ))}
       </div>
       {tab === 'users' && <Users />}
@@ -103,7 +104,7 @@ function Users() {
                     لم يدخل بعد، لا صفراً ولا تاريخاً مخترَعاً. */}
                 <td className="muted" style={{ whiteSpace: 'nowrap' }}>{formatRiyadh(u.last_seen_at)}</td>
                 <td><ConnectionBadge kind="enabled" on={!!u.is_active} /></td>
-                <td><button className="btn ghost sm" onClick={() => toggle(u)}>{u.is_active ? 'تعطيل' : 'تفعيل'}</button></td>
+                <td><Button variant="outline" onClick={() => toggle(u)}>{u.is_active ? 'تعطيل' : 'تفعيل'}</Button></td>
               </tr>
             ))}
           </tbody>
@@ -191,7 +192,7 @@ function Feeds() {
       <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
         <input className="input" style={{ flex: 2 }} placeholder="رابط الخلاصة https://..." value={url} onChange={(e) => setUrl(e.target.value)} />
         <input className="input" style={{ flex: 1 }} placeholder="عنوان (اختياري)" value={title} onChange={(e) => setTitle(e.target.value)} />
-        <button className="btn" onClick={add}><Plus size={20} /> إضافة</button>
+        <Button onClick={add}><Plus size={20} /> إضافة</Button>
       </div>
       {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
@@ -204,7 +205,7 @@ function Feeds() {
                 <td>{f.title}</td>
                 <td className="muted" style={{ fontSize: 'var(--text-xs)' }}>{f.url}</td>
                 <td className="muted">{formatRiyadh(f.created_at)}</td>
-                <td><button className="btn danger sm" onClick={() => del(f.id)} title="حذف"><Trash2 size={20} /></button></td>
+                <td><Button variant="destructive" size="icon-md" onClick={() => del(f.id)} title="حذف"><Trash2 size={20} /></Button></td>
               </tr>
             ))}
             {feeds.length === 0 && <tr><td colSpan={4} className="muted">لا خلاصات بعد. أضِف أول خلاصة RSS.</td></tr>}
@@ -315,7 +316,7 @@ function Platforms() {
         <div className="row">
           <input className="input" style={{ flex: 1 }} placeholder="المعرّف (لاتيني، مثل: \u2068medium\u2069)" value={customKey} onChange={(e) => setCustomKey(e.target.value)} />
           <input className="input" style={{ flex: 1 }} placeholder="الاسم بالعربية" value={customLabel} onChange={(e) => setCustomLabel(e.target.value)} />
-          <button className="btn ghost" onClick={addCustom}><Plus size={20} /> إضافة</button>
+          <Button variant="outline" onClick={addCustom}><Plus size={20} /> إضافة</Button>
         </div>
         {err && <p className="err" style={{ marginTop: 'var(--space-2)' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       </div>
@@ -332,7 +333,7 @@ function Platforms() {
       {provider === 'ayrshare' && <AutoResponse />}
 
       {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
-      <button className="btn" onClick={save}>حفظ الإعدادات</button>
+      <Button onClick={save}>حفظ الإعدادات</Button>
     </div>
   );
 }
@@ -382,7 +383,7 @@ function ProviderWebhook() {
       <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
         <strong style={{ fontSize: 'var(--text-sm)' }}>الاستقبال الفوري (Webhook)</strong>
         <div className="spacer" />
-        <button className="btn ghost sm" onClick={register} disabled={busy}>تسجيل نقطة الاستقبال</button>
+        <Button variant="outline" onClick={register} disabled={busy}>تسجيل نقطة الاستقبال</Button>
       </div>
       <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 0 }}>
         يسجّل نقطة استقبال لدى Ayrshare لجلب التعليقات والرسائل والتقييمات فور وصولها (بدل الانتظار للدورة الآلية).
@@ -392,7 +393,7 @@ function ProviderWebhook() {
       {hooks.map((h) => (
         <div key={h.id} className="row" style={{ gap: 'var(--space-3)', marginBottom: 'var(--space-2)', alignItems: 'center' }}>
           <span className="muted" style={{ fontSize: 'var(--text-xs)', flex: 1, wordBreak: 'break-all' }}>{h.url || h.id}</span>
-          <button className="btn ghost sm" onClick={() => remove(h.id)} disabled={busy}>حذف</button>
+          <Button variant="outline" onClick={() => remove(h.id)} disabled={busy}>حذف</Button>
         </div>
       ))}
     </div>
@@ -471,7 +472,7 @@ function AutoResponse() {
             </select>
           </div>
           {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
-          <button className="btn sm" onClick={save} disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'حفظ'}</button>
+          <Button onClick={save} disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'حفظ'}</Button>
         </>
       )}
     </div>
@@ -523,15 +524,14 @@ function ContentPillars() {
             <li key={p}>
               <span>{p}</span>
               <div className="spacer" />
-              <button
+              <Button variant="destructive" size="icon-md"
                 type="button"
-                className="btn danger sm"
                 title="حذف"
                 aria-label={`حذف ${p}`}
                 onClick={() => { setMsg(''); setPillars((ps) => ps.filter((x) => x !== p)); }}
               >
                 <Trash2 size={20} />
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -548,13 +548,13 @@ function ContentPillars() {
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } }}
           />
-          <button type="button" className="btn ghost" onClick={add}><Plus size={20} /> إضافة سلسلة</button>
+          <Button variant="outline" type="button" onClick={add}><Plus size={20} /> إضافة سلسلة</Button>
         </div>
       </div>
 
       {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
-      <button type="button" className="btn" onClick={save}>حفظ</button>
+      <Button type="button" onClick={save}>حفظ</Button>
     </div>
   );
 }
@@ -614,7 +614,7 @@ function AITones() {
               <input className="input" value={t.key} disabled />
             </div>
             <div className="spacer" />
-            <button className="btn danger sm" onClick={() => remove(i)} title="حذف النبرة"><Trash2 size={20} /></button>
+            <Button variant="destructive" size="icon-md" onClick={() => remove(i)} title="حذف النبرة"><Trash2 size={20} /></Button>
           </div>
           <div className="field" style={{ margin: 0 }}>
             <label>البرومبت (توجيه النبرة للذكاء الاصطناعي)</label>
@@ -628,13 +628,13 @@ function AITones() {
         <div className="row">
           <input className="input" style={{ flex: 1 }} placeholder="المعرّف (لاتيني)" value={newKey} onChange={(e) => setNewKey(e.target.value)} />
           <input className="input" style={{ flex: 1 }} placeholder="الاسم بالعربية" value={newLabel} onChange={(e) => setNewLabel(e.target.value)} />
-          <button className="btn ghost" onClick={add}><Plus size={20} /> إضافة</button>
+          <Button variant="outline" onClick={add}><Plus size={20} /> إضافة</Button>
         </div>
       </div>
 
       {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
-      <button className="btn" onClick={save}>حفظ النبرات</button>
+      <Button onClick={save}>حفظ النبرات</Button>
     </div>
   );
 }
@@ -685,7 +685,7 @@ function PlatformPrompts() {
         </div>
       ))}
       {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
-      {enabled.length > 0 && <button className="btn" onClick={save}>حفظ توجيهات المنصات</button>}
+      {enabled.length > 0 && <Button onClick={save}>حفظ توجيهات المنصات</Button>}
     </div>
   );
 }
@@ -735,7 +735,7 @@ function AIMediaProviders() {
         مزوّد الفيديو التجريبي (Mock) يُثبت أن الربط جاهز لكنه لا يُنتج فيديو حقيقياً — اختر Runway (أو مزوّداً آخر لاحقاً) وأضف مفتاحه لتفعيل التوليد الفعلي.
       </p>
       {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
-      <button className="btn" onClick={save}>حفظ إعدادات التوليد</button>
+      <Button onClick={save}>حفظ إعدادات التوليد</Button>
     </div>
   );
 }
@@ -865,7 +865,7 @@ function NotificationSettings() {
         إن بقي محتوى في مرحلة المراجعة أو الاعتماد النهائي دون حركة لهذه المدة، يُرسل تنبيه تلقائي للمسؤولين عن تلك المرحلة.
       </p>
       {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
-      <button className="btn" onClick={save}>حفظ إعدادات الإشعارات</button>
+      <Button onClick={save}>حفظ إعدادات الإشعارات</Button>
     </div>
   );
 }
@@ -956,8 +956,8 @@ function Integrations() {
 
       {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
       <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
-        <button className="btn" onClick={save}>حفظ إعدادات بيسكامب</button>
-        <button className="btn ghost" onClick={resync} disabled={!status?.mgmt_set}>إعادة مزامنة المحتوى</button>
+        <Button onClick={save}>حفظ إعدادات بيسكامب</Button>
+        <Button variant="outline" onClick={resync} disabled={!status?.mgmt_set}>إعادة مزامنة المحتوى</Button>
       </div>
       <div className="row" style={{ gap: 'var(--space-3)', alignItems: 'flex-end' }}>
         <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 30)' }}>
@@ -974,8 +974,8 @@ function Integrations() {
             <option value="csv">CSV</option>
           </select>
         </div>
-        <button className="btn ghost" onClick={runReport} disabled={!status?.mgmt_set}>رفع التقرير الآن إلى بيسكامب</button>
-        <a className="btn ghost" href={`/api/basecamp/report/download?period=${reportPeriod}&format=${reportFormat}`}>تنزيل التقرير (معاينة)</a>
+        <Button variant="outline" onClick={runReport} disabled={!status?.mgmt_set}>رفع التقرير الآن إلى بيسكامب</Button>
+        <Button asChild variant="outline"><a href={`/api/basecamp/report/download?period=${reportPeriod}&format=${reportFormat}`}>تنزيل التقرير (معاينة)</a></Button>
       </div>
     </div>
   );
@@ -1004,7 +1004,7 @@ function IntegrationHealth() {
       <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
         <strong style={{ fontSize: 'var(--text-sm)' }}>صحّة التكامل</strong>
         <div className="spacer" />
-        <button className="btn ghost sm" onClick={load} disabled={busy}>{busy ? 'جارٍ…' : 'تحديث'}</button>
+        <Button variant="outline" onClick={load} disabled={busy}>{busy ? 'جارٍ…' : 'تحديث'}</Button>
       </div>
 
       {/* الحسابات وحالة ربطها بمنصات المنصة */}

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Modal from './Modal';
 import { CircleAlert } from 'lucide-react';
+import { Button } from '../naf/ui/button';
 
 /* تأكيدٌ في نافذة المنصة لا في مربّع المتصفح.
 
@@ -27,10 +28,10 @@ export default function ConfirmModal({
       <p style={{ marginTop: 0, lineHeight: 1.9 }}>{message}</p>
       <div className="row" style={{ gap: 'var(--space-2)' }}>
         <div className="spacer" />
-        <button className="btn ghost" onClick={onClose}>إلغاء</button>
-        <button className={danger ? 'btn danger' : 'btn'} disabled={busy} onClick={onConfirm}>
+        <Button variant="outline" onClick={onClose}>إلغاء</Button>
+        <Button variant={danger ? 'destructive' : 'default'} disabled={busy} onClick={onConfirm}>
           {actionLabel}
-        </button>
+        </Button>
       </div>
     </Modal>
   );
@@ -85,8 +86,8 @@ export function FieldModal({
         </div>
         <div className="row" style={{ gap: 'var(--space-2)' }}>
           <div className="spacer" />
-          <button type="button" className="btn ghost" onClick={onClose}>إلغاء</button>
-          <button type="submit" className="btn">{actionLabel}</button>
+          <Button variant="outline" type="button" onClick={onClose}>إلغاء</Button>
+          <Button type="submit">{actionLabel}</Button>
         </div>
       </form>
     </Modal>

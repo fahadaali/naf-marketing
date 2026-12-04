@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Images, Upload, CircleAlert } from 'lucide-react';
 import { api } from '../api';
 import Modal from './Modal';
+import { Button } from '../naf/ui/button';
 
 /* منتقي صورة من مكتبة الوسائط.
 
@@ -52,7 +53,7 @@ export default function MediaPicker({ onPick, onClose }: {
   return (
     <Modal title="مكتبة الوسائط" onClose={onClose}>
       <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
-        <label className="btn sm ghost" style={{ cursor: 'pointer' }}>
+        <Button asChild variant="outline"><label style={{ cursor: 'pointer' }}>
           <Upload size={20} /> رفع
           <input
             type="file"
@@ -65,7 +66,7 @@ export default function MediaPicker({ onPick, onClose }: {
               e.target.value = '';
             }}
           />
-        </label>
+        </label></Button>
         <div className="spacer" />
         {err && <span className="err" style={{ fontSize: 'var(--text-xs)' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></span>}
       </div>

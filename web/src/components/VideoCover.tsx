@@ -14,6 +14,7 @@ import { api } from '../api';
 import { readVideoMeta, uploadMedia } from '../mediaUpload';
 import { useAssetInfo } from './PlatformVariants';
 import { bodyMediaIds } from '../mediaPlan';
+import { Button } from '../naf/ui/button';
 
 type Props = {
   postId: string;
@@ -98,16 +99,16 @@ export default function VideoCover({ postId, body, coverId, onChange, onError, o
         {coverId && <img className="vc-thumb" src={`/api/media/${coverId}`} alt="صورة الغلاف" />}
       </div>
       <div className="row vc-actions">
-        <button type="button" className="btn sm ghost" disabled={busy} onClick={fromFrame}>
+        <Button variant="outline" type="button" disabled={busy} onClick={fromFrame}>
           <Video size={16} /> اختيار من الفيديو
-        </button>
-        <button type="button" className="btn sm ghost" disabled={busy} onClick={() => fileRef.current?.click()}>
+        </Button>
+        <Button variant="outline" type="button" disabled={busy} onClick={() => fileRef.current?.click()}>
           <Upload size={16} /> رفع صورة
-        </button>
+        </Button>
         {coverId && (
-          <button type="button" className="btn sm ghost" disabled={busy} onClick={() => save(null, 'تم الحفظ').catch((e) => onError(e.message))}>
+          <Button variant="outline" type="button" disabled={busy} onClick={() => save(null, 'تم الحفظ').catch((e) => onError(e.message))}>
             إعادة الافتراضي
-          </button>
+          </Button>
         )}
         <input
           ref={fileRef}

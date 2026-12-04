@@ -10,6 +10,7 @@ import { RatingValue } from '../../components/Rating';
 import { SyncStateChip } from '../../components/MetricSources';
 import { INTEGRATION_LABELS } from '../../metrics';
 import { PlatformIcon, platformLabel } from '../../platforms';
+import { Button } from '../../naf/ui/button';
 
 /** رقمٌ لم يُعلنه المزوّد يُعرض «—» لا صفراً — الغياب ليس صفراً. */
 function numOrDash(v: number | null | undefined) {
@@ -198,7 +199,7 @@ export function TeamPerformance() {
           <CircleAlert size={20} aria-hidden="true" />
           <div>
             <div>{err}</div>
-            <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={load}>إعادة المحاولة</button>
+            <Button variant="outline" style={{ marginTop: 'var(--space-2)' }} onClick={load}>إعادة المحاولة</Button>
           </div>
         </Alert>
       </div>
@@ -332,9 +333,9 @@ export function HeatmapLink() {
           أين ينقر الزائر وأين يتوقف بصره في صفحة الخدمات
         </span>
         <div className="spacer" />
-        <a className="btn sm ghost" href={url} target="_blank" rel="noopener noreferrer">
+        <Button asChild variant="outline"><a href={url} target="_blank" rel="noopener noreferrer">
           <ExternalLink size={20} /> فتح خريطة الحرارة
-        </a>
+        </a></Button>
       </div>
     </div>
   );

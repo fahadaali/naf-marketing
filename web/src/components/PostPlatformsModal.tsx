@@ -10,6 +10,7 @@ import { PlatformChips } from './PlanItemModal';
 import { platformLabel } from '../platforms';
 import { planFromPost, riyadhToday } from '../planning';
 import { platformChanges, platformStates, type ScheduleRow } from '../postPlatforms';
+import { Button } from '../naf/ui/button';
 
 /* نافذة «منصات التواصل» — من التقويم وإدارة المحتوى والحملة.
 
@@ -136,9 +137,9 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
       {msg && <p className="muted" role="status">{msg}</p>}
       <div className="row">
         {can('content.schedule') && (
-          <button className="btn gold" disabled={busy} onClick={submit}><Save size={20} /> حفظ</button>
+          <Button disabled={busy} onClick={submit}><Save size={20} /> حفظ</Button>
         )}
-        <button className="btn ghost" onClick={() => navigate(`/editor/${postId}`)}><Pencil size={20} /> تعديل</button>
+        <Button variant="outline" onClick={() => navigate(`/editor/${postId}`)}><Pencil size={20} /> تعديل</Button>
       </div>
     </Modal>
   );

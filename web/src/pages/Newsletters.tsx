@@ -27,6 +27,7 @@ import type { BlockStyle, NewsletterTheme } from '../lib/newsletterTheme';
 import { highlightMarks, highlightClean } from '../lib/markHighlight';
 import { parseMarks, applyCleanEdit } from '../lib/markSource';
 import { PlatformIcon, platformLabel } from '../platforms';
+import { Button } from '../naf/ui/button';
 
 /* قيم قالب البريد الحرفية تعيش في `lib/newsletterTheme.ts` — نسخة طبق
    الأصل من src/services/emailTheme.ts و blockStyle.ts. لا يمكن استيراد
@@ -105,7 +106,7 @@ export default function Newsletters() {
         </div>
         <div className="spacer" />
         {msg && <span className="err"><CircleAlert size={16} aria-hidden="true" /><span>{msg}</span></span>}
-        <button className="btn" onClick={() => setCreating(true)}><Plus size={20} /> نشرة جديدة</button>
+        <Button onClick={() => setCreating(true)}><Plus size={20} /> نشرة جديدة</Button>
       </div>
 
       {/* الإنشاء في نافذة المنصة لا في مربّع المتصفح: `prompt` يفتح
@@ -135,7 +136,7 @@ export default function Newsletters() {
                 <td><StatusBadge status={n.web_published ? 'published' : 'draft'} /></td>
                 <td>{n.sent_count || 0}</td>
                 <td className="muted">{formatRiyadh(n.updated_at)}</td>
-                <td><button className="btn sm" onClick={() => setOpenId(n.id)}>فتح</button></td>
+                <td><Button onClick={() => setOpenId(n.id)}>فتح</Button></td>
               </tr>
             ))}
             {list.length === 0 && <tr><td colSpan={6} className="muted">لم تُنشئ أي نشرة بعد. ابدأ بأول نشرة.</td></tr>}
@@ -430,32 +431,32 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
   return (
     <div>
       <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
-        <button className="btn ghost sm" onClick={onBack}><ArrowRight size={20} /> رجوع</button>
+        <Button variant="outline" onClick={onBack}><ArrowRight size={20} /> رجوع</Button>
         <h1 className="page-title" style={{ margin: 0, fontSize: 'var(--text-xl)' }}>{nl.title}</h1>
         <div className="spacer" />
         <AutosaveState state={auto} />
         {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
-        <button className="btn ghost" disabled={proofing} onClick={proofread}>
+        <Button variant="outline" disabled={proofing} onClick={proofread}>
           <SpellCheck size={20} /> {proofing ? 'جارٍ التدقيق…' : 'تدقيق لغوي'}
-        </button>
-        <button className="btn ghost" onClick={() => setShowTheme(true)}>
+        </Button>
+        <Button variant="outline" onClick={() => setShowTheme(true)}>
           <Palette size={20} /> سمة النشرة
-        </button>
-        <button className="btn ghost" onClick={() => setShowTemplates(true)}>
+        </Button>
+        <Button variant="outline" onClick={() => setShowTemplates(true)}>
           <LayoutTemplate size={20} /> القوالب
-        </button>
-        <button className="btn ghost" onClick={showPreview}><Eye size={20} /> معاينة</button>
-        <button className="btn ghost" onClick={() => setExporting(true)}><FileOutput size={20} /> تصدير</button>
-        <button className="btn ghost" onClick={() => setTesting(true)}><Mail size={20} /> اختبار</button>
+        </Button>
+        <Button variant="outline" onClick={showPreview}><Eye size={20} /> معاينة</Button>
+        <Button variant="outline" onClick={() => setExporting(true)}><FileOutput size={20} /> تصدير</Button>
+        <Button variant="outline" onClick={() => setTesting(true)}><Mail size={20} /> اختبار</Button>
         {nl.status === 'scheduled' ? (
-          <button className="btn ghost" onClick={cancelSchedule}><CalendarClock size={20} /> إلغاء الجدولة</button>
+          <Button variant="outline" onClick={cancelSchedule}><CalendarClock size={20} /> إلغاء الجدولة</Button>
         ) : nl.status === 'draft' ? (
-          <button className="btn ghost" onClick={() => setScheduling(true)}><CalendarClock size={20} /> جدولة الإرسال</button>
+          <Button variant="outline" onClick={() => setScheduling(true)}><CalendarClock size={20} /> جدولة الإرسال</Button>
         ) : null}
         {['draft', 'scheduled'].includes(nl.status) && (
-          <button className="btn" onClick={() => setConfirming('send')}><Send size={20} /> إرسال للمشتركين</button>
+          <Button onClick={() => setConfirming('send')}><Send size={20} /> إرسال للمشتركين</Button>
         )}
-        <button className="btn" disabled={saving} onClick={() => save()}><Save size={20} /> {saving ? 'جارٍ الحفظ…' : 'حفظ'}</button>
+        <Button disabled={saving} onClick={() => save()}><Save size={20} /> {saving ? 'جارٍ الحفظ…' : 'حفظ'}</Button>
       </div>
 
       {nl.status === 'scheduled' && nl.scheduled_at && (
@@ -543,16 +544,16 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
             {/* زرّ PDF لا يُعرض إلا إذا كان ربط المتصفح متاحاً فعلاً —
                 زرٌّ يفشل عند الضغط أسوأ من زرٍّ غائب. */}
             {caps.pdf && (
-              <button className="btn" onClick={() => exportDoc('pdf')}>
+              <Button onClick={() => exportDoc('pdf')}>
                 <FileOutput size={20} /> ملف PDF
-              </button>
+              </Button>
             )}
-            <button className={caps.pdf ? 'btn ghost' : 'btn'} onClick={() => exportDoc('docx')}>
+            <Button variant={caps.pdf ? 'outline' : 'default'} onClick={() => exportDoc('docx')}>
               <FileOutput size={20} /> مستند Word
-            </button>
-            <button className="btn ghost" onClick={() => exportDoc('print')}>
+            </Button>
+            <Button variant="outline" onClick={() => exportDoc('print')}>
               <Printer size={20} /> نسخة للطباعة
-            </button>
+            </Button>
             <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 0 }}>
               نسخة الطباعة تُفتح في نافذة جديدة، واحفظها PDF من حوار الطباعة.
             </p>
@@ -588,8 +589,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
               مسودة لم تُحفظ على الخادم. استعدها أو تجاهلها.
             </span>
             <div className="spacer" />
-            <button
-              className="btn sm"
+            <Button
               onClick={() => {
                 // كل ما تحفظه `settingsPayload` يُستعاد — وإلا استُعيد
                 // بعضُ المسودة وضاع بعضها بلا أن يُقال.
@@ -602,13 +602,12 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
               }}
             >
               استعادة
-            </button>
-            <button
-              className="btn sm ghost"
+            </Button>
+            <Button variant="outline"
               onClick={() => { localStorage.removeItem(draftKey); setRecovered(null); }}
             >
               تجاهل
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -659,9 +658,9 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
             <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
               <strong className="icon-text" style={{ fontSize: 'var(--text-sm)' }}><Globe size={16} /> الصفحة العامة</strong>
               <div className="spacer" />
-              <button className="btn sm ghost" disabled={saving} onClick={() => save({ web_published: nl.web_published ? 0 : 1 })}>
+              <Button variant="outline" disabled={saving} onClick={() => save({ web_published: nl.web_published ? 0 : 1 })}>
                 {nl.web_published ? 'إلغاء النشر' : 'نشر الصفحة'}
-              </button>
+              </Button>
             </div>
             {nl.web_published && publicUrl && (
               <a className="muted icon-text" style={{ fontSize: 'var(--text-xs)', wordBreak: 'break-all' }} href={publicUrl} target="_blank" rel="noreferrer">
@@ -675,7 +674,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
             <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
               <strong className="icon-text" style={{ fontSize: 'var(--text-sm)' }}><Share2 size={16} /> النشر على التواصل</strong>
               <div className="spacer" />
-              <button className="btn sm ghost" onClick={loadSocial}>معاينة الصياغة</button>
+              <Button variant="outline" onClick={loadSocial}>معاينة الصياغة</Button>
             </div>
             {!nl.web_published && (
               <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 0 }}>انشر الصفحة العامة أولاً — المنشور يحتاج رابط المقالة.</p>
@@ -694,7 +693,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                     </label>
                   ))}
                   <div className="spacer" />
-                  <button className="btn sm" onClick={() => setConfirming('social')}><Send size={20} /> نشر</button>
+                  <Button onClick={() => setConfirming('social')}><Send size={20} /> نشر</Button>
                 </div>
                 {social && (
                   <div style={{ fontSize: 'var(--text-xs)' }}>
@@ -738,9 +737,9 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                     اعتُمد العنوان {nl.ab_winner === 'b' ? '(ب)' : '(أ)'} لبقية القائمة.
                   </p>
                 : <div className="row" style={{ gap: 'var(--space-2)', marginTop: 'var(--space-2)' }}>
-                    <button className="btn sm" onClick={() => decideAb()}>اعتماد الأفضل آلياً</button>
-                    <button className="btn sm ghost" onClick={() => decideAb('a')}>أ</button>
-                    <button className="btn sm ghost" onClick={() => decideAb('b')}>ب</button>
+                    <Button onClick={() => decideAb()}>اعتماد الأفضل آلياً</Button>
+                    <Button variant="outline" onClick={() => decideAb('a')}>أ</Button>
+                    <Button variant="outline" onClick={() => decideAb('b')}>ب</Button>
                   </div>}
             </div>
           )}
@@ -755,36 +754,36 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                 {stats.queued > 0 && <div className="row"><span className="muted">بانتظار الإرسال</span><div className="spacer" /><span>{stats.queued}</span></div>}
                 {stats.failed > 0 && <div className="row"><span className="muted">فشل</span><div className="spacer" /><span className="badge red">{stats.failed}</span></div>}
               </div>
-              <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={loadStats}>تحديث النتائج</button>
+              <Button variant="outline" style={{ marginTop: 'var(--space-2)' }} onClick={loadStats}>تحديث النتائج</Button>
             </div>
           )}
 
-          <button className="btn danger sm" style={{ marginTop: 'var(--space-3)' }} onClick={() => setConfirming('remove')}>
+          <Button variant="destructive" style={{ marginTop: 'var(--space-3)' }} onClick={() => setConfirming('remove')}>
             <Trash2 size={20} /> حذف النشرة
-          </button>
+          </Button>
         </div>
 
         {/* المحتوى */}
         <div className="card">
           <h4 style={{ marginTop: 0 }}>المحتوى</h4>
           <div className="row" style={{ gap: 'var(--space-2)', flexWrap: 'wrap', marginBottom: 'var(--space-3)' }}>
-            <button className="btn sm ghost" onClick={() => add({ type: 'heading', text: '', level: 2 })}><Heading2 size={20} /> عنوان</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'text', text: '' })}><Type size={20} /> فقرة</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'image', url: '' })}><ImageIcon size={20} /> صورة</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'button', text: '', url: '' })}><SquareMousePointer size={20} /> زر</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'quote', text: '' })}><Quote size={20} /> اقتباس</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'divider' })}><Minus size={20} /> فاصل</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'callout', text: '', tone: 'info' })}><StickyNote size={20} /> بطاقة</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'table', rows: [['', ''], ['', '']], header: true })}><Table2 size={20} /> جدول</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'footnote', text: '' })}><Superscript size={20} /> حاشية</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'toc' })}><TableOfContents size={20} /> فهرس المحتويات</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'code', text: '' })}><Code size={20} /> كود</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'video' })}><Video size={20} /> فيديو</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'audio' })}><AudioLines size={20} /> صوت</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'file' })}><FileDown size={20} /> ملف</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'embed', url: '' })}><Globe size={20} /> تضمين</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'columns', start: '', end: '' })}><Columns2 size={20} /> أعمدة</button>
-            <button className="btn sm ghost" onClick={() => add({ type: 'checklist', items: [{ text: '', done: false }] })}><ListTodo size={20} /> قائمة مهام</button>
+            <Button variant="outline" onClick={() => add({ type: 'heading', text: '', level: 2 })}><Heading2 size={20} /> عنوان</Button>
+            <Button variant="outline" onClick={() => add({ type: 'text', text: '' })}><Type size={20} /> فقرة</Button>
+            <Button variant="outline" onClick={() => add({ type: 'image', url: '' })}><ImageIcon size={20} /> صورة</Button>
+            <Button variant="outline" onClick={() => add({ type: 'button', text: '', url: '' })}><SquareMousePointer size={20} /> زر</Button>
+            <Button variant="outline" onClick={() => add({ type: 'quote', text: '' })}><Quote size={20} /> اقتباس</Button>
+            <Button variant="outline" onClick={() => add({ type: 'divider' })}><Minus size={20} /> فاصل</Button>
+            <Button variant="outline" onClick={() => add({ type: 'callout', text: '', tone: 'info' })}><StickyNote size={20} /> بطاقة</Button>
+            <Button variant="outline" onClick={() => add({ type: 'table', rows: [['', ''], ['', '']], header: true })}><Table2 size={20} /> جدول</Button>
+            <Button variant="outline" onClick={() => add({ type: 'footnote', text: '' })}><Superscript size={20} /> حاشية</Button>
+            <Button variant="outline" onClick={() => add({ type: 'toc' })}><TableOfContents size={20} /> فهرس المحتويات</Button>
+            <Button variant="outline" onClick={() => add({ type: 'code', text: '' })}><Code size={20} /> كود</Button>
+            <Button variant="outline" onClick={() => add({ type: 'video' })}><Video size={20} /> فيديو</Button>
+            <Button variant="outline" onClick={() => add({ type: 'audio' })}><AudioLines size={20} /> صوت</Button>
+            <Button variant="outline" onClick={() => add({ type: 'file' })}><FileDown size={20} /> ملف</Button>
+            <Button variant="outline" onClick={() => add({ type: 'embed', url: '' })}><Globe size={20} /> تضمين</Button>
+            <Button variant="outline" onClick={() => add({ type: 'columns', start: '', end: '' })}><Columns2 size={20} /> أعمدة</Button>
+            <Button variant="outline" onClick={() => add({ type: 'checklist', items: [{ text: '', done: false }] })}><ListTodo size={20} /> قائمة مهام</Button>
           </div>
 
           {blocks.map((b, i) => (
@@ -800,18 +799,17 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                 {/* التخصيص بطيّه لا مفتوحاً: الكاتب في أغلب الفقرات
                     لا يريد إلا أن يكتب. */}
                 {BLOCK_STYLE_CAPS[b.type] && (
-                  <button
-                    className="btn sm ghost"
+                  <Button variant="outline" size="icon-md"
                     aria-expanded={styling === i}
                     title="التخصيص"
                     onClick={() => setStyling(styling === i ? null : i)}
                   >
                     <Palette size={20} />
-                  </button>
+                  </Button>
                 )}
-                <button className="btn sm ghost" onClick={() => move(i, -1)} title="أعلى"><ArrowUp size={20} /></button>
-                <button className="btn sm ghost" onClick={() => move(i, 1)} title="أسفل"><ArrowDown size={20} /></button>
-                <button className="btn sm ghost" onClick={() => del(i)} title="حذف"><Trash2 size={20} /></button>
+                <Button variant="outline" size="icon-md" onClick={() => move(i, -1)} title="أعلى"><ArrowUp size={20} /></Button>
+                <Button variant="outline" size="icon-md" onClick={() => move(i, 1)} title="أسفل"><ArrowDown size={20} /></Button>
+                <Button variant="outline" size="icon-md" onClick={() => del(i)} title="حذف"><Trash2 size={20} /></Button>
               </div>
               <BlockFields block={b} onChange={(patch) => upd(i, patch)} />
               {styling === i && (
@@ -832,7 +830,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
           <div className="row">
             <h4 className="icon-text" style={{ marginTop: 0, marginBottom: 0 }}><Mail size={16} /> معاينة البريد</h4>
             <div className="spacer" />
-            <button className="btn sm ghost" onClick={() => setPreview('')}>إغلاق</button>
+            <Button variant="outline" onClick={() => setPreview('')}>إغلاق</Button>
           </div>
           {/* استثناء مقصود — CLAUDE.md §1: هذه معاينة لرسالة بريد، فتحمل
               قيم القالب الحرفية لا رموز الثيم. معاينة تتبع ثيم المنصة تُري
@@ -979,9 +977,9 @@ function ScheduleModal({ onClose, onConfirm }: { onClose: () => void; onConfirm:
         <label>الموعد (بتوقيت الرياض)</label>
         <DateTimePicker value={when} onChange={setWhen} inline />
       </div>
-      <button className="btn" disabled={!when} onClick={() => onConfirm(new Date(`${when}:00+03:00`).toISOString())}>
+      <Button disabled={!when} onClick={() => onConfirm(new Date(`${when}:00+03:00`).toISOString())}>
         <CalendarClock size={20} /> جدولة الإرسال
-      </button>
+      </Button>
     </Modal>
   );
 }
@@ -996,9 +994,9 @@ function ImageFields({ block, onChange }: { block: Extract<Block, { type: 'image
   return (
     <div className="grid" style={{ gap: 'var(--space-2)' }}>
       <div className="row" style={{ gap: 'var(--space-2)' }}>
-        <button className="btn sm ghost" type="button" onClick={() => setPicking(true)}>
+        <Button variant="outline" type="button" onClick={() => setPicking(true)}>
           <Images size={20} /> مكتبة الوسائط
-        </button>
+        </Button>
         {src && (
           <img
             src={src}
@@ -1008,7 +1006,7 @@ function ImageFields({ block, onChange }: { block: Extract<Block, { type: 'image
         )}
         <div className="spacer" />
         {block.mediaId && (
-          <button className="btn sm ghost" type="button" onClick={() => onChange({ mediaId: '' })}>مسح</button>
+          <Button variant="outline" type="button" onClick={() => onChange({ mediaId: '' })}>مسح</Button>
         )}
       </div>
 
@@ -1234,13 +1232,13 @@ function MediaRefFields({ block, onChange, accept, titlePlaceholder, hideTitle }
   return (
     <div className="grid" style={{ gap: 'var(--space-2)' }}>
       <div className="row" style={{ gap: 'var(--space-2)' }}>
-        <button className="btn sm ghost" type="button" disabled={busy} onClick={() => fileRef.current?.click()}>
+        <Button variant="outline" type="button" disabled={busy} onClick={() => fileRef.current?.click()}>
           <Upload size={20} /> {busy ? 'جارٍ الرفع…' : 'رفع'}
-        </button>
+        </Button>
         {block.mediaId && (
           <>
             <span className="muted" style={{ fontSize: 'var(--text-xs)' }}><bdi>{block.title || block.mediaId}</bdi></span>
-            <button className="btn sm ghost" type="button" onClick={() => onChange({ mediaId: '' })}>مسح</button>
+            <Button variant="outline" type="button" onClick={() => onChange({ mediaId: '' })}>مسح</Button>
           </>
         )}
         <div className="spacer" />
@@ -1267,17 +1265,17 @@ function ChecklistFields({ block, onChange }: { block: Extract<Block, { type: 'c
                  aria-label={`البند ${i + 1} منجز`} />
           <input className="input" style={{ flex: 1 }} placeholder="نصّ البند" value={it.text}
                  onChange={(e) => set(i, { text: e.target.value })} />
-          <button className="btn sm ghost" type="button" title="حذف"
+          <Button variant="outline" size="icon-md" type="button" title="حذف"
                   onClick={() => onChange({ items: items.length > 1 ? items.filter((_, j) => j !== i) : items })}>
             <Trash2 size={16} />
-          </button>
+          </Button>
         </div>
       ))}
       <div className="row">
-        <button className="btn sm ghost" type="button"
+        <Button variant="outline" type="button"
                 onClick={() => onChange({ items: [...items, { text: '', done: false }] })}>
           <Plus size={20} /> بند
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -1320,18 +1318,18 @@ function TableFields({ block, onChange }: { block: Extract<Block, { type: 'table
                   </td>
                 ))}
                 <td style={{ padding: 'var(--space-1)' }}>
-                  <button className="btn sm ghost" type="button" title="حذف الصف" onClick={() => delRow(ri)}>
+                  <Button variant="outline" size="icon-md" type="button" title="حذف الصف" onClick={() => delRow(ri)}>
                     <Trash2 size={16} />
-                  </button>
+                  </Button>
                 </td>
               </tr>
             ))}
             <tr>
               {Array.from({ length: cols }).map((_, ci) => (
                 <td key={ci} style={{ padding: 'var(--space-1)' }}>
-                  <button className="btn sm ghost" type="button" title="حذف العمود" onClick={() => delCol(ci)}>
+                  <Button variant="outline" size="icon-md" type="button" title="حذف العمود" onClick={() => delCol(ci)}>
                     <Trash2 size={16} />
-                  </button>
+                  </Button>
                 </td>
               ))}
               <td />
@@ -1341,8 +1339,8 @@ function TableFields({ block, onChange }: { block: Extract<Block, { type: 'table
       </div>
 
       <div className="row" style={{ gap: 'var(--space-2)' }}>
-        <button className="btn sm ghost" type="button" onClick={addRow}><Plus size={20} /> صف</button>
-        <button className="btn sm ghost" type="button" onClick={addCol}><Plus size={20} /> عمود</button>
+        <Button variant="outline" type="button" onClick={addRow}><Plus size={20} /> صف</Button>
+        <Button variant="outline" type="button" onClick={addCol}><Plus size={20} /> عمود</Button>
       </div>
     </div>
   );
