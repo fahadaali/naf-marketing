@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Pencil, Save, CircleAlert } from 'lucide-react';
+import { Pencil, Save } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import Modal from './Modal';
@@ -11,6 +11,7 @@ import { platformLabel } from '../platforms';
 import { planFromPost, riyadhToday } from '../planning';
 import { platformChanges, platformStates, type ScheduleRow } from '../postPlatforms';
 import { Button } from '../naf/ui/button';
+import { Field, FieldMessage } from '../naf/ui/field';
 
 /* نافذة «منصات التواصل» — من التقويم وإدارة المحتوى والحملة.
 
@@ -121,7 +122,7 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
   return (
     <Modal title="منصات التواصل" onClose={onClose}>
       <p className="muted"><bdi>{title}</bdi></p>
-      <div className="field">
+      <Field className="mb-4">
         <span className="sr-only" id="post-platforms-label">منصات التواصل</span>
         <PlatformChips
           platforms={shown}
@@ -132,8 +133,8 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
           disabled={busy || !can('content.schedule')}
           labelledBy="post-platforms-label"
         />
-      </div>
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      </Field>
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {msg && <p className="muted" role="status">{msg}</p>}
       <div className="row">
         {can('content.schedule') && (

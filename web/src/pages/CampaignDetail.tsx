@@ -1,9 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
-  Archive, ArrowRight, CopyPlus, FolderMinus, GanttChart, LayoutGrid, Pencil, Plus, RotateCcw,
-  Check,
-  CircleAlert,
+  Archive,
+  ArrowRight,
+  CopyPlus,
+  FolderMinus,
+  GanttChart,
+  LayoutGrid,
+  Pencil,
+  Plus,
+  RotateCcw,
 } from 'lucide-react';
 import { api, STATUS_LABELS, STATUS_BADGE, IDEA_NO_TEXT, displayStatus } from '../api';
 import { useAuth } from '../auth';
@@ -24,6 +30,9 @@ import { PlatformIcon, PlatformIcons, platformLabel, platformsOf } from '../plat
 import { CAMPAIGN_STATUS_LABELS, daysRemaining, parsePlatforms } from '../campaigns';
 import { Button } from '../naf/ui/button';
 import { Badge } from '../naf/ui/badge';
+import { Checkbox } from '../naf/ui/checkbox';
+import { FieldMessage } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
 
 /* صفحة الحملة.
 
@@ -224,8 +233,8 @@ export default function CampaignDetail() {
 
       {campaign.objective && <p className="muted">{campaign.objective}</p>}
 
-      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
 
       {canSeeNumbers && <Performance rollup={rollup} />}
 
@@ -533,14 +542,13 @@ function AddPostsModal({
   return (
     <Modal title="إضافة محتوى إلى الحملة" onClose={onClose}>
       <div className="search-inline field">
-        <input className="input" placeholder="بحث في العنوان…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <Input placeholder="بحث في العنوان…" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       <div className="pick-list">
         {shown.map((p) => (
           <label key={p.id} className="row pick-item">
-            <input
-              type="checkbox"
-              className="chk"
+            <Checkbox
+             
               checked={sel.has(p.id)}
               onChange={() => setSel((s) => {
                 const n = new Set(s);
@@ -557,7 +565,7 @@ function AddPostsModal({
           <p className="muted">{rows.length === 0 ? 'كل المحتوى مرتبط بحملات.' : 'لا نتائج مطابقة لبحثك. جرّب كلمات أخرى.'}</p>
         )}
       </div>
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
       <div className="row">
         <div className="spacer" />
         <Button variant="outline" onClick={onClose}>إلغاء</Button>

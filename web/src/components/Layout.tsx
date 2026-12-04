@@ -40,6 +40,7 @@ import {
   useShell,
   type RailPlatform,
 } from '../naf/ui/app-shell';
+import { Input } from '../naf/ui/input';
 
 type NavItem = { to: string; label: string; icon: ReactNode; show?: boolean };
 /* مجموعات التنقّل الأربع — أسماؤها في `naf-terms.md` §٢، ولوحةُ التحكم
@@ -58,8 +59,7 @@ function TopSearch() {
       }}
     >
       <Search size={20} className="top-search-icon" aria-hidden="true" />
-      <input
-        className="input top-search-input"
+      <Input className="top-search-input"
         placeholder="بحث في المحتوى والأخبار…"
         value={q}
         onChange={(e) => setQ(e.target.value)}

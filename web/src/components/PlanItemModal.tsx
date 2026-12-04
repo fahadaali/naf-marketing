@@ -5,10 +5,14 @@ import { DayPicker } from './DatePicker';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { EMPTY_PLAN, pillarsFrom, planPayload, type PlanDraft } from '../planning';
 import { lockedState, type PlatformState } from '../postPlatforms';
-import { CalendarClock, CircleX, Loader, Send, TriangleAlert, type LucideIcon, CircleAlert } from 'lucide-react';
+import { CalendarClock, CircleX, Loader, Send, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { Button } from '../naf/ui/button';
 import type { BadgeVariant } from '../api';
 import { Badge } from '../naf/ui/badge';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
+import { Select } from '../naf/ui/select';
+import { Textarea } from '../naf/ui/textarea';
 
 /* حال المنصة على رقاقتها — أيقونةٌ ولونٌ ونصٌّ للقارئ الآلي، لا لونٌ وحده. والأيقونات
    من naf-icons: «مجدول» و«متأخر» و«منشور» من دورة حياة المحتوى، و«فاشل» من الإرسال،
@@ -124,13 +128,13 @@ export function PlanFields({
 
   return (
     <>
-      <div className="field">
-        <label htmlFor={id('day')}>يوم النشر المستهدف</label>
+      <Field className="mb-4">
+        <Label htmlFor={id('day')}>يوم النشر المستهدف</Label>
         <DayPicker id={id('day')} value={draft.planned_on} onChange={(v) => set('planned_on', v)} placeholder="بلا يوم محدّد" disabled={disabled} />
-      </div>
+      </Field>
 
-      <div className="field">
-        <label id={id('platforms')}>منصات التواصل</label>
+      <Field className="mb-4">
+        <Label id={id('platforms')}>منصات التواصل</Label>
         <PlatformChips
           platforms={platforms}
           labels={options.labels}
@@ -140,43 +144,43 @@ export function PlanFields({
           disabled={disabled}
           labelledBy={id('platforms')}
         />
-      </div>
+      </Field>
 
-      <div className="field">
-        <label htmlFor={id('format')}>الشكل</label>
-        <select id={id('format')} className="select" value={draft.format} onChange={(e) => set('format', e.target.value)} disabled={disabled}>
+      <Field className="mb-4">
+        <Label htmlFor={id('format')}>الشكل</Label>
+        <Select id={id('format')} value={draft.format} onChange={(e) => set('format', e.target.value)} disabled={disabled}>
           {Object.entries(FORMAT_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-        </select>
-      </div>
+        </Select>
+      </Field>
 
-      <div className="field">
-        <label htmlFor={id('assignee')}>مسؤول التنفيذ</label>
-        <select id={id('assignee')} className="select" value={draft.assignee_id} onChange={(e) => set('assignee_id', e.target.value)} disabled={disabled}>
+      <Field className="mb-4">
+        <Label htmlFor={id('assignee')}>مسؤول التنفيذ</Label>
+        <Select id={id('assignee')} value={draft.assignee_id} onChange={(e) => set('assignee_id', e.target.value)} disabled={disabled}>
           <option value="">بلا مسؤول</option>
           {assignees.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
-        </select>
-      </div>
+        </Select>
+      </Field>
 
-      <div className="field">
-        <label htmlFor={id('pillar')}>السلسلة</label>
-        <select id={id('pillar')} className="select" value={draft.pillar} onChange={(e) => set('pillar', e.target.value)} disabled={disabled}>
+      <Field className="mb-4">
+        <Label htmlFor={id('pillar')}>السلسلة</Label>
+        <Select id={id('pillar')} value={draft.pillar} onChange={(e) => set('pillar', e.target.value)} disabled={disabled}>
           <option value="">بلا سلسلة</option>
           {pillars.map((p) => <option key={p} value={p}>{p}</option>)}
-        </select>
-      </div>
+        </Select>
+      </Field>
 
-      <div className="field">
-        <label htmlFor={id('campaign')}>الحملة</label>
-        <select id={id('campaign')} className="select" value={draft.campaign_id} onChange={(e) => set('campaign_id', e.target.value)} disabled={disabled}>
+      <Field className="mb-4">
+        <Label htmlFor={id('campaign')}>الحملة</Label>
+        <Select id={id('campaign')} value={draft.campaign_id} onChange={(e) => set('campaign_id', e.target.value)} disabled={disabled}>
           <option value="">بدون حملة</option>
           {options.campaigns.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-        </select>
-      </div>
+        </Select>
+      </Field>
 
-      <div className="field">
-        <label htmlFor={id('brief')}>ملخّص الفكرة</label>
-        <textarea id={id('brief')} className="textarea" value={draft.brief} onChange={(e) => set('brief', e.target.value)} disabled={disabled} />
-      </div>
+      <Field className="mb-4">
+        <Label htmlFor={id('brief')}>ملخّص الفكرة</Label>
+        <Textarea size="lg" id={id('brief')} value={draft.brief} onChange={(e) => set('brief', e.target.value)} disabled={disabled} />
+      </Field>
     </>
   );
 }
@@ -214,12 +218,12 @@ export default function PlanItemModal({
 
   return (
     <Modal title="إضافة فكرة" onClose={onClose}>
-      <div className="field">
-        <label htmlFor="plan-new-title">العنوان</label>
-        <input id="plan-new-title" className="input" value={title} onChange={(e) => setTitle(e.target.value)} autoFocus />
-      </div>
+      <Field className="mb-4">
+        <Label htmlFor="plan-new-title">العنوان</Label>
+        <Input id="plan-new-title" value={title} onChange={(e) => setTitle(e.target.value)} autoFocus />
+      </Field>
       <PlanFields draft={draft} onChange={setDraft} options={options} idPrefix="plan-new" />
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
       <div className="row">
         <div className="spacer" />
         <Button variant="outline" type="button" onClick={onClose}>إلغاء</Button>

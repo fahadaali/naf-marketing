@@ -6,6 +6,8 @@ import {
 } from '../lib/newsletterTheme';
 import type { NewsletterTheme, RadiusStep } from '../lib/newsletterTheme';
 import { Button } from '../naf/ui/button';
+import { Field, Label } from '../naf/ui/field';
+import { Select } from '../naf/ui/select';
 
 /* سمة النشرة: ما يحيط بالكتل لا ما بداخلها.
 
@@ -36,8 +38,8 @@ export default function NewsletterThemePanel({
 
   return (
     <Modal title="سمة النشرة" onClose={onClose}>
-      <div className="field">
-        <label>الألوان</label>
+      <Field className="mb-4">
+        <Label>الألوان</Label>
         <div className="row" style={{ gap: 'var(--space-2)' }}>
           {COLOR_FIELDS.map((f) => (
             <ColorField
@@ -51,57 +53,54 @@ export default function NewsletterThemePanel({
         <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0', lineHeight: 1.8 }}>
           الألوان المخصّصة تصل كما هي في البريد وفي الصفحة العامة، ولا تتبدّل مع وضع القارئ.
         </p>
-      </div>
+      </Field>
 
       <div className="grid cols-3" style={{ gap: 'var(--space-3)' }}>
-        <div className="field" style={{ marginBottom: 0 }}>
-          <label htmlFor="th-width">عرض المحتوى</label>
-          <select
+        <Field className="mb-4" style={{ marginBottom: 0 }}>
+          <Label htmlFor="th-width">عرض المحتوى</Label>
+          <Select
             id="th-width"
-            className="select"
             value={theme.width}
             onChange={(e) => set({ width: e.target.value as NewsletterTheme['width'] })}
           >
             {(Object.keys(WIDTH_LABEL) as NewsletterTheme['width'][]).map((k) => (
               <option key={k} value={k}>{WIDTH_LABEL[k]}</option>
             ))}
-          </select>
-        </div>
+          </Select>
+        </Field>
 
-        <div className="field" style={{ marginBottom: 0 }}>
-          <label htmlFor="th-size">حجم النصّ</label>
-          <select
+        <Field className="mb-4" style={{ marginBottom: 0 }}>
+          <Label htmlFor="th-size">حجم النصّ</Label>
+          <Select
             id="th-size"
-            className="select"
             value={theme.size}
             onChange={(e) => set({ size: e.target.value as NewsletterTheme['size'] })}
           >
             {(['sm', 'md', 'lg'] as const).map((k) => (
               <option key={k} value={k}>{SIZE_LABEL[k]}</option>
             ))}
-          </select>
-        </div>
+          </Select>
+        </Field>
 
-        <div className="field" style={{ marginBottom: 0 }}>
-          <label htmlFor="th-radius">استدارة الحواف</label>
-          <select
+        <Field className="mb-4" style={{ marginBottom: 0 }}>
+          <Label htmlFor="th-radius">استدارة الحواف</Label>
+          <Select
             id="th-radius"
-            className="select"
             value={theme.radius}
             onChange={(e) => set({ radius: e.target.value as RadiusStep })}
           >
             {(Object.keys(RADIUS_LABEL) as RadiusStep[]).map((k) => (
               <option key={k} value={k}>{RADIUS_LABEL[k]}</option>
             ))}
-          </select>
-        </div>
+          </Select>
+        </Field>
       </div>
 
       {/* معاينةٌ مصغَّرة بقيم السمة الحرفية — استثناء قوالب البريد،
           CLAUDE.md §1. معاينةٌ تتبع ثيم المنصة تُري الكاتب شيئاً لا
           يصل المشترك أبداً. */}
-      <div className="field" style={{ marginTop: 'var(--space-4)' }}>
-        <label>المعاينة</label>
+      <Field className="mb-4" style={{ marginTop: 'var(--space-4)' }}>
+        <Label>المعاينة</Label>
         <div style={{ background: theme.pageBackground, padding: 'var(--space-4)', borderRadius: 'var(--radius-row)' }}>
           <div
             style={{
@@ -137,7 +136,7 @@ export default function NewsletterThemePanel({
             </span>
           </div>
         </div>
-      </div>
+      </Field>
 
       <div className="row" style={{ gap: 'var(--space-2)' }}>
         {custom && (

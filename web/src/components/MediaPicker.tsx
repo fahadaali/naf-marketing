@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Images, Upload, CircleAlert } from 'lucide-react';
+import { Images, Upload } from 'lucide-react';
 import { api } from '../api';
 import Modal from './Modal';
 import { Button } from '../naf/ui/button';
+import { FieldMessage } from '../naf/ui/field';
 
 /* منتقي صورة من مكتبة الوسائط.
 
@@ -68,7 +69,7 @@ export default function MediaPicker({ onPick, onClose }: {
           />
         </label></Button>
         <div className="spacer" />
-        {err && <span className="err" style={{ fontSize: 'var(--text-xs)' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></span>}
+        {err && <FieldMessage tone="error" style={{ fontSize: 'var(--text-xs)' }}>{err}</FieldMessage>}
       </div>
 
       {loading && <p className="muted">جارٍ التحميل…</p>}

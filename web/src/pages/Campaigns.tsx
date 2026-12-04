@@ -1,10 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  ArrowUpDown, ChevronDown, CheckSquare, Archive, FileOutput,
-  LayoutGrid, Plus, Search, Table2,
-  Check,
-  CircleAlert,
+  ArrowUpDown,
+  ChevronDown,
+  CheckSquare,
+  Archive,
+  FileOutput,
+  LayoutGrid,
+  Plus,
+  Search,
+  Table2,
 } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -21,6 +26,10 @@ import {
   CAMPAIGN_STATUSES, CAMPAIGN_STATUS_LABELS, daysRemaining, parsePlatforms,
 } from '../campaigns';
 import { Button } from '../naf/ui/button';
+import { Checkbox } from '../naf/ui/checkbox';
+import { FieldMessage } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
+import { Select } from '../naf/ui/select';
 
 /* قائمة الحملات.
 
@@ -195,8 +204,8 @@ export default function Campaigns() {
       </div>
       <p className="page-sub">كل حملة ومدّتها وتقدّمها وأداؤها أمام مستهدفها.</p>
 
-      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
 
       {/* شرائح الحالة — تصفيةٌ سريعة، والعدد مع كلٍّ. */}
       <div className="row toolbar-row">
@@ -226,21 +235,20 @@ export default function Campaigns() {
         <div className="row">
           <div className="search-inline">
             <Search size={16} />
-            <input
-              className="input"
+            <Input
               placeholder="بحث في الاسم وهدف الحملة…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-          <select className="select filter-sm" value={fPlatform} onChange={(e) => setFPlatform(e.target.value)}>
+          <Select wrapperClassName="w-38" value={fPlatform} onChange={(e) => setFPlatform(e.target.value)}>
             <option value="">كل منصات التواصل</option>
             {platforms.map((p) => <option key={p} value={p}>{platformLabel(p)}</option>)}
-          </select>
-          <select className="select filter-sm" value={fOwner} onChange={(e) => setFOwner(e.target.value)}>
+          </Select>
+          <Select wrapperClassName="w-38" value={fOwner} onChange={(e) => setFOwner(e.target.value)}>
             <option value="">كل المسؤولين</option>
             {owners.map((o) => <option key={o} value={o}>{o}</option>)}
-          </select>
+          </Select>
           <DateRangePicker from={fFrom} to={fTo} onChange={(f, t) => { setFFrom(f); setFTo(t); }} />
         </div>
 
@@ -393,7 +401,7 @@ function TableView({
         <thead>
           <tr>
             <th className="col-check">
-              <input type="checkbox" className="chk" checked={allSelected} onChange={selectAll} aria-label="تحديد الكل" />
+              <Checkbox checked={allSelected} onChange={selectAll} aria-label="تحديد الكل" />
             </th>
             <Sort k="name" label="الاسم" />
             <th>الحالة</th>
@@ -408,7 +416,7 @@ function TableView({
           {rows.map((c: any) => (
             <tr key={c.id}>
               <td onClick={(e) => e.stopPropagation()}>
-                <input type="checkbox" className="chk" checked={sel.has(c.id)} onChange={() => toggleSel(c.id)} aria-label={c.name} />
+                <Checkbox checked={sel.has(c.id)} onChange={() => toggleSel(c.id)} aria-label={c.name} />
               </td>
               <td className="col-name">
                 <button type="button" className="row-link" onClick={() => onOpen(c.id)}>{c.name}</button>

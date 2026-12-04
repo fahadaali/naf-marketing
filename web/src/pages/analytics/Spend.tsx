@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Save, Check } from 'lucide-react';
+import { Save } from 'lucide-react';
 import { api } from '../../api';
 import { formatNumber } from '../../lib/format';
 import { Money } from '../../components/Money';
 import { SOURCE_LABELS, spendChannelOptions } from '../../metrics';
 import { PlatformIcon, spendChannelLabel, usePlatformLabels } from '../../platforms';
 import { Button } from '../../naf/ui/button';
+import { Field, FieldMessage, Label } from '../../naf/ui/field';
+import { Input } from '../../naf/ui/input';
+import { Select } from '../../naf/ui/select';
 
 /* الإنفاق الإعلاني — تقف عليه الطبقة الخامسة كلها.
 
@@ -108,27 +111,27 @@ export default function Spend({ canManage, period, start, onSaved }: {
 
       {canManage && (
         <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
-          <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 38)' }}>
-            <label htmlFor="sp-platform">المنصة</label>
-            <select id="sp-platform" className="select" value={form.platform} onChange={(e) => setForm({ ...form, platform: e.target.value })}>
+          <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 38)' }}>
+            <Label htmlFor="sp-platform">المنصة</Label>
+            <Select id="sp-platform" value={form.platform} onChange={(e) => setForm({ ...form, platform: e.target.value })}>
               {platforms.map((p) => <option key={p} value={p}>{spendChannelLabel(p, labels)}</option>)}
-            </select>
-          </div>
-          <div className="field" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 35)' }}>
-            <label htmlFor="sp-amount">المبلغ</label>
-            <input id="sp-amount" className="input" inputMode="decimal" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
-          </div>
-          <div className="field" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 35)' }}>
-            <label htmlFor="sp-impressions">الظهور</label>
-            <input id="sp-impressions" className="input" inputMode="numeric" value={form.impressions} onChange={(e) => setForm({ ...form, impressions: e.target.value })} />
-          </div>
-          <div className="field" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 35)' }}>
-            <label htmlFor="sp-clicks">النقرات</label>
-            <input id="sp-clicks" className="input" inputMode="numeric" value={form.clicks} onChange={(e) => setForm({ ...form, clicks: e.target.value })} />
-          </div>
+            </Select>
+          </Field>
+          <Field className="mb-4" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 35)' }}>
+            <Label htmlFor="sp-amount">المبلغ</Label>
+            <Input id="sp-amount" inputMode="decimal" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
+          </Field>
+          <Field className="mb-4" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 35)' }}>
+            <Label htmlFor="sp-impressions">الظهور</Label>
+            <Input id="sp-impressions" inputMode="numeric" value={form.impressions} onChange={(e) => setForm({ ...form, impressions: e.target.value })} />
+          </Field>
+          <Field className="mb-4" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 35)' }}>
+            <Label htmlFor="sp-clicks">النقرات</Label>
+            <Input id="sp-clicks" inputMode="numeric" value={form.clicks} onChange={(e) => setForm({ ...form, clicks: e.target.value })} />
+          </Field>
           <Button disabled={busy} onClick={save}><Save size={20} /> حفظ</Button>
           <div className="spacer" />
-          {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
+          {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
         </div>
       )}
     </div>

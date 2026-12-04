@@ -4,6 +4,7 @@ import { Popover } from './Popover';
 import { formatDate, formatMonth, formatDateTime } from '../lib/format';
 import { parseTime24, toLatinDigits } from '../lib/digits';
 import { forwardRange, monthBounds, monthOf, riyadhToday } from '../planning';
+import { Input } from '../naf/ui/input';
 
 // منتقي تواريخ عصري (شبكة تقويم) — نطاق «من/إلى» ومنتقي تاريخ+وقت.
 // التنقّل: النقر على العنوان يفتح شبكة الأشهر، ثم شبكة السنوات، للوصول السريع.
@@ -207,8 +208,7 @@ function TimeInput({ value, onChange }: { value: string; onChange: (t: string) =
   const [text, setText] = useState(value);
   useEffect(() => setText(value), [value]);
   return (
-    <input
-      className="input"
+    <Input
       style={{ width: 'calc(var(--spacing) * 33)' }}
       type="text"
       inputMode="numeric"

@@ -7,7 +7,7 @@
 // يُفاجأ أحدٌ بعد النشر، ولا تزيد الخطوات على من لا يحتاجها.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Upload, CircleAlert } from 'lucide-react';
+import { Upload } from 'lucide-react';
 import { api } from '../api';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { uploadMedia } from '../mediaUpload';
@@ -21,6 +21,10 @@ import {
 } from '../mediaPlan';
 import { Button } from '../naf/ui/button';
 import { Badge } from '../naf/ui/badge';
+import { Checkbox } from '../naf/ui/checkbox';
+import { Input } from '../naf/ui/input';
+import { Textarea } from '../naf/ui/textarea';
+import { FieldMessage } from '../naf/ui/field';
 
 export type VariantRow = Variant & { body_override?: string | null; first_comment?: string | null; options_json?: string | null };
 
@@ -279,8 +283,7 @@ export default function PlatformVariants({
                       : <video className="pv-desc-thumb" src={`/api/media/${id}`} preload="metadata" muted playsInline />}
                     <div className="pv-desc-fields">
                       {image && (
-                        <input
-                          className="input"
+                        <Input
                           maxLength={1000}
                           placeholder="النص البديل — صف ما في الصورة"
                           aria-label={`النص البديل لـ ${a?.filename || 'الصورة'}`}
@@ -290,9 +293,8 @@ export default function PlatformVariants({
                         />
                       )}
                       <label className="pv-desc-ai">
-                        <input
-                          type="checkbox"
-                          className="chk"
+                        <Checkbox
+                         
                           checked={!!a?.ai_generated}
                           onChange={(e) => describe(id, { ai_generated: e.target.checked })}
                         />
@@ -385,8 +387,7 @@ export default function PlatformVariants({
                   </p>
                 )}
 
-                <textarea
-                  className="input"
+                <Textarea size="sm"
                   rows={3}
                   placeholder="(يُستخدم النص الأساسي)"
                   value={texts[p] || ''}
@@ -397,18 +398,20 @@ export default function PlatformVariants({
                   const split = p === 'x' && !!options[p]?.thread;
                   const over = !lengths[p].valid && !split;
                   return (
-                    <p className={`pv-length ${over ? 'err' : 'muted'}`}>
-                      {over && <CircleAlert size={16} aria-hidden="true" />}
-                      <span>
+                    over ? (
+                      <FieldMessage tone="error" className="pv-length">
                         الطول <bdi>{formatNumber(lengths[p].length)} / {formatNumber(lengths[p].max)}</bdi>
-                        {over && ` — أطول من حدّ ${platformLabel(p, platLabels)}`}
+                        {` — أطول من حدّ ${platformLabel(p, platLabels)}`}
+                      </FieldMessage>
+                    ) : (
+                      <p className="pv-length muted">
+                        الطول <bdi>{formatNumber(lengths[p].length)} / {formatNumber(lengths[p].max)}</bdi>
                         {split && !lengths[p].valid && ' — يُنشر سلسلة'}
-                      </span>
-                    </p>
+                      </p>
+                    )
                   );
                 })()}
-                <input
-                  className="input pv-comment"
+                <Input className="pv-comment"
                   placeholder="أول تعليق (اختياري) — للروابط والوسوم"
                   value={comments[p] || ''}
                   onChange={(e) => setComments((v) => ({ ...v, [p]: e.target.value }))}

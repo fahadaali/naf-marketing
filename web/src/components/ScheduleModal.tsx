@@ -4,8 +4,8 @@ import Modal from './Modal';
 import { DateTimePicker } from './DatePicker';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { ensureTikTokVideo } from '../tiktokVideo';
-import { CircleAlert } from 'lucide-react';
 import { Button } from '../naf/ui/button';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
 
 export type ScheduleIssue = { platform: string; error: string };
 
@@ -66,8 +66,8 @@ export default function ScheduleModal({ postId, platforms, labels, initialPlatfo
 
   return (
     <Modal title="جدولة النشر" onClose={onClose}>
-      <div className="field">
-        <label>المنصات</label>
+      <Field className="mb-4">
+        <Label>المنصات</Label>
         <div className="row">
           {platforms.map((p) => (
             <Button key={p} type="button" variant={selected.includes(p) ? 'default' : 'outline'} aria-pressed={selected.includes(p)} onClick={() => toggle(p)}>
@@ -75,12 +75,12 @@ export default function ScheduleModal({ postId, platforms, labels, initialPlatfo
             </Button>
           ))}
         </div>
-      </div>
-      <div className="field">
-        <label>الموعد (بتوقيت الرياض)</label>
+      </Field>
+      <Field className="mb-4">
+        <Label>الموعد (بتوقيت الرياض)</Label>
         <DateTimePicker value={when} onChange={setWhen} inline />
-      </div>
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      </Field>
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {busy && <p className="muted" role="status">{busy}</p>}
       <Button disabled={!selected.length || !when || !!busy} onClick={submit}>تأكيد الجدولة</Button>
     </Modal>

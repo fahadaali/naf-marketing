@@ -294,3 +294,32 @@
 
 **بقي للمراجعة:** شارة المنصة المخصّصة في `Settings.tsx` تحمل زرّ حذف داخلها، والسجلّ يقول «الشارة لا تُنقر».
 تحوّلت كما هي (`Badge` افتراضي)، ونقلُها إلى `FilterChip` أو صفّ بزرّ قرارٌ لدفعة العناصر الجديدة.
+
+### الحقول — حُسمت
+
+أصناف الحقول المحلية صارت مكوّنات السجلّ (v2.8.0)، وأُزيلت قواعدها من `web/src/styles.css`:
+
+| قبل | بعد | العدد |
+|---|---|---|
+| `input.input` | `Input` (md) | 76 |
+| `select.select` | `Select` (md) | 52 |
+| `.select.sm` | `Select size="sm"` | 3 |
+| `textarea.textarea` | `Textarea size="lg"` | 5 |
+| `textarea.textarea` بحدٍّ أدنى يدوي 92 / 72 | `Textarea size="md"` / `size="sm"` | 2 |
+| `textarea.input` (بعدد أسطر `rows`) | `Textarea size="sm"` — `rows` يحكم الارتفاع | 5 |
+| `div.field` + `label` | `Field className="mb-4"` + `Label` (المسافة من الحاضن، كما كانت) | 107 |
+| `div.field.po-field` | `Field` بلا هامش | 8 |
+| `input.chk` | `Checkbox` | 12 |
+| رسائل `.err`/`.ok` اليدوية | `FieldMessage tone="error"/"success"` | 57 |
+
+عرض القوائم المنسدلة انتقل إلى الغلاف (`wrapperClassName`): `.fit` و`.po-lang` و`.workload-select` ← `w-auto`،
+و`.filter-sm` (كان ‎150px‎ خاماً) ← `w-38`، والعروض المكتوبة في `style` (38 و40 و`max` 60 و28) ← `w-38` و`w-40`
+و`max-w-60` و`max-w-28`.
+
+**ما بقي خارج المكوّن عمداً:** حقل المحرّر الغنيّ `rte-input` في `Newsletters.tsx` شفّافٌ فوق طبقة التلوين،
+وصندوقه يطابق الطبقة حرفاً بحرف؛ حشو `Textarea` وخطّه غيرهما فينزاح النصّ عن ألوانه. بقي `textarea` بصنفه،
+ونُقلت إليه خصائص `.input` القديمة نفسها، وأُضيف إلى قائمة حلقة التركيز.
+
+**فرقٌ يلمسه المستخدم:** الحقول كانت نحو 37px بنصّ `--text-sm` فصارت 40px بنصّ `--text-base`، والتسمية فوقها
+`--text-sm` بدل `--text-xs`. والقائمة المنسدلة صار لها شيفرون `ChevronDown` من السجلّ بدل سهم المتصفح.
+ورسالة الخطأ تُعلَن لقارئ الشاشة فور ظهورها (`role="alert"`)، والنجاح `role="status"` لا يقاطع.

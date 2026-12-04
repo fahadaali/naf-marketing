@@ -5,6 +5,7 @@ import {
 } from '../lib/newsletterTheme';
 import type { Align, BlockStyle, RadiusStep, SizeStep, Weight } from '../lib/newsletterTheme';
 import { Button } from '../naf/ui/button';
+import { Select } from '../naf/ui/select';
 
 /* شريط تخصيص الكتلة. يظهر بطيّه لا مفتوحاً: سبعة عشر نوعَ كتلةٍ
    بشريطٍ مفتوحٍ لكلٍّ منها تجعل المحرر جدارَ أزرار، والكاتب في أغلب
@@ -93,8 +94,7 @@ export default function BlockStyleBar({
         <label className="style-pick" title="حجم النصّ">
           <ALargeSmall size={16} aria-hidden="true" />
           <span className="sr-only">حجم النصّ</span>
-          <select
-            className="select sm"
+          <Select size="sm" wrapperClassName="w-auto"
             value={s.size || ''}
             onChange={(e) => set({ size: (e.target.value || undefined) as SizeStep | undefined })}
           >
@@ -102,15 +102,14 @@ export default function BlockStyleBar({
             {(Object.keys(SIZE_LABEL) as SizeStep[]).map((k) => (
               <option key={k} value={k}>{SIZE_LABEL[k]}</option>
             ))}
-          </select>
+          </Select>
         </label>
       )}
 
       {has('weight') && (
         <label className="style-pick">
           <span className="sr-only">ثقل الخط</span>
-          <select
-            className="select sm"
+          <Select size="sm" wrapperClassName="w-auto"
             aria-label="ثقل الخط"
             value={s.weight || ''}
             onChange={(e) => set({ weight: (e.target.value ? Number(e.target.value) : undefined) as Weight | undefined })}
@@ -119,15 +118,14 @@ export default function BlockStyleBar({
             {(Object.keys(WEIGHT_LABEL) as unknown as Weight[]).map((k) => (
               <option key={k} value={k}>{WEIGHT_LABEL[k]}</option>
             ))}
-          </select>
+          </Select>
         </label>
       )}
 
       {has('radius') && (
         <label className="style-pick">
           <span className="sr-only">استدارة الحواف</span>
-          <select
-            className="select sm"
+          <Select size="sm" wrapperClassName="w-auto"
             aria-label="استدارة الحواف"
             value={s.radius || ''}
             onChange={(e) => set({ radius: (e.target.value || undefined) as RadiusStep | undefined })}
@@ -136,7 +134,7 @@ export default function BlockStyleBar({
             {(Object.keys(RADIUS_LABEL) as RadiusStep[]).map((k) => (
               <option key={k} value={k}>{RADIUS_LABEL[k]}</option>
             ))}
-          </select>
+          </Select>
         </label>
       )}
 

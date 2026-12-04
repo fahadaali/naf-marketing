@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import Modal from './Modal';
-import { CircleAlert } from 'lucide-react';
 import { Button } from '../naf/ui/button';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
 
 /* تأكيدٌ في نافذة المنصة لا في مربّع المتصفح.
 
@@ -69,12 +70,11 @@ export function FieldModal({
           onSubmit(el.value.trim());
         }}
       >
-        <div className="field">
-          <label htmlFor="field-modal-value">{label}</label>
-          <input
+        <Field className="mb-4">
+          <Label htmlFor="field-modal-value">{label}</Label>
+          <Input
             id="field-modal-value"
             name="value"
-            className="input"
             type={type}
             defaultValue={initial || ''}
             placeholder={placeholder}
@@ -82,8 +82,8 @@ export function FieldModal({
             autoFocus
           />
           {hint && <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>{hint}</p>}
-          {error && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}><CircleAlert size={16} aria-hidden="true" /><span>{error}</span></p>}
-        </div>
+          {error && <FieldMessage tone="error" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>{error}</FieldMessage>}
+        </Field>
         <div className="row" style={{ gap: 'var(--space-2)' }}>
           <div className="spacer" />
           <Button variant="outline" type="button" onClick={onClose}>إلغاء</Button>

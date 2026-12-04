@@ -1,4 +1,4 @@
-import { ChevronRight, ChevronLeft, Import, Plus, Check, CircleAlert } from 'lucide-react';
+import { ChevronRight, ChevronLeft, Import, Plus } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, formatRiyadh, displayStatus, STATUS_LABELS } from '../api';
@@ -14,6 +14,7 @@ import {
   groupByPostDay, groupByPlannedDay, dayDate, canDropOnDay,
 } from '../planning';
 import { Button } from '../naf/ui/button';
+import { FieldMessage } from '../naf/ui/field';
 
 type Layer = 'plan' | 'schedule';
 const LAYER_KEY = 'naf-calendar-layer';
@@ -130,8 +131,8 @@ export default function Calendar() {
           />
         )}
         <div className="spacer" />
-        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
-        {err && <span className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></span>}
+        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+        {err && <FieldMessage tone="error">{err}</FieldMessage>}
         <Button variant="outline" onClick={() => setYm(shiftMonth(ym, -1))}><ChevronRight size={20} /> السابق</Button>
         <strong style={{ minWidth: 'calc(var(--spacing) * 35)', textAlign: 'center' }}>{monthLabel}</strong>
         <Button variant="outline" onClick={() => setYm(shiftMonth(ym, 1))}>التالي <ChevronLeft size={20} /></Button>

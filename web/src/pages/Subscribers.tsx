@@ -1,11 +1,14 @@
 import { formatNumber, isolate } from '../lib/format';
 import { useEffect, useState } from 'react';
-import { Plus, Upload, Trash2, UserMinus, RotateCcw, Search, Check, CircleAlert } from 'lucide-react';
+import { Plus, Upload, Trash2, UserMinus, RotateCcw, Search } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { SubscriptionBadge } from '../components/StateBadge';
 import Modal from '../components/Modal';
 import ConfirmModal from '../components/ConfirmModal';
 import { Button } from '../naf/ui/button';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
+import { Textarea } from '../naf/ui/textarea';
 
 const SOURCE_AR: Record<string, string> = {
   article_page: 'صفحة مقالة', manual: 'إضافة يدوية', import: 'استيراد',
@@ -82,7 +85,7 @@ export default function Subscribers() {
           <p className="page-sub" style={{ margin: 0 }}>قائمة النشرة البريدية مع سجل الموافقة</p>
         </div>
         <div className="spacer" />
-        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
+        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
         <Button variant="outline" onClick={() => setImporting((v) => !v)}><Upload size={20} /> استيراد</Button>
         <Button onClick={openAdd}><Plus size={20} /> إضافة</Button>
       </div>
@@ -100,7 +103,7 @@ export default function Subscribers() {
           <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 0 }}>
             سطر لكل مشترك بصيغة: <code>email@example.com, الاسم</code> — المكرّر يُتخطّى تلقائياً.
           </p>
-          <textarea className="input" rows={6} value={importText} onChange={(e) => setImportText(e.target.value)}
+          <Textarea size="sm" rows={6} value={importText} onChange={(e) => setImportText(e.target.value)}
                     placeholder={'ahmed@example.com, أحمد\nsara@example.com, سارة'} />
           <div className="row" style={{ marginTop: 'var(--space-2)' }}>
             <Button onClick={doImport}>استيراد</Button>
@@ -117,7 +120,7 @@ export default function Subscribers() {
             <button className={status === 'unsubscribed' ? 'on' : ''} onClick={() => setStatus('unsubscribed')}>ملغى</button>
           </div>
           <div className="spacer" />
-          <input className="input" style={{ maxWidth: 'calc(var(--spacing) * 65)' }} placeholder="بحث بالبريد أو الاسم…"
+          <Input style={{ maxWidth: 'calc(var(--spacing) * 65)' }} placeholder="بحث بالبريد أو الاسم…"
                  value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && load()} />
           <Button variant="outline" size="icon-md" aria-label="بحث" onClick={load}><Search size={20} aria-hidden="true" /></Button>
         </div>
@@ -157,28 +160,26 @@ export default function Subscribers() {
             noValidate
             onSubmit={(e) => { e.preventDefault(); addOne(); }}
           >
-            <div className="field">
-              <label htmlFor="sub-email">البريد الإلكتروني</label>
-              <input
+            <Field className="mb-4">
+              <Label htmlFor="sub-email">البريد الإلكتروني</Label>
+              <Input
                 id="sub-email"
-                className="input"
                 type="email"
                 autoFocus
                 value={addForm.email}
                 onChange={(e) => setAddForm({ ...addForm, email: e.target.value })}
                 placeholder="name@example.com"
               />
-            </div>
-            <div className="field">
-              <label htmlFor="sub-name">الاسم (اختياري)</label>
-              <input
+            </Field>
+            <Field className="mb-4">
+              <Label htmlFor="sub-name">الاسم (اختياري)</Label>
+              <Input
                 id="sub-name"
-                className="input"
                 value={addForm.name}
                 onChange={(e) => setAddForm({ ...addForm, name: e.target.value })}
               />
-            </div>
-            {addErr && <p className="err" style={{ fontSize: 'var(--text-xs)' }}><CircleAlert size={16} aria-hidden="true" /><span>{addErr}</span></p>}
+            </Field>
+            {addErr && <FieldMessage tone="error" style={{ fontSize: 'var(--text-xs)' }}>{addErr}</FieldMessage>}
             <div className="row" style={{ gap: 'var(--space-2)' }}>
               <div className="spacer" />
               <Button variant="outline" type="button" onClick={() => setAdding(false)}>إلغاء</Button>

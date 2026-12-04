@@ -1,14 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  LayoutTemplate, FilePlus2, Import, FileJson, FileCode2, Trash2, Save, FileOutput,
-  Check,
-  CircleAlert,
+  LayoutTemplate,
+  FilePlus2,
+  Import,
+  FileJson,
+  FileCode2,
+  Trash2,
+  Save,
+  FileOutput,
 } from 'lucide-react';
 import { api } from '../api';
 import { isolate } from '../lib/format';
 import Modal from './Modal';
 import ConfirmModal from './ConfirmModal';
 import { Button } from '../naf/ui/button';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
 
 /* ===== معرض القوالب =====
 
@@ -120,20 +127,19 @@ export function NewNewsletterModal({
 
   return (
     <Modal title="نشرة جديدة" onClose={onClose}>
-      <div className="field">
-        <label htmlFor="nl-title">عنوان النشرة</label>
-        <input
+      <Field className="mb-4">
+        <Label htmlFor="nl-title">عنوان النشرة</Label>
+        <Input
           id="nl-title"
-          className="input"
           autoFocus
           value={title}
           placeholder="يظهر في القائمة وفي رابط المقالة"
           onChange={(e) => setTitle(e.target.value)}
         />
-      </div>
+      </Field>
 
-      <div className="field">
-        <label>البداية</label>
+      <Field className="mb-4">
+        <Label>البداية</Label>
         <div className="grid cols-2" style={{ gap: 'var(--space-2)', alignItems: 'stretch' }}>
           <button type="button" className="tpl-card" aria-pressed={pick === ''} onClick={() => setPick('')}>
             <span className="tpl-name"><FilePlus2 size={16} /> البدء من الصفر</span>
@@ -152,11 +158,11 @@ export function NewNewsletterModal({
             />
           ))}
         </div>
-      </div>
+      </Field>
 
       {saved.length > 0 && (
-        <div className="field">
-          <label><LayoutTemplate size={16} /> قوالب محفوظة</label>
+        <Field className="mb-4">
+          <Label><LayoutTemplate size={16} /> قوالب محفوظة</Label>
           <div className="grid cols-2" style={{ gap: 'var(--space-2)', alignItems: 'stretch' }}>
             {saved.map((t) => (
               <TemplateCard
@@ -170,7 +176,7 @@ export function NewNewsletterModal({
               />
             ))}
           </div>
-        </div>
+        </Field>
       )}
 
       <div className="row" style={{ gap: 'var(--space-2)' }}>
@@ -191,8 +197,8 @@ export function NewNewsletterModal({
         />
       </div>
 
-      {note && <p className="ok" style={{ fontSize: 'var(--text-xs)' }}><Check size={16} aria-hidden="true" /><span>{note}</span></p>}
-      {err && <p className="err" style={{ fontSize: 'var(--text-xs)' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {note && <FieldMessage tone="success" style={{ fontSize: 'var(--text-xs)' }}>{note}</FieldMessage>}
+      {err && <FieldMessage tone="error" style={{ fontSize: 'var(--text-xs)' }}>{err}</FieldMessage>}
 
       <div className="row" style={{ gap: 'var(--space-2)', marginTop: 'var(--space-4)' }}>
         <div className="spacer" />
@@ -249,17 +255,15 @@ export function TemplatesModal({
 
   return (
     <Modal title="القوالب" onClose={onClose}>
-      <div className="field">
-        <label htmlFor="tpl-name">حفظ هذه النشرة كقالب</label>
-        <input
+      <Field className="mb-4">
+        <Label htmlFor="tpl-name">حفظ هذه النشرة كقالب</Label>
+        <Input
           id="tpl-name"
-          className="input"
           placeholder="اسم القالب"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <input
-          className="input"
+        <Input
           style={{ marginTop: 'var(--space-2)' }}
           placeholder="وصف مختصر (اختياري)"
           value={description}
@@ -277,11 +281,11 @@ export function TemplatesModal({
             <FileOutput size={20} /> تصدير قالب
           </a></Button>
         </div>
-        {err && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
-      </div>
+        {err && <FieldMessage tone="error" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}>{err}</FieldMessage>}
+      </Field>
 
-      <div className="field">
-        <label>القوالب المحفوظة</label>
+      <Field className="mb-4">
+        <Label>القوالب المحفوظة</Label>
         <div style={{ maxHeight: 'calc(var(--spacing) * 75)', overflow: 'auto' }}>
           {saved.map((t) => (
             <div key={t.id} className="row" style={{ padding: 'var(--space-2) 0', borderBottom: '1px solid var(--border)' }}>
@@ -304,7 +308,7 @@ export function TemplatesModal({
             </p>
           )}
         </div>
-      </div>
+      </Field>
 
       {removing && (
         <ConfirmModal

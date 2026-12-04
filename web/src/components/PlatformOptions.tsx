@@ -8,6 +8,10 @@ import { Trash2, Upload } from 'lucide-react';
 import { DateTimePicker } from './DatePicker';
 import { uploadMedia } from '../mediaUpload';
 import { Button } from '../naf/ui/button';
+import { Checkbox } from '../naf/ui/checkbox';
+import { Field, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
+import { Select } from '../naf/ui/select';
 
 export type PlatformOptionsValue = {
   thread?: boolean;
@@ -79,12 +83,12 @@ export default function PlatformOptions({
       {platform === 'x' && (
         <>
           <label className="po-check">
-            <input type="checkbox" className="chk" checked={!!value.thread}
+            <Checkbox checked={!!value.thread}
               onChange={(e) => set({ thread: e.target.checked, threadNumber: e.target.checked ? value.threadNumber : false })} />
             انشره سلسلة
           </label>
           <label className="po-check">
-            <input type="checkbox" className="chk" disabled={!value.thread} checked={!!value.threadNumber}
+            <Checkbox disabled={!value.thread} checked={!!value.threadNumber}
               onChange={(e) => set({ threadNumber: e.target.checked })} />
             رقّم أجزاءها
           </label>
@@ -95,7 +99,7 @@ export default function PlatformOptions({
       {(platform === 'instagram' || platform === 'facebook') && (
         <>
           <label className="po-check">
-            <input type="checkbox" className="chk" checked={!!value.story} onChange={(e) => set({ story: e.target.checked })} />
+            <Checkbox checked={!!value.story} onChange={(e) => set({ story: e.target.checked })} />
             انشره قصة
           </label>
           <p className="muted po-hint">القصة وسيطٌ واحد يختفي بعد يوم، ولا يظهر معه نصّ ولا تعليقٌ أول.</p>
@@ -104,48 +108,47 @@ export default function PlatformOptions({
 
       {platform === 'google' && (
         <>
-          <div className="field po-field">
-            <label htmlFor={`po-cta-${platform}`}>زرّ تحت المنشور</label>
-            <select
+          <Field>
+            <Label htmlFor={`po-cta-${platform}`}>زرّ تحت المنشور</Label>
+            <Select
               id={`po-cta-${platform}`}
-              className="select"
               value={value.cta?.type || ''}
               onChange={(e) => set({ cta: e.target.value ? { type: e.target.value, url: value.cta?.url } : undefined })}
             >
               <option value="">بلا زرّ</option>
               {CTA_LABELS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
-            </select>
-          </div>
+            </Select>
+          </Field>
           {value.cta && value.cta.type !== 'call' && (
-            <div className="field po-field">
-              <label htmlFor={`po-url-${platform}`}>رابط الزرّ</label>
-              <input id={`po-url-${platform}`} className="input" dir="ltr" placeholder="https://" value={value.cta.url || ''}
+            <Field>
+              <Label htmlFor={`po-url-${platform}`}>رابط الزرّ</Label>
+              <Input id={`po-url-${platform}`} dir="ltr" placeholder="https://" value={value.cta.url || ''}
                 onChange={(e) => set({ cta: { type: value.cta!.type, url: e.target.value } })} />
-            </div>
+            </Field>
           )}
           {value.cta?.type === 'call' && (
             <p className="muted po-hint">يتّصل الزرّ برقم الهاتف المسجّل في ملفّ النشاط على Google.</p>
           )}
           <label className="po-check">
-            <input type="checkbox" className="chk" checked={!!value.event}
+            <Checkbox checked={!!value.event}
               onChange={(e) => set({ event: e.target.checked ? { title: '', start: '', end: '' } : undefined })} />
             فعالية
           </label>
           {value.event && (
             <div className="po-event">
-              <div className="field po-field">
-                <label htmlFor={`po-ev-${platform}`}>عنوان الفعالية</label>
-                <input id={`po-ev-${platform}`} className="input" maxLength={58} value={value.event.title}
+              <Field>
+                <Label htmlFor={`po-ev-${platform}`}>عنوان الفعالية</Label>
+                <Input id={`po-ev-${platform}`} maxLength={58} value={value.event.title}
                   onChange={(e) => set({ event: { ...value.event!, title: e.target.value } })} />
-              </div>
-              <div className="field po-field">
-                <label>تبدأ (بتوقيت الرياض)</label>
+              </Field>
+              <Field>
+                <Label>تبدأ (بتوقيت الرياض)</Label>
                 <DateTimePicker value={toLocal(value.event.start)} onChange={(v) => set({ event: { ...value.event!, start: toIso(v) } })} />
-              </div>
-              <div className="field po-field">
-                <label>تنتهي (بتوقيت الرياض)</label>
+              </Field>
+              <Field>
+                <Label>تنتهي (بتوقيت الرياض)</Label>
                 <DateTimePicker value={toLocal(value.event.end)} onChange={(v) => set({ event: { ...value.event!, end: toIso(v) } })} />
-              </div>
+              </Field>
             </div>
           )}
         </>
@@ -153,23 +156,21 @@ export default function PlatformOptions({
 
       {platform === 'youtube' && (
         <>
-          <div className="field po-field">
-            <label htmlFor={`po-cat-${platform}`}>تصنيف يوتيوب</label>
-            <select
+          <Field>
+            <Label htmlFor={`po-cat-${platform}`}>تصنيف يوتيوب</Label>
+            <Select
               id={`po-cat-${platform}`}
-              className="select"
               value={value.categoryId ? String(value.categoryId) : ''}
               onChange={(e) => set({ categoryId: e.target.value ? Number(e.target.value) : undefined })}
             >
               <option value="">يختاره يوتيوب</option>
               {YOUTUBE_CATEGORY_LABELS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-            </select>
-          </div>
-          <div className="field po-field">
-            <label htmlFor={`po-tags-${platform}`}>وسوم يوتيوب</label>
-            <input
+            </Select>
+          </Field>
+          <Field>
+            <Label htmlFor={`po-tags-${platform}`}>وسوم يوتيوب</Label>
+            <Input
               id={`po-tags-${platform}`}
-              className="input"
               placeholder="مفصولة بفاصلة"
               value={tagsText}
               onChange={(e) => {
@@ -177,22 +178,21 @@ export default function PlatformOptions({
                 set({ tags: e.target.value.split(/[,،]/).map((t) => t.trim()).filter(Boolean) });
               }}
             />
-          </div>
-          <div className="field po-field">
-            <label>ملف الترجمة</label>
+          </Field>
+          <Field>
+            <Label>ملف الترجمة</Label>
             <input ref={fileRef} type="file" hidden accept=".srt,.sbv" onChange={(e) => { pickSubtitle(e.target.files?.[0]); e.target.value = ''; }} />
             {value.subtitle ? (
               <div className="row po-row">
                 <bdi className="po-file">{value.subtitle.filename || value.subtitle.mediaId}</bdi>
-                <select
-                  className="select po-lang"
+                <Select wrapperClassName="w-auto"
                   aria-label="لغة الترجمة"
                   value={value.subtitle.language}
                   onChange={(e) => set({ subtitle: { ...value.subtitle!, language: e.target.value === 'en' ? 'en' : 'ar' } })}
                 >
                   <option value="ar">العربية</option>
                   <option value="en">الإنجليزية</option>
-                </select>
+                </Select>
                 {/* حذفُ المرفق قبل النشر — `Trash2` كما في `naf-icons.md`، و`X` للإغلاق وحده */}
                 <Button variant="outline" size="icon-md" type="button" aria-label="حذف ملف الترجمة" onClick={() => set({ subtitle: undefined })}>
                   <Trash2 size={16} />
@@ -204,7 +204,7 @@ export default function PlatformOptions({
               </Button>
             )}
             <p className="muted po-hint">ملف <bdi>SRT</bdi> أو <bdi>SBV</bdi> بتوقيت المقطع.</p>
-          </div>
+          </Field>
         </>
       )}
     </div>
