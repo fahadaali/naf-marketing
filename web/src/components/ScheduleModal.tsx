@@ -4,6 +4,7 @@ import Modal from './Modal';
 import { DateTimePicker } from './DatePicker';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { ensureTikTokVideo } from '../tiktokVideo';
+import { CircleAlert } from 'lucide-react';
 
 export type ScheduleIssue = { platform: string; error: string };
 
@@ -78,7 +79,7 @@ export default function ScheduleModal({ postId, platforms, labels, initialPlatfo
         <label>الموعد (بتوقيت الرياض)</label>
         <DateTimePicker value={when} onChange={setWhen} inline />
       </div>
-      {err && <p className="err">{err}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       {busy && <p className="muted" role="status">{busy}</p>}
       <button className="btn gold" disabled={!selected.length || !when || !!busy} onClick={submit}>تأكيد الجدولة</button>
     </Modal>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Save } from 'lucide-react';
+import { Save, Check } from 'lucide-react';
 import { api } from '../../api';
 import { formatNumber } from '../../lib/format';
 import { Money } from '../../components/Money';
@@ -127,7 +127,7 @@ export default function Spend({ canManage, period, start, onSaved }: {
           </div>
           <button className="btn" disabled={busy} onClick={save}><Save size={20} /> حفظ</button>
           <div className="spacer" />
-          {msg && <span className="ok">{msg}</span>}
+          {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
         </div>
       )}
     </div>

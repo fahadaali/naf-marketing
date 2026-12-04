@@ -7,7 +7,7 @@
 // يُفاجأ أحدٌ بعد النشر، ولا تزيد الخطوات على من لا يحتاجها.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Upload } from 'lucide-react';
+import { Upload, CircleAlert } from 'lucide-react';
 import { api } from '../api';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { uploadMedia } from '../mediaUpload';
@@ -397,9 +397,12 @@ export default function PlatformVariants({
                   const over = !lengths[p].valid && !split;
                   return (
                     <p className={`pv-length ${over ? 'err' : 'muted'}`}>
-                      الطول <bdi>{formatNumber(lengths[p].length)} / {formatNumber(lengths[p].max)}</bdi>
-                      {over && ` — أطول من حدّ ${platformLabel(p, platLabels)}`}
-                      {split && !lengths[p].valid && ' — يُنشر سلسلة'}
+                      {over && <CircleAlert size={16} aria-hidden="true" />}
+                      <span>
+                        الطول <bdi>{formatNumber(lengths[p].length)} / {formatNumber(lengths[p].max)}</bdi>
+                        {over && ` — أطول من حدّ ${platformLabel(p, platLabels)}`}
+                        {split && !lengths[p].valid && ' — يُنشر سلسلة'}
+                      </span>
                     </p>
                   );
                 })()}

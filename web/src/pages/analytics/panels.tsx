@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ExternalLink, TriangleAlert } from 'lucide-react';
+import { ExternalLink, TriangleAlert, CircleAlert } from 'lucide-react';
+import { Alert } from '../../naf/ui/alert';
 import { api, formatRiyadh } from '../../api';
 import { formatNumber } from '../../lib/format';
 import StatusBadge from '../../components/StatusBadge';
@@ -193,8 +194,13 @@ export function TeamPerformance() {
     return (
       <div className="card" style={{ marginTop: 'var(--space-4)' }}>
         <h4 style={{ marginTop: 0 }}>أداء الفريق</h4>
-        <p className="err" style={{ margin: 0 }}>{err}</p>
-        <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={load}>إعادة المحاولة</button>
+        <Alert variant="destructive">
+          <CircleAlert size={20} aria-hidden="true" />
+          <div>
+            <div>{err}</div>
+            <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={load}>إعادة المحاولة</button>
+          </div>
+        </Alert>
       </div>
     );
   }

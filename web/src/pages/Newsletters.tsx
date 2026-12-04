@@ -6,6 +6,8 @@ import {
   Images, CalendarClock, StickyNote, Table2, Superscript, TableOfContents, Code,
   Video, AudioLines, FileDown, Columns2, ListTodo, Upload, SpellCheck, FileOutput, Printer,
   Palette, LayoutTemplate,
+  Check,
+  CircleAlert,
 } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { DeliveryBadge } from '../components/StateBadge';
@@ -102,7 +104,7 @@ export default function Newsletters() {
           </p>
         </div>
         <div className="spacer" />
-        {msg && <span className="err">{msg}</span>}
+        {msg && <span className="err"><CircleAlert size={16} aria-hidden="true" /><span>{msg}</span></span>}
         <button className="btn" onClick={() => setCreating(true)}><Plus size={20} /> نشرة جديدة</button>
       </div>
 
@@ -432,7 +434,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
         <h1 className="page-title" style={{ margin: 0, fontSize: 'var(--text-xl)' }}>{nl.title}</h1>
         <div className="spacer" />
         <AutosaveState state={auto} />
-        {msg && <span className="ok">{msg}</span>}
+        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
         <button className="btn ghost" disabled={proofing} onClick={proofread}>
           <SpellCheck size={20} /> {proofing ? 'جارٍ التدقيق…' : 'تدقيق لغوي'}
         </button>
@@ -942,7 +944,7 @@ function InlineField({ value, rows, placeholder, onChange }: {
           }}
         />
       </div>
-      {err && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>{err}</p>}
+      {err && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
     </div>
   );
 }
@@ -960,7 +962,8 @@ function AutosaveState({ state }: { state: '' | 'saving' | 'saved' | 'failed' })
   if (state === 'saved') return <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>تم الحفظ تلقائياً</span>;
   return (
     <span className="err" style={{ fontSize: 'var(--text-xs)' }}>
-      تعذّر الحفظ التلقائي. تحقّق من الاتصال، والنصّ محفوظ في المتصفح.
+      <CircleAlert size={16} aria-hidden="true" />
+      <span>تعذّر الحفظ التلقائي. تحقّق من الاتصال، والنصّ محفوظ في المتصفح.</span>
     </span>
   );
 }
@@ -1241,7 +1244,7 @@ function MediaRefFields({ block, onChange, accept, titlePlaceholder, hideTitle }
           </>
         )}
         <div className="spacer" />
-        {err && <span className="err" style={{ fontSize: 'var(--text-xs)' }}>{err}</span>}
+        {err && <span className="err" style={{ fontSize: 'var(--text-xs)' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></span>}
         <input ref={fileRef} type="file" hidden accept={accept}
                onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ''; }} />
       </div>

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   Archive, ArrowRight, CopyPlus, FolderMinus, GanttChart, LayoutGrid, Pencil, Plus, RotateCcw,
+  Check,
+  CircleAlert,
 } from 'lucide-react';
 import { api, STATUS_LABELS, STATUS_BADGE, IDEA_NO_TEXT, displayStatus } from '../api';
 import { useAuth } from '../auth';
@@ -220,8 +222,8 @@ export default function CampaignDetail() {
 
       {campaign.objective && <p className="muted">{campaign.objective}</p>}
 
-      {msg && <p className="ok">{msg}</p>}
-      {err && <p className="err">{err}</p>}
+      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
 
       {canSeeNumbers && <Performance rollup={rollup} />}
 
@@ -554,7 +556,7 @@ function AddPostsModal({
           <p className="muted">{rows.length === 0 ? 'كل المحتوى مرتبط بحملات.' : 'لا نتائج مطابقة لبحثك. جرّب كلمات أخرى.'}</p>
         )}
       </div>
-      {err && <p className="err">{err}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       <div className="row">
         <div className="spacer" />
         <button className="btn ghost" onClick={onClose}>إلغاء</button>

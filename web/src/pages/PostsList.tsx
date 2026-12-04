@@ -7,6 +7,8 @@ import { useNavigate } from 'react-router-dom';
 import {
   Plus, Trash2, Search, LayoutGrid, Table2, GanttChart, Grid3x3, Import, FileOutput,
   FolderInput, ArrowUpDown, ChevronDown, CheckSquare,
+  Check,
+  CircleAlert,
 } from 'lucide-react';
 import { api, STATUS_LABELS, STATUS_BADGE, SOURCE_LABELS, FORMAT_LABELS, IDEA_NO_TEXT, formatRiyadh, displayStatus } from '../api';
 import StatusBadge from '../components/StatusBadge';
@@ -258,8 +260,8 @@ export default function ContentManagement() {
           <p className="page-sub" style={{ margin: 0 }}>عرض وتتبّع ومعالجة كل المحتوى في مختلف مراحله</p>
         </div>
         <div className="spacer" />
-        {msg && <span className="ok">{msg}</span>}
-        {err && <span className="err">{err}</span>}
+        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
+        {err && <span className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></span>}
       </div>
 
       {/* شرائح الحالة (فلترة سريعة) */}

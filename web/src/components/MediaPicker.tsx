@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Images, Upload } from 'lucide-react';
+import { Images, Upload, CircleAlert } from 'lucide-react';
 import { api } from '../api';
 import Modal from './Modal';
 
@@ -67,7 +67,7 @@ export default function MediaPicker({ onPick, onClose }: {
           />
         </label>
         <div className="spacer" />
-        {err && <span className="err" style={{ fontSize: 'var(--text-xs)' }}>{err}</span>}
+        {err && <span className="err" style={{ fontSize: 'var(--text-xs)' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></span>}
       </div>
 
       {loading && <p className="muted">جارٍ التحميل…</p>}

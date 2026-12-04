@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ChevronDown, Download, FileOutput, Import, Upload } from 'lucide-react';
+import { ChevronDown, Download, FileOutput, Import, Upload, Check, CircleAlert } from 'lucide-react';
 import { api, FORMAT_LABELS } from '../api';
 import Modal from './Modal';
 import { Popover } from './Popover';
@@ -193,14 +193,14 @@ export default function PlanImportModal({ onClose, onDone }: {
 
       {items.length > 0 && (
         <div style={{ marginTop: 'var(--space-4)' }}>
-          <p className="ok">جاهز للاستيراد: <bdi>{items.length}</bdi> عنصراً</p>
+          <p className="ok"><Check size={16} aria-hidden="true" /><span>جاهز للاستيراد: <bdi>{items.length}</bdi> عنصراً</span></p>
           {skipped > 0 && <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>صفوف متروكة لنقص العنوان أو التاريخ: <bdi>{skipped}</bdi></p>}
           <ul className="import-preview">
             {items.slice(0, 20).map((it, i) => <li key={i}>{it.title}</li>)}
           </ul>
         </div>
       )}
-      {err && <p className="err">{err}</p>}
+      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
       <button type="button" className="btn" style={{ marginTop: 'var(--space-3)' }} disabled={!items.length || busy} onClick={submit}>
         <Import size={20} /> {items.length ? <>استيراد <bdi>{items.length}</bdi> عنصراً</> : 'استيراد'}
       </button>

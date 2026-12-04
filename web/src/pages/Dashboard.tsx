@@ -6,6 +6,8 @@ import StatusBadge from '../components/StatusBadge';
 import { PlatformIcons, platformsOf } from '../platforms';
 import MetricCard, { type MetricReading } from '../components/MetricCard';
 import { useAuth } from '../auth';
+import { CircleAlert } from 'lucide-react';
+import { Alert } from '../naf/ui/alert';
 
 /* لوحة التحكم — اللوحة المختصرة أوّلاً ثم خطّ الإنتاج ثم أحدث المحتوى.
 
@@ -55,29 +57,32 @@ export default function Dashboard() {
     api.get('/posts').then((d) => setPosts(d.posts)).catch((e: any) => setPostsErr(e.message));
   }
 
+  function loadBoard() {
+    setBoardErr('');
+    setLoadingBoard(true);
+    // الأربعة في طبقتين: الوصول والظهور في «الوصول»، والتفاعل ومعدله في «التفاعل»
+    Promise.all(['reach', 'engagement'].map((layer) => api.get(`/metrics/layer?period=weekly&layer=${layer}`)))
+      .then((parts) => {
+        const all: MetricReading[] = parts.flatMap((d) => d.metrics || []);
+        const rows = HOME_METRICS
+          .map((key) => all.find((m) => m.key === key))
+          .filter((m): m is MetricReading => !!m && m.connected);
+        setBoard(rows);
+        if (!rows.length) return;
+        const keys = rows.map((r) => r.key).join(',');
+        // الصمت قرار: خطّ الاتجاه زيادةٌ على الرقم لا شرطٌ لقراءته
+        api.get(`/metrics/series?period=weekly&keys=${encodeURIComponent(keys)}`)
+          .then((sd) => setSeries(sd.series || {}))
+          .catch(() => {});
+      })
+      .catch((e: any) => setBoardErr(e.message))
+      .finally(() => setLoadingBoard(false));
+  }
+
   useEffect(() => {
     loadPosts();
-    if (can('analytics.view')) {
-      // الأربعة في طبقتين: الوصول والظهور في «الوصول»، والتفاعل ومعدله في «التفاعل»
-      Promise.all(['reach', 'engagement'].map((layer) => api.get(`/metrics/layer?period=weekly&layer=${layer}`)))
-        .then((parts) => {
-          const all: MetricReading[] = parts.flatMap((d) => d.metrics || []);
-          const rows = HOME_METRICS
-            .map((key) => all.find((m) => m.key === key))
-            .filter((m): m is MetricReading => !!m && m.connected);
-          setBoard(rows);
-          if (!rows.length) return;
-          const keys = rows.map((r) => r.key).join(',');
-          // الصمت قرار: خطّ الاتجاه زيادةٌ على الرقم لا شرطٌ لقراءته
-          api.get(`/metrics/series?period=weekly&keys=${encodeURIComponent(keys)}`)
-            .then((sd) => setSeries(sd.series || {}))
-            .catch(() => {});
-        })
-        .catch((e: any) => setBoardErr(e.message))
-        .finally(() => setLoadingBoard(false));
-    } else {
-      setLoadingBoard(false);
-    }
+    if (can('analytics.view')) loadBoard();
+    else setLoadingBoard(false);
   }, []);
 
   const pipeline = STATUS_ORDER.map((s) => ({
@@ -102,9 +107,13 @@ export default function Dashboard() {
           {loadingBoard ? (
             <p className="muted">جارٍ التحميل…</p>
           ) : boardErr ? (
-            <div className="card">
-              <p className="err" style={{ margin: 0 }}>{boardErr}</p>
-            </div>
+            <Alert variant="destructive">
+              <CircleAlert size={20} aria-hidden="true" />
+              <div>
+                <div>{boardErr}</div>
+                <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={loadBoard}>إعادة المحاولة</button>
+              </div>
+            </Alert>
           ) : board.length === 0 ? (
             <div className="card">
               <p className="muted" style={{ margin: 0 }}>
@@ -126,10 +135,13 @@ export default function Dashboard() {
         {postsErr ? (
           /* لا أصفارٌ حين لا تصل القائمة: صفرٌ في كل مرحلة رقمٌ يُقرأ
              حقيقةً، وهو هنا غيابُ خبرٍ لا خبرُ غياب. */
-          <div className="card">
-            <p className="err" style={{ margin: 0 }}>{postsErr}</p>
-            <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={loadPosts}>إعادة المحاولة</button>
-          </div>
+          <Alert variant="destructive">
+            <CircleAlert size={20} aria-hidden="true" />
+            <div>
+              <div>{postsErr}</div>
+              <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={loadPosts}>إعادة المحاولة</button>
+            </div>
+          </Alert>
         ) : (
           /* سطرٌ واحد لا سبعُ بطاقات: المراحل تُقرأ متجاورةً كما تجري */
           <div className="card">

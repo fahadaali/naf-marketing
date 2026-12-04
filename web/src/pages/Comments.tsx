@@ -1,6 +1,6 @@
 import { isolate } from '../lib/format';
 import { useEffect, useRef, useState } from 'react';
-import { RefreshCw, Send, MessageCircle, Mail, AtSign, Star, EyeOff, Eye, Trash2, ThumbsUp, Lock, Sparkles, Pencil, TriangleAlert, ChevronLeft, ChevronRight, BellOff, ExternalLink, Paperclip } from 'lucide-react';
+import { RefreshCw, Send, MessageCircle, Mail, AtSign, Star, EyeOff, Eye, Trash2, ThumbsUp, Lock, Sparkles, Pencil, TriangleAlert, ChevronLeft, ChevronRight, BellOff, ExternalLink, Paperclip, Check } from 'lucide-react';
 import { uploadMedia } from '../mediaUpload';
 import { api, formatRiyadh } from '../api';
 import { RatingScale } from '../components/Rating';
@@ -233,7 +233,7 @@ export default function Comments() {
           <p className="page-sub" style={{ margin: 0 }}>تعليقات ورسائل وإشارات وتقييمات على منصات التواصل</p>
         </div>
         <div className="spacer" />
-        {msg && <span className="ok">{msg}</span>}
+        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
         <button className="btn ghost" onClick={refresh}><RefreshCw size={20} /> جلب الآن</button>
       </div>
 

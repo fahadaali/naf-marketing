@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CircleAlert, CircleHelp, Link2, Link2Off, RefreshCw, Save, Upload } from 'lucide-react';
+import { CircleAlert, CircleHelp, Link2, Link2Off, RefreshCw, Save, Upload, Check } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { useAuth } from '../auth';
@@ -118,7 +118,7 @@ export default function MetricSources() {
       <div className="row">
         <h3 style={{ margin: 0 }}>مصادر المؤشرات</h3>
         <div className="spacer" />
-        {msg && <span className="ok">{msg}</span>}
+        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
       </div>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         من هنا تصل أرقام الطبقات التي لا تملكها المنصة. والمفاتيح السرّية عبر أسرار كلاودفلير — لا تُكتب هنا.
