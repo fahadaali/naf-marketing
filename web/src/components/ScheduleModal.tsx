@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api } from '../api';
 import Modal from './Modal';
-import { DateTimePicker } from './DatePicker';
+import { DateTimePicker } from '../naf/ui/date-picker';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { ensureTikTokVideo } from '../tiktokVideo';
 import { Button } from '../naf/ui/button';

@@ -16,6 +16,7 @@ import { Input } from '../../naf/ui/input';
 import { Select } from '../../naf/ui/select';
 import { Card } from '../../naf/ui/card';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../../naf/ui/table';
+import { Badge } from '../../naf/ui/badge';
 
 /* دليل المؤشرات — كلُّ ما يُقاس، بمصدره ودوريته ومستهدفه.
 
@@ -106,7 +107,7 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
                   <TableRow key={d.key}>
                     <TableCell>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-                        {d.board_rank !== null && <span className="count-pill"><bdi>{d.board_rank}</bdi></span>}
+                        {d.board_rank !== null && <Badge><bdi>{d.board_rank}</bdi></Badge>}
                         {d.name_ar}
                       </span>
                     </TableCell>

@@ -32,8 +32,7 @@ import { SCHEDULING_STATUSES } from '../postPlatforms';
 import { useAuth } from '../auth';
 import Modal from '../components/Modal';
 import ConfirmModal, { FieldModal } from '../components/ConfirmModal';
-import { DateRangePicker } from '../components/DatePicker';
-import { Popover } from '../components/Popover';
+import { DateRangePicker } from '../naf/ui/date-picker';
 import { saveText } from '../lib/download';
 import { Button } from '../naf/ui/button';
 import { Badge } from '../naf/ui/badge';
@@ -45,6 +44,8 @@ import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell } from '../naf/ui/table';
 import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../naf/ui/dropdown-menu';
+import { FilterChip } from '../naf/ui/filter-chip';
 
 // تاريخ العنصر بصيغة YYYY-MM-DD بتوقيت الرياض (للفلترة الزمنية)
 function riyadhYMD(iso: string): string {
@@ -287,17 +288,16 @@ export default function ContentManagement() {
 
       {/* شرائح الحالة (فلترة سريعة) */}
       <div className="row" style={{ margin: 'var(--space-4) 0' }}>
-        <button type="button" className={`chip-stat ${fStatus === '' ? 'on' : ''}`}
-                aria-pressed={fStatus === ''} onClick={() => setFStatus('')}>
-          الكل <b><bdi>{posts.length}</bdi></b>
-        </button>
+        <FilterChip pressed={fStatus === ''} count={formatNumber(posts.length)} onClick={() => setFStatus('')}>
+          الكل
+        </FilterChip>
         {['idea', 'draft', 'pending_marketing', 'pending_gm', 'approved', 'scheduled', 'late', 'published', 'rejected', 'archived']
           .filter((s) => counts[s])
           .map((s) => (
-            <button type="button" key={s} className={`chip-stat ${fStatus === s ? 'on' : ''}`}
-                    aria-pressed={fStatus === s} onClick={() => setFStatus(fStatus === s ? '' : s)}>
-              <StatusBadge status={s} /> <b><bdi>{counts[s]}</bdi></b>
-            </button>
+            <FilterChip key={s} pressed={fStatus === s} count={formatNumber(counts[s])}
+                        onClick={() => setFStatus(fStatus === s ? '' : s)}>
+              <StatusBadge status={s} />
+            </FilterChip>
           ))}
       </div>
 
@@ -363,20 +363,17 @@ export default function ContentManagement() {
           <div className="spacer" />
           <span className="muted" style={{ fontSize: 'var(--text-xs)' }}><bdi>{filtered.length}</bdi> عنصر</span>
           {can('draft.edit') && <Button variant="outline" onClick={() => setShowImport(true)}><Import size={20} /> استيراد</Button>}
-          <Popover
-            render={({ toggle }) => (
-              <Button variant="outline" onClick={toggle}><FileOutput size={20} /> تصدير <ChevronDown size={20} /></Button>
-            )}
-          >
-            {({ close }) => (
-              <div className="menu">
-                <button onClick={() => { doExport('xlsx'); close(); }}>Excel</button>
-                <button onClick={() => { doExport('csv'); close(); }}>CSV</button>
-                <button onClick={() => { doExport('json'); close(); }}>JSON</button>
-                <button onClick={() => { doExport('md'); close(); }}>Markdown</button>
-              </div>
-            )}
-          </Popover>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline"><FileOutput size={20} /> تصدير <ChevronDown size={20} /></Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem onSelect={() => doExport('xlsx')}>Excel</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => doExport('csv')}>CSV</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => doExport('json')}>JSON</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => doExport('md')}>Markdown</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           {can('draft.edit') && <Button variant="outline" onClick={() => { setMsg(''); setShowAddIdea(true); }}><Plus size={20} /> إضافة فكرة</Button>}
           {can('draft.edit') && <Button onClick={() => navigate('/editor')}><Plus size={20} /> محتوى جديد</Button>}
         </div>

@@ -5,7 +5,7 @@ import { useAuth } from '../auth';
 import { formatDate, formatNumber, isolate } from '../lib/format';
 import MetricCard, { type MetricReading } from '../components/MetricCard';
 import { CADENCE_LABELS, LAYERS, PERIOD_LABELS } from '../metrics';
-import { DateRangePicker } from '../components/DatePicker';
+import { DateRangePicker } from '../naf/ui/date-picker';
 import { platformLabel } from '../platforms';
 import Catalogue from './analytics/Catalogue';
 import Spend from './analytics/Spend';

@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import { ChevronDown, Download, FileOutput, Import, Upload } from 'lucide-react';
 import { api, FORMAT_LABELS } from '../api';
 import Modal from './Modal';
-import { Popover } from './Popover';
 import { usePlanOptions } from './PlanItemModal';
 import { platformLabel } from '../platforms';
 import { parsePlatforms } from '../campaigns';
@@ -18,6 +17,7 @@ import { buildXlsx } from '../../../src/services/xlsx';
 import { readXlsx } from '../../../src/services/xlsxRead';
 import { Button } from '../naf/ui/button';
 import { FieldMessage } from '../naf/ui/field';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../naf/ui/dropdown-menu';
 
 /* استيراد خطة المحتوى وتصديرها بقالب الاستيراد — naf-terms «قالب الاستيراد».
    تتشاركه «إدارة المحتوى» وطبقة «خطة المحتوى» في التقويم. */
@@ -49,20 +49,17 @@ export function exportPlanFile(
 /** قائمة «تصدير» بخياريها المسجّلين Excel وCSV. */
 export function PlanExportMenu({ onExport, disabled }: { onExport: (fmt: PlanFileFormat) => void; disabled?: boolean }) {
   return (
-    <Popover
-      render={({ toggle }) => (
-        <Button variant="outline" type="button" onClick={toggle} disabled={disabled}>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" type="button" disabled={disabled}>
           <FileOutput size={20} /> تصدير <ChevronDown size={20} />
         </Button>
-      )}
-    >
-      {({ close }) => (
-        <div className="menu">
-          <button type="button" onClick={() => { onExport('xlsx'); close(); }}>Excel</button>
-          <button type="button" onClick={() => { onExport('csv'); close(); }}>CSV</button>
-        </div>
-      )}
-    </Popover>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem onSelect={() => onExport('xlsx')}>Excel</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => onExport('csv')}>CSV</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
@@ -177,20 +174,17 @@ export default function PlanImportModal({ onClose, onDone }: {
       />
       <div className="row" style={{ gap: 'var(--space-2)', flexWrap: 'wrap' }}>
         <Button variant="outline" type="button" onClick={() => fileRef.current?.click()}><Upload size={20} /> اختيار ملف</Button>
-        <Popover
-          render={({ toggle }) => (
-            <Button variant="outline" type="button" onClick={toggle}>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" type="button">
               <Download size={20} /> تنزيل قالب الاستيراد <ChevronDown size={20} />
             </Button>
-          )}
-        >
-          {({ close }) => (
-            <div className="menu">
-              <button type="button" onClick={() => { saveRows([[...PLAN_TEMPLATE_HEADERS]], 'xlsx', 'content-plan-template'); close(); }}>Excel</button>
-              <button type="button" onClick={() => { saveRows([[...PLAN_TEMPLATE_HEADERS]], 'csv', 'content-plan-template'); close(); }}>CSV</button>
-            </div>
-          )}
-        </Popover>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem onSelect={() => saveRows([[...PLAN_TEMPLATE_HEADERS]], 'xlsx', 'content-plan-template')}>Excel</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => saveRows([[...PLAN_TEMPLATE_HEADERS]], 'csv', 'content-plan-template')}>CSV</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       {items.length > 0 && (

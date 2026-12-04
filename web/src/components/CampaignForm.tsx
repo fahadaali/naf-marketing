@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 import Modal from './Modal';
-import { DateRangePicker } from './DatePicker';
+import { DateRangePicker } from '../naf/ui/date-picker';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { parsePlatforms } from '../campaigns';
 import { Button } from '../naf/ui/button';

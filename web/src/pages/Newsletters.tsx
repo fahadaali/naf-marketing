@@ -45,7 +45,7 @@ import { DeliveryBadge } from '../components/StateBadge';
 import StatusBadge from '../components/StatusBadge';
 import InlineToolbar from '../components/InlineToolbar';
 import MediaPicker from '../components/MediaPicker';
-import { DateTimePicker } from '../components/DatePicker';
+import { DateTimePicker } from '../naf/ui/date-picker';
 import Modal from '../components/Modal';
 import ConfirmModal, { FieldModal } from '../components/ConfirmModal';
 import BlockStyleBar, { BLOCK_STYLE_CAPS } from '../components/BlockStyleBar';
