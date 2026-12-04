@@ -1,10 +1,8 @@
 import { useId, useState } from 'react';
 import { Check, Eraser, Pipette } from 'lucide-react';
-import { Popover } from './Popover';
 import { Popover as RegistryPopover, PopoverTrigger, PopoverContent } from '../naf/ui/popover';
 import { EMAIL, SWATCHES, hexColor, paletteGradient } from '../lib/newsletterTheme';
 import { Button } from '../naf/ui/button';
-import { Card } from '../naf/ui/card';
 
 /* منتقي لون: مربّعات اللوحة المسجّلة أولاً، ثم لونٌ حرّ من منتقي
    المتصفح، ثم «الافتراضي» للعودة.
@@ -131,60 +129,66 @@ export function ColorPickButton({
 }) {
   const customId = useId();
   const [custom, setCustom] = useState<string>(EMAIL.primary);
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
   return (
-    <Popover
-      /* الأيقونة فوق شريط الألوان — الشكل المألوف في محرّرات النصوص:
-         الرمز يقول أيَّ شيءٍ يُلوَّن، والشريط يقول إن هنا ألواناً تُختار. */
-      render={({ toggle, open }) => (
-        <button type="button" title={label} aria-label={label} aria-haspopup="dialog" aria-expanded={open}
+    <RegistryPopover open={open} onOpenChange={setOpen}>
+      {/* الأيقونة فوق شريط الألوان — الشكل المألوف في محرّرات النصوص:
+          الرمز يقول أيَّ شيءٍ يُلوَّن، والشريط يقول إن هنا ألواناً تُختار.
+          وmousedown يُمنع على الزرّ وعلى كل ما في اللوحة، والتركيز لا ينتقل
+          إليها عند الفتح ولا يعود إلى الزرّ عند الإغلاق — فيبقى تحديد النصّ
+          في المحرّر قائماً حتى يُلوَّن (توثيق popover في السجلّ). */}
+      <PopoverTrigger asChild>
+        <button type="button" title={label} aria-label={label}
                 className="color-btn"
-                onMouseDown={(e) => e.preventDefault()} onClick={toggle}>
+                onMouseDown={(e) => e.preventDefault()}>
           {icon}
           <span aria-hidden="true" className="swatch-bar" style={{ background: paletteGradient(90) }} />
         </button>
-      )}
-    >
-      {({ close }) => (
-        <Card className="p-6" style={{ width: 'calc(var(--spacing) * 58)', padding: 'var(--space-3)', boxShadow: 'var(--shadow-xl)' }}>
-          <div role="group" aria-label={label}
-               style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 'var(--space-1)' }}>
-            {SWATCHES.map((s) => (
-              <button key={s.value} type="button" className="swatch" aria-label={s.label} title={s.label}
-                      style={{ background: s.value }}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => { onPick(s.value); close(); }} />
-            ))}
-          </div>
-          {/* الصفّ نفسه هنا: أيقونةٌ ونصٌّ ظاهر يقولان إن هذا بابٌ
-              يُفتح، لا لونٌ خامس عشر في الشبكة. و«تطبيق» تحته لأن
-              منتقي المتصفح يبثّ التغيير مع كل حركةِ إصبع — فلولا
-              خطوةُ التأكيد لصُبغ النصّ بكل لونٍ يمرّ عليه المؤشّر. */}
-          <label htmlFor={customId} className="pick-row">
-            <Pipette size={16} aria-hidden="true" />
-            <span>لون آخر</span>
-            <div className="spacer" />
-            <input id={customId} type="color" className="color-input"
-                   value={custom} onChange={(e) => setCustom(hexColor(e.target.value) || EMAIL.primary)} />
-          </label>
-          <Button variant="outline" type="button"
-                  style={{ marginTop: 'var(--space-2)', width: '100%' }}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => { onPick(custom); close(); }}>
-            تطبيق
-          </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        style={{ width: 'calc(var(--spacing) * 58)' }}
+        onOpenAutoFocus={(e) => e.preventDefault()}
+        onCloseAutoFocus={(e) => e.preventDefault()}
+      >
+        <div role="group" aria-label={label}
+             style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 'var(--space-1)' }}>
+          {SWATCHES.map((s) => (
+            <button key={s.value} type="button" className="swatch" aria-label={s.label} title={s.label}
+                    style={{ background: s.value }}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => { onPick(s.value); close(); }} />
+          ))}
+        </div>
+        {/* الصفّ نفسه هنا: أيقونةٌ ونصٌّ ظاهر يقولان إن هذا بابٌ
+            يُفتح، لا لونٌ خامس عشر في الشبكة. و«تطبيق» تحته لأن
+            منتقي المتصفح يبثّ التغيير مع كل حركةِ إصبع — فلولا
+            خطوةُ التأكيد لصُبغ النصّ بكل لونٍ يمرّ عليه المؤشّر. */}
+        <label htmlFor={customId} className="pick-row">
+          <Pipette size={16} aria-hidden="true" />
+          <span>لون آخر</span>
+          <div className="spacer" />
+          <input id={customId} type="color" className="color-input"
+                 value={custom} onChange={(e) => setCustom(hexColor(e.target.value) || EMAIL.primary)} />
+        </label>
+        <Button variant="outline" type="button"
+                style={{ marginTop: 'var(--space-2)', width: '100%' }}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => { onPick(custom); close(); }}>
+          تطبيق
+        </Button>
 
-          {/* الطريق المعلومة للعودة. `naf-terms.md` §١٤: «الافتراضي»
-              خيارٌ ظاهر في **كل** قائمة لون لا غيابُ خيار — ومن لوّن
-              كلمةً بلا هذا الخيار يصير تراجعُه تخميناً. ولا يُكتب «بلا
-              لون»: اللون قائم دائماً، والافتراضي لونُ السمة لا العدم. */}
-          <Button variant="outline" type="button"
-                  style={{ marginTop: 'var(--space-2)', width: '100%' }}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => { onPick(''); close(); }}>
-            <Eraser size={16} /> الافتراضي
-          </Button>
-        </Card>
-      )}
-    </Popover>
+        {/* الطريق المعلومة للعودة. `naf-terms.md` §١٤: «الافتراضي»
+            خيارٌ ظاهر في **كل** قائمة لون لا غيابُ خيار — ومن لوّن
+            كلمةً بلا هذا الخيار يصير تراجعُه تخميناً. ولا يُكتب «بلا
+            لون»: اللون قائم دائماً، والافتراضي لونُ السمة لا العدم. */}
+        <Button variant="outline" type="button"
+                style={{ marginTop: 'var(--space-2)', width: '100%' }}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => { onPick(''); close(); }}>
+          <Eraser size={16} /> الافتراضي
+        </Button>
+      </PopoverContent>
+    </RegistryPopover>
   );
 }
