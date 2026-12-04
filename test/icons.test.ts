@@ -70,11 +70,13 @@ describe('naf-icons.md', () => {
        — وأسماءٌ دخلت مع مزامنة الخريطة بالسجلّ، وكلها نثرٌ لا صفّ:
          `EyeDropper` واجهةُ المتصفح لا أيقونة، و`CurrencyDollar` اسمٌ يُنهى
          عنه، و`Inactive`/`Disabled` حالتان في مصطلحات المنصة، و
-         `HighlighterOff` رمزٌ لا وجود له يُعلَّل به غيابُ أيقونة. */
+         `HighlighterOff` رمزٌ لا وجود له يُعلَّل به غيابُ أيقونة.
+       — و`Alert` مكوّن السجلّ لا أيقونة: يُذكر في «رسائل الحقول والنماذج»
+         تمييزاً لسطر الرسالة عن التنبيه. */
     const documented = new Set([
       'AlignLeft', 'AlignRight',
       'Facebook', 'Instagram', 'Youtube', 'Linkedin',
-      'Money',
+      'Money', 'Alert',
       'EyeDropper', 'CurrencyDollar', 'Inactive', 'Disabled', 'HighlighterOff',
     ]);
     const unknown = [...known].filter((n) => !documented.has(n) && !(n in mod));
