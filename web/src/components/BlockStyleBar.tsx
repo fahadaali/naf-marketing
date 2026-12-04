@@ -62,7 +62,7 @@ export default function BlockStyleBar({
 
   return (
     <div className="style-bar">
-      <span className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+      <span className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', alignItems: 'center', gap: 'var(--space-1)' }}>
         <Palette size={16} /> التخصيص
       </span>
 
@@ -140,7 +140,7 @@ export default function BlockStyleBar({
       )}
 
       {has('full') && (
-        <label className="row" style={{ gap: 6, fontSize: 'var(--text-xs)', cursor: 'pointer' }}>
+        <label className="row" style={{ gap: 'var(--space-2)', fontSize: 'var(--text-xs)', cursor: 'pointer' }}>
           <input type="checkbox" checked={!!s.full} onChange={(e) => set({ full: e.target.checked || undefined })} />
           بعرض كامل
         </label>

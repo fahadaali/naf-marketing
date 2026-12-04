@@ -79,8 +79,8 @@ export function FieldModal({
             // الحقل الوحيد في النافذة يأخذ التركيز فور فتحها
             autoFocus
           />
-          {hint && <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '4px 0 0' }}>{hint}</p>}
-          {error && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: '4px 0 0' }}>{error}</p>}
+          {hint && <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>{hint}</p>}
+          {error && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>{error}</p>}
         </div>
         <div className="row" style={{ gap: 'var(--space-2)' }}>
           <div className="spacer" />

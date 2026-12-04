@@ -109,7 +109,7 @@ export default function Calendar() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 16 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
         <h1 className="page-title">التقويم</h1>
         <div className="seg">
           <button type="button" className={layer === 'plan' ? 'on' : ''} aria-pressed={layer === 'plan'} onClick={() => setLayer('plan')}>خطة المحتوى</button>
@@ -140,7 +140,7 @@ export default function Calendar() {
         {layer === 'plan' && truncated && <p className="muted cal-note">النطاق أوسع من أن يُعرض كاملاً. ضيّق النطاق الزمني.</p>}
         {layer === 'plan' && !err && !loadingPlan && planned.length === 0 && <p className="muted cal-note">لا أفكار في هذا الشهر بعد. أضف أول فكرة.</p>}
         <div className="cal-scroll">
-          <div className="cal-grid" style={{ marginBottom: 6 }}>
+          <div className="cal-grid" style={{ marginBottom: 'var(--space-2)' }}>
             {['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'].map((d) => (
               <div className="cal-head" key={d}>{d}</div>
             ))}

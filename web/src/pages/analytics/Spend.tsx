@@ -65,7 +65,7 @@ export default function Spend({ canManage, period, start, onSaved }: {
   }
 
   return (
-    <div className="card" style={{ marginTop: 16 }}>
+    <div className="card" style={{ marginTop: 'var(--space-4)' }}>
       <div className="row">
         <h4 style={{ margin: 0 }}>الإنفاق الإعلاني</h4>
         <div className="spacer" />
@@ -76,7 +76,7 @@ export default function Spend({ canManage, period, start, onSaved }: {
         )}
       </div>
 
-      <div className="table-scroll" style={{ marginTop: 12 }}>
+      <div className="table-scroll" style={{ marginTop: 'var(--space-3)' }}>
         <table className="table">
           <thead>
             <tr><th>المنصة</th><th>المبلغ</th><th>الظهور</th><th>النقرات</th><th>المصدر</th></tr>
@@ -85,7 +85,7 @@ export default function Spend({ canManage, period, start, onSaved }: {
             {rows.map((r) => (
               <tr key={r.id}>
                 <td>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     <PlatformIcon platform={r.platform} size={16} /> {spendChannelLabel(r.platform, labels)}
                   </span>
                 </td>
@@ -106,7 +106,7 @@ export default function Spend({ canManage, period, start, onSaved }: {
       </div>
 
       {canManage && (
-        <div className="row" style={{ alignItems: 'flex-end', gap: 12, marginTop: 12 }}>
+        <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
           <div className="field" style={{ margin: 0, minWidth: 150 }}>
             <label htmlFor="sp-platform">المنصة</label>
             <select id="sp-platform" className="select" value={form.platform} onChange={(e) => setForm({ ...form, platform: e.target.value })}>

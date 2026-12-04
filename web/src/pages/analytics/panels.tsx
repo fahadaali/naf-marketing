@@ -43,7 +43,7 @@ export function PlatformBreakdown({ data }: { data: DashboardData | null }) {
     <div className="card">
       <h4 style={{ marginTop: 0 }}>الأداء حسب المنصة</h4>
       {rows.map((p) => (
-        <div key={p.platform} style={{ marginBottom: 10 }}>
+        <div key={p.platform} style={{ marginBottom: 'var(--space-3)' }}>
           <div className="row" style={{ fontSize: 'var(--text-xs)' }}>
             <PlatformIcon platform={p.platform} size={16} />
             <span>{platformLabel(p.platform)}</span>
@@ -67,7 +67,7 @@ export function CampaignPerformance({ data }: { data: DashboardData | null }) {
     <div className="card">
       <h4 style={{ marginTop: 0 }}>أداء الحملات</h4>
       {rows.map((c) => (
-        <div key={c.id} style={{ marginBottom: 10 }}>
+        <div key={c.id} style={{ marginBottom: 'var(--space-3)' }}>
           <div className="row" style={{ fontSize: 'var(--text-xs)' }}>
             <span>{c.name}</span>
             <div className="spacer" />
@@ -102,13 +102,13 @@ export function TopPosts({ data }: { data: DashboardData | null }) {
                 title={p.external_url ? 'فتح المنشور على المنصة' : undefined}
               >
                 <td>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     {p.external_url && <ExternalLink size={16} style={{ opacity: 0.55, flexShrink: 0 }} />}
                     {p.title}
                   </span>
                 </td>
                 <td>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     <PlatformIcon platform={p.platform} size={16} /> {platformLabel(p.platform)}
                   </span>
                 </td>
@@ -133,9 +133,9 @@ export function PipelineStatus({ data }: { data: DashboardData | null }) {
       <h4 style={{ marginTop: 0 }}>حالة خط الإنتاج</h4>
       <div className="row">
         {(data?.pipeline || []).map((s) => (
-          <div key={s.status} style={{ marginInlineEnd: 12 }}>
+          <div key={s.status} style={{ marginInlineEnd: 'var(--space-3)' }}>
             <StatusBadge status={s.status} />
-            <strong style={{ marginInlineStart: 6 }}><bdi>{formatNumber(s.count)}</bdi></strong>
+            <strong style={{ marginInlineStart: 'var(--space-2)' }}><bdi>{formatNumber(s.count)}</bdi></strong>
           </div>
         ))}
         {(data?.pipeline || []).length === 0 && <p className="muted">لا محتوى بعد. ابدأ بأول محتوى.</p>}
@@ -156,7 +156,7 @@ export function StaleAlerts() {
   if (!alerts.length) return null;
 
   return (
-    <div className="card" style={{ marginTop: 16, borderColor: 'var(--warning)' }}>
+    <div className="card" style={{ marginTop: 'var(--space-4)', borderColor: 'var(--warning)' }}>
       <h4 style={{ marginTop: 0 }} className="row"><TriangleAlert size={16} /> محتوى متأخر بحاجة لمتابعة</h4>
       <div className="table-scroll">
         <table className="table">
@@ -191,20 +191,20 @@ export function TeamPerformance() {
 
   if (err) {
     return (
-      <div className="card" style={{ marginTop: 16 }}>
+      <div className="card" style={{ marginTop: 'var(--space-4)' }}>
         <h4 style={{ marginTop: 0 }}>أداء الفريق</h4>
         <p className="err" style={{ margin: 0 }}>{err}</p>
-        <button className="btn ghost sm" style={{ marginTop: 8 }} onClick={load}>إعادة المحاولة</button>
+        <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={load}>إعادة المحاولة</button>
       </div>
     );
   }
 
   return (
-    <div className="grid cols-2" style={{ marginTop: 16 }}>
+    <div className="grid cols-2" style={{ marginTop: 'var(--space-4)' }}>
       <div className="card">
         <h4 style={{ marginTop: 0 }}>إنتاجية الكتّاب</h4>
         {(perf?.writers || []).map((w: any) => (
-          <div key={w.id} style={{ marginBottom: 10 }}>
+          <div key={w.id} style={{ marginBottom: 'var(--space-3)' }}>
             <div className="row" style={{ fontSize: 'var(--text-xs)' }}>
               <span>{w.name}</span>
               <div className="spacer" />
@@ -255,9 +255,9 @@ export function ReputationCard() {
   const trend: any[] = rep.trend || [];
 
   return (
-    <div className="card" style={{ marginBottom: 16 }}>
+    <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
       <h4 style={{ marginTop: 0 }}>السمعة والتقييمات</h4>
-      <div className="grid cols-4" style={{ marginBottom: 14 }}>
+      <div className="grid cols-4" style={{ marginBottom: 'var(--space-4)' }}>
         <div className="card stat"><div className="num"><RatingValue value={t.avg_rating} size={16} /></div><div className="label">متوسط التقييم</div></div>
         <div className="card stat"><div className="num"><bdi>{formatNumber(t.count)}</bdi></div><div className="label">عدد التقييمات</div></div>
         <div className="card stat"><div className="num"><bdi>{formatNumber(t.negative)}</bdi></div><div className="label">تقييمات سلبية</div></div>
@@ -266,11 +266,11 @@ export function ReputationCard() {
 
       <div className="grid cols-2">
         <div>
-          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 8 }}>توزيع النجوم</div>
+          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)' }}>توزيع النجوم</div>
           {[5, 4, 3, 2, 1].map((star) => {
             const n = dist.find((d) => Number(d.rating) === star)?.count || 0;
             return (
-              <div key={star} style={{ marginBottom: 6 }}>
+              <div key={star} style={{ marginBottom: 'var(--space-2)' }}>
                 <div className="row" style={{ fontSize: 'var(--text-xs)' }}>
                   <span><RatingValue value={star} size={16} /></span>
                   <div className="spacer" />
@@ -282,23 +282,23 @@ export function ReputationCard() {
           })}
         </div>
         <div>
-          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 8 }}>اتجاه المتوسط الشهري</div>
+          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)' }}>اتجاه المتوسط الشهري</div>
           {trend.length === 0 && (
             <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>العيّنة لا تكفي للاستنتاج. تزداد الدقّة كلما اتّسعت البيانات.</p>
           )}
           {trend.map((m) => (
-            <div key={m.month} style={{ marginBottom: 6 }}>
+            <div key={m.month} style={{ marginBottom: 'var(--space-2)' }}>
               <div className="row" style={{ fontSize: 'var(--text-xs)' }}>
                 <span><bdi>{m.month}</bdi></span>
                 <div className="spacer" />
-                <span className="muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span className="muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                   <RatingValue value={m.avg_rating} size={16} /> · <bdi>{m.count}</bdi>
                 </span>
               </div>
               <Bar value={Number(m.avg_rating)} max={5} />
             </div>
           ))}
-          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 10 }}>
+          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 'var(--space-3)' }}>
             معدل الرد على كل التفاعلات: <strong><bdi>{rep.engagement?.reply_rate}%</bdi></strong>{' '}
             (<bdi>{rep.engagement?.replied}</bdi> من <bdi>{rep.engagement?.total}</bdi>)
           </div>
@@ -319,7 +319,7 @@ export function HeatmapLink() {
   if (!url) return null;
 
   return (
-    <div className="card" style={{ marginBottom: 16 }}>
+    <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
       <div className="row">
         <h4 style={{ margin: 0 }}>خريطة الحرارة</h4>
         <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>
@@ -358,7 +358,7 @@ export function BestTimesCard({ platform }: { platform: string }) {
   const maxHour = Math.max(1, ...topHours.map((h) => h.avg_engagement || 0));
 
   return (
-    <div className="card" style={{ marginBottom: 16 }}>
+    <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
       <div className="row">
         <h4 style={{ marginTop: 0, marginBottom: 0 }}>أفضل أوقات النشر</h4>
         <div className="spacer" />
@@ -371,11 +371,11 @@ export function BestTimesCard({ platform }: { platform: string }) {
           العيّنة لا تكفي للاستنتاج. تزداد الدقّة كلما اتّسعت البيانات.
         </p>
       )}
-      <div className="grid cols-2" style={{ marginTop: 10 }}>
+      <div className="grid cols-2" style={{ marginTop: 'var(--space-3)' }}>
         <div>
-          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 8 }}>حسب اليوم</div>
+          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)' }}>حسب اليوم</div>
           {days.map((d) => (
-            <div key={d.day} style={{ marginBottom: 6 }}>
+            <div key={d.day} style={{ marginBottom: 'var(--space-2)' }}>
               <div className="row" style={{ fontSize: 'var(--text-xs)' }}>
                 <span>{DAY_AR[d.day] || d.day}</span>
                 <div className="spacer" />
@@ -386,9 +386,9 @@ export function BestTimesCard({ platform }: { platform: string }) {
           ))}
         </div>
         <div>
-          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 8 }}>أفضل الساعات</div>
+          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)' }}>أفضل الساعات</div>
           {topHours.map((h) => (
-            <div key={h.hour} style={{ marginBottom: 6 }}>
+            <div key={h.hour} style={{ marginBottom: 'var(--space-2)' }}>
               <div className="row" style={{ fontSize: 'var(--text-xs)' }}>
                 <span>{hourLabel(h.hour)}</span>
                 <div className="spacer" />
@@ -398,7 +398,7 @@ export function BestTimesCard({ platform }: { platform: string }) {
             </div>
           ))}
           {days[0] && topHours[0] && (
-            <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 10 }}>
+            <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 'var(--space-3)' }}>
               الأفضل: <strong>{DAY_AR[days[0].day]}</strong> عند <strong>{hourLabel(topHours[0].hour)}</strong>
             </p>
           )}

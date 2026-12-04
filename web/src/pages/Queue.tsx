@@ -26,9 +26,9 @@ export default function Queue() {
       <p className="page-sub">المحتوى المنتظر للمراجعة أو الاعتماد النهائي</p>
 
       {err && (
-        <div className="card" style={{ marginBottom: 12 }}>
+        <div className="card" style={{ marginBottom: 'var(--space-3)' }}>
           <p className="err" style={{ margin: 0 }}>{err}</p>
-          <button className="btn ghost sm" style={{ marginTop: 8 }} onClick={load}>إعادة المحاولة</button>
+          <button className="btn ghost sm" style={{ marginTop: 'var(--space-2)' }} onClick={load}>إعادة المحاولة</button>
         </div>
       )}
 

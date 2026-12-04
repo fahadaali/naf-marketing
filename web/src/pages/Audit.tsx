@@ -47,8 +47,8 @@ export default function Audit() {
       <h1 className="page-title">سجل التدقيق</h1>
       <p className="page-sub">من فعل ماذا ومتى — الإجراءات الإدارية والحساسة على المنصة</p>
 
-      <div className="card" style={{ marginBottom: 16 }}>
-        <div className="row" style={{ gap: 16, alignItems: 'flex-end' }}>
+      <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+        <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>
           <div className="field" style={{ margin: 0, minWidth: 200 }}>
             <label>نوع الإجراء</label>
             <select className="select" value={action} onChange={(e) => setAction(e.target.value)}>

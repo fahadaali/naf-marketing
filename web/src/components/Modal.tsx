@@ -13,7 +13,7 @@ export default function Modal({
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <div className="row" style={{ marginBottom: 18 }}>
+        <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
           <h3 style={{ margin: 0 }}>{title}</h3>
           <div className="spacer" />
           <button className="naf-icon-btn" onClick={onClose} aria-label="إغلاق">

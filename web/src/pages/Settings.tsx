@@ -36,7 +36,7 @@ export default function Settings() {
   return (
     <div>
       <h1 className="page-title">الإعدادات والمستخدمون</h1>
-      <div className="row" style={{ marginBottom: 16 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-4)' }}>
         {tabs.map((t) => (
           <button key={t.id} className={`btn sm ${tab === t.id ? '' : 'ghost'}`} onClick={() => setTab(t.id)}>{t.label}</button>
         ))}
@@ -79,10 +79,10 @@ function Users() {
 
   return (
     <div className="card">
-      <div className="row" style={{ marginBottom: 4 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-1)' }}>
         <h3 style={{ margin: 0 }}>المستخدمون</h3>
       </div>
-      <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 0, marginBottom: 12 }}>
+      <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 0, marginBottom: 'var(--space-3)' }}>
         العضوية من الدخول الموحّد. يظهر العضو هنا بعد أول دخول له، ثم يُمنح دوره.
       </p>
       <div className="table-scroll">
@@ -187,7 +187,7 @@ function Feeds() {
   return (
     <div className="card">
       <h3 style={{ marginTop: 0 }}>خلاصات RSS</h3>
-      <div className="row" style={{ marginBottom: 12 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
         <input className="input" style={{ flex: 2 }} placeholder="رابط الخلاصة https://..." value={url} onChange={(e) => setUrl(e.target.value)} />
         <input className="input" style={{ flex: 1 }} placeholder="عنوان (اختياري)" value={title} onChange={(e) => setTitle(e.target.value)} />
         <button className="btn" onClick={add}><Plus size={20} /> إضافة</button>
@@ -270,7 +270,7 @@ function Platforms() {
 
       <div className="field">
         <label>المنصات المعروفة (فعّل/عطّل)</label>
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 10 }}>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 'var(--space-3)' }}>
           {KNOWN_PLATFORMS.map((p) => {
             const on = enabled.includes(p);
             return (
@@ -280,7 +280,7 @@ function Platforms() {
                 onClick={() => toggle(p)}
                 className="card"
                 style={{
-                  display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', cursor: 'pointer',
+                  display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3) var(--space-3)', cursor: 'pointer',
                   borderColor: on ? 'var(--primary)' : 'var(--border)',
                   background: on ? 'var(--primary-soft)' : 'var(--card)',
                 }}
@@ -300,7 +300,7 @@ function Platforms() {
           <label>منصات مخصّصة</label>
           <div className="row">
             {customEnabled.map((k) => (
-              <span key={k} className="badge gray" style={{ gap: 8, padding: '6px 10px' }}>
+              <span key={k} className="badge gray" style={{ gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)' }}>
                 <PlatformIcon platform={k} size={16} /> {platformLabel(k, labels)}
                 <button type="button" className="row-link" title="حذف" onClick={() => removeCustom(k)}><Trash2 size={16} /></button>
               </span>
@@ -316,7 +316,7 @@ function Platforms() {
           <input className="input" style={{ flex: 1 }} placeholder="الاسم بالعربية" value={customLabel} onChange={(e) => setCustomLabel(e.target.value)} />
           <button className="btn ghost" onClick={addCustom}><Plus size={20} /> إضافة</button>
         </div>
-        {err && <p className="err" style={{ marginTop: 6 }}>{err}</p>}
+        {err && <p className="err" style={{ marginTop: 'var(--space-2)' }}>{err}</p>}
       </div>
 
       <div className="field">
@@ -377,8 +377,8 @@ function ProviderWebhook() {
   }
 
   return (
-    <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 12 }}>
-      <div className="row" style={{ marginBottom: 8 }}>
+    <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 'var(--space-3)' }}>
+      <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
         <strong style={{ fontSize: 'var(--text-sm)' }}>الاستقبال الفوري (Webhook)</strong>
         <div className="spacer" />
         <button className="btn ghost sm" onClick={register} disabled={busy}>تسجيل نقطة الاستقبال</button>
@@ -389,7 +389,7 @@ function ProviderWebhook() {
       </p>
       {msg && <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>{msg}</p>}
       {hooks.map((h) => (
-        <div key={h.id} className="row" style={{ gap: 10, marginBottom: 6, alignItems: 'center' }}>
+        <div key={h.id} className="row" style={{ gap: 'var(--space-3)', marginBottom: 'var(--space-2)', alignItems: 'center' }}>
           <span className="muted" style={{ fontSize: 'var(--text-xs)', flex: 1, wordBreak: 'break-all' }}>{h.url || h.id}</span>
           <button className="btn ghost sm" onClick={() => remove(h.id)} disabled={busy}>حذف</button>
         </div>
@@ -443,7 +443,7 @@ function AutoResponse() {
   }
 
   return (
-    <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 12 }}>
+    <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 'var(--space-3)' }}>
       <strong style={{ fontSize: 'var(--text-sm)' }}>الرد التلقائي على الرسائل الخاصة</strong>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         يُرسل لكل من يراسل حسابات الشركة على فيسبوك وإنستغرام وإكس، ولا يتكرّر للمُراسِل نفسه قبل المدة المختارة.
@@ -602,8 +602,8 @@ function AITones() {
       </p>
 
       {tones.map((t, i) => (
-        <div className="card" key={i} style={{ marginBottom: 12, background: 'color-mix(in oklab, var(--muted) 35%, transparent)' }}>
-          <div className="row" style={{ marginBottom: 8 }}>
+        <div className="card" key={i} style={{ marginBottom: 'var(--space-3)', background: 'color-mix(in oklab, var(--muted) 35%, transparent)' }}>
+          <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
             <div className="field" style={{ margin: 0, width: 220 }}>
               <label>الاسم المعروض</label>
               <input className="input" value={t.label} onChange={(e) => update(i, 'label', e.target.value)} />
@@ -672,7 +672,7 @@ function PlatformPrompts() {
       {enabled.length === 0 && <p className="muted">فعّل منصات من تبويب «المنصات والمزوّد» أولاً.</p>}
       {enabled.map((k) => (
         <div className="field" key={k}>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
             <PlatformIcon platform={k} size={16} /> {platformLabel(k, labels)}
           </label>
           <textarea
@@ -804,7 +804,7 @@ function NotificationSettings() {
           <input className="input" value={from} onChange={(e) => setFrom(e.target.value)} placeholder="notifications@naflaw.sa" />
         </div>
       </div>
-      <div className="row" style={{ gap: 'var(--space-2)', marginBottom: 4 }}>
+      <div className="row" style={{ gap: 'var(--space-2)', marginBottom: 'var(--space-1)' }}>
         <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>حالة المزوّد</span>
         {email && <ConnectionBadge kind="configured" on={email.configured} />}
       </div>
@@ -813,13 +813,13 @@ function NotificationSettings() {
         مفتاح Resend يُضبط عبر Cloudflare Secrets (<code>EMAIL_PROVIDER_API_KEY</code>) ولا يُدار من هنا.
       </p>
 
-      <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 12, marginBottom: 12 }}>
+      <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)', marginBottom: 'var(--space-3)' }}>
         <strong style={{ fontSize: 'var(--text-sm)' }}>النشرة والمقالات</strong>
-        <div className="grid cols-2" style={{ marginTop: 8 }}>
+        <div className="grid cols-2" style={{ marginTop: 'var(--space-2)' }}>
           <div className="field">
             <label>نطاق الموقع العام</label>
             <input className="input" value={siteUrl} onChange={(e) => setSiteUrl(e.target.value)} placeholder="https://naf.sa" />
-            <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '4px 0 0' }}>
+            <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>
               اتركه فارغاً لاستخدام نطاق التطبيق. اضبطه بعد ربط النطاق ليظهر في روابط المقالات والرسائل.
             </p>
           </div>
@@ -828,12 +828,12 @@ function NotificationSettings() {
             <input className="input" value={articlePath} onChange={(e) => setArticlePath(e.target.value)} placeholder="/articles" />
           </div>
         </div>
-        <label className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', gap: 6, cursor: 'pointer', marginTop: 6 }}>
+        <label className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', gap: 'var(--space-2)', cursor: 'pointer', marginTop: 'var(--space-2)' }}>
           <input type="checkbox" checked={welcomeOn} onChange={(e) => setWelcomeOn(e.target.checked)} />
           إرسال رسالة ترحيب آلية عند الاشتراك
         </label>
         {welcomeOn && (
-          <div style={{ marginTop: 8 }}>
+          <div style={{ marginTop: 'var(--space-2)' }}>
             <div className="field">
               <label>عنوان رسالة الترحيب</label>
               <input className="input" value={welcomeSubject} onChange={(e) => setWelcomeSubject(e.target.value)} />
@@ -910,7 +910,7 @@ function Integrations() {
         تُضبط عبر Cloudflare Secrets؛ هنا تضبط معرّف الحساب والمشروع فقط.
       </p>
 
-      <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 16 }}>
+      <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 'var(--space-4)' }}>
         <div className="row">
           <span>حالة الاتصال بالمفاتيح السرية:</span>
           <ConnectionBadge kind="configured" on={!!status?.configured} />
@@ -949,11 +949,11 @@ function Integrations() {
       </div>
 
       {msg && <p className="ok">{msg}</p>}
-      <div className="row" style={{ marginBottom: 10 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
         <button className="btn" onClick={save}>حفظ إعدادات بيسكامب</button>
         <button className="btn ghost" onClick={resync} disabled={!status?.mgmt_set}>إعادة مزامنة المحتوى</button>
       </div>
-      <div className="row" style={{ gap: 10, alignItems: 'flex-end' }}>
+      <div className="row" style={{ gap: 'var(--space-3)', alignItems: 'flex-end' }}>
         <div className="field" style={{ margin: 0, minWidth: 120 }}>
           <label>فترة التقرير</label>
           <select className="select" value={reportPeriod} onChange={(e) => setReportPeriod(e.target.value as any)}>
@@ -994,8 +994,8 @@ function IntegrationHealth() {
   const fmt = (t: string | null) => (t ? formatRiyadh(t) : '—');
 
   return (
-    <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 12 }}>
-      <div className="row" style={{ marginBottom: 8 }}>
+    <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginBottom: 'var(--space-3)' }}>
+      <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
         <strong style={{ fontSize: 'var(--text-sm)' }}>صحّة التكامل</strong>
         <div className="spacer" />
         <button className="btn ghost sm" onClick={load} disabled={busy}>{busy ? 'جارٍ…' : 'تحديث'}</button>
@@ -1005,10 +1005,10 @@ function IntegrationHealth() {
       {h.accounts_error ? (
         <p className="err" style={{ fontSize: 'var(--text-xs)' }}>تعذّر جلب الحسابات: {h.accounts_error}</p>
       ) : (
-        <div style={{ marginBottom: 10 }}>
-          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 4 }}>الحسابات المربوطة لدى المزوّد</div>
+        <div style={{ marginBottom: 'var(--space-3)' }}>
+          <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-1)' }}>الحسابات المربوطة لدى المزوّد</div>
           {(h.accounts || []).map((a: any) => (
-            <div key={a.id} className="row" style={{ fontSize: 'var(--text-xs)', gap: 8, marginBottom: 4 }}>
+            <div key={a.id} className="row" style={{ fontSize: 'var(--text-xs)', gap: 'var(--space-2)', marginBottom: 'var(--space-1)' }}>
               <PlatformIcon platform={a.platform} size={16} />
               <span>{platformLabel(a.platform)}</span>
               <span className="muted">{a.name}</span>
@@ -1021,14 +1021,14 @@ function IntegrationHealth() {
       )}
 
       {/* الويب هوك */}
-      <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 8 }}>
+      <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)' }}>
         الاستقبال الفوري:{' '}
         {(h.webhooks || []).length > 0
           ? <ConnectionBadge kind="enabled" on /> : <ConnectionBadge kind="enabled" on={false} />}
       </div>
 
       {/* حالة المزامنة المحلية */}
-      <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: 4 }}>
+      <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: 'var(--space-1)' }}>
         <div className="row"><span className="muted">آخر سحب تحليلات</span><div className="spacer" /><span>{fmt(L.analytics_last)} ({L.analytics_count})</span></div>
         <div className="row"><span className="muted">آخر عنصر في الصندوق</span><div className="spacer" /><span>{fmt(L.inbox_last)} ({L.inbox_count})</span></div>
         <div className="row">
@@ -1036,7 +1036,7 @@ function IntegrationHealth() {
           <div className="spacer" />
           <span>
             <bdi>{L.schedules_pending}</bdi> بانتظار
-            {L.schedules_failed > 0 && <span className="badge red" style={{ marginInlineStart: 6 }}><bdi>{L.schedules_failed}</bdi> فاشل</span>}
+            {L.schedules_failed > 0 && <span className="badge red" style={{ marginInlineStart: 'var(--space-2)' }}><bdi>{L.schedules_failed}</bdi> فاشل</span>}
           </span>
         </div>
       </div>

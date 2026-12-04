@@ -252,7 +252,7 @@ export default function ContentManagement() {
 
   return (
     <div>
-      <div className="row" style={{ marginBottom: 6 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
         <div>
           <h1 className="page-title">إدارة المحتوى</h1>
           <p className="page-sub" style={{ margin: 0 }}>عرض وتتبّع ومعالجة كل المحتوى في مختلف مراحله</p>
@@ -263,7 +263,7 @@ export default function ContentManagement() {
       </div>
 
       {/* شرائح الحالة (فلترة سريعة) */}
-      <div className="row" style={{ margin: '16px 0' }}>
+      <div className="row" style={{ margin: 'var(--space-4) 0' }}>
         <button type="button" className={`chip-stat ${fStatus === '' ? 'on' : ''}`}
                 aria-pressed={fStatus === ''} onClick={() => setFStatus('')}>
           الكل <b><bdi>{posts.length}</bdi></b>
@@ -279,11 +279,11 @@ export default function ContentManagement() {
       </div>
 
       {/* شريط الأدوات */}
-      <div className="card" style={{ marginBottom: 16, padding: 14 }}>
+      <div className="card" style={{ marginBottom: 'var(--space-4)', padding: 'var(--space-4)' }}>
         <div className="row">
           <div style={{ position: 'relative', flex: 1, minWidth: 200 }}>
-            <Search size={16} style={{ position: 'absolute', insetInlineStart: 12, top: 11, color: 'var(--muted-foreground)' }} />
-            <input className="input" style={{ paddingInlineStart: 36 }} placeholder="بحث في العنوان والمحتوى…" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <Search size={16} style={{ position: 'absolute', insetInlineStart: 'var(--space-3)', top: 'var(--space-3)', color: 'var(--muted-foreground)' }} />
+            <input className="input" style={{ paddingInlineStart: 'var(--space-9)' }} placeholder="بحث في العنوان والمحتوى…" value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
           <select className="select" style={{ width: 150 }} value={fSource} onChange={(e) => setFSource(e.target.value)}>
             <option value="">كل المصادر</option>
@@ -331,7 +331,7 @@ export default function ContentManagement() {
           />
         </div>
 
-        <div className="row" style={{ marginTop: 12 }}>
+        <div className="row" style={{ marginTop: 'var(--space-3)' }}>
           <div className="seg seg-scroll">
             <button type="button" className={view === 'table' ? 'on' : ''} aria-pressed={view === 'table'} onClick={() => setView('table')}><Table2 size={20} /> جدول</button>
             <button type="button" className={view === 'kanban' ? 'on' : ''} aria-pressed={view === 'kanban'} onClick={() => setView('kanban')}><LayoutGrid size={20} /> كانبان</button>
@@ -469,7 +469,7 @@ export default function ContentManagement() {
 function TableView({ rows, sel, toggleSel, allSelected, selectAll, sortKey, sortDir, toggleSort, navigate, canDelete, onDelete, onPlatforms }: any) {
   const Sort = ({ k, label }: { k: string; label: string }) => (
     <th style={{ cursor: 'pointer' }} onClick={() => toggleSort(k)}>
-      <span className="row" style={{ gap: 4, display: 'inline-flex' }}>
+      <span className="row" style={{ gap: 'var(--space-1)', display: 'inline-flex' }}>
         {label}
         <ArrowUpDown
           size={16}

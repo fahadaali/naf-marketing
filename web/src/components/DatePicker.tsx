@@ -253,8 +253,8 @@ export function DateTimePicker({
     <>
       <CalGrid month={month} setMonth={setMonth} start={datePart} end="" onPick={(s) => onChange(`${s}T${timePart || '12:00'}`)} />
       <div className="dp-time">
-        <label style={{ fontSize: 'var(--text-xs)', color: 'var(--muted-foreground)', display: 'block', marginBottom: 4 }}>الوقت</label>
-        <div className="row" style={{ gap: 8 }}>
+        <label style={{ fontSize: 'var(--text-xs)', color: 'var(--muted-foreground)', display: 'block', marginBottom: 'var(--space-1)' }}>الوقت</label>
+        <div className="row" style={{ gap: 'var(--space-2)' }}>
           <Clock size={16} />
           <TimeInput value={timePart} onChange={(t) => onChange(`${datePart || ymd(new Date())}T${t}`)} />
         </div>

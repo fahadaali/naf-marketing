@@ -1,5 +1,5 @@
-/* من سجلّ ناف: fahadaali/naf-ui — العنصر «naf-theme-toggle».
-   منقول كما هو عدا مسار استيراد cn. لا تعدّل هذا الملف —
+/* من سجلّ ناف: fahadaali/naf-ui#v2.6.0 — العنصر «naf-theme-toggle».
+   منقول كما هو عدا مسارات الاستيراد المحلية. لا تعدّل هذا الملف —
    أي تغيير يحدث في السجلّ أولاً ثم يُنقل إلى المنصات الخمس. */
 
 "use client"
@@ -17,11 +17,20 @@ import { cn } from "../../lib/utils"
 // الاختيار يُحفظ، ويُطبَّق بوضع صنف .dark على عنصر الجذر — وهو ما يتوقّعه
 // naf-theme.css عبر @custom-variant dark.
 //
+// موضعه ثابت: «المظهر» في قائمة الحساب، في كل منصة وفي المركز. والاختيار
+// واحدٌ في حساب القارئ — يغيّره في منصةٍ فيجده في الأخرى وفي المركز. فالمنصة
+// تمرّر `value` من ملف المستخدم وتحفظ ما يصلها في `onValueChange` إلى الحساب.
+// وبلا `value` يعمل وحده بالمتصفّح — للمعاينة لا للمنصات.
+//
 // المصطلحات من naf-terms.md والأيقونات من naf-icons.md. الأيقونات لا تُقلب.
 
 export type ThemeChoice = "system" | "light" | "dark"
 
 const STORAGE_KEY = "naf-theme"
+
+export function isThemeChoice(v: unknown): v is ThemeChoice {
+  return v === "system" || v === "light" || v === "dark"
+}
 
 const OPTIONS: { value: ThemeChoice; label: string; Icon: typeof Sun }[] = [
   { value: "system", label: "يتبع النظام", Icon: Monitor },
@@ -39,12 +48,23 @@ export function readThemeChoice(): ThemeChoice {
   }
 }
 
-/** يطبّق الاختيار على عنصر الجذر ويحفظه. */
+// متابعة النظام على مستوى الصفحة لا المكوّن: المُبدِّل داخل قائمةٍ لا تُركَّب
+// إلا مفتوحة، فمتابعةٌ في المكوّن تموت بإغلاقها.
+let stopWatchingSystem: (() => void) | null = null
+
+/** يطبّق الاختيار على عنصر الجذر ويحفظه نسخةً في المتصفّح. */
 export function applyThemeChoice(choice: ThemeChoice): void {
   const root = document.documentElement
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-  const dark = choice === "dark" || (choice === "system" && systemDark)
+  const mq = window.matchMedia("(prefers-color-scheme: dark)")
+  const dark = choice === "dark" || (choice === "system" && mq.matches)
   root.classList.toggle("dark", dark)
+  stopWatchingSystem?.()
+  stopWatchingSystem = null
+  if (choice === "system") {
+    const onChange = () => root.classList.toggle("dark", mq.matches)
+    mq.addEventListener("change", onChange)
+    stopWatchingSystem = () => mq.removeEventListener("change", onChange)
+  }
   try {
     if (choice === "system") window.localStorage.removeItem(STORAGE_KEY)
     else window.localStorage.setItem(STORAGE_KEY, choice)
@@ -56,6 +76,10 @@ export function applyThemeChoice(choice: ThemeChoice): void {
 export interface ThemeToggleProps extends React.HTMLAttributes<HTMLDivElement> {
   /** مقاس الأيقونة من سلّم الأيقونات: 20 داخل الأزرار — الافتراضي. */
   iconSize?: number
+  /** الاختيار كما في حساب القارئ. يُمرَّر في كل منصة. */
+  value?: ThemeChoice
+  /** يصله الاختيار الجديد ليُحفظ في الحساب. التطبيق على الصفحة يتمّ هنا. */
+  onValueChange?: (value: ThemeChoice) => void
 }
 
 /**
@@ -63,23 +87,25 @@ export interface ThemeToggleProps extends React.HTMLAttributes<HTMLDivElement> {
  * ولأن إخفاء «يتبع النظام» داخل قائمة يجعلها خياراً منسيّاً.
  */
 export const ThemeToggle = React.forwardRef<HTMLDivElement, ThemeToggleProps>(
-  ({ iconSize = 20, className, ...props }, ref) => {
-    const [choice, setChoice] = React.useState<ThemeChoice>("system")
+  ({ iconSize = 20, value, onValueChange, className, ...props }, ref) => {
+    const controlled = value !== undefined
+    const [inner, setInner] = React.useState<ThemeChoice>("system")
+    const choice = controlled ? value : inner
 
-    // القراءة بعد التركيب: localStorage غير متاح أثناء التصيير على الخادم
+    // بلا حساب: القراءة من المتصفّح بعد التركيب — localStorage غير متاح
+    // أثناء التصيير على الخادم.
     React.useEffect(() => {
-      setChoice(readThemeChoice())
-    }, [])
+      if (controlled) return
+      const stored = readThemeChoice()
+      setInner(stored)
+      applyThemeChoice(stored)
+    }, [controlled])
 
-    // «يتبع النظام» تتابع تغيّر تفضيل النظام أثناء فتح الصفحة
-    React.useEffect(() => {
-      applyThemeChoice(choice)
-      if (choice !== "system") return
-      const mq = window.matchMedia("(prefers-color-scheme: dark)")
-      const onChange = () => applyThemeChoice("system")
-      mq.addEventListener("change", onChange)
-      return () => mq.removeEventListener("change", onChange)
-    }, [choice])
+    const select = (next: ThemeChoice) => {
+      if (!controlled) setInner(next)
+      applyThemeChoice(next)
+      onValueChange?.(next)
+    }
 
     return (
       <div
@@ -92,17 +118,17 @@ export const ThemeToggle = React.forwardRef<HTMLDivElement, ThemeToggleProps>(
         )}
         {...props}
       >
-        {OPTIONS.map(({ value, label, Icon }) => {
-          const active = choice === value
+        {OPTIONS.map(({ value: option, label, Icon }) => {
+          const active = choice === option
           return (
             <button
-              key={value}
+              key={option}
               type="button"
               role="radio"
               aria-checked={active}
               aria-label={label}
               title={label}
-              onClick={() => setChoice(value)}
+              onClick={() => select(option)}
               className={cn(
                 "inline-flex size-8 items-center justify-center rounded-sm transition-colors",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",

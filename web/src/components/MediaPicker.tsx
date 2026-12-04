@@ -51,7 +51,7 @@ export default function MediaPicker({ onPick, onClose }: {
 
   return (
     <Modal title="مكتبة الوسائط" onClose={onClose}>
-      <div className="row" style={{ marginBottom: 12 }}>
+      <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
         <label className="btn sm ghost" style={{ cursor: 'pointer' }}>
           <Upload size={20} /> رفع
           <input
@@ -74,7 +74,7 @@ export default function MediaPicker({ onPick, onClose }: {
 
       {!loading && items.length === 0 && (
         <p className="muted" style={{ fontSize: 'var(--text-sm)' }}>
-          <Images size={20} style={{ verticalAlign: -4, marginInlineEnd: 6 }} />
+          <Images size={20} style={{ verticalAlign: -4, marginInlineEnd: 'var(--space-2)' }} />
           لا صورة في المكتبة بعد. ارفع أول صورة.
         </p>
       )}
@@ -93,7 +93,7 @@ export default function MediaPicker({ onPick, onClose }: {
             key={m.id}
             type="button"
             className="media-card"
-            style={{ display: 'block', padding: 0, border: '1px solid var(--border)', borderRadius: 'var(--radius)', overflow: 'hidden', cursor: 'pointer', background: 'var(--card)' }}
+            style={{ display: 'block', padding: 0, border: '1px solid var(--border)', borderRadius: 'var(--radius-row)', overflow: 'hidden', cursor: 'pointer', background: 'var(--card)' }}
             title={m.filename || m.id}
             onClick={() => onPick({ id: m.id, filename: m.filename })}
           >

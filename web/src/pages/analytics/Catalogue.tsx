@@ -63,8 +63,8 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
 
   return (
     <>
-      <div className="card" style={{ marginBottom: 16 }}>
-        <div className="row" style={{ alignItems: 'flex-end', gap: 16 }}>
+      <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
+        <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-4)' }}>
           <div className="field" style={{ margin: 0, minWidth: 200 }}>
             <label htmlFor="cat-layer">الطبقة</label>
             <select id="cat-layer" className="select" value={layer} onChange={(e) => setLayer(e.target.value)}>
@@ -99,14 +99,14 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
                 return (
                   <tr key={d.key}>
                     <td>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                         {d.board_rank !== null && <span className="count-pill"><bdi>{d.board_rank}</bdi></span>}
                         {d.name_ar}
                       </span>
                     </td>
                     <td className="muted">{layerLabel(d.layer)}</td>
                     <td>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                         <Icon size={14} aria-hidden="true" />
                         {CLASS_LABELS[d.class]}
                       </span>
@@ -242,7 +242,7 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
         الفترة المسجَّل فيها: <bdi>{start}</bdi> · {CADENCE_LABELS[period] ?? period}
       </p>
 
-      <div className="row" style={{ alignItems: 'flex-end', gap: 12 }}>
+      <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)' }}>
         <div className="field" style={{ margin: 0 }}>
           <label htmlFor="mv-value">القيمة</label>
           <input id="mv-value" className="input" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} />
@@ -269,7 +269,7 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
 
       {/* المرجعية ثلاث: مقارنةٌ زمنية تُحسب، ومستهدفٌ نلتزم به، ومعيارٌ
           عليه القطاع. والقرار رابعٌ يسأل السؤال قبل أن يُجمع الرقم. */}
-      <div className="row" style={{ alignItems: 'flex-end', gap: 12, marginTop: 12 }}>
+      <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
         <div className="field" style={{ margin: 0, maxWidth: 140 }}>
           <label htmlFor="mv-target">{REFERENCE_LABELS.target}</label>
           <input id="mv-target" className="input" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} />
@@ -285,7 +285,7 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
         <button className="btn ghost" disabled={busy} onClick={saveTarget}><Save size={20} /> حفظ المرجعية</button>
       </div>
 
-      <div className="row" style={{ gap: 12, marginTop: 12 }}>
+      <div className="row" style={{ gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
         <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>
           {REFERENCE_LABELS.reviewed_at}:{' '}
           {def.reviewed_at ? <bdi>{formatRiyadh(def.reviewed_at)}</bdi> : 'لم يُراجع بعد'}

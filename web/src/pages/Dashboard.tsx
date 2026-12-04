@@ -146,7 +146,7 @@ export default function Dashboard() {
       </section>
 
       <div className="card">
-        <div className="row" style={{ marginBottom: 12 }}>
+        <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
           <h3 style={{ margin: 0 }}>أحدث المحتوى</h3>
           <div className="spacer" />
           <Link to="/posts" className="btn ghost sm">الكل</Link>

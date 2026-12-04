@@ -22,8 +22,8 @@
       ووسمان لا واحد: بلا استعلام الوسائط يبقى الشريط فاتحاً حول صفحةٍ
       داكنة — حدٌّ أبيض يحيط بالشاشة على الجوال.
     -->
-    <meta name="theme-color" content="#e8ebed" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1c2433" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e4e6e9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1114" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" type="image/svg+xml" href="/brand/naf-mark.svg" />
     
@@ -42,25 +42,16 @@
     <meta name="apple-mobile-web-app-title" content="التسويق" />
 
     <title>منصة ناف للتسويق</title>
-    <script>
-      // تثبيت المظهر قبل أول رسم لتفادي وميض التبديل.
-      //
-      // غياب المفتاح معناه «يتبع النظام» لا «الوضع الفاتح» — وهو العقد
-      // المسجَّل في naf-theme-toggle. كان الافتراض هنا 'light' صراحةً،
-      // فقارئٌ نظامه داكن ولم يختر شيئاً يُفتح له الفاتح ثم يقفز إلى
-      // الداكن حين يصل المكوّن، وهو الوميض نفسه الذي يمنعه هذا السطر.
-      //
-      // وسمة data-theme أُسقطت: لم تكن تقرأها ورقة أنماط واحدة، والآلية
-      // المسجَّلة صنف .dark على الجذر وحده.
-      (function () {
-        try {
-          var v = localStorage.getItem('naf-theme');
-          var dark = v === 'dark' || (v !== 'light' &&
-            matchMedia('(prefers-color-scheme: dark)').matches);
-          if (dark) document.documentElement.classList.add('dark');
-        } catch (e) {}
-      })();
-    </script>
+    <!--
+      APPEARANCE_BOOT_SCRIPT منسوخ حرفاً بحرف من fahadaali/naf-ui#v2.6.0
+      (registry/naf/ui/appearance-settings.tsx). المنصة بلا تصيير خادم فلا تستورده،
+      ونسخته لا تتحدّث وحدها: تُنسخ ثانيةً في الالتزام نفسه الذي يرفع تثبيت
+      السجلّ، وإلا عاد الوميض أو طُبّق اختيارٌ قديم بصمت (docs/naf-appearance.md).
+
+      يطبّق آخر نسخة في المتصفّح قبل أول رسم؛ وما في حساب القارئ يغلبها حين
+      يصل مع الجلسة (src/auth.tsx).
+    -->
+    <script>try{var t=localStorage.getItem("naf-theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}try{var a=JSON.parse(localStorage.getItem("naf-appearance")||"null");if(a){var r=document.documentElement;if(a.glass)r.dataset.glass=a.glass;if(a.backdrop)r.dataset.backdrop=a.backdrop;if(a.motion===false)r.dataset.backdropMotion="off"}}catch(e){}</script>
   </head>
   <body>
     <div id="root"></div>
