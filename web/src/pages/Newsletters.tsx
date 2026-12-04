@@ -457,8 +457,8 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
       </div>
 
       {nl.status === 'scheduled' && nl.scheduled_at && (
-        <p className="muted" style={{ fontSize: 'var(--text-sm)', marginTop: 0 }}>
-          <CalendarClock size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} />
+        <p className="muted icon-text" style={{ fontSize: 'var(--text-sm)', marginTop: 0 }}>
+          <CalendarClock size={16} />
           مجدول — {formatRiyadh(nl.scheduled_at)}
         </p>
       )}
@@ -655,15 +655,15 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
 
           <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
             <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
-              <strong style={{ fontSize: 'var(--text-sm)' }}><Globe size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> الصفحة العامة</strong>
+              <strong className="icon-text" style={{ fontSize: 'var(--text-sm)' }}><Globe size={16} /> الصفحة العامة</strong>
               <div className="spacer" />
               <button className="btn sm ghost" disabled={saving} onClick={() => save({ web_published: nl.web_published ? 0 : 1 })}>
                 {nl.web_published ? 'إلغاء النشر' : 'نشر الصفحة'}
               </button>
             </div>
             {nl.web_published && publicUrl && (
-              <a className="muted" style={{ fontSize: 'var(--text-xs)', wordBreak: 'break-all' }} href={publicUrl} target="_blank" rel="noreferrer">
-                <ExternalLink size={16} style={{ verticalAlign: -2 }} /> {publicUrl}
+              <a className="muted icon-text" style={{ fontSize: 'var(--text-xs)', wordBreak: 'break-all' }} href={publicUrl} target="_blank" rel="noreferrer">
+                <ExternalLink size={16} /> {publicUrl}
               </a>
             )}
             {!nl.web_published && <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 0 }}>غير منشورة — لن تظهر للعامة.</p>}
@@ -671,7 +671,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
 
           <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
             <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
-              <strong style={{ fontSize: 'var(--text-sm)' }}><Share2 size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> النشر على التواصل</strong>
+              <strong className="icon-text" style={{ fontSize: 'var(--text-sm)' }}><Share2 size={16} /> النشر على التواصل</strong>
               <div className="spacer" />
               <button className="btn sm ghost" onClick={loadSocial}>معاينة الصياغة</button>
             </div>
@@ -720,7 +720,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
 
           {ab && (ab.a?.sent > 0 || ab.b?.sent > 0) && nl.subject_b && (
             <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
-              <strong style={{ fontSize: 'var(--text-sm)' }}><FlaskConical size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> اختبار العنوانين</strong>
+              <strong className="icon-text" style={{ fontSize: 'var(--text-sm)' }}><FlaskConical size={16} /> اختبار العنوانين</strong>
               <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: 'var(--space-1)', marginTop: 'var(--space-2)' }}>
                 <div className="row">
                   <span className="muted">(أ) {nl.subject}</span><div className="spacer" />
@@ -745,7 +745,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
 
           {stats && stats.total > 0 && (
             <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
-              <strong style={{ fontSize: 'var(--text-sm)' }}><MousePointerClick size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> نتائج الإرسال</strong>
+              <strong className="icon-text" style={{ fontSize: 'var(--text-sm)' }}><MousePointerClick size={16} /> نتائج الإرسال</strong>
               <div style={{ fontSize: 'var(--text-xs)', display: 'grid', gap: 'var(--space-1)', marginTop: 'var(--space-2)' }}>
                 <div className="row"><span className="muted">مُسلَّم</span><div className="spacer" /><span>{stats.sent} من {stats.total}</span></div>
                 <div className="row"><span className="muted">فُتحت</span><div className="spacer" /><span>{stats.opened} ({pct(stats.opened, stats.sent)}%)</span></div>
@@ -790,8 +790,8 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
               <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
                 <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>{blockLabel(b.type)}</span>
                 {b.style && (
-                  <span className="muted" style={{ fontSize: 'var(--text-xs)' }} title="هذه الكتلة مخصّصة">
-                    <Palette size={16} style={{ verticalAlign: -3 }} />
+                  <span className="muted icon-text" style={{ fontSize: 'var(--text-xs)' }} title="هذه الكتلة مخصّصة">
+                    <Palette size={16} />
                   </span>
                 )}
                 <div className="spacer" />
@@ -828,7 +828,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
       {preview && (
         <div className="card" style={{ marginTop: 'var(--space-4)' }}>
           <div className="row">
-            <h4 style={{ marginTop: 0, marginBottom: 0 }}><Mail size={16} style={{ verticalAlign: -2, marginInlineEnd: 'var(--space-1)' }} /> معاينة البريد</h4>
+            <h4 className="icon-text" style={{ marginTop: 0, marginBottom: 0 }}><Mail size={16} /> معاينة البريد</h4>
             <div className="spacer" />
             <button className="btn sm ghost" onClick={() => setPreview('')}>إغلاق</button>
           </div>

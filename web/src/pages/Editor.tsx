@@ -496,7 +496,7 @@ export default function Editor() {
                 </button>
               </div>
               <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}>
-                لإرفاق وسيط: ضع المؤشر في المكان المطلوب واضغط زر المشبك <Paperclip size={16} style={{ verticalAlign: -2 }} /> في شريط أدوات المحرر — يُدرَج الوسيط في موضعه (صورة/صوت/فيديو/PDF/وورد/إكسل)، ويمكن اختيار عدّة ملفات معاً فتُدرج بترتيبها. واضغط على الوسيط لاحقاً لاستعراضه.
+                لإرفاق وسيط: ضع المؤشر في المكان المطلوب واضغط <span className="icon-text">زر المشبك <Paperclip size={16} /></span> في شريط أدوات المحرر — يُدرَج الوسيط في موضعه (صورة/صوت/فيديو/PDF/وورد/إكسل)، ويمكن اختيار عدّة ملفات معاً فتُدرج بترتيبها. واضغط على الوسيط لاحقاً لاستعراضه.
               </p>
             </div>
           )}
@@ -1193,7 +1193,7 @@ function KBModal({
       {!loading && (!status?.configured || !status?.project_set) && (
         <div className="card" style={{ background: 'var(--warning-soft)' }}>
           <p style={{ margin: 0 }}>
-            لم يُضبط تكامل بيسكامب بعد. اذهب إلى <b>الإعدادات<ChevronLeft size={16} style={{ verticalAlign: -2 }} />التكاملات</b> لضبط معرّف الحساب والمشروع،
+            لم يُضبط تكامل بيسكامب بعد. اذهب إلى <b className="icon-text">الإعدادات<ChevronLeft size={16} />التكاملات</b> لضبط معرّف الحساب والمشروع،
             واضبط الأسرار عبر Cloudflare. عندها ستظهر ملفات «مركز المعرفة» هنا.
           </p>
         </div>

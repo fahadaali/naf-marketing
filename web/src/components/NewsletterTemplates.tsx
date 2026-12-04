@@ -175,9 +175,9 @@ export function NewNewsletterModal({
           <Import size={20} /> استيراد قالب
         </button>
         <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>
-          <FileJson size={16} style={{ verticalAlign: -3 }} /> ملف قالب ناف
+          <span className="icon-text"><FileJson size={16} /> ملف قالب ناف</span>
           {' · '}
-          <FileCode2 size={16} style={{ verticalAlign: -3 }} /> قالب HTML خارجي
+          <span className="icon-text"><FileCode2 size={16} /> قالب HTML خارجي</span>
         </span>
         <input
           ref={fileRef}
