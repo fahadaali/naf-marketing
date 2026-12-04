@@ -1,23 +1,37 @@
-/* من سجلّ ناف: fahadaali/naf-ui#v2.8.0 — العنصر «card».
+/* من سجلّ ناف: fahadaali/naf-ui#v2.9.0 — العنصر «card».
    منقول كما هو عدا مسارات الاستيراد المحلية. لا تعدّل هذا الملف —
    أي تغيير يحدث في السجلّ أولاً ثم يُنقل إلى المنصات الخمس. */
 
 import * as React from "react"
+import { Slot } from "@radix-ui/react-slot"
 
 import { cn } from "../../lib/utils"
 
 // البطاقة لا تحمل هوامش خارجية — المسافات مسؤولية العنصر الأب.
-const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn(
-        "rounded-lg border border-border bg-card text-card-foreground text-start shadow-sm",
-        className
-      )}
-      {...props}
-    />
-  )
+//
+// asChild لبطاقةٍ هي نفسها زرّ أو رابط (بلاطةٌ تُنقَر): ‎<Card asChild><button>…‎
+// فتأخذ البطاقة صورتها والزرّ دلالته وتركيزه. وحلقة التركيز هنا لذلك وحده —
+// البطاقة الساكنة لا تُركَّز.
+export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+  asChild?: boolean
+}
+
+const Card = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ className, asChild = false, ...props }, ref) => {
+    const Comp = asChild ? Slot : "div"
+    return (
+      <Comp
+        ref={ref}
+        className={cn(
+          "rounded-lg border border-border bg-card text-card-foreground text-start shadow-sm",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          className
+        )}
+        {...props}
+      />
+    )
+  }
 )
 Card.displayName = "Card"
 
