@@ -32,6 +32,7 @@ import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
 
 /* قائمة الحملات.
 
@@ -403,53 +404,53 @@ function TableView({
   );
   return (
     <Card className="p-6 table-card">
-      <table className="table">
-        <thead>
-          <tr>
-            <th className="col-check">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead className="col-check">
               <Checkbox checked={allSelected} onChange={selectAll} aria-label="تحديد الكل" />
-            </th>
+            </TableHead>
             <Sort k="name" label="الاسم" />
-            <th>الحالة</th>
-            <th>مسؤول الحملة</th>
-            <th>المنصات</th>
+            <TableHead>الحالة</TableHead>
+            <TableHead>مسؤول الحملة</TableHead>
+            <TableHead>المنصات</TableHead>
             <Sort k="end_date" label="مدّة الحملة" />
             <Sort k="published_count" label="التقدّم" />
             <Sort k="impressions" label="الأداء" />
-          </tr>
-        </thead>
-        <tbody>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {rows.map((c: any) => (
-            <tr key={c.id}>
-              <td onClick={(e) => e.stopPropagation()}>
+            <TableRow key={c.id}>
+              <TableCell onClick={(e) => e.stopPropagation()}>
                 <Checkbox checked={sel.has(c.id)} onChange={() => toggleSel(c.id)} aria-label={c.name} />
-              </td>
-              <td className="col-name">
+              </TableCell>
+              <TableCell className="col-name">
                 <button type="button" className="row-link" onClick={() => onOpen(c.id)}>{c.name}</button>
-              </td>
-              <td><CampaignBadge state={c.status} /></td>
-              <td className="muted">{c.owner_name || '—'}</td>
-              <td>
+              </TableCell>
+              <TableCell><CampaignBadge state={c.status} /></TableCell>
+              <TableCell className="muted">{c.owner_name || '—'}</TableCell>
+              <TableCell>
                 <PlatformIcons platforms={sortPlatforms(parsePlatforms(c.target_platforms))} />
                 {parsePlatforms(c.target_platforms).length === 0 && <span className="muted">—</span>}
-              </td>
-              <td>
+              </TableCell>
+              <TableCell>
                 <Duration from={c.start_date} to={c.end_date} />
                 <div className="meta-row"><Remaining end={c.end_date} status={c.status} /></div>
-              </td>
-              <td><Progress published={c.published_count} total={c.posts_count} /></td>
-              <td className="muted meta-row">
+              </TableCell>
+              <TableCell><Progress published={c.published_count} total={c.posts_count} /></TableCell>
+              <TableCell className="muted meta-row">
                 <bdi>{formatNumber(c.impressions)}</bdi> ظهور
                 <br />
                 <bdi>{formatNumber(c.engagement)}</bdi> تفاعل
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           ))}
           {rows.length === 0 && (
-            <tr><td colSpan={8} className="muted table-empty">{empty}</td></tr>
+            <TableRow><TableCell colSpan={8} className="muted table-empty">{empty}</TableCell></TableRow>
           )}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </Card>
   );
 }

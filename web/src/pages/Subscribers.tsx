@@ -11,6 +11,7 @@ import { Input } from '../naf/ui/input';
 import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
 
 const SOURCE_AR: Record<string, string> = {
   article_page: 'صفحة مقالة', manual: 'إضافة يدوية', import: 'استيراد',
@@ -132,29 +133,29 @@ export default function Subscribers() {
 
       <Card className="p-6">
         <div className="table-scroll">
-          <table className="table">
-            <thead>
-              <tr><th>البريد</th><th>الاسم</th><th>الحالة</th><th>المصدر</th><th>تاريخ الموافقة</th><th></th></tr>
-            </thead>
-            <tbody>
+          <Table>
+            <TableHeader>
+              <TableRow><TableHead>البريد</TableHead><TableHead>الاسم</TableHead><TableHead>الحالة</TableHead><TableHead>المصدر</TableHead><TableHead>تاريخ الموافقة</TableHead><TableHead></TableHead></TableRow>
+            </TableHeader>
+            <TableBody>
               {rows.map((s) => (
-                <tr key={s.id}>
-                  <td>{s.email}</td>
-                  <td>{s.name || '—'}</td>
-                  <td><SubscriptionBadge state={s.status} /></td>
-                  <td className="muted">{SOURCE_AR[s.consent_source] || s.consent_source || '—'}</td>
-                  <td className="muted">{s.consent_at ? formatRiyadh(s.consent_at) : '—'}</td>
-                  <td>
+                <TableRow key={s.id}>
+                  <TableCell>{s.email}</TableCell>
+                  <TableCell>{s.name || '—'}</TableCell>
+                  <TableCell><SubscriptionBadge state={s.status} /></TableCell>
+                  <TableCell className="muted">{SOURCE_AR[s.consent_source] || s.consent_source || '—'}</TableCell>
+                  <TableCell className="muted">{s.consent_at ? formatRiyadh(s.consent_at) : '—'}</TableCell>
+                  <TableCell>
                     {s.status === 'active'
                       ? <Button variant="outline" size="icon-md" title="إلغاء الاشتراك" onClick={() => setStatusOf(s.id, 'unsubscribed')}><UserMinus size={20} /></Button>
                       : <Button variant="outline" size="icon-md" title="إعادة التفعيل" onClick={() => setStatusOf(s.id, 'active')}><RotateCcw size={20} /></Button>}
                     <Button variant="outline" size="icon-md" title="حذف" onClick={() => setRemoving(s.id)}><Trash2 size={20} /></Button>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-              {rows.length === 0 && <tr><td colSpan={6} className="muted">لا مشتركين بعد. أضف أول مشترك أو استورد قائمة.</td></tr>}
-            </tbody>
-          </table>
+              {rows.length === 0 && <TableRow><TableCell colSpan={6} className="muted">لا مشتركين بعد. أضف أول مشترك أو استورد قائمة.</TableCell></TableRow>}
+            </TableBody>
+          </Table>
         </div>
       </Card>
 

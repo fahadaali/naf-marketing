@@ -8,6 +8,7 @@ import { Alert } from '../naf/ui/alert';
 import { Button } from '../naf/ui/button';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
 
 // طابور الاعتماد — المنشورات بانتظار مراجعة/اعتماد.
 export default function Queue() {
@@ -41,34 +42,34 @@ export default function Queue() {
 
       <Card className="p-6">
         <div className="table-scroll">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>العنوان</th>
-                <th>الكاتب</th>
-                <th>المرحلة</th>
-                <th>منذ</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>العنوان</TableHead>
+                <TableHead>الكاتب</TableHead>
+                <TableHead>المرحلة</TableHead>
+                <TableHead>منذ</TableHead>
+                <TableHead></TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {posts.map((p) => (
-                <tr key={p.id}>
-                  <td>
+                <TableRow key={p.id}>
+                  <TableCell>
                     <PlatformIcons platforms={platformsOf(p)} className="platforms-above" />
                     {p.title}
-                  </td>
-                  <td>{p.author_name}</td>
-                  <td><StatusBadge status={p.status} /></td>
-                  <td className="muted">{formatRiyadh(p.updated_at)}</td>
-                  <td><Button onClick={() => navigate(`/editor/${p.id}`)}>مراجعة</Button></td>
-                </tr>
+                  </TableCell>
+                  <TableCell>{p.author_name}</TableCell>
+                  <TableCell><StatusBadge status={p.status} /></TableCell>
+                  <TableCell className="muted">{formatRiyadh(p.updated_at)}</TableCell>
+                  <TableCell><Button onClick={() => navigate(`/editor/${p.id}`)}>مراجعة</Button></TableCell>
+                </TableRow>
               ))}
               {posts.length === 0 && !err && (
-                <tr><td colSpan={5} className="muted" style={{ textAlign: 'center' }}>لا محتوى بانتظار الاعتماد. الطابور فارغ.</td></tr>
+                <TableRow><TableCell colSpan={5} className="muted" style={{ textAlign: 'center' }}>لا محتوى بانتظار الاعتماد. الطابور فارغ.</TableCell></TableRow>
               )}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </Card>
     </div>

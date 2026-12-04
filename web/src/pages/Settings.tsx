@@ -19,6 +19,7 @@ import { Select } from '../naf/ui/select';
 import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
 
 export default function Settings() {
   const { can } = useAuth();
@@ -96,27 +97,27 @@ function Users() {
         العضوية من الدخول الموحّد. يظهر العضو هنا بعد أول دخول له، ثم يُمنح دوره.
       </p>
       <div className="table-scroll">
-        <table className="table">
-          <thead><tr><th>الاسم</th><th>البريد</th><th>الدور</th><th>آخر ظهور</th><th>الحالة</th><th></th></tr></thead>
-          <tbody>
+        <Table>
+          <TableHeader><TableRow><TableHead>الاسم</TableHead><TableHead>البريد</TableHead><TableHead>الدور</TableHead><TableHead>آخر ظهور</TableHead><TableHead>الحالة</TableHead><TableHead></TableHead></TableRow></TableHeader>
+          <TableBody>
             {users.map((u) => (
-              <tr key={u.id}>
-                <td>{u.name}</td>
-                <td className="muted">{u.email}</td>
-                <td>
+              <TableRow key={u.id}>
+                <TableCell>{u.name}</TableCell>
+                <TableCell className="muted">{u.email}</TableCell>
+                <TableCell>
                   <Select wrapperClassName="w-38" value={u.role_name} onChange={(e) => changeRole(u, e.target.value)}>
                     {Object.entries(ROLE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                   </Select>
-                </td>
+                </TableCell>
                 {/* آخر ظهور — يكتبه الدخول الموحّد مع كل طلب. و«—» لمن
                     لم يدخل بعد، لا صفراً ولا تاريخاً مخترَعاً. */}
-                <td className="muted" style={{ whiteSpace: 'nowrap' }}>{formatRiyadh(u.last_seen_at)}</td>
-                <td><ConnectionBadge kind="enabled" on={!!u.is_active} /></td>
-                <td><Button variant="outline" onClick={() => toggle(u)}>{u.is_active ? 'تعطيل' : 'تفعيل'}</Button></td>
-              </tr>
+                <TableCell className="muted" style={{ whiteSpace: 'nowrap' }}>{formatRiyadh(u.last_seen_at)}</TableCell>
+                <TableCell><ConnectionBadge kind="enabled" on={!!u.is_active} /></TableCell>
+                <TableCell><Button variant="outline" onClick={() => toggle(u)}>{u.is_active ? 'تعطيل' : 'تفعيل'}</Button></TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
     </Card>
   );
@@ -146,24 +147,24 @@ function Permissions() {
       <h3 style={{ marginTop: 0 }}>مصفوفة الصلاحيات</h3>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>التعديل يسري فوراً على كل العمليات (يُتحقق منه على الخادم).</p>
       <div className="table-scroll">
-        <table className="table">
-          <thead><tr><th>الصلاحية</th>{roles.map((r) => <th key={r} style={{ textAlign: 'center' }}>{ROLE_LABELS[r]}</th>)}</tr></thead>
-          <tbody>
+        <Table>
+          <TableHeader><TableRow><TableHead>الصلاحية</TableHead>{roles.map((r) => <TableHead key={r} style={{ textAlign: 'center' }}>{ROLE_LABELS[r]}</TableHead>)}</TableRow></TableHeader>
+          <TableBody>
             {keys.map((key) => (
-              <tr key={key}>
-                <td>{labels[key] || key}</td>
+              <TableRow key={key}>
+                <TableCell>{labels[key] || key}</TableCell>
                 {roles.map((role) => {
                   const v = val(role, key);
                   return (
-                    <td key={role} style={{ textAlign: 'center' }}>
+                    <TableCell key={role} style={{ textAlign: 'center' }}>
                       <Checkbox checked={v} onChange={() => toggle(role, key, v)} />
-                    </td>
+                    </TableCell>
                   );
                 })}
-              </tr>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
     </Card>
   );
@@ -205,20 +206,20 @@ function Feeds() {
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <div className="table-scroll">
-        <table className="table">
-          <thead><tr><th>العنوان</th><th>الرابط</th><th>أُضيفت</th><th></th></tr></thead>
-          <tbody>
+        <Table>
+          <TableHeader><TableRow><TableHead>العنوان</TableHead><TableHead>الرابط</TableHead><TableHead>أُضيفت</TableHead><TableHead></TableHead></TableRow></TableHeader>
+          <TableBody>
             {feeds.map((f) => (
-              <tr key={f.id}>
-                <td>{f.title}</td>
-                <td className="muted" style={{ fontSize: 'var(--text-xs)' }}>{f.url}</td>
-                <td className="muted">{formatRiyadh(f.created_at)}</td>
-                <td><Button variant="destructive" size="icon-md" onClick={() => del(f.id)} title="حذف"><Trash2 size={20} /></Button></td>
-              </tr>
+              <TableRow key={f.id}>
+                <TableCell>{f.title}</TableCell>
+                <TableCell className="muted" style={{ fontSize: 'var(--text-xs)' }}>{f.url}</TableCell>
+                <TableCell className="muted">{formatRiyadh(f.created_at)}</TableCell>
+                <TableCell><Button variant="destructive" size="icon-md" onClick={() => del(f.id)} title="حذف"><Trash2 size={20} /></Button></TableCell>
+              </TableRow>
             ))}
-            {feeds.length === 0 && <tr><td colSpan={4} className="muted">لا خلاصات بعد. أضِف أول خلاصة RSS.</td></tr>}
-          </tbody>
-        </table>
+            {feeds.length === 0 && <TableRow><TableCell colSpan={4} className="muted">لا خلاصات بعد. أضِف أول خلاصة RSS.</TableCell></TableRow>}
+          </TableBody>
+        </Table>
       </div>
     </Card>
   );

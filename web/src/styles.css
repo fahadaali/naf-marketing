@@ -97,20 +97,11 @@ button.card {
 
 /* ===== الجداول ===== */
 /* أرقام جدولية — naf-terms §5 و CLAUDE.md §8: أعمدة الأرقام تصطفّ.
-   يشمل الجداول وبطاقات المؤشّرات وشرائح الإحصاء والمخطّط الزمني. */
-.table, .stat .num, .chip-stat b, .gantt-tick, .cal-day {
+   الجداول من Table في السجلّ وهو tabular-nums على جذره؛ وهذا لما سواها. */
+.stat .num, .chip-stat b, .gantt-tick, .cal-day {
   font-variant-numeric: tabular-nums;
 }
-.table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-.table th, .table td { padding: var(--space-3) var(--space-4); text-align: start; }
-.table th {
-  color: var(--muted-foreground); font-weight: 600; font-size: var(--text-xs);
-  text-transform: none; border-bottom: 1px solid var(--border);
-}
-.table td { border-bottom: 1px solid var(--border); }
-.table tbody tr { transition: background .1s; }
-.table tbody tr:hover td { background: color-mix(in oklab, var(--muted) 50%, transparent); }
-.table tbody tr:last-child td { border-bottom: none; }
+/* الجداول Table من السجلّ (web/src/naf/ui/table.tsx)؛ قواعد .table المحلية أُزيلت. */
 
 /* ===== الشارات =====
    الشارات كلّها Badge من السجلّ (web/src/naf/ui/badge.tsx)، ومتغيّرها من خرائط
@@ -737,13 +728,13 @@ button.gantt-bar { display: flex; }
 .tab:focus-visible,
 .row-link:focus-visible,
 .rte-input:focus-visible,
-.table tbody tr:focus-visible {
+tbody tr:focus-visible {
   outline: var(--focus-ring-width) solid var(--ring);
   outline-offset: var(--focus-ring-offset);
 }
 
 /* صفوف الجداول: الحلقة الخارجية تُقصّ داخل جدول له overflow، فتُرسم داخلية */
-.table tbody tr:focus-visible { outline-offset: calc(var(--focus-ring-offset) * -1); }
+tbody tr:focus-visible { outline-offset: calc(var(--focus-ring-offset) * -1); }
 
 /* ===== الاتجاهية: قلب الأيقونات الاتجاهية =====
    الكتلتان انتقلتا إلى `naf-app-shell.css` في السجلّ. كانتا هنا وحدهما

@@ -11,6 +11,7 @@ import { Alert } from '../naf/ui/alert';
 import { Button } from '../naf/ui/button';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
 
 /* لوحة التحكم — اللوحة المختصرة أوّلاً ثم خطّ الإنتاج ثم أحدث المحتوى.
 
@@ -166,27 +167,27 @@ export default function Dashboard() {
           <Button asChild variant="outline"><Link to="/posts">الكل</Link></Button>
         </div>
         <div className="table-scroll">
-          <table className="table">
-            <thead>
-              <tr><th>العنوان</th><th>الحالة</th><th>الكاتب</th><th>آخر تحديث</th></tr>
-            </thead>
-            <tbody>
+          <Table>
+            <TableHeader>
+              <TableRow><TableHead>العنوان</TableHead><TableHead>الحالة</TableHead><TableHead>الكاتب</TableHead><TableHead>آخر تحديث</TableHead></TableRow>
+            </TableHeader>
+            <TableBody>
               {posts.slice(0, 8).map((p) => (
-                <tr key={p.id}>
-                  <td>
+                <TableRow key={p.id}>
+                  <TableCell>
                     <PlatformIcons platforms={platformsOf(p)} className="platforms-above" />
                     <Link to={`/editor/${p.id}`}>{p.title}</Link>
-                  </td>
-                  <td><StatusBadge status={displayStatus(p)} /></td>
-                  <td>{p.author_name}</td>
-                  <td className="muted"><bdi>{formatRiyadh(p.updated_at)}</bdi></td>
-                </tr>
+                  </TableCell>
+                  <TableCell><StatusBadge status={displayStatus(p)} /></TableCell>
+                  <TableCell>{p.author_name}</TableCell>
+                  <TableCell className="muted"><bdi>{formatRiyadh(p.updated_at)}</bdi></TableCell>
+                </TableRow>
               ))}
               {posts.length === 0 && (
-                <tr><td colSpan={4} className="muted" style={{ textAlign: 'center' }}>لم تُنشئ أي محتوى بعد. ابدأ بأول محتوى.</td></tr>
+                <TableRow><TableCell colSpan={4} className="muted" style={{ textAlign: 'center' }}>لم تُنشئ أي محتوى بعد. ابدأ بأول محتوى.</TableCell></TableRow>
               )}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </Card>
     </div>

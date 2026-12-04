@@ -13,6 +13,7 @@ import { PlatformIcon, platformLabel } from '../../platforms';
 import { Button } from '../../naf/ui/button';
 import { Badge } from '../../naf/ui/badge';
 import { Card } from '../../naf/ui/card';
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../../naf/ui/table';
 
 /** رقمٌ لم يُعلنه المزوّد يُعرض «—» لا صفراً — الغياب ليس صفراً. */
 function numOrDash(v: number | null | undefined) {
@@ -93,39 +94,39 @@ export function TopPosts({ data }: { data: DashboardData | null }) {
     <Card className="p-6">
       <h4 style={{ marginTop: 0 }}>أفضل المنشورات</h4>
       <div className="table-scroll">
-        <table className="table">
-          <thead>
-            <tr><th>المنشور</th><th>المنصة</th><th>المصدر</th><th>تفاعل</th><th>ظهور</th></tr>
-          </thead>
-          <tbody>
+        <Table>
+          <TableHeader>
+            <TableRow><TableHead>المنشور</TableHead><TableHead>المنصة</TableHead><TableHead>المصدر</TableHead><TableHead>تفاعل</TableHead><TableHead>ظهور</TableHead></TableRow>
+          </TableHeader>
+          <TableBody>
             {rows.map((p, i) => (
-              <tr
+              <TableRow
                 key={i}
                 onClick={() => p.external_url && window.open(p.external_url, '_blank', 'noopener,noreferrer')}
                 style={p.external_url ? { cursor: 'pointer' } : undefined}
                 title={p.external_url ? 'فتح المنشور على المنصة' : undefined}
               >
-                <td>
+                <TableCell>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     {p.external_url && <ExternalLink size={16} style={{ opacity: 0.55, flexShrink: 0 }} />}
                     {p.title}
                   </span>
-                </td>
-                <td>
+                </TableCell>
+                <TableCell>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     <PlatformIcon platform={p.platform} size={16} /> {platformLabel(p.platform)}
                   </span>
-                </td>
-                <td><Badge variant={p.via_platform ? 'success' : 'default'}>{p.via_platform ? 'المنصة' : 'خارجي'}</Badge></td>
-                <td>{numOrDash(p.engagement)}</td>
-                <td>{numOrDash(p.impressions)}</td>
-              </tr>
+                </TableCell>
+                <TableCell><Badge variant={p.via_platform ? 'success' : 'default'}>{p.via_platform ? 'المنصة' : 'خارجي'}</Badge></TableCell>
+                <TableCell>{numOrDash(p.engagement)}</TableCell>
+                <TableCell>{numOrDash(p.impressions)}</TableCell>
+              </TableRow>
             ))}
             {rows.length === 0 && (
-              <tr><td colSpan={5} className="muted">لا منشور له أرقام بعد. انشر محتوى ثم اسحب التحليلات.</td></tr>
+              <TableRow><TableCell colSpan={5} className="muted">لا منشور له أرقام بعد. انشر محتوى ثم اسحب التحليلات.</TableCell></TableRow>
             )}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
     </Card>
   );
@@ -163,18 +164,18 @@ export function StaleAlerts() {
     <Card className="p-6" style={{ marginTop: 'var(--space-4)', borderColor: 'var(--warning)' }}>
       <h4 style={{ marginTop: 0 }} className="row"><TriangleAlert size={16} /> محتوى متأخر بحاجة لمتابعة</h4>
       <div className="table-scroll">
-        <table className="table">
-          <thead><tr><th>المحتوى</th><th>المرحلة</th><th>عدد الأيام</th></tr></thead>
-          <tbody>
+        <Table>
+          <TableHeader><TableRow><TableHead>المحتوى</TableHead><TableHead>المرحلة</TableHead><TableHead>عدد الأيام</TableHead></TableRow></TableHeader>
+          <TableBody>
             {alerts.map((a) => (
-              <tr key={a.id}>
-                <td><button type="button" className="row-link" onClick={() => navigate(`/editor/${a.id}`)}>{a.title}</button></td>
-                <td><StatusBadge status={a.status} /></td>
-                <td><bdi>{a.days_stuck}</bdi></td>
-              </tr>
+              <TableRow key={a.id}>
+                <TableCell><button type="button" className="row-link" onClick={() => navigate(`/editor/${a.id}`)}>{a.title}</button></TableCell>
+                <TableCell><StatusBadge status={a.status} /></TableCell>
+                <TableCell><bdi>{a.days_stuck}</bdi></TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
     </Card>
   );
@@ -230,21 +231,21 @@ export function TeamPerformance() {
       <Card className="p-6">
         <h4 style={{ marginTop: 0 }}>سرعة اعتماد المراجعين والمديرين</h4>
         <div className="table-scroll">
-          <table className="table">
-            <thead><tr><th>المستخدم</th><th>عدد الإجراءات</th><th>متوسط الوقت (ساعة)</th></tr></thead>
-            <tbody>
+          <Table>
+            <TableHeader><TableRow><TableHead>المستخدم</TableHead><TableHead>عدد الإجراءات</TableHead><TableHead>متوسط الوقت (ساعة)</TableHead></TableRow></TableHeader>
+            <TableBody>
               {(perf?.approvers || []).map((ap: any) => (
-                <tr key={ap.id}>
-                  <td>{ap.name}</td>
-                  <td><bdi>{ap.actions_count}</bdi></td>
-                  <td>{ap.avg_hours === null || ap.avg_hours === undefined ? '—' : <bdi>{ap.avg_hours}</bdi>}</td>
-                </tr>
+                <TableRow key={ap.id}>
+                  <TableCell>{ap.name}</TableCell>
+                  <TableCell><bdi>{ap.actions_count}</bdi></TableCell>
+                  <TableCell>{ap.avg_hours === null || ap.avg_hours === undefined ? '—' : <bdi>{ap.avg_hours}</bdi>}</TableCell>
+                </TableRow>
               ))}
               {(perf?.approvers || []).length === 0 && (
-                <tr><td colSpan={3} className="muted">لا إجراءات اعتماد بعد.</td></tr>
+                <TableRow><TableCell colSpan={3} className="muted">لا إجراءات اعتماد بعد.</TableCell></TableRow>
               )}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </Card>
     </div>

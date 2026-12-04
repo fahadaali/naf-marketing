@@ -6,6 +6,7 @@ import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
 
 const ACTION_LABELS: Record<string, string> = {
   login: 'تسجيل دخول',
@@ -75,21 +76,21 @@ export default function Audit() {
         {loading && <p className="muted">جارٍ التحميل…</p>}
         {!loading && (
           <div className="table-scroll">
-            <table className="table">
-              <thead><tr><th>الفاعل</th><th>الإجراء</th><th>الكيان</th><th>التفاصيل</th><th>الوقت</th></tr></thead>
-              <tbody>
+            <Table>
+              <TableHeader><TableRow><TableHead>الفاعل</TableHead><TableHead>الإجراء</TableHead><TableHead>الكيان</TableHead><TableHead>التفاصيل</TableHead><TableHead>الوقت</TableHead></TableRow></TableHeader>
+              <TableBody>
                 {entries.map((e) => (
-                  <tr key={e.id}>
-                    <td>{e.actor_name || '—'}</td>
-                    <td>{ACTION_LABELS[e.action] || e.action}</td>
-                    <td className="muted">{e.entity_type ? `${e.entity_type}${e.entity_id ? ` #${String(e.entity_id).slice(0, 8)}` : ''}` : '—'}</td>
-                    <td className="muted">{e.details || '—'}</td>
-                    <td className="muted">{formatRiyadh(e.created_at)}</td>
-                  </tr>
+                  <TableRow key={e.id}>
+                    <TableCell>{e.actor_name || '—'}</TableCell>
+                    <TableCell>{ACTION_LABELS[e.action] || e.action}</TableCell>
+                    <TableCell className="muted">{e.entity_type ? `${e.entity_type}${e.entity_id ? ` #${String(e.entity_id).slice(0, 8)}` : ''}` : '—'}</TableCell>
+                    <TableCell className="muted">{e.details || '—'}</TableCell>
+                    <TableCell className="muted">{formatRiyadh(e.created_at)}</TableCell>
+                  </TableRow>
                 ))}
-                {entries.length === 0 && <tr><td colSpan={5} className="muted">لا نشاط مسجّل في هذه المدة. وسّع النطاق الزمني.</td></tr>}
-              </tbody>
-            </table>
+                {entries.length === 0 && <TableRow><TableCell colSpan={5} className="muted">لا نشاط مسجّل في هذه المدة. وسّع النطاق الزمني.</TableCell></TableRow>}
+              </TableBody>
+            </Table>
           </div>
         )}
       </Card>
