@@ -168,3 +168,71 @@
 - **ملفات السجلّ المنسوخة حرفياً:** `naf-theme.css` · `naf-font.css` · `lib/format.ts` · `lib/utils.ts` · `NafLogo.tsx` · `Rating.tsx` · ٥ ملفات شعار · `CLAUDE.md` · `naf-terms.md` · `naf-icons.md`. **لم يُعدَّل أيٌّ منها** عدا مسار استيراد `cn` في نسختَي `NafLogo` و`Rating`.
 - **`.naf-version`:** `naf-governance#v1.2.0`.
 - **لم يُحذف أي ملف.**
+
+
+---
+
+## ٨) ترحيل 2.0 — انحرافٌ مؤجَّل بقرار المستخدم
+
+المنصة على `fahadaali/naf-ui#v2.5.0` · الفرع: `claude/naf-ui-v2.2.1-migration`.
+
+بعد تحويل المسافات المكتوبة في `style` داخل JSX إلى `var(--space-N)` — المطابقُ للسلّم كما هو، وما خرج عنه مقرَّباً
+إلى أقرب درجة بقرار المستخدم — بقيت قيمٌ مكتوبة بالبكسل ليست مسافات. تُركت عمداً، وهذه قائمتها حتى لا يُقرأ غيابها سلامة.
+
+### المقاسات — 54 قيمة
+
+العرض والارتفاع وحدودهما، وأعمدة الشبكة. **لا رمز مقاسات مسجّل في السجلّ**، والقرار ألّا يُسجَّل رمزٌ لمقاسٍ إلا إن
+تكرّر في أكثر من منصة. فلا تُقرَّب إلى سلّم المسافات ولا يُخترع لها رمزٌ هنا.
+
+| الخاصية | القيمة | العدد | المواضع |
+|---|---|---|---|
+| `width` | `130` | 1 | `web/src/components/DatePicker.tsx:212` |
+| `width` | `150` | 3 | `web/src/pages/PostsList.tsx:288` · `web/src/pages/PostsList.tsx:300` · `web/src/pages/Settings.tsx:97` |
+| `width` | `160` | 2 | `web/src/pages/PostsList.tsx:296` · `web/src/pages/Settings.tsx:611` |
+| `width` | `18` | 1 | `web/src/pages/Settings.tsx:149` |
+| `width` | `220` | 1 | `web/src/pages/Settings.tsx:607` |
+| `width` | `232` | 2 | `web/src/components/ColorField.tsx:67` · `web/src/components/ColorField.tsx:143` |
+| `width` | `36` | 1 | `web/src/pages/PostsList.tsx:486` |
+| `width` | `60` | 1 | `web/src/pages/Newsletters.tsx:1003` |
+| `minWidth` | `120` | 2 | `web/src/pages/Settings.tsx:957` · `web/src/pages/Settings.tsx:964` |
+| `minWidth` | `140` | 1 | `web/src/pages/Calendar.tsx:135` |
+| `minWidth` | `150` | 1 | `web/src/pages/analytics/Spend.tsx:110` |
+| `minWidth` | `160` | 5 | `web/src/pages/Analytics.tsx:209` · `web/src/pages/Analytics.tsx:216` · `web/src/pages/Comments.tsx:250` · `web/src/pages/Comments.tsx:257` · `web/src/pages/analytics/Catalogue.tsx:263` |
+| `minWidth` | `180` | 1 | `web/src/components/MetricSources.tsx:170` |
+| `minWidth` | `200` | 5 | `web/src/pages/Audit.tsx:52` · `web/src/pages/Audit.tsx:59` · `web/src/pages/PostsList.tsx:284` · `web/src/pages/analytics/Catalogue.tsx:68` · `web/src/pages/analytics/Catalogue.tsx:281` |
+| `minWidth` | `90` | 1 | `web/src/pages/Newsletters.tsx:1312` |
+| `maxWidth` | `110` | 1 | `web/src/pages/Newsletters.tsx:1042` |
+| `maxWidth` | `140` | 5 | `web/src/pages/Newsletters.tsx:1078` · `web/src/pages/analytics/Catalogue.tsx:273` · `web/src/pages/analytics/Spend.tsx:116` · `web/src/pages/analytics/Spend.tsx:120` · `web/src/pages/analytics/Spend.tsx:124` |
+| `maxWidth` | `160` | 1 | `web/src/pages/analytics/Catalogue.tsx:277` |
+| `maxWidth` | `240` | 1 | `web/src/pages/Settings.tsx:848` |
+| `maxWidth` | `260` | 1 | `web/src/pages/Subscribers.tsx:119` |
+| `maxWidth` | `480` | 1 | `web/src/pages/Search.tsx:36` |
+| `height` | `16` | 2 | `web/src/pages/Settings.tsx:49` · `web/src/pages/Settings.tsx:49` |
+| `height` | `18` | 1 | `web/src/pages/Settings.tsx:149` |
+| `height` | `26` | 1 | `web/src/pages/PostsList.tsx:566` |
+| `height` | `40` | 1 | `web/src/pages/Newsletters.tsx:1003` |
+| `minHeight` | `70` | 1 | `web/src/pages/Settings.tsx:680` |
+| `minHeight` | `90` | 1 | `web/src/pages/Settings.tsx:620` |
+| `maxHeight` | `200` | 1 | `web/src/pages/Editor.tsx:1206` |
+| `maxHeight` | `300` | 2 | `web/src/components/NewsletterTemplates.tsx:283` · `web/src/pages/Editor.tsx:1367` |
+| `maxHeight` | `400` | 1 | `web/src/pages/Editor.tsx:1278` |
+| `maxHeight` | `420` | 2 | `web/src/components/MediaPicker.tsx:83` · `web/src/pages/Newsletters.tsx:568` |
+| `maxHeight` | `66` | 1 | `web/src/pages/News.tsx:77` |
+| `gridTemplateColumns` | `repeat(auto-fill, minmax(120px, 1fr))` | 1 | `web/src/components/MediaPicker.tsx:83` |
+| `gridTemplateColumns` | `repeat(auto-fill, minmax(160px, 1fr))` | 1 | `web/src/pages/Settings.tsx:273` |
+
+### حيل المحاذاة الرأسية — 13 قيمة
+
+`verticalAlign` سالبٌ بالبكسل يُنزل أيقونةً إلى خطّ النصّ داخل سطرٍ نصّي. يبقى الآن، ويُستبدل عند ترحيل المكوّنات
+إلى مكوّنات السجلّ — حيث تُحاذى الأيقونة بالمرن (flex) لا بالإزاحة.
+
+| الخاصية | القيمة | العدد | المواضع |
+|---|---|---|---|
+| `verticalAlign` | `-4` | 1 | `web/src/components/MediaPicker.tsx:77` |
+| `verticalAlign` | `-3` | 3 | `web/src/components/NewsletterTemplates.tsx:178` · `web/src/components/NewsletterTemplates.tsx:180` · `web/src/pages/Newsletters.tsx:794` |
+| `verticalAlign` | `-2` | 9 | `web/src/pages/Editor.tsx:499` · `web/src/pages/Editor.tsx:1196` · `web/src/pages/Newsletters.tsx:461` · `web/src/pages/Newsletters.tsx:658` · `web/src/pages/Newsletters.tsx:666` · `web/src/pages/Newsletters.tsx:674` · `web/src/pages/Newsletters.tsx:723` · `web/src/pages/Newsletters.tsx:748` · `web/src/pages/Newsletters.tsx:831` |
+
+### وما سواها مؤجَّلٌ كذلك
+
+- **أصناف `styles.css` التي تعيد بناء مكوّنات السجلّ** (`.btn` و`.input` و`.select` و`.textarea` و`.modal` و`.table` و`.badge` و`.card`) — أُصلحت فيها قواعد 2.0 وحدها، واستبدالها بمكوّنات السجلّ ترحيلٌ لاحق.
+- **`.swatch[aria-pressed]`** (`web/src/styles.css`) — حالة الاختيار مرسومة بظلّ `0 0 0 2px var(--ring)`. القرار لم يُحسم بعد، فلم يُمسّ.
