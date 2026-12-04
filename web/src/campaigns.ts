@@ -1,3 +1,5 @@
+import type { BadgeVariant } from './api';
+
 /* ============================================================
    مفردات الحملة — منقولةٌ من naf-terms.md §٣ «حالات الحملة»
    و«حقول الحملة»، وألوانها وأيقوناتها من naf-icons.md.
@@ -18,13 +20,13 @@ export const CAMPAIGN_STATUS_LABELS: Record<string, string> = {
   archived: 'مؤرشفة',
 };
 
-/** رموز الشارات في `styles.css`. «مكتملة» blue لا green — الاكتمال
+/** متغيّر Badge لكل حالة. «مكتملة» info لا success — الاكتمال
     انقضاءُ مدّةٍ لا حكمٌ بالنجاح، والحكم يقوله «ضمن المستهدف» وحده. */
-export const CAMPAIGN_STATUS_BADGE: Record<string, string> = {
-  planned: 'gray',
-  active: 'green',
-  completed: 'blue',
-  archived: 'gray',
+export const CAMPAIGN_STATUS_BADGE: Record<string, BadgeVariant> = {
+  planned: 'default',
+  active: 'success',
+  completed: 'info',
+  archived: 'default',
 };
 
 /** ترتيب العرض — مسار الحملة لا الأبجدية. */

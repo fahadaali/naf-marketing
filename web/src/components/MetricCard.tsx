@@ -9,6 +9,7 @@ import {
   TREND_LABELS, UNIT_SUFFIX, dimensionLabel, targetStatus, trendIsGood, trendOf, trendPercent,
   type MetricClass, type MetricUnit, type TargetDirection, type Trend, type ValueSource,
 } from '../metrics';
+import { Badge } from '../naf/ui/badge';
 
 /* بطاقة مؤشر — الرقم وفئته وحالته أمام مستهدفه واتجاهه معاً.
 
@@ -230,10 +231,10 @@ export default function MetricCard({
         {/* الدورية وحدها لا تُنبّه: مؤشرٌ ربعيٌّ لم يُراجع منذ سنة يبدو
             كأخيه المراجَع أمس. */}
         {m.review_due && (
-          <span className="badge gray">
+          <Badge>
             <CalendarSync size={16} />
             {REFERENCE_LABELS.review_due}
-          </span>
+          </Badge>
         )}
       </div>}
 

@@ -23,6 +23,7 @@ import { Money } from '../components/Money';
 import { PlatformIcon, PlatformIcons, platformLabel, platformsOf } from '../platforms';
 import { CAMPAIGN_STATUS_LABELS, daysRemaining, parsePlatforms } from '../campaigns';
 import { Button } from '../naf/ui/button';
+import { Badge } from '../naf/ui/badge';
 
 /* صفحة الحملة.
 
@@ -480,13 +481,12 @@ function Timeline({ posts, campaign, late }: { posts: any[]; campaign: any; late
                 {todayLeft >= 0 && todayLeft <= 100 && (
                   <div className="gantt-today" style={{ insetInlineStart: `${todayLeft}%` }} />
                 )}
-                <div
-                  className={`gantt-point badge ${STATUS_BADGE[st] || 'gray'}`}
+                <Badge variant={STATUS_BADGE[st] || 'default'} className="gantt-point"
                   style={{ insetInlineStart: `${Math.min(Math.max(pct(t), 0), 100)}%` }}
                   title={`${p.title} — ${STATUS_LABELS[st]}`}
                 >
                   {STATUS_LABELS[st]}
-                </div>
+                </Badge>
               </div>
             </div>
           );

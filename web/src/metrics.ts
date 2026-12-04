@@ -1,3 +1,5 @@
+import type { BadgeVariant } from './api';
+
 /* ============================================================
    مفردات المؤشرات في الواجهة.
 
@@ -66,12 +68,12 @@ export const TARGET_STATUS_LABELS: Record<TargetStatus, string> = {
   no_target: 'لا مستهدف',
 };
 
-/** رموز الشارات في `styles.css` — العائلات نفسها المسجّلة للحالات. */
-export const TARGET_STATUS_BADGE: Record<TargetStatus, string> = {
-  on_target: 'green',
-  near_target: 'amber',
-  off_target: 'red',
-  no_target: 'gray',
+/** متغيّر Badge لكل حالة — العائلات نفسها المسجّلة للحالات. */
+export const TARGET_STATUS_BADGE: Record<TargetStatus, BadgeVariant> = {
+  on_target: 'success',
+  near_target: 'warning',
+  off_target: 'destructive',
+  no_target: 'default',
 };
 
 export const TREND_LABELS: Record<Trend, string> = {

@@ -83,11 +83,11 @@ describe('مفردات الحالة', () => {
     }
   });
 
-  /* «مكتملة» blue لا green: الاكتمال انقضاءُ مدّةٍ لا حكمٌ بالنجاح،
+  /* «مكتملة» info لا success: الاكتمال انقضاءُ مدّةٍ لا حكمٌ بالنجاح،
      والحكم يقوله «ضمن المستهدف» في شريط الأداء وحده. */
   it('«مكتملة» لا تأخذ لون النجاح', () => {
-    expect(CAMPAIGN_STATUS_BADGE.completed).toBe('blue');
-    expect(CAMPAIGN_STATUS_BADGE.active).toBe('green');
+    expect(CAMPAIGN_STATUS_BADGE.completed).toBe('info');
+    expect(CAMPAIGN_STATUS_BADGE.active).toBe('success');
   });
 
   it('التسميات مؤنّثة كما سُجّلت — الموصوف مؤنّث', () => {

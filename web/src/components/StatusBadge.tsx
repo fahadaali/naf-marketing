@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { STATUS_LABELS, STATUS_BADGE } from '../api';
+import { Badge } from '../naf/ui/badge';
 
 /* شارة حالة المحتوى — لون وأيقونة ونص معاً، لا لون وحده.
    الأيقونات من جدول «دورة حياة المحتوى» في naf-icons.md#v1.56.0. */
@@ -43,9 +44,9 @@ export default function StatusBadge({
   const Icon = STATUS_ICON[status];
   const label = STATUS_LABELS[status] || status;
   return (
-    <span className={`badge ${STATUS_BADGE[status] || 'gray'}`} title={iconOnly ? label : undefined}>
+    <Badge variant={STATUS_BADGE[status] || 'default'} title={iconOnly ? label : undefined}>
       {Icon && <Icon size={size} />}
       {!iconOnly && label}
-    </span>
+    </Badge>
   );
 }

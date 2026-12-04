@@ -267,3 +267,30 @@
 
 **فرقٌ يلمسه المستخدم:** الأزرار الصغيرة (`.btn.sm`، نحو 32px بنصّ `--text-xs`) صارت 40px بنصّ `--text-base`،
 وأيقوناتها 20 بدل 16 (`Button` يضبط مقاس الأيقونة). الصفوف الكثيفة بالأزرار أطول قليلاً.
+
+### الشارات — حُسمت
+
+أصناف `.badge` المحلية صارت `Badge` من السجلّ (v2.8.0) في 25 موضعاً، وأُزيلت قواعدها من `web/src/styles.css`
+(ومعها `.badge.outline` و`.table .badge`؛ `Badge` نفسه `whitespace-nowrap`). والتحويل:
+`gray` ← `default` · `blue` ← `info` · `amber` ← `warning` · `green` ← `success` · `red` ← `destructive` · `outline` ← `outline`.
+
+خرائط الحالات صارت تُكتب بمتغيّرات `Badge` مباشرة بدل أسماء الألوان، بنوعٍ واحد `BadgeVariant` في
+`web/src/api.ts`: `STATUS_BADGE` و`CAMPAIGN_STATUS_BADGE` و`TARGET_STATUS_BADGE`، وخريطتا `MetricSources`
+و`StateBadge`، وعلامات `PlanItemModal`. ولون شريط جانت في `PostsList.tsx` يقرأ الأسماء الجديدة.
+
+**المواضع الثمانية «بلا متغيّر» في الجرد الأول** لم تكن بلا لون: كانت صنفاً يُبنى من خريطة حالةٍ مسجّلة،
+فأخذ كلٌّ منها متغيّر حالته، وما لا حالة له `default`:
+
+| الموضع | المتغيّر |
+|---|---|
+| `components/StatusBadge.tsx` | `STATUS_BADGE[status]`، وإلا `default` |
+| `components/StateBadge.tsx` | متغيّر الحالة في خريطتها (اشتراك، إرسال، حملة، اتصال) |
+| `components/TargetBadge.tsx` | `TARGET_STATUS_BADGE[status]` |
+| `components/MetricSources.tsx` | حالة السحب: `success`/`default`/`destructive` |
+| `components/PlanItemModal.tsx` | علامة حالة المنصة: `info`/`destructive`/`success` |
+| `pages/Editor.tsx` (مواعيد النشر) | منشور `success`، فاشل ومتأخر `destructive`، محذوف وما سواه `default` |
+| `pages/CampaignDetail.tsx` (نقطة جانت) | `STATUS_BADGE[st]`، وإلا `default` |
+| `pages/analytics/panels.tsx` (مصدر النشر) | المنصة `success`، خارجي `default` |
+
+**بقي للمراجعة:** شارة المنصة المخصّصة في `Settings.tsx` تحمل زرّ حذف داخلها، والسجلّ يقول «الشارة لا تُنقر».
+تحوّلت كما هي (`Badge` افتراضي)، ونقلُها إلى `FilterChip` أو صفّ بزرّ قرارٌ لدفعة العناصر الجديدة.

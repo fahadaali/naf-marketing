@@ -11,6 +11,7 @@ import { SyncStateChip } from '../../components/MetricSources';
 import { INTEGRATION_LABELS } from '../../metrics';
 import { PlatformIcon, platformLabel } from '../../platforms';
 import { Button } from '../../naf/ui/button';
+import { Badge } from '../../naf/ui/badge';
 
 /** رقمٌ لم يُعلنه المزوّد يُعرض «—» لا صفراً — الغياب ليس صفراً. */
 function numOrDash(v: number | null | undefined) {
@@ -114,7 +115,7 @@ export function TopPosts({ data }: { data: DashboardData | null }) {
                     <PlatformIcon platform={p.platform} size={16} /> {platformLabel(p.platform)}
                   </span>
                 </td>
-                <td><span className={`badge ${p.via_platform ? 'green' : 'gray'}`}>{p.via_platform ? 'المنصة' : 'خارجي'}</span></td>
+                <td><Badge variant={p.via_platform ? 'success' : 'default'}>{p.via_platform ? 'المنصة' : 'خارجي'}</Badge></td>
                 <td>{numOrDash(p.engagement)}</td>
                 <td>{numOrDash(p.impressions)}</td>
               </tr>

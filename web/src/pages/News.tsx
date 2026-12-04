@@ -5,6 +5,7 @@ import { RefreshCw, Sparkles, FilePlus2, Check } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { useAuth } from '../auth';
 import { Button } from '../naf/ui/button';
+import { Badge } from '../naf/ui/badge';
 
 // خلاصة الأخبار — عرض العناصر المجلوبة مع «تحويل إلى مسودة» وخيار الصياغة عبر Claude.
 export default function News() {
@@ -70,7 +71,7 @@ export default function News() {
         {news.map((n) => (
           <div className="card" key={n.id}>
             <div className="row" style={{ marginBottom: 'var(--space-1)' }}>
-              <span className="badge gray">{n.feed_title || 'RSS'}</span>
+              <Badge>{n.feed_title || 'RSS'}</Badge>
               <div className="spacer" />
               <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>{formatRiyadh(n.published_at || n.created_at)}</span>
             </div>
@@ -78,7 +79,7 @@ export default function News() {
             <p className="muted" style={{ fontSize: 'var(--text-xs)', maxHeight: 'calc(var(--spacing) * 17)', overflow: 'hidden' }}>{stripHtml(n.summary)}</p>
             <div className="row">
               {n.converted_post_id ? (
-                <span className="badge green">حوّل إلى مسودة</span>
+                <Badge variant="success">حوّل إلى مسودة</Badge>
               ) : can('draft.edit') ? (
                 <>
                   <Button variant="outline" disabled={!!busy} onClick={() => toDraft(n, false)}>

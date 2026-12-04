@@ -7,16 +7,18 @@ import { EMPTY_PLAN, pillarsFrom, planPayload, type PlanDraft } from '../plannin
 import { lockedState, type PlatformState } from '../postPlatforms';
 import { CalendarClock, CircleX, Loader, Send, TriangleAlert, type LucideIcon, CircleAlert } from 'lucide-react';
 import { Button } from '../naf/ui/button';
+import type { BadgeVariant } from '../api';
+import { Badge } from '../naf/ui/badge';
 
 /* حال المنصة على رقاقتها — أيقونةٌ ولونٌ ونصٌّ للقارئ الآلي، لا لونٌ وحده. والأيقونات
    من naf-icons: «مجدول» و«متأخر» و«منشور» من دورة حياة المحتوى، و«فاشل» من الإرسال،
    و`Loader` لما يجري الآن كـ«قيد الإرسال». والنصوص هي شارات «مواعيد النشر». */
-const STATE_MARK: Record<Exclude<PlatformState, 'none'>, { icon: LucideIcon; label: string; tone: string }> = {
-  pending: { icon: CalendarClock, label: 'معلّق', tone: 'blue' },
-  late: { icon: TriangleAlert, label: 'متأخر', tone: 'red' },
-  processing: { icon: Loader, label: 'قيد النشر', tone: 'blue' },
-  published: { icon: Send, label: 'منشور', tone: 'green' },
-  failed: { icon: CircleX, label: 'فاشل', tone: 'red' },
+const STATE_MARK: Record<Exclude<PlatformState, 'none'>, { icon: LucideIcon; label: string; tone: BadgeVariant }> = {
+  pending: { icon: CalendarClock, label: 'معلّق', tone: 'info' },
+  late: { icon: TriangleAlert, label: 'متأخر', tone: 'destructive' },
+  processing: { icon: Loader, label: 'قيد النشر', tone: 'info' },
+  published: { icon: Send, label: 'منشور', tone: 'success' },
+  failed: { icon: CircleX, label: 'فاشل', tone: 'destructive' },
 };
 
 /* حقول خطة المحتوى ونافذة «إضافة فكرة».
@@ -79,10 +81,10 @@ export function PlatformChips({
           >
             <PlatformIcon platform={p} size={20} /> {platformLabel(p, labels)}
             {mark && (
-              <span className={`badge ${mark.tone}`} title={mark.label}>
+              <Badge variant={mark.tone} title={mark.label}>
                 <mark.icon size={16} aria-hidden="true" />
                 <span className="sr-only">{mark.label}</span>
-              </span>
+              </Badge>
             )}
           </Button>
         );
