@@ -1,4 +1,4 @@
-/* من سجلّ ناف: fahadaali/naf-ui#v2.8.0 — العنصر «naf-page-header».
+/* من سجلّ ناف: fahadaali/naf-ui#v2.9.0 — العنصر «naf-page-header».
    منقول كما هو عدا مسارات الاستيراد المحلية. لا تعدّل هذا الملف —
    أي تغيير يحدث في السجلّ أولاً ثم يُنقل إلى المنصات الخمس. */
 
@@ -36,7 +36,9 @@ export const PageHeader = React.forwardRef<HTMLElement, PageHeaderProps>(
             <p className="max-w-prose text-base text-muted-foreground">{description}</p>
           ) : null}
         </div>
-        {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+        {/* min-w-0 لا shrink-0: الأزرار الكثيرة تلتفّ داخل عرض الشاشة بدل أن
+            تفيض أفقياً عند 375. */}
+        {actions ? <div className="flex min-w-0 flex-wrap items-center gap-2">{actions}</div> : null}
       </div>
       {children}
     </header>

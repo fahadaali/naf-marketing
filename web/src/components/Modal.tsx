@@ -8,11 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../naf/ui/dial
 
    ومن Radix: حبس التركيز داخلها، وعودته إلى ما فتحها، وقفل تمرير الصفحة،
    وربط العنوان بها لقارئ الشاشة. ولا وصف تحت العنوان في هذه النوافذ، فيُلغى
-   aria-describedby صراحةً.
-
-   والحدّ الأقصى للارتفاع هنا: DialogContent في السجلّ ‎max-h-full‎ مع ‎inset-4‎،
-   فالنافذة الطويلة تبلغ ارتفاع الشاشة كاملاً وتلامس حافتيها. يُطرح الهامشان
-   برمز المسافة حتى يُصلَح في السجلّ (audit/report.md §٨). */
+   aria-describedby صراحةً. */
 export default function Modal({
   title,
   children,
@@ -24,7 +20,7 @@ export default function Modal({
 }) {
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent aria-describedby={undefined} style={{ maxHeight: 'calc(100% - var(--space-8))' }}>
+      <DialogContent aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>

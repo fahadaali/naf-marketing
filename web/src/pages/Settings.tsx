@@ -289,22 +289,22 @@ function Platforms() {
           {KNOWN_PLATFORMS.map((p) => {
             const on = enabled.includes(p);
             return (
-              <button
-                key={p}
-                type="button"
-                onClick={() => toggle(p)}
-                className="card"
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3) var(--space-3)', cursor: 'pointer',
-                  borderColor: on ? 'var(--primary)' : 'var(--border)',
-                  background: on ? 'var(--primary-soft)' : 'var(--card)',
-                }}
-              >
-                <PlatformIcon platform={p} size={20} />
-                <span style={{ fontWeight: 600, fontSize: 'var(--text-xs)' }}>{PLATFORM_META[p].label}</span>
-                <div className="spacer" />
-                <ConnectionBadge kind="enabled" on={on} />
-              </button>
+              <Card asChild key={p}>
+                <button
+                  type="button"
+                  onClick={() => toggle(p)}
+                  style={{
+                    display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--space-3)', padding: 'var(--space-3) var(--space-3)', cursor: 'pointer',
+                    borderColor: on ? 'var(--primary)' : 'var(--border)',
+                    background: on ? 'var(--primary-soft)' : 'var(--card)',
+                  }}
+                >
+                  <PlatformIcon platform={p} size={20} />
+                  <span style={{ fontWeight: 600, fontSize: 'var(--text-xs)' }}>{PLATFORM_META[p].label}</span>
+                  <div className="spacer" />
+                  <ConnectionBadge kind="enabled" on={on} />
+                </button>
+              </Card>
             );
           })}
         </div>
@@ -329,7 +329,7 @@ function Platforms() {
       <Field className="mb-4">
         <Label>إضافة منصة مخصّصة</Label>
         <div className="row">
-          <Input style={{ flex: 1 }} placeholder="المعرّف (لاتيني، مثل: \u2068medium\u2069)" value={customKey} onChange={(e) => setCustomKey(e.target.value)} />
+          <Input style={{ flex: 1 }} placeholder={'المعرّف (لاتيني، مثل: \u2068medium\u2069)'} value={customKey} onChange={(e) => setCustomKey(e.target.value)} />
           <Input style={{ flex: 1 }} placeholder="الاسم بالعربية" value={customLabel} onChange={(e) => setCustomLabel(e.target.value)} />
           <Button variant="outline" onClick={addCustom}><Plus size={20} /> إضافة</Button>
         </div>

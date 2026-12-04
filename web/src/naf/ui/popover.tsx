@@ -1,4 +1,4 @@
-/* من سجلّ ناف: fahadaali/naf-ui#v2.8.0 — العنصر «popover».
+/* من سجلّ ناف: fahadaali/naf-ui#v2.9.0 — العنصر «popover».
    منقول كما هو عدا مسارات الاستيراد المحلية. لا تعدّل هذا الملف —
    أي تغيير يحدث في السجلّ أولاً ثم يُنقل إلى المنصات الخمس. */
 
@@ -18,6 +18,11 @@ import { cn } from "../../lib/utils"
 //
 // align="start" افتراضياً: تبدأ من بداية سطر المُطلِق في الاتجاهين.
 // ليست زجاجاً — الزجاج لثلاثة أسطح فقط (§٦)؛ هذه ‎--popover‎.
+//
+// لوحةٌ تعمل على نصٍّ محدَّد (لون النصّ في شريط التنسيق) تمرّر
+// onOpenAutoFocus={(e) => e.preventDefault()} و onCloseAutoFocus مثلها،
+// فلا ينتقل التركيز إليها ولا يضيع تحديد النصّ في المحرّر. ويبقى Esc
+// والنقر خارجها كما هما.
 
 const Popover = PopoverPrimitive.Root
 const PopoverTrigger = PopoverPrimitive.Trigger
