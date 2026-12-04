@@ -121,11 +121,15 @@ export default function ColorField({
    والتسمية تبقى في `aria-label` و`title` — زرٌّ بلا اسمٍ مقروء لا
    يجده قارئ الشاشة. */
 export function ColorPickButton({
-  icon, label, onPick,
+  icon, label, onPick, swatches = SWATCHES, allowCustom = true,
 }: {
   icon: JSX.Element;
   label: string;
   onPick: (hex: string) => void;
+  /** اللوحة المعروضة — التظليل يمرّر `HIGHLIGHT_SWATCHES` الهادئة وحدها. */
+  swatches?: readonly { value: string; label: string }[];
+  /** «لون آخر» بمنتقي المتصفح الحرّ — التظليل يُغلقه (`HIGHLIGHT_PICKER`). */
+  allowCustom?: boolean;
 }) {
   const customId = useId();
   const [custom, setCustom] = useState<string>(EMAIL.primary);
@@ -143,7 +147,7 @@ export function ColorPickButton({
                 className="color-btn"
                 onMouseDown={(e) => e.preventDefault()}>
           {icon}
-          <span aria-hidden="true" className="swatch-bar" style={{ background: paletteGradient(90) }} />
+          <span aria-hidden="true" className="swatch-bar" style={{ background: paletteGradient(90, swatches) }} />
         </button>
       </PopoverTrigger>
       <PopoverContent
@@ -153,30 +157,34 @@ export function ColorPickButton({
       >
         <div role="group" aria-label={label}
              style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 'var(--space-1)' }}>
-          {SWATCHES.map((s) => (
+          {swatches.map((s) => (
             <button key={s.value} type="button" className="swatch" aria-label={s.label} title={s.label}
                     style={{ background: s.value }}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => { onPick(s.value); close(); }} />
           ))}
         </div>
-        {/* الصفّ نفسه هنا: أيقونةٌ ونصٌّ ظاهر يقولان إن هذا بابٌ
-            يُفتح، لا لونٌ خامس عشر في الشبكة. و«تطبيق» تحته لأن
-            منتقي المتصفح يبثّ التغيير مع كل حركةِ إصبع — فلولا
-            خطوةُ التأكيد لصُبغ النصّ بكل لونٍ يمرّ عليه المؤشّر. */}
-        <label htmlFor={customId} className="pick-row">
-          <Pipette size={16} aria-hidden="true" />
-          <span>لون آخر</span>
-          <div className="spacer" />
-          <input id={customId} type="color" className="color-input"
-                 value={custom} onChange={(e) => setCustom(hexColor(e.target.value) || EMAIL.primary)} />
-        </label>
-        <Button variant="outline" type="button"
-                style={{ marginTop: 'var(--space-2)', width: '100%' }}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => { onPick(custom); close(); }}>
-          تطبيق
-        </Button>
+        {allowCustom && (
+          <>
+            {/* الصفّ نفسه هنا: أيقونةٌ ونصٌّ ظاهر يقولان إن هذا بابٌ
+                يُفتح، لا لونٌ خامس عشر في الشبكة. و«تطبيق» تحته لأن
+                منتقي المتصفح يبثّ التغيير مع كل حركةِ إصبع — فلولا
+                خطوةُ التأكيد لصُبغ النصّ بكل لونٍ يمرّ عليه المؤشّر. */}
+            <label htmlFor={customId} className="pick-row">
+              <Pipette size={16} aria-hidden="true" />
+              <span>لون آخر</span>
+              <div className="spacer" />
+              <input id={customId} type="color" className="color-input"
+                     value={custom} onChange={(e) => setCustom(hexColor(e.target.value) || EMAIL.primary)} />
+            </label>
+            <Button variant="outline" type="button"
+                    style={{ marginTop: 'var(--space-2)', width: '100%' }}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => { onPick(custom); close(); }}>
+              تطبيق
+            </Button>
+          </>
+        )}
 
         {/* الطريق المعلومة للعودة. `naf-terms.md` §١٤: «الافتراضي»
             خيارٌ ظاهر في **كل** قائمة لون لا غيابُ خيار — ومن لوّن

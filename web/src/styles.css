@@ -207,8 +207,9 @@ h3, h4 { letter-spacing: -0.01em; }
 }
 .rte-input::placeholder { color: var(--muted-foreground); }
 /* تحديدٌ نصف شفّاف كي تظهر الحروف الملوّنة من خلاله — تحديدٌ معتم
-   يحجب الطبقة فيصير المحدَّد فراغاً. */
-.rte-input::selection { background: color-mix(in oklab, var(--ring) 28%, transparent); }
+   يحجب الطبقة فيصير المحدَّد فراغاً. ‎--selection-overlay‎ هو الاستثناء
+   المسجّل لهذا المحرّر وحده (CLAUDE.md §٦). */
+.rte-input::selection { background: var(--selection-overlay); }
 
 /* حرفُ العلامة يخفت ولا يختفي: من يبحث عنه يجده، ومن يقرأ لا يراه.
    ولا `font-size` ولا `font-weight` هنا — انظر التعليق أعلاه. */
