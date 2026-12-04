@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, Eye, EyeOff, RefreshCw, Check } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye, EyeOff, RefreshCw } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { formatDate, formatNumber, isolate } from '../lib/format';
@@ -15,6 +15,8 @@ import {
   type DashboardData,
 } from './analytics/panels';
 import { Button } from '../naf/ui/button';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { Select } from '../naf/ui/select';
 
 /* ============================================================
    التحليلات — مبنيّةٌ على «دليل مؤشرات التسويق والتحليل».
@@ -203,24 +205,24 @@ export default function Analytics() {
       <>
         <div className="card" style={{ margin: 'var(--space-4) 0' }}>
           <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>
-            <div className="field" style={{ margin: 0 }}>
-              <label>نطاق ألواح المنصة</label>
+            <Field className="mb-4" style={{ margin: 0 }}>
+              <Label>نطاق ألواح المنصة</Label>
               <DateRangePicker from={from} to={to} onChange={(f, t) => { setFrom(f); setTo(t); }} />
-            </div>
-            <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
-              <label htmlFor="an-platform">المنصة</label>
-              <select id="an-platform" className="select" value={platform} onChange={(e) => setPlatform(e.target.value)}>
+            </Field>
+            <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
+              <Label htmlFor="an-platform">المنصة</Label>
+              <Select id="an-platform" value={platform} onChange={(e) => setPlatform(e.target.value)}>
                 <option value="">كل منصات التواصل</option>
                 {platformOptions.map((p) => <option key={p} value={p}>{platformLabel(p)}</option>)}
-              </select>
-            </div>
-            <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
-              <label htmlFor="an-campaign">الحملة</label>
-              <select id="an-campaign" className="select" value={campaign} onChange={(e) => setCampaign(e.target.value)}>
+              </Select>
+            </Field>
+            <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
+              <Label htmlFor="an-campaign">الحملة</Label>
+              <Select id="an-campaign" value={campaign} onChange={(e) => setCampaign(e.target.value)}>
                 <option value="">كل الحملات</option>
                 {campaigns.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-              </select>
-            </div>
+              </Select>
+            </Field>
           </div>
         </div>
 
@@ -254,7 +256,7 @@ export default function Analytics() {
           </p>
         </div>
         <div className="spacer" />
-        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
+        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
         {canManage && (
           <Button variant="outline" onClick={syncNow}><RefreshCw size={20} /> سحب الآن</Button>
         )}
@@ -263,8 +265,8 @@ export default function Analytics() {
       {/* الفترة — تحكم كل رقم في الشاشة، فتسبق التبويبات */}
       <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
         <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>
-          <div className="field" style={{ margin: 0 }}>
-            <label>الفترة</label>
+          <Field className="mb-4" style={{ margin: 0 }}>
+            <Label>الفترة</Label>
             <div className="seg">
               {PERIODS.map((p) => (
                 <button key={p} type="button" className={period === p ? 'on' : ''} onClick={() => pickPeriod(p)}>
@@ -272,7 +274,7 @@ export default function Analytics() {
                 </button>
               ))}
             </div>
-          </div>
+          </Field>
           <div className="spacer" />
           {/* الفترات الماضية محفوظةٌ بأرقامها — تُبلغ بالسابق، ويعود التالي حتى الجارية */}
           {start && (

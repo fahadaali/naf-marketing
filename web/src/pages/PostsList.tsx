@@ -5,10 +5,19 @@ const RIYADH_OFFSET = 3 * 60 * 60 * 1000;
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Plus, Trash2, Search, LayoutGrid, Table2, GanttChart, Grid3x3, Import, FileOutput,
-  FolderInput, ArrowUpDown, ChevronDown, CheckSquare,
-  Check,
-  CircleAlert,
+  Plus,
+  Trash2,
+  Search,
+  LayoutGrid,
+  Table2,
+  GanttChart,
+  Grid3x3,
+  Import,
+  FileOutput,
+  FolderInput,
+  ArrowUpDown,
+  ChevronDown,
+  CheckSquare,
 } from 'lucide-react';
 import { api, STATUS_LABELS, STATUS_BADGE, SOURCE_LABELS, FORMAT_LABELS, IDEA_NO_TEXT, formatRiyadh, displayStatus } from '../api';
 import StatusBadge from '../components/StatusBadge';
@@ -28,6 +37,10 @@ import { Popover } from '../components/Popover';
 import { saveText } from '../lib/download';
 import { Button } from '../naf/ui/button';
 import { Badge } from '../naf/ui/badge';
+import { Checkbox } from '../naf/ui/checkbox';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
+import { Select } from '../naf/ui/select';
 
 // تاريخ العنصر بصيغة YYYY-MM-DD بتوقيت الرياض (للفلترة الزمنية)
 function riyadhYMD(iso: string): string {
@@ -262,8 +275,8 @@ export default function ContentManagement() {
           <p className="page-sub" style={{ margin: 0 }}>عرض وتتبّع ومعالجة كل المحتوى في مختلف مراحله</p>
         </div>
         <div className="spacer" />
-        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
-        {err && <span className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></span>}
+        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+        {err && <FieldMessage tone="error">{err}</FieldMessage>}
       </div>
 
       {/* شرائح الحالة (فلترة سريعة) */}
@@ -287,44 +300,43 @@ export default function ContentManagement() {
         <div className="row">
           <div className="search-inline">
             <Search size={16} aria-hidden="true" />
-            <input className="input" placeholder="بحث في العنوان والمحتوى…" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <Input placeholder="بحث في العنوان والمحتوى…" value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
-          <select className="select" style={{ width: 'calc(var(--spacing) * 38)' }} value={fSource} onChange={(e) => setFSource(e.target.value)}>
+          <Select wrapperClassName="w-38" value={fSource} onChange={(e) => setFSource(e.target.value)}>
             <option value="">كل المصادر</option>
             {Object.entries(SOURCE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-          <select className="select fit" value={fFormat} onChange={(e) => setFFormat(e.target.value)}>
+          </Select>
+          <Select wrapperClassName="w-auto" value={fFormat} onChange={(e) => setFFormat(e.target.value)}>
             <option value="">كل الأشكال</option>
             {Object.entries(FORMAT_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-          <select className="select" style={{ width: 'calc(var(--spacing) * 40)' }} value={fCampaign} onChange={(e) => setFCampaign(e.target.value)}>
+          </Select>
+          <Select wrapperClassName="w-40" value={fCampaign} onChange={(e) => setFCampaign(e.target.value)}>
             <option value="">كل الحملات</option>
             {campaigns.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-          </select>
-          <select className="select" style={{ width: 'calc(var(--spacing) * 38)' }} value={fAuthor} onChange={(e) => setFAuthor(e.target.value)}>
+          </Select>
+          <Select wrapperClassName="w-38" value={fAuthor} onChange={(e) => setFAuthor(e.target.value)}>
             <option value="">كل الكُتّاب</option>
             {authors.map((a) => <option key={a} value={a}>{a}</option>)}
-          </select>
-          <select className="select fit" value={fAssignee} onChange={(e) => setFAssignee(e.target.value)}>
+          </Select>
+          <Select wrapperClassName="w-auto" value={fAssignee} onChange={(e) => setFAssignee(e.target.value)}>
             <option value="">كل المسؤولين</option>
             <option value={NONE}>بلا مسؤول</option>
             {assignees.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-          </select>
-          <select className="select fit" value={fPillar} onChange={(e) => setFPillar(e.target.value)}>
+          </Select>
+          <Select wrapperClassName="w-auto" value={fPillar} onChange={(e) => setFPillar(e.target.value)}>
             <option value="">كل السلاسل</option>
             <option value={NONE}>بلا سلسلة</option>
             {pillars.map((p) => <option key={p} value={p}>{p}</option>)}
-          </select>
+          </Select>
           {/* الخيار المختار يقول نفسه، والتسمية لقارئ الشاشة — naf-terms «التصفية بتاريخ» */}
-          <select
-            className="select fit"
+          <Select wrapperClassName="w-auto"
             aria-label="التصفية بتاريخ"
             value={fBasis}
             onChange={(e) => { setFBasis(e.target.value as 'updated' | 'planned'); setFFrom(''); setFTo(''); }}
           >
             <option value="updated">آخر تحديث</option>
             <option value="planned">يوم النشر المستهدف</option>
-          </select>
+          </Select>
           <DateRangePicker
             key={fBasis}
             from={fFrom}
@@ -455,13 +467,13 @@ export default function ContentManagement() {
       )}
       {showAssign && (
         <Modal title="نقل العناصر المحددة إلى حملة" onClose={() => setShowAssign(false)}>
-          <div className="field">
-            <label>الحملة</label>
-            <select className="select" id="assign-camp" defaultValue="">
+          <Field className="mb-4">
+            <Label>الحملة</Label>
+            <Select id="assign-camp" defaultValue="">
               <option value="">بدون حملة</option>
               {campaigns.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
-          </div>
+            </Select>
+          </Field>
           <Button onClick={() => bulkAssign((document.getElementById('assign-camp') as HTMLSelectElement).value)}>تطبيق</Button>
         </Modal>
       )}
@@ -487,7 +499,7 @@ function TableView({ rows, sel, toggleSel, allSelected, selectAll, sortKey, sort
       <table className="table">
         <thead>
           <tr>
-            <th style={{ width: 'calc(var(--spacing) * 9)' }}><input type="checkbox" className="chk" checked={allSelected} onChange={selectAll} /></th>
+            <th style={{ width: 'calc(var(--spacing) * 9)' }}><Checkbox checked={allSelected} onChange={selectAll} /></th>
             <Sort k="title" label="العنوان" />
             <Sort k="status" label="الحالة" />
             <th>المصدر</th>
@@ -503,7 +515,7 @@ function TableView({ rows, sel, toggleSel, allSelected, selectAll, sortKey, sort
         <tbody>
           {rows.map((p: any) => (
             <tr key={p.id}>
-              <td onClick={(e) => e.stopPropagation()}><input type="checkbox" className="chk" checked={sel.has(p.id)} onChange={() => toggleSel(p.id)} /></td>
+              <td onClick={(e) => e.stopPropagation()}><Checkbox checked={sel.has(p.id)} onChange={() => toggleSel(p.id)} /></td>
               <td style={{ fontWeight: 500 }}>
                 {onPlatforms && SCHEDULING_STATUSES.includes(p.status) ? (
                   <button type="button" className="row-link platforms-above" title="منصات التواصل" aria-label="منصات التواصل" onClick={() => onPlatforms(p)}>
@@ -673,9 +685,9 @@ function WorkloadView({ rows, range }: { rows: any[]; range: { from?: string; to
     <div className="card workload">
       <div className="row workload-bar">
         <label htmlFor="workload-by">التوزيع حسب</label>
-        <select id="workload-by" className="select workload-select" value={by} onChange={(e) => setBy(e.target.value as Breakdown)}>
+        <Select wrapperClassName="w-auto" id="workload-by" value={by} onChange={(e) => setBy(e.target.value as Breakdown)}>
           {(Object.keys(BREAKDOWN_LABELS) as Breakdown[]).map((k) => <option key={k} value={k}>{BREAKDOWN_LABELS[k]}</option>)}
-        </select>
+        </Select>
         {by === 'platform' && <span className="muted workload-hint">العنصر متعدّد المنصات يُعدّ في كل منصة، ومرةً واحدة في الإجمالي.</span>}
       </div>
       {truncated && <p className="muted workload-hint">النطاق أوسع من أن يُعرض كاملاً. ضيّق النطاق الزمني.</p>}

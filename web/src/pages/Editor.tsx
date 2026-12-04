@@ -24,7 +24,6 @@ import {
   LayoutTemplate,
   History,
   RefreshCw,
-  CircleAlert,
 } from 'lucide-react';
 import { Alert } from '../naf/ui/alert';
 import { api, formatRiyadh } from '../api';
@@ -48,6 +47,10 @@ import { EMPTY_PLAN, planFromPost, planPayload, riyadhToday, type PlanDraft } fr
 import { platformChanges, platformStates, SCHEDULING_STATUSES } from '../postPlatforms';
 import { Button } from '../naf/ui/button';
 import { Badge } from '../naf/ui/badge';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
+import { Select } from '../naf/ui/select';
+import { Textarea } from '../naf/ui/textarea';
 
 /* رسالة النجاح تحمل اسم الإجراء نفسه، على صيغة «تم + المصدر»
    من naf-terms.md §4. الزر الذي يقول «رفض» ينتج «تم الرفض». */
@@ -452,8 +455,8 @@ export default function Editor() {
         <h1 className="page-title">{postId ? 'تعديل المحتوى' : 'محتوى جديد'}</h1>
         <StatusBadge status={effStatus} />
         <div className="spacer" />
-        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
-        {err && <span className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></span>}
+        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+        {err && <FieldMessage tone="error">{err}</FieldMessage>}
       </div>
 
       {status === 'rejected' && rejectReason && (
@@ -466,14 +469,14 @@ export default function Editor() {
       <div className="grid editor-grid">
         {/* المحرر */}
         <div className="card">
-          <div className="field">
-            <label>العنوان</label>
-            <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} disabled={readOnly} />
-          </div>
+          <Field className="mb-4">
+            <Label>العنوان</Label>
+            <Input value={title} onChange={(e) => setTitle(e.target.value)} disabled={readOnly} />
+          </Field>
 
           {!readOnly && (
-            <div className="field">
-              <label>مصدر المحتوى</label>
+            <Field className="mb-4">
+              <Label>مصدر المحتوى</Label>
               <div className="row">
                 <Badge><PenLine size={16} /> يدوي (اكتب أدناه)</Badge>
                 {can('ai.generate') && (
@@ -503,11 +506,11 @@ export default function Editor() {
               <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0' }}>
                 لإرفاق وسيط: ضع المؤشر في المكان المطلوب واضغط <span className="icon-text">زر المشبك <Paperclip size={16} /></span> في شريط أدوات المحرر — يُدرَج الوسيط في موضعه (صورة/صوت/فيديو/PDF/وورد/إكسل)، ويمكن اختيار عدّة ملفات معاً فتُدرج بترتيبها. واضغط على الوسيط لاحقاً لاستعراضه.
               </p>
-            </div>
+            </Field>
           )}
 
-          <div className="field">
-            <label>المحتوى</label>
+          <Field className="mb-4">
+            <Label>المحتوى</Label>
             {readOnly ? (
               <div
                 className="rte"
@@ -524,7 +527,7 @@ export default function Editor() {
                 onMediaClick={setViewer}
               />
             )}
-          </div>
+          </Field>
 
           {!readOnly && (
             <Button onClick={saveAll}><Save size={20} /> حفظ المسودة</Button>
@@ -667,15 +670,15 @@ export default function Editor() {
                     {['failed', 'pending', 'published'].includes(s.status) && s.error && (() => {
                       // رسالة المزوّد الإنجليزية في سطرها باتجاهها، لا ملفوفةً في الفقرة العربية
                       const { ar, ltr } = splitProviderReason(s.error);
-                      return (
-                        <div className={s.status === 'published' ? 'muted' : 'err'} style={{ fontSize: 'var(--text-xs)' }}>
-                          {s.status !== 'published' && <CircleAlert size={16} aria-hidden="true" />}
-                          <div>
-                            <bdi>{ltr ? `${ar}:` : ar}</bdi>
-                            {ltr && <div dir="ltr">{ltr}</div>}
-                          </div>
-                        </div>
+                      const reason = (
+                        <>
+                          <bdi>{ltr ? `${ar}:` : ar}</bdi>
+                          {ltr && <span dir="ltr" className="block">{ltr}</span>}
+                        </>
                       );
+                      return s.status === 'published'
+                        ? <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>{reason}</div>
+                        : <FieldMessage tone="error" style={{ fontSize: 'var(--text-xs)' }}>{reason}</FieldMessage>;
                     })()}
                   </div>
                 );
@@ -939,33 +942,33 @@ function AIModal({ platforms, tones, onClose, onResult }: { platforms: string[];
 
   return (
     <Modal title="توليد نص بالذكاء الاصطناعي (\u2068Claude\u2069)" onClose={onClose}>
-      <div className="field">
-        <label>الموضوع / الفكرة</label>
-        <textarea className="textarea" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="مثال: أهمية توثيق العقود التجارية للشركات الناشئة" />
-      </div>
+      <Field className="mb-4">
+        <Label>الموضوع / الفكرة</Label>
+        <Textarea size="lg" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="مثال: أهمية توثيق العقود التجارية للشركات الناشئة" />
+      </Field>
       <div className="grid cols-3">
-        <div className="field">
-          <label>المنصة</label>
-          <select className="select" value={platform} onChange={(e) => setPlatform(e.target.value)}>
+        <Field className="mb-4">
+          <Label>المنصة</Label>
+          <Select value={platform} onChange={(e) => setPlatform(e.target.value)}>
             {platforms.map((p) => <option key={p} value={p}>{platformLabel(p)}</option>)}
-          </select>
-        </div>
-        <div className="field">
-          <label>النبرة</label>
-          <select className="select" value={tone} onChange={(e) => setTone(e.target.value)}>
+          </Select>
+        </Field>
+        <Field className="mb-4">
+          <Label>النبرة</Label>
+          <Select value={tone} onChange={(e) => setTone(e.target.value)}>
             {tones.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}
-          </select>
-        </div>
-        <div className="field">
-          <label>الطول</label>
-          <select className="select" value={length} onChange={(e) => setLength(e.target.value)}>
+          </Select>
+        </Field>
+        <Field className="mb-4">
+          <Label>الطول</Label>
+          <Select value={length} onChange={(e) => setLength(e.target.value)}>
             <option value="short">قصير</option>
             <option value="medium">متوسط</option>
             <option value="long">مطوّل</option>
-          </select>
-        </div>
+          </Select>
+        </Field>
       </div>
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
       <Button onClick={run} disabled={busy || !topic}>
         <Sparkles size={20} /> {busy ? 'جارٍ التوليد…' : 'توليد وحقن في المحرر'}
       </Button>
@@ -1018,28 +1021,28 @@ function MediaGenModal({
         <input type="file" hidden accept="image/*,application/pdf,audio/*,video/*,.doc,.docx,.xls,.xlsx" onChange={(e) => setFile(e.target.files?.[0] || null)} />
       </label></Button>
       <div className="grid cols-3" style={{ marginTop: 'var(--space-4)' }}>
-        <div className="field">
-          <label>المنصة</label>
-          <select className="select" value={platform} onChange={(e) => setPlatform(e.target.value)}>
+        <Field className="mb-4">
+          <Label>المنصة</Label>
+          <Select value={platform} onChange={(e) => setPlatform(e.target.value)}>
             {platforms.map((p) => <option key={p} value={p}>{platformLabel(p)}</option>)}
-          </select>
-        </div>
-        <div className="field">
-          <label>النبرة</label>
-          <select className="select" value={tone} onChange={(e) => setTone(e.target.value)}>
+          </Select>
+        </Field>
+        <Field className="mb-4">
+          <Label>النبرة</Label>
+          <Select value={tone} onChange={(e) => setTone(e.target.value)}>
             {tones.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}
-          </select>
-        </div>
-        <div className="field">
-          <label>الطول</label>
-          <select className="select" value={length} onChange={(e) => setLength(e.target.value)}>
+          </Select>
+        </Field>
+        <Field className="mb-4">
+          <Label>الطول</Label>
+          <Select value={length} onChange={(e) => setLength(e.target.value)}>
             <option value="short">قصير</option>
             <option value="medium">متوسط</option>
             <option value="long">مطوّل</option>
-          </select>
-        </div>
+          </Select>
+        </Field>
       </div>
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
       <Button onClick={run} disabled={!file || !!busy}>
         <Sparkles size={20} /> {busy || 'توليد وحقن في المحرر'}
       </Button>
@@ -1108,16 +1111,15 @@ function AIMediaModal({
           <Video size={20} /> فيديو
         </Button>
       </div>
-      <div className="field">
-        <label>وصف {kind === 'image' ? 'الصورة' : 'الفيديو'} (Prompt)</label>
-        <textarea
-          className="textarea"
+      <Field className="mb-4">
+        <Label>وصف {kind === 'image' ? 'الصورة' : 'الفيديو'} (Prompt)</Label>
+        <Textarea size="lg"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder={kind === 'image' ? 'مثال: مكتب محاماة عصري بإضاءة دافئة' : 'مثال: لقطة قصيرة لمبنى مكاتب عصري عند الغروب'}
         />
-      </div>
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      </Field>
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {busy && !err && (
         <p className="muted" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
           <Loader size={16} className="spin" /> {status}
@@ -1204,8 +1206,8 @@ function KBModal({
 
       {!loading && status?.configured && status?.project_set && (
         <>
-          <div className="field">
-            <label>اختر ملفاً من مركز المعرفة</label>
+          <Field className="mb-4">
+            <Label>اختر ملفاً من مركز المعرفة</Label>
             <div style={{ maxHeight: 'calc(var(--spacing) * 50)', overflow: 'auto', border: '1px solid var(--border)', borderRadius: 'var(--radius-row)' }}>
               {files.length === 0 && <p className="muted" style={{ padding: 'var(--space-3)' }}>لا مرفقات في هذا المحتوى. أضف أول مرفق.</p>}
               {files.map((f) => (
@@ -1224,29 +1226,29 @@ function KBModal({
                 </div>
               ))}
             </div>
-          </div>
+          </Field>
 
           <div className="grid cols-3">
-            <div className="field">
-              <label>المنصة</label>
-              <select className="select" value={platform} onChange={(e) => setPlatform(e.target.value)}>
+            <Field className="mb-4">
+              <Label>المنصة</Label>
+              <Select value={platform} onChange={(e) => setPlatform(e.target.value)}>
                 {platforms.map((p) => <option key={p} value={p}>{platformLabel(p)}</option>)}
-              </select>
-            </div>
-            <div className="field">
-              <label>النبرة</label>
-              <select className="select" value={tone} onChange={(e) => setTone(e.target.value)}>
+              </Select>
+            </Field>
+            <Field className="mb-4">
+              <Label>النبرة</Label>
+              <Select value={tone} onChange={(e) => setTone(e.target.value)}>
                 {tones.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}
-              </select>
-            </div>
-            <div className="field">
-              <label>الطول</label>
-              <select className="select" value={length} onChange={(e) => setLength(e.target.value)}>
+              </Select>
+            </Field>
+            <Field className="mb-4">
+              <Label>الطول</Label>
+              <Select value={length} onChange={(e) => setLength(e.target.value)}>
                 <option value="short">قصير</option>
                 <option value="medium">متوسط</option>
                 <option value="long">مطوّل</option>
-              </select>
-            </div>
+              </Select>
+            </Field>
           </div>
 
           <Button onClick={generate} disabled={busy || !selected}>
@@ -1255,7 +1257,7 @@ function KBModal({
         </>
       )}
 
-      {err && <p className="err" style={{ marginTop: 'var(--space-3)' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {err && <FieldMessage tone="error" style={{ marginTop: 'var(--space-3)' }}>{err}</FieldMessage>}
     </Modal>
   );
 }
@@ -1355,18 +1357,18 @@ function TemplatesModal({
 
   return (
     <Modal title="القوالب والمقتطفات" onClose={onClose}>
-      <div className="field">
-        <label>حفظ المحتوى الحالي كقالب جديد</label>
+      <Field className="mb-4">
+        <Label>حفظ المحتوى الحالي كقالب جديد</Label>
         <div className="row">
-          <input className="input" style={{ flex: 1 }} placeholder="اسم القالب" value={name} onChange={(e) => setName(e.target.value)} />
+          <Input style={{ flex: 1 }} placeholder="اسم القالب" value={name} onChange={(e) => setName(e.target.value)} />
           <Button variant="outline" onClick={saveCurrent}>حفظ</Button>
         </div>
-        {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
-        {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
-      </div>
+        {err && <FieldMessage tone="error">{err}</FieldMessage>}
+        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+      </Field>
 
-      <div className="field">
-        <label>القوالب المتاحة</label>
+      <Field className="mb-4">
+        <Label>القوالب المتاحة</Label>
         <div style={{ maxHeight: 'calc(var(--spacing) * 75)', overflow: 'auto' }}>
           {templates.map((t) => (
             <div key={t.id} className="row" style={{ padding: 'var(--space-2) 0', borderBottom: '1px solid var(--border)' }}>
@@ -1391,7 +1393,7 @@ function TemplatesModal({
           ))}
           {templates.length === 0 && <p className="muted">لا قوالب محفوظة بعد. احفظ المحتوى الحالي كقالب.</p>}
         </div>
-      </div>
+      </Field>
     </Modal>
   );
 }
@@ -1400,10 +1402,10 @@ function RejectModal({ onClose, onReject }: { onClose: () => void; onReject: (re
   const [reason, setReason] = useState('');
   return (
     <Modal title="رفض المحتوى" onClose={onClose}>
-      <div className="field">
-        <label>سبب الرفض (إلزامي)</label>
-        <textarea className="textarea" value={reason} onChange={(e) => setReason(e.target.value)} />
-      </div>
+      <Field className="mb-4">
+        <Label>سبب الرفض (إلزامي)</Label>
+        <Textarea size="lg" value={reason} onChange={(e) => setReason(e.target.value)} />
+      </Field>
       <Button variant="destructive" disabled={!reason.trim()} onClick={() => onReject(reason)}>تأكيد الرفض</Button>
     </Modal>
   );

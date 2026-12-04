@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CalendarCheck, Compass, Gauge, Megaphone, Save, Check } from 'lucide-react';
+import { CalendarCheck, Compass, Gauge, Megaphone, Save } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { api, formatRiyadh } from '../../api';
 import { formatNumber } from '../../lib/format';
@@ -11,6 +11,9 @@ import {
 } from '../../metrics';
 import { platformLabel, spendChannelLabel, usePlatformLabels } from '../../platforms';
 import { Button } from '../../naf/ui/button';
+import { Field, FieldMessage, Label } from '../../naf/ui/field';
+import { Input } from '../../naf/ui/input';
+import { Select } from '../../naf/ui/select';
 
 /* دليل المؤشرات — كلُّ ما يُقاس، بمصدره ودوريته ومستهدفه.
 
@@ -66,15 +69,15 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
     <>
       <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
         <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-4)' }}>
-          <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 50)' }}>
-            <label htmlFor="cat-layer">الطبقة</label>
-            <select id="cat-layer" className="select" value={layer} onChange={(e) => setLayer(e.target.value)}>
+          <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 50)' }}>
+            <Label htmlFor="cat-layer">الطبقة</Label>
+            <Select id="cat-layer" value={layer} onChange={(e) => setLayer(e.target.value)}>
               <option value="">كل الطبقات</option>
               {LAYERS.filter((l) => l.key !== 'board' && l.key !== 'catalogue').map((l) => (
                 <option key={l.key} value={l.key}>{l.label}</option>
               ))}
-            </select>
-          </div>
+            </Select>
+          </Field>
           <div className="spacer" />
           <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>
             <bdi>{formatNumber(shown.length)}</bdi> مؤشراً
@@ -244,45 +247,45 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
       </p>
 
       <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)' }}>
-        <div className="field" style={{ margin: 0 }}>
-          <label htmlFor="mv-value">القيمة</label>
-          <input id="mv-value" className="input" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} />
-        </div>
+        <Field className="mb-4" style={{ margin: 0 }}>
+          <Label htmlFor="mv-value">القيمة</Label>
+          <Input id="mv-value" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} />
+        </Field>
         {def.dim_key && (
-          <div className="field" style={{ margin: 0 }}>
-            <label htmlFor="mv-dim">{DIMENSION_LABELS[def.dim_key] ?? def.dim_key}</label>
+          <Field className="mb-4" style={{ margin: 0 }}>
+            <Label htmlFor="mv-dim">{DIMENSION_LABELS[def.dim_key] ?? def.dim_key}</Label>
             {byPlatform ? (
-              <select id="mv-dim" className="select" value={dimValue} onChange={(e) => setDimValue(e.target.value)}>
+              <Select id="mv-dim" value={dimValue} onChange={(e) => setDimValue(e.target.value)}>
                 <option value="">الإجمالي</option>
                 {platformOptions.map((p) => <option key={p} value={p}>{optionLabel(p)}</option>)}
-              </select>
+              </Select>
             ) : (
-              <input id="mv-dim" className="input" value={dimValue} onChange={(e) => setDimValue(e.target.value)} />
+              <Input id="mv-dim" value={dimValue} onChange={(e) => setDimValue(e.target.value)} />
             )}
-          </div>
+          </Field>
         )}
-        <div className="field" style={{ margin: 0, flex: 1, minWidth: 'calc(var(--spacing) * 40)' }}>
-          <label htmlFor="mv-note">ملاحظة</label>
-          <input id="mv-note" className="input" value={note} onChange={(e) => setNote(e.target.value)} />
-        </div>
+        <Field className="mb-4" style={{ margin: 0, flex: 1, minWidth: 'calc(var(--spacing) * 40)' }}>
+          <Label htmlFor="mv-note">ملاحظة</Label>
+          <Input id="mv-note" value={note} onChange={(e) => setNote(e.target.value)} />
+        </Field>
         <Button disabled={busy} onClick={saveValue}><Save size={20} /> حفظ</Button>
       </div>
 
       {/* المرجعية ثلاث: مقارنةٌ زمنية تُحسب، ومستهدفٌ نلتزم به، ومعيارٌ
           عليه القطاع. والقرار رابعٌ يسأل السؤال قبل أن يُجمع الرقم. */}
       <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
-        <div className="field" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 35)' }}>
-          <label htmlFor="mv-target">{REFERENCE_LABELS.target}</label>
-          <input id="mv-target" className="input" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} />
-        </div>
-        <div className="field" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 40)' }}>
-          <label htmlFor="mv-benchmark">{REFERENCE_LABELS.benchmark}</label>
-          <input id="mv-benchmark" className="input" inputMode="decimal" value={benchmark} onChange={(e) => setBenchmark(e.target.value)} />
-        </div>
-        <div className="field" style={{ margin: 0, flex: 1, minWidth: 'calc(var(--spacing) * 50)' }}>
-          <label htmlFor="mv-decision">{REFERENCE_LABELS.decision}</label>
-          <input id="mv-decision" className="input" value={decision} onChange={(e) => setDecision(e.target.value)} />
-        </div>
+        <Field className="mb-4" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 35)' }}>
+          <Label htmlFor="mv-target">{REFERENCE_LABELS.target}</Label>
+          <Input id="mv-target" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} />
+        </Field>
+        <Field className="mb-4" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 40)' }}>
+          <Label htmlFor="mv-benchmark">{REFERENCE_LABELS.benchmark}</Label>
+          <Input id="mv-benchmark" inputMode="decimal" value={benchmark} onChange={(e) => setBenchmark(e.target.value)} />
+        </Field>
+        <Field className="mb-4" style={{ margin: 0, flex: 1, minWidth: 'calc(var(--spacing) * 50)' }}>
+          <Label htmlFor="mv-decision">{REFERENCE_LABELS.decision}</Label>
+          <Input id="mv-decision" value={decision} onChange={(e) => setDecision(e.target.value)} />
+        </Field>
         <Button variant="outline" disabled={busy} onClick={saveTarget}><Save size={20} /> حفظ المرجعية</Button>
       </div>
 
@@ -295,7 +298,7 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
           <CalendarCheck size={20} /> تسجيل المراجعة
         </Button>
         <div className="spacer" />
-        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
+        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       </div>
     </Modal>
   );

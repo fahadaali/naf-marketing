@@ -1,6 +1,6 @@
 import { isolate } from '../lib/format';
 import { useEffect, useRef, useState } from 'react';
-import { RefreshCw, Send, MessageCircle, Mail, AtSign, Star, EyeOff, Eye, Trash2, ThumbsUp, Lock, Sparkles, Pencil, TriangleAlert, ChevronLeft, ChevronRight, BellOff, ExternalLink, Paperclip, Check } from 'lucide-react';
+import { RefreshCw, Send, MessageCircle, Mail, AtSign, Star, EyeOff, Eye, Trash2, ThumbsUp, Lock, Sparkles, Pencil, TriangleAlert, ChevronLeft, ChevronRight, BellOff, ExternalLink, Paperclip } from 'lucide-react';
 import { uploadMedia } from '../mediaUpload';
 import { api, formatRiyadh } from '../api';
 import { RatingScale } from '../components/Rating';
@@ -8,6 +8,9 @@ import { PlatformIcon, platformLabel } from '../platforms';
 import ConfirmModal from '../components/ConfirmModal';
 import { DateRangePicker } from '../components/DatePicker';
 import { Button } from '../naf/ui/button';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
+import { Select } from '../naf/ui/select';
 
 // إدارة التعليقات والرسائل والإشارات والتقييمات — مزامنة من المزوّد مع الرد والاقتراحات الذكية والإشراف.
 type Caps = Record<string, boolean>;
@@ -234,7 +237,7 @@ export default function Comments() {
           <p className="page-sub" style={{ margin: 0 }}>تعليقات ورسائل وإشارات وتقييمات على منصات التواصل</p>
         </div>
         <div className="spacer" />
-        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
+        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
         <Button variant="outline" onClick={refresh}><RefreshCw size={20} /> جلب الآن</Button>
       </div>
 
@@ -248,25 +251,25 @@ export default function Comments() {
           {tab('ignored', 'متجاهَل', counts.ignored)}
         </div>
         <div className="spacer" />
-        <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
-          <label htmlFor="cm-platform">المنصة</label>
-          <select id="cm-platform" className="select" value={platform} onChange={(e) => { setPlatform(e.target.value); setPage(1); }}>
+        <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
+          <Label htmlFor="cm-platform">المنصة</Label>
+          <Select id="cm-platform" value={platform} onChange={(e) => { setPlatform(e.target.value); setPage(1); }}>
             <option value="">كل منصات التواصل</option>
             {platforms.map((p) => <option key={p} value={p}>{platformLabel(p)}</option>)}
-          </select>
-        </div>
-        <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
-          <label htmlFor="cm-source">مصدر الرد</label>
-          <select id="cm-source" className="select" value={source} onChange={(e) => { setSource(e.target.value as typeof source); setPage(1); }}>
+          </Select>
+        </Field>
+        <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
+          <Label htmlFor="cm-source">مصدر الرد</Label>
+          <Select id="cm-source" value={source} onChange={(e) => { setSource(e.target.value as typeof source); setPage(1); }}>
             <option value="">كل الردود</option>
             <option value="external">ردّ من خارج المنصة</option>
             <option value="platform">ردّ من هذه المنصة</option>
-          </select>
-        </div>
-        <div className="field" style={{ margin: 0 }}>
-          <label>الفترة</label>
+          </Select>
+        </Field>
+        <Field className="mb-4" style={{ margin: 0 }}>
+          <Label>الفترة</Label>
           <DateRangePicker from={from} to={to} onChange={(f, t) => { setFrom(f); setTo(t); setPage(1); }} />
-        </div>
+        </Field>
       </div>
 
       <div className="grid" style={{ gap: 'var(--space-3)' }}>
@@ -394,8 +397,7 @@ export default function Comments() {
                 </div>
               ) : editing[c.id] !== undefined ? (
                 <div className="row">
-                  <input
-                    className="input" style={{ flex: 1 }} value={editing[c.id]}
+                  <Input style={{ flex: 1 }} value={editing[c.id]}
                     onChange={(e) => setEditing((d) => ({ ...d, [c.id]: e.target.value }))}
                     onKeyDown={(e) => e.key === 'Enter' && saveEdit(c.id)}
                   />
@@ -433,8 +435,7 @@ export default function Comments() {
                   )}
                   {/* يلتفّ على الشاشة الضيّقة: كان الحقل ينضغط بين الأزرار الثلاثة إلى حرفين */}
                   <div className="row" style={{ flexWrap: 'wrap' }}>
-                    <input
-                      className="input" style={{ flex: '1 1 auto' }}
+                    <Input style={{ flex: '1 1 auto' }}
                       placeholder={privateMode[c.id] ? 'رد خاص لصاحب التعليق…' : 'اكتب رداً…'}
                       value={replyDrafts[c.id] || ''}
                       onChange={(e) => setReplyDrafts((d) => ({ ...d, [c.id]: e.target.value }))}

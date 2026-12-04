@@ -1,13 +1,44 @@
 import { isolate } from '../lib/format';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Plus, Trash2, ArrowUp, ArrowDown, ArrowRight, Eye, Globe, Mail, Save, ExternalLink,
-  Heading2, Type, Image as ImageIcon, SquareMousePointer, Quote, Minus, Send, MousePointerClick, Share2, FlaskConical,
-  Images, CalendarClock, StickyNote, Table2, Superscript, TableOfContents, Code,
-  Video, AudioLines, FileDown, Columns2, ListTodo, Upload, SpellCheck, FileOutput, Printer,
-  Palette, LayoutTemplate,
-  Check,
-  CircleAlert,
+  Plus,
+  Trash2,
+  ArrowUp,
+  ArrowDown,
+  ArrowRight,
+  Eye,
+  Globe,
+  Mail,
+  Save,
+  ExternalLink,
+  Heading2,
+  Type,
+  Image as ImageIcon,
+  SquareMousePointer,
+  Quote,
+  Minus,
+  Send,
+  MousePointerClick,
+  Share2,
+  FlaskConical,
+  Images,
+  CalendarClock,
+  StickyNote,
+  Table2,
+  Superscript,
+  TableOfContents,
+  Code,
+  Video,
+  AudioLines,
+  FileDown,
+  Columns2,
+  ListTodo,
+  Upload,
+  SpellCheck,
+  FileOutput,
+  Printer,
+  Palette,
+  LayoutTemplate,
 } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { DeliveryBadge } from '../components/StateBadge';
@@ -29,6 +60,10 @@ import { parseMarks, applyCleanEdit } from '../lib/markSource';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { Button } from '../naf/ui/button';
 import { Badge } from '../naf/ui/badge';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
+import { Select } from '../naf/ui/select';
+import { Textarea } from '../naf/ui/textarea';
 
 /* قيم قالب البريد الحرفية تعيش في `lib/newsletterTheme.ts` — نسخة طبق
    الأصل من src/services/emailTheme.ts و blockStyle.ts. لا يمكن استيراد
@@ -106,7 +141,7 @@ export default function Newsletters() {
           </p>
         </div>
         <div className="spacer" />
-        {msg && <span className="err"><CircleAlert size={16} aria-hidden="true" /><span>{msg}</span></span>}
+        {msg && <FieldMessage tone="error">{msg}</FieldMessage>}
         <Button onClick={() => setCreating(true)}><Plus size={20} /> نشرة جديدة</Button>
       </div>
 
@@ -436,7 +471,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
         <h1 className="page-title" style={{ margin: 0, fontSize: 'var(--text-xl)' }}>{nl.title}</h1>
         <div className="spacer" />
         <AutosaveState state={auto} />
-        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
+        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
         <Button variant="outline" disabled={proofing} onClick={proofread}>
           <SpellCheck size={20} /> {proofing ? 'جارٍ التدقيق…' : 'تدقيق لغوي'}
         </Button>
@@ -617,43 +652,43 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
         {/* الإعدادات */}
         <div className="card">
           <h4 style={{ marginTop: 0 }}>الإعدادات</h4>
-          <div className="field">
-            <label>العنوان</label>
-            <input className="input" value={nl.title || ''} onChange={(e) => field('title', e.target.value)} />
-          </div>
-          <div className="field">
-            <label>عنوان رسالة البريد</label>
-            <input className="input" value={nl.subject || ''} onChange={(e) => field('subject', e.target.value)} placeholder="ما يظهر في صندوق الوارد" />
-          </div>
-          <div className="field">
-            <label>عنوان بديل للاختبار (اختياري)</label>
-            <input className="input" value={nl.subject_b || ''} onChange={(e) => field('subject_b', e.target.value)}
+          <Field className="mb-4">
+            <Label>العنوان</Label>
+            <Input value={nl.title || ''} onChange={(e) => field('title', e.target.value)} />
+          </Field>
+          <Field className="mb-4">
+            <Label>عنوان رسالة البريد</Label>
+            <Input value={nl.subject || ''} onChange={(e) => field('subject', e.target.value)} placeholder="ما يظهر في صندوق الوارد" />
+          </Field>
+          <Field className="mb-4">
+            <Label>عنوان بديل للاختبار (اختياري)</Label>
+            <Input value={nl.subject_b || ''} onChange={(e) => field('subject_b', e.target.value)}
                    placeholder="اتركه فارغاً لتعطيل اختبار العنوانين" />
             {nl.subject_b && (
               <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>
                 تُرسل عيّنة {nl.ab_percent || 20}% بالعنوان البديل، ثم تعتمد الأفضل فتحاً.
               </p>
             )}
-          </div>
-          <div className="field">
-            <label>الشريحة المستهدفة</label>
-            <select className="select" value={nl.segment_tag || ''} onChange={(e) => field('segment_tag', e.target.value)}>
+          </Field>
+          <Field className="mb-4">
+            <Label>الشريحة المستهدفة</Label>
+            <Select value={nl.segment_tag || ''} onChange={(e) => field('segment_tag', e.target.value)}>
               <option value="">كل المشتركين النشطين</option>
               {tags.map((t) => <option key={t} value={t}>{t}</option>)}
-            </select>
-          </div>
-          <div className="field">
-            <label>اسم السلسلة</label>
-            <input className="input" value={nl.masthead || ''} onChange={(e) => field('masthead', e.target.value)} placeholder="يظهر أعلى الرسالة. اتركه فارغاً لـ«نشرات ناف القانونية»" />
-          </div>
-          <div className="field">
-            <label>نص المعاينة (preheader)</label>
-            <input className="input" value={nl.preheader || ''} onChange={(e) => field('preheader', e.target.value)} placeholder="سطر يظهر بعد العنوان في صندوق الوارد" />
-          </div>
-          <div className="field">
-            <label>المقتطف (للمشاركة والفهرسة)</label>
-            <textarea className="input" rows={2} value={nl.excerpt || ''} onChange={(e) => field('excerpt', e.target.value)} />
-          </div>
+            </Select>
+          </Field>
+          <Field className="mb-4">
+            <Label>اسم السلسلة</Label>
+            <Input value={nl.masthead || ''} onChange={(e) => field('masthead', e.target.value)} placeholder="يظهر أعلى الرسالة. اتركه فارغاً لـ«نشرات ناف القانونية»" />
+          </Field>
+          <Field className="mb-4">
+            <Label>نص المعاينة (preheader)</Label>
+            <Input value={nl.preheader || ''} onChange={(e) => field('preheader', e.target.value)} placeholder="سطر يظهر بعد العنوان في صندوق الوارد" />
+          </Field>
+          <Field className="mb-4">
+            <Label>المقتطف (للمشاركة والفهرسة)</Label>
+            <Textarea size="sm" rows={2} value={nl.excerpt || ''} onChange={(e) => field('excerpt', e.target.value)} />
+          </Field>
 
           <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)' }}>
             <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
@@ -931,7 +966,7 @@ function InlineField({ value, rows, placeholder, onChange }: {
         />
         <textarea
           ref={areaRef}
-          className="input rte-input"
+          className="rte-input"
           rows={rows}
           placeholder={placeholder}
           value={shown}
@@ -943,7 +978,7 @@ function InlineField({ value, rows, placeholder, onChange }: {
           }}
         />
       </div>
-      {err && <p className="err" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {err && <FieldMessage tone="error" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>{err}</FieldMessage>}
     </div>
   );
 }
@@ -960,10 +995,7 @@ function AutosaveState({ state }: { state: '' | 'saving' | 'saved' | 'failed' })
   if (state === 'saving') return <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>جارٍ الحفظ…</span>;
   if (state === 'saved') return <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>تم الحفظ تلقائياً</span>;
   return (
-    <span className="err" style={{ fontSize: 'var(--text-xs)' }}>
-      <CircleAlert size={16} aria-hidden="true" />
-      <span>تعذّر الحفظ التلقائي. تحقّق من الاتصال، والنصّ محفوظ في المتصفح.</span>
-    </span>
+    <FieldMessage tone="error" style={{ fontSize: 'var(--text-xs)' }}>تعذّر الحفظ التلقائي. تحقّق من الاتصال، والنصّ محفوظ في المتصفح.</FieldMessage>
   );
 }
 
@@ -974,10 +1006,10 @@ function ScheduleModal({ onClose, onConfirm }: { onClose: () => void; onConfirm:
   const [when, setWhen] = useState('');
   return (
     <Modal title="جدولة الإرسال" onClose={onClose}>
-      <div className="field">
-        <label>الموعد (بتوقيت الرياض)</label>
+      <Field className="mb-4">
+        <Label>الموعد (بتوقيت الرياض)</Label>
         <DateTimePicker value={when} onChange={setWhen} inline />
-      </div>
+      </Field>
       <Button disabled={!when} onClick={() => onConfirm(new Date(`${when}:00+03:00`).toISOString())}>
         <CalendarClock size={20} /> جدولة الإرسال
       </Button>
@@ -1012,12 +1044,12 @@ function ImageFields({ block, onChange }: { block: Extract<Block, { type: 'image
       </div>
 
       {!block.mediaId && (
-        <input className="input" placeholder="أو رابط صورة خارجي" value={block.url || ''}
+        <Input placeholder="أو رابط صورة خارجي" value={block.url || ''}
                onChange={(e) => onChange({ url: e.target.value })} />
       )}
-      <input className="input" placeholder="وصف بديل" value={block.alt || ''}
+      <Input placeholder="وصف بديل" value={block.alt || ''}
              onChange={(e) => onChange({ alt: e.target.value })} />
-      <input className="input" placeholder="تعليق أسفل الصورة (اختياري)" value={block.caption || ''}
+      <Input placeholder="تعليق أسفل الصورة (اختياري)" value={block.caption || ''}
              onChange={(e) => onChange({ caption: e.target.value })} />
 
       {picking && (
@@ -1039,13 +1071,13 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
     case 'heading':
       return (
         <div className="row" style={{ gap: 'var(--space-2)' }}>
-          <input className="input" style={{ flex: 1 }} placeholder="نص العنوان" value={block.text}
+          <Input style={{ flex: 1 }} placeholder="نص العنوان" value={block.text}
                  onChange={(e) => onChange({ text: e.target.value })} />
-          <select className="select" style={{ maxWidth: 'calc(var(--spacing) * 28)' }} value={block.level || 2}
+          <Select wrapperClassName="max-w-28" value={block.level || 2}
                   onChange={(e) => onChange({ level: Number(e.target.value) })}>
             <option value={2}>رئيسي</option>
             <option value={3}>فرعي</option>
-          </select>
+          </Select>
         </div>
       );
     case 'text':
@@ -1056,9 +1088,9 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
     case 'button':
       return (
         <div className="row" style={{ gap: 'var(--space-2)' }}>
-          <input className="input" style={{ flex: 1 }} placeholder="نص الزر" value={block.text}
+          <Input style={{ flex: 1 }} placeholder="نص الزر" value={block.text}
                  onChange={(e) => onChange({ text: e.target.value })} />
-          <input className="input" style={{ flex: 2 }} placeholder="https://…" value={block.url}
+          <Input style={{ flex: 2 }} placeholder="https://…" value={block.url}
                  onChange={(e) => onChange({ url: e.target.value })} />
         </div>
       );
@@ -1067,7 +1099,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
         <div className="grid" style={{ gap: 'var(--space-2)' }}>
           <InlineField value={block.text} rows={2} placeholder="نص الاقتباس"
                        onChange={(text) => onChange({ text })} />
-          <input className="input" placeholder="المصدر (اختياري)" value={block.cite || ''}
+          <Input placeholder="المصدر (اختياري)" value={block.cite || ''}
                  onChange={(e) => onChange({ cite: e.target.value })} />
         </div>
       );
@@ -1075,8 +1107,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
       return (
         <div className="grid" style={{ gap: 'var(--space-2)' }}>
           <div className="row" style={{ gap: 'var(--space-2)' }}>
-            <select
-              className="select"
+            <Select
               style={{ maxWidth: 'calc(var(--spacing) * 35)' }}
               value={block.tone || 'primary'}
               onChange={(e) => onChange({ tone: e.target.value as CalloutTone })}
@@ -1084,9 +1115,8 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
               {(['info', 'warning', 'primary'] as CalloutTone[]).map((t) => (
                 <option key={t} value={t}>{TONE_LABEL[t]}</option>
               ))}
-            </select>
-            <input
-              className="input"
+            </Select>
+            <Input
               style={{ flex: 1 }}
               placeholder={block.tone && block.tone !== 'primary' ? TONE_LABEL[block.tone] : 'عنوان البطاقة'}
               value={block.title || ''}
@@ -1103,8 +1133,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
 
     case 'code':
       return (
-        <textarea
-          className="input"
+        <Textarea size="sm"
           rows={5}
           dir="ltr"
           spellCheck={false}
@@ -1140,7 +1169,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
       return (
         <div className="grid" style={{ gap: 'var(--space-2)' }}>
           <MediaRefFields block={block} onChange={onChange} accept="*/*" titlePlaceholder="اسم الملف كما يراه القارئ" />
-          <input className="input" placeholder="وصف مختصر (اختياري)" value={block.note || ''}
+          <Input placeholder="وصف مختصر (اختياري)" value={block.note || ''}
                  onChange={(e) => onChange({ note: e.target.value })} />
         </div>
       );
@@ -1149,7 +1178,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
       return (
         <div className="grid" style={{ gap: 'var(--space-2)' }}>
           <MediaRefFields block={block} onChange={onChange} accept="video/*" titlePlaceholder="" hideTitle />
-          <input className="input" placeholder="أو رابط يوتيوب أو ڤيميو" value={block.url || ''}
+          <Input placeholder="أو رابط يوتيوب أو ڤيميو" value={block.url || ''}
                  onChange={(e) => onChange({ url: e.target.value, mediaId: '' })} />
           <EmbedNote url={block.url || ''} />
         </div>
@@ -1158,9 +1187,9 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
     case 'embed':
       return (
         <div className="grid" style={{ gap: 'var(--space-2)' }}>
-          <input className="input" placeholder="رابط الصفحة أو المقطع" value={block.url || ''}
+          <Input placeholder="رابط الصفحة أو المقطع" value={block.url || ''}
                  onChange={(e) => onChange({ url: e.target.value })} />
-          <input className="input" placeholder="عنوان البطاقة (اختياري)" value={block.title || ''}
+          <Input placeholder="عنوان البطاقة (اختياري)" value={block.title || ''}
                  onChange={(e) => onChange({ title: e.target.value })} />
           <EmbedNote url={block.url || ''} />
         </div>
@@ -1243,12 +1272,12 @@ function MediaRefFields({ block, onChange, accept, titlePlaceholder, hideTitle }
           </>
         )}
         <div className="spacer" />
-        {err && <span className="err" style={{ fontSize: 'var(--text-xs)' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></span>}
+        {err && <FieldMessage tone="error" style={{ fontSize: 'var(--text-xs)' }}>{err}</FieldMessage>}
         <input ref={fileRef} type="file" hidden accept={accept}
                onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ''; }} />
       </div>
       {!hideTitle && (
-        <input className="input" placeholder={titlePlaceholder} value={block.title || ''}
+        <Input placeholder={titlePlaceholder} value={block.title || ''}
                onChange={(e) => onChange({ title: e.target.value })} />
       )}
     </div>
@@ -1264,7 +1293,7 @@ function ChecklistFields({ block, onChange }: { block: Extract<Block, { type: 'c
         <div className="row" key={i} style={{ gap: 'var(--space-2)' }}>
           <input type="checkbox" checked={!!it.done} onChange={(e) => set(i, { done: e.target.checked })}
                  aria-label={`البند ${i + 1} منجز`} />
-          <input className="input" style={{ flex: 1 }} placeholder="نصّ البند" value={it.text}
+          <Input style={{ flex: 1 }} placeholder="نصّ البند" value={it.text}
                  onChange={(e) => set(i, { text: e.target.value })} />
           <Button variant="outline" size="icon-md" type="button" title="حذف"
                   onClick={() => onChange({ items: items.length > 1 ? items.filter((_, j) => j !== i) : items })}>
@@ -1309,8 +1338,7 @@ function TableFields({ block, onChange }: { block: Extract<Block, { type: 'table
               <tr key={ri}>
                 {Array.from({ length: cols }).map((_, ci) => (
                   <td key={ci} style={{ padding: 'var(--space-1)' }}>
-                    <input
-                      className="input"
+                    <Input
                       style={{ minWidth: 'calc(var(--spacing) * 23)', fontWeight: block.header && ri === 0 ? 600 : 400 }}
                       value={r[ci] ?? ''}
                       onChange={(e) => setCell(ri, ci, e.target.value)}

@@ -1,11 +1,12 @@
 import { isolate } from '../lib/format';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { RefreshCw, Sparkles, FilePlus2, Check } from 'lucide-react';
+import { RefreshCw, Sparkles, FilePlus2 } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { useAuth } from '../auth';
 import { Button } from '../naf/ui/button';
 import { Badge } from '../naf/ui/badge';
+import { FieldMessage } from '../naf/ui/field';
 
 // خلاصة الأخبار — عرض العناصر المجلوبة مع «تحويل إلى مسودة» وخيار الصياغة عبر Claude.
 export default function News() {
@@ -63,7 +64,7 @@ export default function News() {
           <p className="page-sub" style={{ margin: 0 }}>أخبار من خلاصات RSS المعتمدة</p>
         </div>
         <div className="spacer" />
-        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
+        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
         {can('settings.manage') && <Button variant="outline" onClick={refresh}><RefreshCw size={20} /> تحديث الآن</Button>}
       </div>
 

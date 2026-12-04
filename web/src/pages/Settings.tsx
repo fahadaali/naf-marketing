@@ -1,7 +1,7 @@
 import { isolate } from '../lib/format';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Plus, Trash2, Check, CircleAlert, TriangleAlert } from 'lucide-react';
+import { Plus, Trash2, CircleAlert, TriangleAlert } from 'lucide-react';
 import { Alert } from '../naf/ui/alert';
 import { ConnectionBadge } from '../components/StateBadge';
 import { api, ROLE_LABELS, formatRiyadh } from '../api';
@@ -12,6 +12,11 @@ import { PILLAR_MAX, pillarsFrom } from '../planning';
 import MetricSources from '../components/MetricSources';
 import { Button } from '../naf/ui/button';
 import { Badge } from '../naf/ui/badge';
+import { Checkbox } from '../naf/ui/checkbox';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
+import { Select } from '../naf/ui/select';
+import { Textarea } from '../naf/ui/textarea';
 
 export default function Settings() {
   const { can } = useAuth();
@@ -97,9 +102,9 @@ function Users() {
                 <td>{u.name}</td>
                 <td className="muted">{u.email}</td>
                 <td>
-                  <select className="select" style={{ width: 'calc(var(--spacing) * 38)' }} value={u.role_name} onChange={(e) => changeRole(u, e.target.value)}>
+                  <Select wrapperClassName="w-38" value={u.role_name} onChange={(e) => changeRole(u, e.target.value)}>
                     {Object.entries(ROLE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                  </select>
+                  </Select>
                 </td>
                 {/* آخر ظهور — يكتبه الدخول الموحّد مع كل طلب. و«—» لمن
                     لم يدخل بعد، لا صفراً ولا تاريخاً مخترَعاً. */}
@@ -149,7 +154,7 @@ function Permissions() {
                   const v = val(role, key);
                   return (
                     <td key={role} style={{ textAlign: 'center' }}>
-                      <input type="checkbox" className="chk" checked={v} onChange={() => toggle(role, key, v)} />
+                      <Checkbox checked={v} onChange={() => toggle(role, key, v)} />
                     </td>
                   );
                 })}
@@ -191,12 +196,12 @@ function Feeds() {
     <div className="card">
       <h3 style={{ marginTop: 0 }}>خلاصات RSS</h3>
       <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
-        <input className="input" style={{ flex: 2 }} placeholder="رابط الخلاصة https://..." value={url} onChange={(e) => setUrl(e.target.value)} />
-        <input className="input" style={{ flex: 1 }} placeholder="عنوان (اختياري)" value={title} onChange={(e) => setTitle(e.target.value)} />
+        <Input style={{ flex: 2 }} placeholder="رابط الخلاصة https://..." value={url} onChange={(e) => setUrl(e.target.value)} />
+        <Input style={{ flex: 1 }} placeholder="عنوان (اختياري)" value={title} onChange={(e) => setTitle(e.target.value)} />
         <Button onClick={add}><Plus size={20} /> إضافة</Button>
       </div>
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
-      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
+      {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <div className="table-scroll">
         <table className="table">
           <thead><tr><th>العنوان</th><th>الرابط</th><th>أُضيفت</th><th></th></tr></thead>
@@ -271,8 +276,8 @@ function Platforms() {
     <div className="card">
       <h3 style={{ marginTop: 0 }}>المنصات والمزوّد</h3>
 
-      <div className="field">
-        <label>المنصات المعروفة (فعّل/عطّل)</label>
+      <Field className="mb-4">
+        <Label>المنصات المعروفة (فعّل/عطّل)</Label>
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(calc(var(--spacing) * 40), 1fr))', gap: 'var(--space-3)' }}>
           {KNOWN_PLATFORMS.map((p) => {
             const on = enabled.includes(p);
@@ -296,11 +301,11 @@ function Platforms() {
             );
           })}
         </div>
-      </div>
+      </Field>
 
       {customEnabled.length > 0 && (
-        <div className="field">
-          <label>منصات مخصّصة</label>
+        <Field className="mb-4">
+          <Label>منصات مخصّصة</Label>
           <div className="row">
             {customEnabled.map((k) => (
               <Badge key={k} style={{ gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)' }}>
@@ -309,31 +314,31 @@ function Platforms() {
               </Badge>
             ))}
           </div>
-        </div>
+        </Field>
       )}
 
-      <div className="field">
-        <label>إضافة منصة مخصّصة</label>
+      <Field className="mb-4">
+        <Label>إضافة منصة مخصّصة</Label>
         <div className="row">
-          <input className="input" style={{ flex: 1 }} placeholder="المعرّف (لاتيني، مثل: \u2068medium\u2069)" value={customKey} onChange={(e) => setCustomKey(e.target.value)} />
-          <input className="input" style={{ flex: 1 }} placeholder="الاسم بالعربية" value={customLabel} onChange={(e) => setCustomLabel(e.target.value)} />
+          <Input style={{ flex: 1 }} placeholder="المعرّف (لاتيني، مثل: \u2068medium\u2069)" value={customKey} onChange={(e) => setCustomKey(e.target.value)} />
+          <Input style={{ flex: 1 }} placeholder="الاسم بالعربية" value={customLabel} onChange={(e) => setCustomLabel(e.target.value)} />
           <Button variant="outline" onClick={addCustom}><Plus size={20} /> إضافة</Button>
         </div>
-        {err && <p className="err" style={{ marginTop: 'var(--space-2)' }}><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
-      </div>
+        {err && <FieldMessage tone="error" style={{ marginTop: 'var(--space-2)' }}>{err}</FieldMessage>}
+      </Field>
 
-      <div className="field">
-        <label>مزوّد النشر الموحّد</label>
+      <Field className="mb-4">
+        <Label>مزوّد النشر الموحّد</Label>
         {/* Ayrshare وحده؛ والتجريبي للتطوير المحلي، لا يُختار من هنا */}
         <p style={{ margin: 0, fontWeight: 600 }}>{provider === 'ayrshare' ? 'Ayrshare' : 'Mock (تجريبي)'}</p>
         <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>مفتاح المزوّد يُضبط عبر Cloudflare Secrets (PROVIDER_API_KEY) ولا يُدار من هنا.</p>
-      </div>
+      </Field>
 
       {provider === 'ayrshare' && <IntegrationHealth />}
       {provider === 'ayrshare' && <ProviderWebhook />}
       {provider === 'ayrshare' && <AutoResponse />}
 
-      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
+      {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button onClick={save}>حفظ الإعدادات</Button>
     </div>
   );
@@ -452,27 +457,27 @@ function AutoResponse() {
         يُرسل لكل من يراسل حسابات الشركة على فيسبوك وإنستغرام وإكس، ولا يتكرّر للمُراسِل نفسه قبل المدة المختارة.
         وكل محادثةٍ يُرسل فيها تُحتسب محادثةً نشطة في فاتورة Ayrshare.
       </p>
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {loaded && (
         <>
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)', fontSize: 'var(--text-sm)', cursor: 'pointer' }}>
-            <input type="checkbox" className="chk" checked={active} onChange={(e) => setActive(e.target.checked)} />
+            <Checkbox checked={active} onChange={(e) => setActive(e.target.checked)} />
             تفعيل الرد التلقائي
           </label>
-          <div className="field" style={{ marginTop: 'var(--space-2)' }}>
-            <label htmlFor="auto-msg">نص الرد</label>
-            <textarea id="auto-msg" className="input" rows={3} maxLength={1000} value={message}
+          <Field className="mb-4" style={{ marginTop: 'var(--space-2)' }}>
+            <Label htmlFor="auto-msg">نص الرد</Label>
+            <Textarea size="sm" id="auto-msg" rows={3} maxLength={1000} value={message}
               placeholder="شكراً لتواصلك مع ناف. يردّ عليك فريقنا في أقرب وقت."
               onChange={(e) => setMessage(e.target.value)} />
-          </div>
-          <div className="field">
-            <label htmlFor="auto-wait">لا يتكرّر للمُراسِل نفسه قبل</label>
-            <select id="auto-wait" className="select" style={{ maxWidth: 'calc(var(--spacing) * 60)' }} value={wait}
+          </Field>
+          <Field className="mb-4">
+            <Label htmlFor="auto-wait">لا يتكرّر للمُراسِل نفسه قبل</Label>
+            <Select wrapperClassName="max-w-60" id="auto-wait" value={wait}
               onChange={(e) => setWait(Number(e.target.value))}>
               {AUTO_WAIT_OPTIONS.map(([sec, label]) => <option key={sec} value={sec}>{label}</option>)}
-            </select>
-          </div>
-          {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
+            </Select>
+          </Field>
+          {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
           <Button onClick={save} disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'حفظ'}</Button>
         </>
       )}
@@ -538,12 +543,11 @@ function ContentPillars() {
         </ul>
       )}
 
-      <div className="field">
-        <label htmlFor="pillar-new">السلسلة</label>
+      <Field className="mb-4">
+        <Label htmlFor="pillar-new">السلسلة</Label>
         <div className="row">
-          <input
-            id="pillar-new"
-            className="input pillar-input"
+          <Input
+            id="pillar-new" className="pillar-input"
             value={draft}
             maxLength={PILLAR_MAX}
             onChange={(e) => setDraft(e.target.value)}
@@ -551,10 +555,10 @@ function ContentPillars() {
           />
           <Button variant="outline" type="button" onClick={add}><Plus size={20} /> إضافة سلسلة</Button>
         </div>
-      </div>
+      </Field>
 
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
-      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
+      {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button type="button" onClick={save}>حفظ</Button>
     </div>
   );
@@ -606,35 +610,35 @@ function AITones() {
       {tones.map((t, i) => (
         <div className="card" key={i} style={{ marginBottom: 'var(--space-3)', background: 'color-mix(in oklab, var(--muted) 35%, transparent)' }}>
           <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
-            <div className="field" style={{ margin: 0, width: 'calc(var(--spacing) * 55)' }}>
-              <label>الاسم المعروض</label>
-              <input className="input" value={t.label} onChange={(e) => update(i, 'label', e.target.value)} />
-            </div>
-            <div className="field" style={{ margin: 0, width: 'calc(var(--spacing) * 40)' }}>
-              <label>المعرّف</label>
-              <input className="input" value={t.key} disabled />
-            </div>
+            <Field className="mb-4" style={{ margin: 0, width: 'calc(var(--spacing) * 55)' }}>
+              <Label>الاسم المعروض</Label>
+              <Input value={t.label} onChange={(e) => update(i, 'label', e.target.value)} />
+            </Field>
+            <Field className="mb-4" style={{ margin: 0, width: 'calc(var(--spacing) * 40)' }}>
+              <Label>المعرّف</Label>
+              <Input value={t.key} disabled />
+            </Field>
             <div className="spacer" />
             <Button variant="destructive" size="icon-md" onClick={() => remove(i)} title="حذف النبرة"><Trash2 size={20} /></Button>
           </div>
-          <div className="field" style={{ margin: 0 }}>
-            <label>البرومبت (توجيه النبرة للذكاء الاصطناعي)</label>
-            <textarea className="textarea" style={{ minHeight: 'calc(var(--spacing) * 23)' }} value={t.prompt} onChange={(e) => update(i, 'prompt', e.target.value)} />
-          </div>
+          <Field className="mb-4" style={{ margin: 0 }}>
+            <Label>البرومبت (توجيه النبرة للذكاء الاصطناعي)</Label>
+            <Textarea size="md" value={t.prompt} onChange={(e) => update(i, 'prompt', e.target.value)} />
+          </Field>
         </div>
       ))}
 
-      <div className="field">
-        <label>إضافة نبرة جديدة</label>
+      <Field className="mb-4">
+        <Label>إضافة نبرة جديدة</Label>
         <div className="row">
-          <input className="input" style={{ flex: 1 }} placeholder="المعرّف (لاتيني)" value={newKey} onChange={(e) => setNewKey(e.target.value)} />
-          <input className="input" style={{ flex: 1 }} placeholder="الاسم بالعربية" value={newLabel} onChange={(e) => setNewLabel(e.target.value)} />
+          <Input style={{ flex: 1 }} placeholder="المعرّف (لاتيني)" value={newKey} onChange={(e) => setNewKey(e.target.value)} />
+          <Input style={{ flex: 1 }} placeholder="الاسم بالعربية" value={newLabel} onChange={(e) => setNewLabel(e.target.value)} />
           <Button variant="outline" onClick={add}><Plus size={20} /> إضافة</Button>
         </div>
-      </div>
+      </Field>
 
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
-      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
+      {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button onClick={save}>حفظ النبرات</Button>
     </div>
   );
@@ -673,19 +677,17 @@ function PlatformPrompts() {
       </p>
       {enabled.length === 0 && <p className="muted">فعّل منصات من تبويب «المنصات والمزوّد» أولاً.</p>}
       {enabled.map((k) => (
-        <div className="field" key={k}>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+        <Field className="mb-4" key={k}>
+          <Label style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
             <PlatformIcon platform={k} size={16} /> {platformLabel(k, labels)}
-          </label>
-          <textarea
-            className="textarea"
-            style={{ minHeight: 'calc(var(--spacing) * 18)' }}
+          </Label>
+          <Textarea size="sm"
             value={prompts[k] || ''}
             onChange={(e) => setPrompts((p) => ({ ...p, [k]: e.target.value }))}
           />
-        </div>
+        </Field>
       ))}
-      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
+      {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       {enabled.length > 0 && <Button onClick={save}>حفظ توجيهات المنصات</Button>}
     </div>
   );
@@ -717,25 +719,25 @@ function AIMediaProviders() {
         اختر مزوّد التوليد؛ مفاتيحه تُضبط عبر Cloudflare Secrets (<code>IMAGE_PROVIDER_API_KEY</code>، <code>VIDEO_PROVIDER_API_KEY</code>) ولا تُدار من هنا.
       </p>
       <div className="grid cols-2">
-        <div className="field">
-          <label>مزوّد الصور</label>
-          <select className="select" value={imageProvider} onChange={(e) => setImageProvider(e.target.value)}>
+        <Field className="mb-4">
+          <Label>مزوّد الصور</Label>
+          <Select value={imageProvider} onChange={(e) => setImageProvider(e.target.value)}>
             <option value="mock">Mock (تجريبي — صورة تدرّج لوني)</option>
             <option value="openai">OpenAI (Images API)</option>
-          </select>
-        </div>
-        <div className="field">
-          <label>مزوّد الفيديو</label>
-          <select className="select" value={videoProvider} onChange={(e) => setVideoProvider(e.target.value)}>
+          </Select>
+        </Field>
+        <Field className="mb-4">
+          <Label>مزوّد الفيديو</Label>
+          <Select value={videoProvider} onChange={(e) => setVideoProvider(e.target.value)}>
             <option value="mock">Mock (تجريبي — للتحقق من الربط فقط)</option>
             <option value="runway">Runway ML</option>
-          </select>
-        </div>
+          </Select>
+        </Field>
       </div>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         مزوّد الفيديو التجريبي (Mock) يُثبت أن الربط جاهز لكنه لا يُنتج فيديو حقيقياً — اختر Runway (أو مزوّداً آخر لاحقاً) وأضف مفتاحه لتفعيل التوليد الفعلي.
       </p>
-      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
+      {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button onClick={save}>حفظ إعدادات التوليد</Button>
     </div>
   );
@@ -794,17 +796,17 @@ function NotificationSettings() {
         عند رفض محتواك، أو عند فشل نشر مجدول. الإشعار البريدي اختياري ويحتاج مزوّداً.
       </p>
       <div className="grid cols-2">
-        <div className="field">
-          <label>مزوّد البريد</label>
-          <select className="select" value={provider} onChange={(e) => setProvider(e.target.value)}>
+        <Field className="mb-4">
+          <Label>مزوّد البريد</Label>
+          <Select value={provider} onChange={(e) => setProvider(e.target.value)}>
             <option value="mock">بلا بريد (داخل التطبيق فقط)</option>
             <option value="resend">Resend</option>
-          </select>
-        </div>
-        <div className="field">
-          <label>عنوان المرسل (From)</label>
-          <input className="input" value={from} onChange={(e) => setFrom(e.target.value)} placeholder="notifications@naflaw.sa" />
-        </div>
+          </Select>
+        </Field>
+        <Field className="mb-4">
+          <Label>عنوان المرسل (From)</Label>
+          <Input value={from} onChange={(e) => setFrom(e.target.value)} placeholder="notifications@naflaw.sa" />
+        </Field>
       </div>
       <div className="row" style={{ gap: 'var(--space-2)', marginBottom: 'var(--space-1)' }}>
         <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>حالة المزوّد</span>
@@ -823,17 +825,17 @@ function NotificationSettings() {
       <div className="card" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)', marginBottom: 'var(--space-3)' }}>
         <strong style={{ fontSize: 'var(--text-sm)' }}>النشرة والمقالات</strong>
         <div className="grid cols-2" style={{ marginTop: 'var(--space-2)' }}>
-          <div className="field">
-            <label>نطاق الموقع العام</label>
-            <input className="input" value={siteUrl} onChange={(e) => setSiteUrl(e.target.value)} placeholder="https://naf.sa" />
+          <Field className="mb-4">
+            <Label>نطاق الموقع العام</Label>
+            <Input value={siteUrl} onChange={(e) => setSiteUrl(e.target.value)} placeholder="https://naf.sa" />
             <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-1) 0 0' }}>
               اتركه فارغاً لاستخدام نطاق التطبيق. اضبطه بعد ربط النطاق ليظهر في روابط المقالات والرسائل.
             </p>
-          </div>
-          <div className="field">
-            <label>مسار المقالات</label>
-            <input className="input" value={articlePath} onChange={(e) => setArticlePath(e.target.value)} placeholder="/articles" />
-          </div>
+          </Field>
+          <Field className="mb-4">
+            <Label>مسار المقالات</Label>
+            <Input value={articlePath} onChange={(e) => setArticlePath(e.target.value)} placeholder="/articles" />
+          </Field>
         </div>
         <label className="muted" style={{ fontSize: 'var(--text-xs)', display: 'inline-flex', gap: 'var(--space-2)', cursor: 'pointer', marginTop: 'var(--space-2)' }}>
           <input type="checkbox" checked={welcomeOn} onChange={(e) => setWelcomeOn(e.target.checked)} />
@@ -841,31 +843,30 @@ function NotificationSettings() {
         </label>
         {welcomeOn && (
           <div style={{ marginTop: 'var(--space-2)' }}>
-            <div className="field">
-              <label>عنوان رسالة الترحيب</label>
-              <input className="input" value={welcomeSubject} onChange={(e) => setWelcomeSubject(e.target.value)} />
-            </div>
-            <div className="field">
-              <label>نص الترحيب</label>
-              <textarea className="input" rows={3} value={welcomeBody} onChange={(e) => setWelcomeBody(e.target.value)} />
-            </div>
+            <Field className="mb-4">
+              <Label>عنوان رسالة الترحيب</Label>
+              <Input value={welcomeSubject} onChange={(e) => setWelcomeSubject(e.target.value)} />
+            </Field>
+            <Field className="mb-4">
+              <Label>نص الترحيب</Label>
+              <Textarea size="sm" rows={3} value={welcomeBody} onChange={(e) => setWelcomeBody(e.target.value)} />
+            </Field>
           </div>
         )}
       </div>
-      <div className="field" style={{ maxWidth: 'calc(var(--spacing) * 60)' }}>
-        <label>تنبيه المحتوى المتأخر بعد (أيام)</label>
-        <input
-          className="input"
+      <Field className="mb-4" style={{ maxWidth: 'calc(var(--spacing) * 60)' }}>
+        <Label>تنبيه المحتوى المتأخر بعد (أيام)</Label>
+        <Input
           type="number"
           min={1}
           value={staleDays}
           onChange={(e) => setStaleDays(e.target.value)}
         />
-      </div>
+      </Field>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         إن بقي محتوى في مرحلة المراجعة أو الاعتماد النهائي دون حركة لهذه المدة، يُرسل تنبيه تلقائي للمسؤولين عن تلك المرحلة.
       </p>
-      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
+      {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button onClick={save}>حفظ إعدادات الإشعارات</Button>
     </div>
   );
@@ -931,19 +932,19 @@ function Integrations() {
       </div>
 
       <div className="grid cols-2">
-        <div className="field">
-          <label>معرّف حساب بيسكامب (Account ID)</label>
-          <input className="input" value={accountId} onChange={(e) => setAccountId(e.target.value)} placeholder="مثال: 5912345" />
-        </div>
-        <div className="field">
-          <label>معرّف مشروع «مركز المعرفة» (للقراءة/التوليد)</label>
-          <input className="input" value={projectId} onChange={(e) => setProjectId(e.target.value)} placeholder="مثال: 34567890" />
-        </div>
+        <Field className="mb-4">
+          <Label>معرّف حساب بيسكامب (Account ID)</Label>
+          <Input value={accountId} onChange={(e) => setAccountId(e.target.value)} placeholder="مثال: 5912345" />
+        </Field>
+        <Field className="mb-4">
+          <Label>معرّف مشروع «مركز المعرفة» (للقراءة/التوليد)</Label>
+          <Input value={projectId} onChange={(e) => setProjectId(e.target.value)} placeholder="مثال: 34567890" />
+        </Field>
       </div>
 
-      <div className="field">
-        <label>معرّف مشروع «إدارة التسويق» (للمزامنة والتقارير)</label>
-        <input className="input" value={mgmtId} onChange={(e) => setMgmtId(e.target.value)} placeholder="مثال: 34567899" />
+      <Field className="mb-4">
+        <Label>معرّف مشروع «إدارة التسويق» (للمزامنة والتقارير)</Label>
+        <Input value={mgmtId} onChange={(e) => setMgmtId(e.target.value)} placeholder="مثال: 34567899" />
         <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
           يجب تفعيل أداة <b>«جدول البطاقات» (Card Table)</b> في المشروع. يُزامَن كل محتوى كـ<b>بطاقة</b> تنتقل عبر
           الأعمدة حسب مرحلة الاعتماد، وتاريخ استحقاقها = تاريخ النشر، وتُسند لأعضاء المشروع.
@@ -953,28 +954,28 @@ function Integrations() {
           وتقرير شهري في اليوم الأول من كل شهر في مجلد «تقارير الأداء الشهرية (آلي)».
           تعليقات بطاقات بيسكامب تُستورد تلقائياً كملاحظات على المحتوى المقابل (يظهر ذلك في صفحة تعديل المحتوى).
         </p>
-      </div>
+      </Field>
 
-      {msg && <p className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></p>}
+      {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
         <Button onClick={save}>حفظ إعدادات بيسكامب</Button>
         <Button variant="outline" onClick={resync} disabled={!status?.mgmt_set}>إعادة مزامنة المحتوى</Button>
       </div>
       <div className="row" style={{ gap: 'var(--space-3)', alignItems: 'flex-end' }}>
-        <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 30)' }}>
-          <label>فترة التقرير</label>
-          <select className="select" value={reportPeriod} onChange={(e) => setReportPeriod(e.target.value as any)}>
+        <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 30)' }}>
+          <Label>فترة التقرير</Label>
+          <Select value={reportPeriod} onChange={(e) => setReportPeriod(e.target.value as any)}>
             <option value="week">أسبوعي</option>
             <option value="month">شهري</option>
-          </select>
-        </div>
-        <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 30)' }}>
-          <label>صيغة التنزيل</label>
-          <select className="select" value={reportFormat} onChange={(e) => setReportFormat(e.target.value as any)}>
+          </Select>
+        </Field>
+        <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 30)' }}>
+          <Label>صيغة التنزيل</Label>
+          <Select value={reportFormat} onChange={(e) => setReportFormat(e.target.value as any)}>
             <option value="xlsx">Excel</option>
             <option value="csv">CSV</option>
-          </select>
-        </div>
+          </Select>
+        </Field>
         <Button variant="outline" onClick={runReport} disabled={!status?.mgmt_set}>رفع التقرير الآن إلى بيسكامب</Button>
         <Button asChild variant="outline"><a href={`/api/basecamp/report/download?period=${reportPeriod}&format=${reportFormat}`}>تنزيل التقرير (معاينة)</a></Button>
       </div>

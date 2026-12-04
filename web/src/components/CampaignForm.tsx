@@ -4,8 +4,11 @@ import Modal from './Modal';
 import { DateRangePicker } from './DatePicker';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { parsePlatforms } from '../campaigns';
-import { CircleAlert } from 'lucide-react';
 import { Button } from '../naf/ui/button';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
+import { Select } from '../naf/ui/select';
+import { Textarea } from '../naf/ui/textarea';
 
 /* نموذج الحملة — واحدٌ للإنشاء والتعديل.
 
@@ -91,52 +94,49 @@ export default function CampaignForm({
 
   return (
     <Modal title={editing ? 'تعديل الحملة' : 'حملة جديدة'} onClose={onClose}>
-      <div className="field">
-        <label htmlFor="camp-name">الاسم</label>
-        <input
+      <Field className="mb-4">
+        <Label htmlFor="camp-name">الاسم</Label>
+        <Input
           id="camp-name"
-          className="input"
           value={draft.name}
           onChange={(e) => set('name', e.target.value)}
           autoFocus
         />
-      </div>
+      </Field>
 
-      <div className="field">
-        <label htmlFor="camp-objective">هدف الحملة</label>
-        <textarea
+      <Field className="mb-4">
+        <Label htmlFor="camp-objective">هدف الحملة</Label>
+        <Textarea size="lg"
           id="camp-objective"
-          className="textarea"
           value={draft.objective}
           onChange={(e) => set('objective', e.target.value)}
         />
-      </div>
+      </Field>
 
-      <div className="field">
-        <label>مدّة الحملة</label>
+      <Field className="mb-4">
+        <Label>مدّة الحملة</Label>
         <DateRangePicker
           from={draft.start_date}
           to={draft.end_date}
           onChange={(f, t) => setDraft((d) => ({ ...d, start_date: f, end_date: t }))}
           placeholder="بلا مدّة محدّدة"
         />
-      </div>
+      </Field>
 
-      <div className="field">
-        <label htmlFor="camp-owner">مسؤول الحملة</label>
-        <select
+      <Field className="mb-4">
+        <Label htmlFor="camp-owner">مسؤول الحملة</Label>
+        <Select
           id="camp-owner"
-          className="select"
           value={draft.owner_id}
           onChange={(e) => set('owner_id', e.target.value)}
         >
           <option value="">—</option>
           {owners.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
-        </select>
-      </div>
+        </Select>
+      </Field>
 
-      <div className="field">
-        <label>المنصات المستهدفة</label>
+      <Field className="mb-4">
+        <Label>المنصات المستهدفة</Label>
         <div className="row">
           {platforms.map((p) => {
             const on = draft.target_platforms.includes(p);
@@ -156,13 +156,12 @@ export default function CampaignForm({
             );
           })}
         </div>
-      </div>
+      </Field>
 
-      <div className="field">
-        <label htmlFor="camp-budget">الميزانية</label>
-        <input
+      <Field className="mb-4">
+        <Label htmlFor="camp-budget">الميزانية</Label>
+        <Input
           id="camp-budget"
-          className="input"
           type="number"
           inputMode="decimal"
           min="0"
@@ -170,29 +169,29 @@ export default function CampaignForm({
           onChange={(e) => set('budget', e.target.value)}
           placeholder="بالريال — المخطّط لا المنفَق"
         />
-      </div>
+      </Field>
 
       {/* المستهدفات — رقمٌ بلا سقفٍ يُقاس عليه لا يقول شيئاً، وشريطُ
           الأداء يعرض «لا مستهدف» صراحةً لِما يُترك فارغاً هنا. */}
       <div className="grid cols-3">
-        <div className="field">
-          <label htmlFor="camp-t-imp">مستهدف الظهور</label>
-          <input id="camp-t-imp" className="input" type="number" inputMode="numeric" min="0"
+        <Field className="mb-4">
+          <Label htmlFor="camp-t-imp">مستهدف الظهور</Label>
+          <Input id="camp-t-imp" type="number" inputMode="numeric" min="0"
                  value={draft.target_impressions} onChange={(e) => set('target_impressions', e.target.value)} />
-        </div>
-        <div className="field">
-          <label htmlFor="camp-t-eng">مستهدف التفاعل</label>
-          <input id="camp-t-eng" className="input" type="number" inputMode="numeric" min="0"
+        </Field>
+        <Field className="mb-4">
+          <Label htmlFor="camp-t-eng">مستهدف التفاعل</Label>
+          <Input id="camp-t-eng" type="number" inputMode="numeric" min="0"
                  value={draft.target_engagement} onChange={(e) => set('target_engagement', e.target.value)} />
-        </div>
-        <div className="field">
-          <label htmlFor="camp-t-leads">مستهدف العملاء المحتملين</label>
-          <input id="camp-t-leads" className="input" type="number" inputMode="numeric" min="0"
+        </Field>
+        <Field className="mb-4">
+          <Label htmlFor="camp-t-leads">مستهدف العملاء المحتملين</Label>
+          <Input id="camp-t-leads" type="number" inputMode="numeric" min="0"
                  value={draft.target_leads} onChange={(e) => set('target_leads', e.target.value)} />
-        </div>
+        </Field>
       </div>
 
-      {err && <p className="err"><CircleAlert size={16} aria-hidden="true" /><span>{err}</span></p>}
+      {err && <FieldMessage tone="error">{err}</FieldMessage>}
 
       <div className="row">
         <div className="spacer" />

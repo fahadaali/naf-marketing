@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { api, formatRiyadh } from '../api';
 import { Button } from '../naf/ui/button';
+import { Field, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
+import { Select } from '../naf/ui/select';
 
 const ACTION_LABELS: Record<string, string> = {
   login: 'تسجيل دخول',
@@ -50,19 +53,19 @@ export default function Audit() {
 
       <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
         <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>
-          <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 50)' }}>
-            <label>نوع الإجراء</label>
-            <select className="select" value={action} onChange={(e) => setAction(e.target.value)}>
+          <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 50)' }}>
+            <Label>نوع الإجراء</Label>
+            <Select value={action} onChange={(e) => setAction(e.target.value)}>
               <option value="">كل الإجراءات</option>
               {actions.map((a) => <option key={a} value={a}>{ACTION_LABELS[a] || a}</option>)}
-            </select>
-          </div>
-          <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 50)' }}>
-            <label>اسم الفاعل</label>
+            </Select>
+          </Field>
+          <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 50)' }}>
+            <Label>اسم الفاعل</Label>
             <form onSubmit={(e) => { e.preventDefault(); load(); }}>
-              <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="بحث باسم المستخدم…" />
+              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="بحث باسم المستخدم…" />
             </form>
-          </div>
+          </Field>
           <Button variant="outline" onClick={load}>بحث</Button>
         </div>
       </div>

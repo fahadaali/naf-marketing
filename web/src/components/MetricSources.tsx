@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CircleAlert, CircleHelp, Link2, Link2Off, RefreshCw, Save, Upload, Check } from 'lucide-react';
+import { CircleAlert, CircleHelp, Link2, Link2Off, RefreshCw, Save, Upload } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { useAuth } from '../auth';
@@ -7,6 +7,8 @@ import { INTEGRATION_LABELS, SYNC_STATUS_LABELS } from '../metrics';
 import { Button } from '../naf/ui/button';
 import type { BadgeVariant } from '../api';
 import { Badge } from '../naf/ui/badge';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { Input } from '../naf/ui/input';
 
 /* مصادر المؤشرات — ثمانيةٌ تُعرض كلُّها ولو لم تُربط.
 
@@ -121,7 +123,7 @@ export default function MetricSources() {
       <div className="row">
         <h3 style={{ margin: 0 }}>مصادر المؤشرات</h3>
         <div className="spacer" />
-        {msg && <span className="ok"><Check size={16} aria-hidden="true" /><span>{msg}</span></span>}
+        {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       </div>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         من هنا تصل أرقام الطبقات التي لا تملكها المنصة. والمفاتيح السرّية عبر أسرار كلاودفلير — لا تُكتب هنا.
@@ -170,16 +172,15 @@ export default function MetricSources() {
           {canLink && i.fields.length > 0 && (
             <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
               {i.fields.map((f) => (
-                <div className="field" key={f.key} style={{ margin: 0, minWidth: 'calc(var(--spacing) * 45)' }}>
-                  <label htmlFor={`${i.key}-${f.key}`}>{f.label}</label>
-                  <input
+                <Field className="mb-4" key={f.key} style={{ margin: 0, minWidth: 'calc(var(--spacing) * 45)' }}>
+                  <Label htmlFor={`${i.key}-${f.key}`}>{f.label}</Label>
+                  <Input
                     id={`${i.key}-${f.key}`}
-                    className="input"
                     placeholder={f.placeholder}
                     value={drafts[i.key]?.[f.key] ?? ''}
                     onChange={(e) => setDrafts({ ...drafts, [i.key]: { ...drafts[i.key], [f.key]: e.target.value } })}
                   />
-                </div>
+                </Field>
               ))}
               <Button disabled={busy === i.key} onClick={() => save(i.key, { config: drafts[i.key] })}>
                 <Save size={20} /> حفظ
