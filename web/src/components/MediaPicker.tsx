@@ -82,9 +82,9 @@ export default function MediaPicker({ onPick, onClose }: {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(calc(var(--spacing) * 30), 1fr))',
           gap: 'var(--space-2)',
-          maxHeight: 420,
+          maxHeight: 'calc(var(--spacing) * 105)',
           overflowY: 'auto',
         }}
       >

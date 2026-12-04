@@ -206,14 +206,14 @@ export default function Analytics() {
               <label>نطاق ألواح المنصة</label>
               <DateRangePicker from={from} to={to} onChange={(f, t) => { setFrom(f); setTo(t); }} />
             </div>
-            <div className="field" style={{ margin: 0, minWidth: 160 }}>
+            <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
               <label htmlFor="an-platform">المنصة</label>
               <select id="an-platform" className="select" value={platform} onChange={(e) => setPlatform(e.target.value)}>
                 <option value="">كل منصات التواصل</option>
                 {platformOptions.map((p) => <option key={p} value={p}>{platformLabel(p)}</option>)}
               </select>
             </div>
-            <div className="field" style={{ margin: 0, minWidth: 160 }}>
+            <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
               <label htmlFor="an-campaign">الحملة</label>
               <select id="an-campaign" className="select" value={campaign} onChange={(e) => setCampaign(e.target.value)}>
                 <option value="">كل الحملات</option>

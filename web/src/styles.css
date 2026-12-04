@@ -486,7 +486,7 @@ h3, h4 { letter-spacing: -0.01em; }
 .chip-stat b { font-size: var(--text-sm); }
 
 /* حقل بحثٍ داخل شريط أدوات — الأيقونة داخل الحقل، بلا إزاحةٍ خام. */
-.search-inline { position: relative; flex: 1; min-width: 200px; }
+.search-inline { position: relative; flex: 1; min-width: calc(var(--spacing) * 50); }
 .search-inline > svg {
   position: absolute; inset-inline-start: var(--space-3); top: 50%;
   transform: translateY(-50%); color: var(--muted-foreground); pointer-events: none;

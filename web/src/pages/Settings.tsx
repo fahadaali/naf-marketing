@@ -46,7 +46,7 @@ export default function Settings() {
       {tab === 'feeds' && <Feeds />}
       {tab === 'platforms' && <Platforms />}
       {tab === 'pillars' && <ContentPillars />}
-      {tab === 'ai' && <><AITones /><div style={{ height: 16 }} /><PlatformPrompts /><div style={{ height: 16 }} /><AIMediaProviders /></>}
+      {tab === 'ai' && <><AITones /><div style={{ height: 'calc(var(--spacing) * 4)' }} /><PlatformPrompts /><div style={{ height: 'calc(var(--spacing) * 4)' }} /><AIMediaProviders /></>}
       {tab === 'integrations' && <><Integrations /><MetricSources /></>}
       {tab === 'notifications' && <NotificationSettings />}
     </div>
@@ -94,7 +94,7 @@ function Users() {
                 <td>{u.name}</td>
                 <td className="muted">{u.email}</td>
                 <td>
-                  <select className="select" style={{ width: 150 }} value={u.role_name} onChange={(e) => changeRole(u, e.target.value)}>
+                  <select className="select" style={{ width: 'calc(var(--spacing) * 38)' }} value={u.role_name} onChange={(e) => changeRole(u, e.target.value)}>
                     {Object.entries(ROLE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                   </select>
                 </td>
@@ -146,7 +146,7 @@ function Permissions() {
                   const v = val(role, key);
                   return (
                     <td key={role} style={{ textAlign: 'center' }}>
-                      <input type="checkbox" checked={v} onChange={() => toggle(role, key, v)} style={{ width: 18, height: 18, cursor: 'pointer' }} />
+                      <input type="checkbox" className="chk" checked={v} onChange={() => toggle(role, key, v)} />
                     </td>
                   );
                 })}
@@ -270,7 +270,7 @@ function Platforms() {
 
       <div className="field">
         <label>المنصات المعروفة (فعّل/عطّل)</label>
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 'var(--space-3)' }}>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(calc(var(--spacing) * 40), 1fr))', gap: 'var(--space-3)' }}>
           {KNOWN_PLATFORMS.map((p) => {
             const on = enabled.includes(p);
             return (
@@ -604,11 +604,11 @@ function AITones() {
       {tones.map((t, i) => (
         <div className="card" key={i} style={{ marginBottom: 'var(--space-3)', background: 'color-mix(in oklab, var(--muted) 35%, transparent)' }}>
           <div className="row" style={{ marginBottom: 'var(--space-2)' }}>
-            <div className="field" style={{ margin: 0, width: 220 }}>
+            <div className="field" style={{ margin: 0, width: 'calc(var(--spacing) * 55)' }}>
               <label>الاسم المعروض</label>
               <input className="input" value={t.label} onChange={(e) => update(i, 'label', e.target.value)} />
             </div>
-            <div className="field" style={{ margin: 0, width: 160 }}>
+            <div className="field" style={{ margin: 0, width: 'calc(var(--spacing) * 40)' }}>
               <label>المعرّف</label>
               <input className="input" value={t.key} disabled />
             </div>
@@ -617,7 +617,7 @@ function AITones() {
           </div>
           <div className="field" style={{ margin: 0 }}>
             <label>البرومبت (توجيه النبرة للذكاء الاصطناعي)</label>
-            <textarea className="textarea" style={{ minHeight: 90 }} value={t.prompt} onChange={(e) => update(i, 'prompt', e.target.value)} />
+            <textarea className="textarea" style={{ minHeight: 'calc(var(--spacing) * 23)' }} value={t.prompt} onChange={(e) => update(i, 'prompt', e.target.value)} />
           </div>
         </div>
       ))}
@@ -677,7 +677,7 @@ function PlatformPrompts() {
           </label>
           <textarea
             className="textarea"
-            style={{ minHeight: 70 }}
+            style={{ minHeight: 'calc(var(--spacing) * 18)' }}
             value={prompts[k] || ''}
             onChange={(e) => setPrompts((p) => ({ ...p, [k]: e.target.value }))}
           />
@@ -845,7 +845,7 @@ function NotificationSettings() {
           </div>
         )}
       </div>
-      <div className="field" style={{ maxWidth: 240 }}>
+      <div className="field" style={{ maxWidth: 'calc(var(--spacing) * 60)' }}>
         <label>تنبيه المحتوى المتأخر بعد (أيام)</label>
         <input
           className="input"
@@ -954,14 +954,14 @@ function Integrations() {
         <button className="btn ghost" onClick={resync} disabled={!status?.mgmt_set}>إعادة مزامنة المحتوى</button>
       </div>
       <div className="row" style={{ gap: 'var(--space-3)', alignItems: 'flex-end' }}>
-        <div className="field" style={{ margin: 0, minWidth: 120 }}>
+        <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 30)' }}>
           <label>فترة التقرير</label>
           <select className="select" value={reportPeriod} onChange={(e) => setReportPeriod(e.target.value as any)}>
             <option value="week">أسبوعي</option>
             <option value="month">شهري</option>
           </select>
         </div>
-        <div className="field" style={{ margin: 0, minWidth: 120 }}>
+        <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 30)' }}>
           <label>صيغة التنزيل</label>
           <select className="select" value={reportFormat} onChange={(e) => setReportFormat(e.target.value as any)}>
             <option value="xlsx">Excel</option>

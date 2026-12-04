@@ -1203,7 +1203,7 @@ function KBModal({
         <>
           <div className="field">
             <label>اختر ملفاً من مركز المعرفة</label>
-            <div style={{ maxHeight: 200, overflow: 'auto', border: '1px solid var(--border)', borderRadius: 'var(--radius-row)' }}>
+            <div style={{ maxHeight: 'calc(var(--spacing) * 50)', overflow: 'auto', border: '1px solid var(--border)', borderRadius: 'var(--radius-row)' }}>
               {files.length === 0 && <p className="muted" style={{ padding: 'var(--space-3)' }}>لا مرفقات في هذا المحتوى. أضف أول مرفق.</p>}
               {files.map((f) => (
                 <div
@@ -1275,7 +1275,7 @@ function VersionsModal({
 
   return (
     <Modal title="سجل النسخ" onClose={onClose}>
-      <div style={{ maxHeight: 400, overflow: 'auto' }}>
+      <div style={{ maxHeight: 'calc(var(--spacing) * 100)', overflow: 'auto' }}>
         {versions.map((v) => (
           <div key={v.id} className="card" style={{ marginBottom: 'var(--space-3)' }}>
             <div className="row">
@@ -1364,7 +1364,7 @@ function TemplatesModal({
 
       <div className="field">
         <label>القوالب المتاحة</label>
-        <div style={{ maxHeight: 300, overflow: 'auto' }}>
+        <div style={{ maxHeight: 'calc(var(--spacing) * 75)', overflow: 'auto' }}>
           {templates.map((t) => (
             <div key={t.id} className="row" style={{ padding: 'var(--space-2) 0', borderBottom: '1px solid var(--border)' }}>
               <div>

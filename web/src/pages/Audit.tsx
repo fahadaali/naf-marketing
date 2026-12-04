@@ -49,14 +49,14 @@ export default function Audit() {
 
       <div className="card" style={{ marginBottom: 'var(--space-4)' }}>
         <div className="row" style={{ gap: 'var(--space-4)', alignItems: 'flex-end' }}>
-          <div className="field" style={{ margin: 0, minWidth: 200 }}>
+          <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 50)' }}>
             <label>نوع الإجراء</label>
             <select className="select" value={action} onChange={(e) => setAction(e.target.value)}>
               <option value="">كل الإجراءات</option>
               {actions.map((a) => <option key={a} value={a}>{ACTION_LABELS[a] || a}</option>)}
             </select>
           </div>
-          <div className="field" style={{ margin: 0, minWidth: 200 }}>
+          <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 50)' }}>
             <label>اسم الفاعل</label>
             <form onSubmit={(e) => { e.preventDefault(); load(); }}>
               <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="بحث باسم المستخدم…" />

@@ -247,14 +247,14 @@ export default function Comments() {
           {tab('ignored', 'متجاهَل', counts.ignored)}
         </div>
         <div className="spacer" />
-        <div className="field" style={{ margin: 0, minWidth: 160 }}>
+        <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
           <label htmlFor="cm-platform">المنصة</label>
           <select id="cm-platform" className="select" value={platform} onChange={(e) => { setPlatform(e.target.value); setPage(1); }}>
             <option value="">كل منصات التواصل</option>
             {platforms.map((p) => <option key={p} value={p}>{platformLabel(p)}</option>)}
           </select>
         </div>
-        <div className="field" style={{ margin: 0, minWidth: 160 }}>
+        <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
           <label htmlFor="cm-source">مصدر الرد</label>
           <select id="cm-source" className="select" value={source} onChange={(e) => { setSource(e.target.value as typeof source); setPage(1); }}>
             <option value="">كل الردود</option>

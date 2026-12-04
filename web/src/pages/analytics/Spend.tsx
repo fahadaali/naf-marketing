@@ -107,21 +107,21 @@ export default function Spend({ canManage, period, start, onSaved }: {
 
       {canManage && (
         <div className="row" style={{ alignItems: 'flex-end', gap: 'var(--space-3)', marginTop: 'var(--space-3)' }}>
-          <div className="field" style={{ margin: 0, minWidth: 150 }}>
+          <div className="field" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 38)' }}>
             <label htmlFor="sp-platform">المنصة</label>
             <select id="sp-platform" className="select" value={form.platform} onChange={(e) => setForm({ ...form, platform: e.target.value })}>
               {platforms.map((p) => <option key={p} value={p}>{spendChannelLabel(p, labels)}</option>)}
             </select>
           </div>
-          <div className="field" style={{ margin: 0, maxWidth: 140 }}>
+          <div className="field" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 35)' }}>
             <label htmlFor="sp-amount">المبلغ</label>
             <input id="sp-amount" className="input" inputMode="decimal" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
           </div>
-          <div className="field" style={{ margin: 0, maxWidth: 140 }}>
+          <div className="field" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 35)' }}>
             <label htmlFor="sp-impressions">الظهور</label>
             <input id="sp-impressions" className="input" inputMode="numeric" value={form.impressions} onChange={(e) => setForm({ ...form, impressions: e.target.value })} />
           </div>
-          <div className="field" style={{ margin: 0, maxWidth: 140 }}>
+          <div className="field" style={{ margin: 0, maxWidth: 'calc(var(--spacing) * 35)' }}>
             <label htmlFor="sp-clicks">النقرات</label>
             <input id="sp-clicks" className="input" inputMode="numeric" value={form.clicks} onChange={(e) => setForm({ ...form, clicks: e.target.value })} />
           </div>

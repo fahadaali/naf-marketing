@@ -280,7 +280,7 @@ export function TemplatesModal({
 
       <div className="field">
         <label>القوالب المحفوظة</label>
-        <div style={{ maxHeight: 300, overflow: 'auto' }}>
+        <div style={{ maxHeight: 'calc(var(--spacing) * 75)', overflow: 'auto' }}>
           {saved.map((t) => (
             <div key={t.id} className="row" style={{ padding: 'var(--space-2) 0', borderBottom: '1px solid var(--border)' }}>
               <div>
