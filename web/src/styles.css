@@ -365,26 +365,9 @@ h3, h4 { letter-spacing: -0.01em; }
 .kanban-card-meta { font-size: var(--text-xs); }
 .kanban-empty { font-size: var(--text-xs); text-align: center; padding: var(--space-2); }
 
-/* ===== المودال / الحوار ===== */
-.modal-overlay {
-  /* الغطاء ‎--overlay‎ من الثيم — بلا تمويه: لا رمز تمويهٍ للغطاء في السجلّ،
-     والزجاج للحوار نفسه لا لما تحته. */
-  position: fixed; inset: 0; background: var(--overlay);
-  display: flex; align-items: center; justify-content: center; z-index: 50; padding: var(--space-5);
-  animation: fade .12s ease;
-}
-.modal {
-  /* الحوار ثالث الأسطح الزجاجية الثلاثة (CLAUDE.md §٦) — ‎--glass-dialog‎ بحدّه
-     الأدنى للعتامة، والنصّ الثانوي عليه ‎--glass-muted-foreground‎ كما في
-     حوار السجلّ (glass-text). */
-  --muted-foreground: var(--glass-muted-foreground);
-  background: var(--glass-dialog); border: 1px solid var(--glass-border); border-radius: var(--radius-card); padding: var(--space-6);
-  backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter);
-  width: 100%; max-width: 560px; max-height: 90vh; overflow: auto;
-  box-shadow: var(--shadow-glass);
-  animation: pop .14s ease;
-}
-.modal h3 { margin: 0; font-size: var(--text-lg); }
+/* ===== المودال / الحوار =====
+   النوافذ المنبثقة Dialog من السجلّ عبر الغلاف web/src/components/Modal.tsx؛
+   .modal-overlay و.modal المحليّان أُزيلا. */
 @keyframes fade { from { opacity: 0; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 .spin { animation: spin 1s linear infinite; }
@@ -610,7 +593,7 @@ h3, h4 { letter-spacing: -0.01em; }
   z-index: 70; display: flex; align-items: center; justify-content: center; padding: var(--space-6); animation: fade .12s ease;
 }
 .mv-box {
-  /* نافذة منبثقة — زجاج الحوار كما في .modal أعلاه. */
+  /* عارض الوسائط — زجاج الحوار نفسه (‎--glass-dialog‎) كما في Dialog من السجلّ. */
   --muted-foreground: var(--glass-muted-foreground);
   background: var(--glass-dialog); border: 1px solid var(--glass-border); border-radius: var(--radius-card);
   backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter);
