@@ -13,8 +13,7 @@ import { Input } from '../naf/ui/input';
 import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
-import { tabListClassName, tabLinkClassName } from '../naf/ui/tabs';
-import { Badge } from '../naf/ui/badge';
+import { SegmentedControl } from '../naf/ui/segmented-control';
 
 // إدارة التعليقات والرسائل والإشارات والتقييمات — مزامنة من المزوّد مع الرد والاقتراحات الذكية والإشراف.
 type Caps = Record<string, boolean>;
@@ -227,12 +226,6 @@ export default function Comments() {
     } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
   }
 
-  const tab = (key: Filter, label: string, n: number) => (
-    <button className={tabLinkClassName(filter === key)} onClick={() => { setFilter(key); setPage(1); }}>
-      {label} <Badge><bdi>{formatNumber(n)}</bdi></Badge>
-    </button>
-  );
-
   return (
     <div>
       <PageHeader
@@ -250,12 +243,17 @@ export default function Comments() {
       <SyncLine sync={sync} />
 
       <div className="row" style={{ marginBottom: 'var(--space-4)', alignItems: 'flex-end' }}>
-        <div className={tabListClassName()}>
-          {tab('', 'الكل', counts.all)}
-          {tab('0', 'بلا رد', counts.unreplied)}
-          {tab('1', 'تم الرد', counts.replied)}
-          {tab('ignored', 'متجاهَل', counts.ignored)}
-        </div>
+        <SegmentedControl<Filter>
+          aria-label="حال الرد"
+          value={filter}
+          onValueChange={(v) => { setFilter(v); setPage(1); }}
+          options={[
+            { value: '', label: 'كل العناصر', count: formatNumber(counts.all) },
+            { value: '0', label: 'بلا رد', count: formatNumber(counts.unreplied) },
+            { value: '1', label: 'تم الرد', count: formatNumber(counts.replied) },
+            { value: 'ignored', label: 'متجاهَل', count: formatNumber(counts.ignored) },
+          ]}
+        />
         <div className="spacer" />
         <Field className="mb-4" style={{ margin: 0, minWidth: 'calc(var(--spacing) * 40)' }}>
           <Label htmlFor="cm-platform">المنصة</Label>

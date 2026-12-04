@@ -75,14 +75,15 @@ export default function BlockStyleBar({
       {has('align') && (
         /* المحاذاة زرُّ تشغيل يُلغى بنقرة ثانية فيعود النصّ إلى محاذاته الأصلية —
            أزرار Button بمقاس icon-sm مع aria-pressed، لا اختيارٌ مقطّع ولا خيار
-           «بلا» (naf-terms.md «أسماء المجموعات»). والمضغوط outline: سطحٌ وحدّ كالعريض والمائل في شريط التنسيق. */
+           «بلا» (naf-terms.md «أسماء المجموعات»). والضغط يرسمه Button نفسه من aria-pressed
+           (سطح primary-soft) — لا يتبدّل variant (naf-terms.md «زرّ التشغيل والإطفاء»). */
         <div className="inline-flex items-center gap-1" role="group" aria-label="محاذاة">
           {ALIGNS.map((a) => (
             <Button
               key={a.value}
               type="button"
               size="icon-sm"
-              variant={s.align === a.value ? 'outline' : 'ghost'}
+              variant="ghost"
               aria-pressed={s.align === a.value}
               title={ALIGN_LABEL[a.value]}
               aria-label={ALIGN_LABEL[a.value]}
