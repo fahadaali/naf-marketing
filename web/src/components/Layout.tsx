@@ -29,6 +29,7 @@ import {
   HeaderEnd,
   AppContent,
   Rail,
+  RailItem,
   ShellBackdrop,
   MenuButton,
   PanelToggle,
@@ -100,6 +101,8 @@ function ShellBody({ children }: { children: ReactNode }) {
   // «كل المنصات» جذرُ المركز. بلا مركز لا تُعرض (homeHref فارغ).
   const platformsHref = center ? `${center.replace(/\/+$/, '')}/` : null;
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const canSettings = can('settings.manage') || can('users.manage');
 
   /* لوحة الأقسام SectionPanel من السجلّ (naf-section-panel): المنصة تمرّر
      الأقسام بمفاتيح المجموعات الأربع، والمكوّن يرتّبها ويكتب عناوينها —
@@ -122,12 +125,7 @@ function ShellBody({ children }: { children: ReactNode }) {
     ],
     system: [
       { to: '/audit', label: 'سجل التدقيق', icon: ShieldCheck, show: can('audit.view') },
-      {
-        to: '/settings',
-        label: 'الإعدادات والمستخدمون',
-        icon: Settings,
-        show: can('settings.manage') || can('users.manage'),
-      },
+      { to: '/settings', label: 'الإعدادات', icon: Settings, show: canSettings },
     ],
   };
 
@@ -149,7 +147,22 @@ function ShellBody({ children }: { children: ReactNode }) {
         platforms={platforms}
         currentId={platform ?? undefined}
         mark={<NafLogo variant="mark" onSurface="deep" className="h-full" />}
-      />
+      >
+        {/* «الإعدادات» في موضعين بقرار المالك (naf-terms.md «مجموعات التنقّل»):
+            آخر الشريط وفي «النظام»، رابطان إلى الشاشة نفسها، ولمن يملكها وحده. */}
+        {canSettings && (
+          <RailItem
+            href="/settings"
+            label="الإعدادات"
+            icon={<Settings size={24} aria-hidden="true" />}
+            current={isActive('/settings')}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/settings');
+            }}
+          />
+        )}
+      </Rail>
 
       <SectionPanel
         title="منصة ناف"

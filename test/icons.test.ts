@@ -67,6 +67,8 @@ describe('naf-icons.md', () => {
          «شعارات المنصات» هو بيانُ حذفها نفسه وسببُ وجود `naf-brand-marks`.
        — و`Money` مكوّن `naf-currency` لا أيقونة: يُذكر في «حالات الحملة»
          تعليلاً لعدم تسجيل أيقونةٍ للميزانية — المبلغ يقوله رمزُه.
+       — و`PlatformIcon` مكوّن `naf-platform-icon` لا أيقونة: يُذكر في
+         «المقاسات» (v2.16.0) سبباً لمقاس 28 في مربّع المنصة.
        — وأسماءٌ دخلت مع مزامنة الخريطة بالسجلّ، وكلها نثرٌ لا صفّ:
          `EyeDropper` واجهةُ المتصفح لا أيقونة، و`CurrencyDollar` اسمٌ يُنهى
          عنه، و`Inactive`/`Disabled` حالتان في مصطلحات المنصة، و
@@ -74,7 +76,7 @@ describe('naf-icons.md', () => {
     const documented = new Set([
       'AlignLeft', 'AlignRight',
       'Facebook', 'Instagram', 'Youtube', 'Linkedin',
-      'Money',
+      'Money', 'PlatformIcon',
       'EyeDropper', 'CurrencyDollar', 'Inactive', 'Disabled', 'HighlighterOff',
     ]);
     const unknown = [...known].filter((n) => !documented.has(n) && !(n in mod));
