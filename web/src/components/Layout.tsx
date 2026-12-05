@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../auth';
 import { ROLE_LABELS, api } from '../api';
-import NotificationBell from './NotificationBell';
+import NotificationBell, { NotificationRailItem, NotificationsProvider } from './NotificationBell';
 import { NafLogo } from './brand/NafLogo';
 import {
   AppShell,
@@ -139,7 +139,7 @@ function ShellBody({ children }: { children: ReactNode }) {
   ) as Partial<Record<PanelGroupKey, PanelItem[]>>;
 
   return (
-    <>
+    <NotificationsProvider>
       <CloseDrawerOnNavigate />
 
       <Rail
@@ -148,6 +148,8 @@ function ShellBody({ children }: { children: ReactNode }) {
         currentId={platform ?? undefined}
         mark={<NafLogo variant="mark" onSurface="deep" className="h-full" />}
       >
+        {/* الإشعارات على الجوال هنا، وعلى الشاشة الواسعة في الترويسة — لا معاً. */}
+        <NotificationRailItem />
         {/* «الإعدادات» في موضعين بقرار المالك (naf-terms.md «مجموعات التنقّل»):
             آخر الشريط وفي «النظام»، رابطان إلى الشاشة نفسها، ولمن يملكها وحده. */}
         {canSettings && (
@@ -202,7 +204,7 @@ function ShellBody({ children }: { children: ReactNode }) {
       </AppMain>
 
       <ShellBackdrop />
-    </>
+    </NotificationsProvider>
   );
 }
 
