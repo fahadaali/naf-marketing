@@ -78,7 +78,7 @@ export function CampaignPerformance({ data }: { data: DashboardData | null }) {
             <span>{c.name}</span>
             <div className="spacer" />
             <span className="muted">
-              <bdi>{formatNumber(c.impressions || 0)}</bdi> ظهور · <bdi>{formatNumber(c.engagement || 0)}</bdi> تفاعل
+              مرات الظهور: <bdi>{formatNumber(c.impressions || 0)}</bdi> · التفاعلات: <bdi>{formatNumber(c.engagement || 0)}</bdi>
             </span>
           </div>
           <Bar value={c.impressions || 0} max={max} />
@@ -220,7 +220,7 @@ export function TeamPerformance() {
               <span>{w.name}</span>
               <div className="spacer" />
               <span className="muted">
-                <bdi>{w.created_count}</bdi> محتوى · <bdi>{w.published_count}</bdi> منشور · <bdi>{w.rejected_count}</bdi> مرفوض
+                المحتوى: <bdi>{w.created_count}</bdi> · المنشور: <bdi>{w.published_count}</bdi> · المرفوض: <bdi>{w.rejected_count}</bdi>
               </span>
             </div>
             <Bar value={w.created_count} max={maxCreated} />
@@ -446,7 +446,7 @@ function HistoryLine({ done, accounts }: { done: boolean; accounts?: { done: num
       {done
         ? 'السجلّ القديم مقروءٌ إلى أقدم منشور.'
         : accounts
-          ? <>يُقرأ السجلّ القديم على دفعات كل ساعة — اكتمل <bdi>{formatNumber(accounts.done)}</bdi> من <bdi>{formatNumber(accounts.of)}</bdi> حساباً.</>
+          ? <>يُقرأ السجلّ القديم على دفعات كل ساعة — الحسابات المكتملة: <bdi>{formatNumber(accounts.done)}</bdi> من <bdi>{formatNumber(accounts.of)}</bdi>.</>
           : 'يُقرأ السجلّ القديم على دفعات كل ساعة.'}
     </p>
   );
@@ -541,10 +541,10 @@ export function DataSources({ period, start, refreshKey }: { period: string; sta
               <p className="source-line">
                 {data.posts.count === 0
                   ? 'لا منشور في هذه الفترة بعد. انشر محتوى ثم اسحب التحليلات.'
-                  : <><bdi>{formatNumber(data.posts.measured)}</bdi> من <bdi>{formatNumber(data.posts.count)}</bdi> منشوراً في هذه الفترة لها أرقام</>}
+                  : <>منشورات هذه الفترة التي لها أرقام: <bdi>{formatNumber(data.posts.measured)}</bdi> من <bdi>{formatNumber(data.posts.count)}</bdi></>}
               </p>
               {unmeasured > 0 && (
-                <Warn><bdi>{formatNumber(unmeasured)}</bdi> منشوراً بلا أرقام بعد — لا تُحسب أصفاراً، وتُطلب في السحب التالي.</Warn>
+                <Warn>منشورات بلا أرقام بعد: <bdi>{formatNumber(unmeasured)}</bdi> — لا تُحسب أصفاراً، وتُطلب في السحب التالي.</Warn>
               )}
               {/* حسابٌ لا سجلّ له على منصّته (الملف التجاري مثلاً) لا يُقرأ له شيء — فلا سطر */}
               {data.history && data.history.posts.accounts !== 0 && (
@@ -564,7 +564,7 @@ export function DataSources({ period, start, refreshKey }: { period: string; sta
               partial={!!data.inbox.report?.ok && !data.inbox.report.complete}
             >
               <p className="source-line">
-                <bdi>{formatNumber(data.inbox.count)}</bdi> عنصراً في هذه الفترة، رُدّ على <bdi>{formatNumber(data.inbox.replied)}</bdi>
+                عناصر هذه الفترة: <bdi>{formatNumber(data.inbox.count)}</bdi>، رُدّ على <bdi>{formatNumber(data.inbox.replied)}</bdi> منها
               </p>
               {data.history && <HistoryLine done={!!data.history.inbox.doneAt} />}
             </SourceRow>
@@ -579,7 +579,7 @@ export function DataSources({ period, start, refreshKey }: { period: string; sta
               >
                 {crm.is_enabled && (
                   <p className="source-line">
-                    <bdi>{formatNumber(data.crm.leads)}</bdi> محتملاً في هذه الفترة، والمؤهلون تسويقياً <bdi>{formatNumber(data.crm.mql)}</bdi>
+                    العملاء المحتملون في هذه الفترة: <bdi>{formatNumber(data.crm.leads)}</bdi>، والمؤهلون تسويقياً: <bdi>{formatNumber(data.crm.mql)}</bdi>
                   </p>
                 )}
                 {mqlMismatch && (

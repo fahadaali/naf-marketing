@@ -10,7 +10,7 @@ import {
   FileOutput,
 } from 'lucide-react';
 import { api } from '../api';
-import { isolate } from '../lib/format';
+import { formatCount, COUNT_FORMS } from '../lib/format';
 import Modal from './Modal';
 import ConfirmModal from './ConfirmModal';
 import { Button } from '../naf/ui/button';
@@ -116,7 +116,7 @@ export function NewNewsletterModal({
       setNote(format === 'html'
         // ما لا يُنقل يُقال صراحةً — `naf-terms.md` §١٤
         // العدد معزولٌ اتجاهياً — رقمٌ في جملة عربية يُعاد ترتيبه بلا عزل
-        ? `تم استيراد القالب — ${isolate(d.blocks)} كتلة. تخطيط القالب الأصلي وأنماطه الخاصة لا تُنقل، فراجع الكتل قبل الإرسال.`
+        ? `تم استيراد القالب — ${formatCount(d.blocks, COUNT_FORMS.block)}. تخطيط القالب الأصلي وأنماطه الخاصة لا تُنقل، فراجع الكتل قبل الإرسال.`
         : 'تم استيراد القالب');
     } catch (e: any) {
       setErr(e.message);
@@ -292,7 +292,7 @@ export function TemplatesModal({
               <div>
                 <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>{t.name}</div>
                 <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>
-                  {ORIGIN_NOTE[t.origin]} · <bdi>{t.blocks}</bdi> كتلة
+                  {ORIGIN_NOTE[t.origin]} · {formatCount(t.blocks, COUNT_FORMS.block)}
                   {t.creator_name ? ` · ${t.creator_name}` : ''}
                 </div>
               </div>

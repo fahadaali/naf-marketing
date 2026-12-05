@@ -1,4 +1,4 @@
-import { isolate } from '../lib/format';
+import { formatCount, COUNT_FORMS } from '../lib/format';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Plus, Trash2, CircleAlert, TriangleAlert } from 'lucide-react';
@@ -200,7 +200,7 @@ function Feeds() {
       if (d.result?.error) {
         setErr(`أُضيفت الخلاصة لكن تعذّر جلبها: ${d.result.error}`);
       } else {
-        setMsg(`أُضيفت الخلاصة وجُلب منها ${isolate(d.result?.added ?? 0)} خبراً.`);
+        setMsg(`أُضيفت الخلاصة وجُلب منها ${formatCount(d.result?.added ?? 0, COUNT_FORMS.news)}.`);
       }
       load();
     } catch (e: any) { setErr(e.message); }
@@ -918,7 +918,7 @@ function Integrations() {
 
   async function resync() {
     setMsg('جارٍ إعادة المزامنة…');
-    try { const r = await api.post('/basecamp/resync'); setMsg(`تمت جدولة مزامنة ${isolate(r.queued)} عنصراً`); }
+    try { const r = await api.post('/basecamp/resync'); setMsg(`تمت جدولة المزامنة — ${formatCount(r.queued, COUNT_FORMS.item)}`); }
     catch (e: any) { setMsg(e.message); }
   }
   async function runReport() {

@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { api, STATUS_LABELS, STATUS_BADGE, IDEA_NO_TEXT, displayStatus } from '../api';
 import { useAuth } from '../auth';
-import { formatDate, formatNumber, isolate, formatPercent } from '../lib/format';
+import { formatDate, formatNumber, isolate, formatPercent, formatCount, COUNT_FORMS } from '../lib/format';
 import { targetStatus } from '../metrics';
 import type { TargetStatus } from '../metrics';
 import { CampaignBadge } from '../components/StateBadge';
@@ -224,7 +224,7 @@ export default function CampaignDetail() {
         </span>
         {days !== null && campaign.status !== 'completed' && campaign.status !== 'archived' && (
           <span className="muted">
-            {days < 0 ? 'انتهت المدة' : <>متبقٍ <bdi>{formatNumber(days)}</bdi> يوماً</>}
+            {days < 0 ? 'انتهت المدة' : <>بقي {formatCount(days, COUNT_FORMS.day)}</>}
           </span>
         )}
         <span className="muted">مسؤول الحملة: {campaign.owner_name || '—'}</span>
@@ -251,7 +251,7 @@ export default function CampaignDetail() {
           <strong>التقدّم</strong>
           <div className="spacer" />
           <span className="muted">
-            <bdi>{formatNumber(published)}</bdi> من <bdi>{formatNumber(posts.length)}</bdi> منشور
+            المنشورات: <bdi>{formatNumber(published)}</bdi> من <bdi>{formatNumber(posts.length)}</bdi>
           </span>
         </div>
         <Bar value={published} max={Math.max(posts.length, 1)} />
@@ -397,7 +397,7 @@ function Performance({ rollup }: { rollup: any }) {
                 <PlatformIcon platform={p.platform} size={16} />
                 <span>{platformLabel(p.platform)}</span>
                 <div className="spacer" />
-                <span className="muted"><bdi>{formatNumber(p.impressions || 0)}</bdi> ظهور</span>
+                <span className="muted">مرات الظهور: <bdi>{formatNumber(p.impressions || 0)}</bdi></span>
               </div>
               <Bar value={p.impressions || 0} max={Math.max(1, ...rollup.byPlatform.map((x: any) => x.impressions || 0))} />
             </div>
@@ -468,8 +468,8 @@ function Timeline({ posts, campaign, late }: { posts: any[]; campaign: any; late
   return (
     <div>
       <p className="muted meta-row">
-        <bdi>{formatNumber(quiet)}</bdi> يوماً بلا نشر خلال مدّة الحملة
-        {late > 0 && <> · <bdi>{formatNumber(late)}</bdi> مجدول متأخر</>}
+        {formatCount(quiet, COUNT_FORMS.day)} بلا نشر خلال مدّة الحملة
+        {late > 0 && <> · مجدولة متأخرة: <bdi>{formatNumber(late)}</bdi></>}
       </p>
       <div className="gantt">
         <div className="gantt-head">

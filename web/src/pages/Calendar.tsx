@@ -8,7 +8,7 @@ import PlanItemModal from '../components/PlanItemModal';
 import PostPlatformsModal from '../components/PostPlatformsModal';
 import PlanImportModal, { PlanExportMenu, exportPlanFile, importSummary } from '../components/PlanImport';
 import { platformLabel, platformsOf, PlatformIcons, usePlatformLabels } from '../platforms';
-import { formatDate, formatMonth, isolate } from '../lib/format';
+import { formatDate, formatMonth, isolate, formatCount, COUNT_FORMS } from '../lib/format';
 import {
   type YearMonth, type DayCard, riyadhToday, monthOf, shiftMonth, monthBounds, monthCells, localDateOf,
   groupByPostDay, groupByPlannedDay, dayDate, canDropOnDay,
@@ -128,7 +128,7 @@ export default function Calendar() {
               ]}
             />
             {layer === 'plan' && (
-              <span className="muted cal-count"><bdi>{planned.length}</bdi> عنصراً في هذا الشهر</span>
+              <span className="muted cal-count">{formatCount(planned.length, COUNT_FORMS.item)} في هذا الشهر</span>
             )}
             {/* استيراد الخطة وتصدير الشهر المعروض بقالب الاستيراد — naf-terms «قالب الاستيراد» */}
             {canAdd && (

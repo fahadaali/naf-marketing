@@ -101,7 +101,7 @@ function TrendChip({ m, series }: { m: MetricReading; series?: number[] }) {
       {series && series.length > 1 && (
         <Sparkline
           points={series}
-          label={`مسار ${m.name_ar} عبر آخر ${formatNumber(series.length)} فترة`}
+          label={`مسار ${m.name_ar} — الفترات: ${formatNumber(series.length)}`}
         />
       )}
       <Icon size={16} aria-hidden="true" />

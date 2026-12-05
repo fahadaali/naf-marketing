@@ -10,7 +10,7 @@ import {
   PLAN_SHEET_NAME, PLAN_TEMPLATE_HEADERS, PLAN_TEMPLATE_WIDTHS, decodeCsv, parseCsv, planTemplateRows,
   requireTitleAndDay, toCsv,
 } from '../planTemplate';
-import { isolate } from '../lib/format';
+import { isolate, formatCount, COUNT_FORMS } from '../lib/format';
 import { saveBlob, saveText } from '../lib/download';
 // مولّد Excel وقارئه من الخادم نفسه — مولّدٌ واحد للتقرير والقالب لا اثنان
 import { buildXlsx } from '../../../src/services/xlsx';
@@ -68,8 +68,8 @@ export type PlanImportResult = { created: number; unmatched: number; skipped: nu
 /** نصّ نتيجة الاستيراد — نجاحه، وما لم يُطابَق، وما تُرك من صفوف. */
 export function importSummary(r: PlanImportResult): string {
   return [
-    `تم استيراد ${isolate(r.created)} عنصراً`,
-    r.unmatched ? `لم تُطابَق ${isolate(r.unmatched)} قيمة فتُركت فارغة.` : '',
+    `تم الاستيراد — ${formatCount(r.created, COUNT_FORMS.item)}`,
+    r.unmatched ? `قيمٌ لم تُطابَق فتُركت فارغة: ${isolate(r.unmatched)}` : '',
     r.skipped ? `صفوف متروكة لنقص العنوان أو التاريخ: ${isolate(r.skipped)}` : '',
   ].filter(Boolean).join(' · ');
 }
@@ -189,7 +189,7 @@ export default function PlanImportModal({ onClose, onDone }: {
 
       {items.length > 0 && (
         <div style={{ marginTop: 'var(--space-4)' }}>
-          <FieldMessage tone="success">جاهز للاستيراد: <bdi>{items.length}</bdi> عنصراً</FieldMessage>
+          <FieldMessage tone="success">جاهز للاستيراد: {formatCount(items.length, COUNT_FORMS.item)}</FieldMessage>
           {skipped > 0 && <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>صفوف متروكة لنقص العنوان أو التاريخ: <bdi>{skipped}</bdi></p>}
           <ul className="import-preview">
             {items.slice(0, 20).map((it, i) => <li key={i}>{it.title}</li>)}
@@ -198,7 +198,7 @@ export default function PlanImportModal({ onClose, onDone }: {
       )}
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
       <Button type="button" style={{ marginTop: 'var(--space-3)' }} disabled={!items.length || busy} onClick={submit}>
-        <Import size={20} /> {items.length ? <>استيراد <bdi>{items.length}</bdi> عنصراً</> : 'استيراد'}
+        <Import size={20} /> {items.length ? <>استيراد (<bdi>{items.length}</bdi>)</> : 'استيراد'}
       </Button>
     </Modal>
   );
