@@ -25,8 +25,9 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '../naf/ui/tabs';
 export default function Settings() {
   const { can } = useAuth();
   const tabs = [
-    can('users.manage') && { id: 'users', label: 'المستخدمون' },
-    can('permissions.manage') && { id: 'permissions', label: 'الصلاحيات' },
+    /* إدارة المستخدمين تبويبٌ واحد باسمه المسجَّل (naf-terms.md «صفحة الإعدادات»)،
+       وكلٌّ من قسميه يبقى لصلاحيته. */
+    (can('users.manage') || can('permissions.manage')) && { id: 'users', label: 'المستخدمون والصلاحيات' },
     can('settings.manage') && { id: 'feeds', label: 'خلاصات \u2068RSS\u2069' },
     can('settings.manage') && { id: 'platforms', label: 'المنصات والمزوّد' },
     can('settings.manage') && { id: 'pillars', label: 'السلاسل' },
@@ -38,7 +39,8 @@ export default function Settings() {
   /* `?tab=` يفتح تبويباً بعينه — إشعارُ انفصال حسابٍ في Ayrshare يفتح بطاقة
      المزوّد. وتبويبٌ لا يملكه القارئ يُفتح بدله أوّلُ ما يملك. */
   const [sp] = useSearchParams();
-  const asked = sp.get('tab');
+  // `?tab=permissions` القديم يفتح التبويب الذي صار يضمّ الصلاحيات
+  const asked = sp.get('tab') === 'permissions' ? 'users' : sp.get('tab');
   const [tab, setTab] = useState(tabs.find((t) => t.id === asked)?.id || tabs[0]?.id || 'users');
   // والإشعار يُفتح والشاشة مفتوحة: يتغيّر الرابط ولا تُنشأ الشاشة من جديد
   useEffect(() => {
@@ -48,15 +50,21 @@ export default function Settings() {
   return (
     <div>
       <Tabs value={tab} onValueChange={setTab}>
-        <PageHeader title="الإعدادات والمستخدمون">
+        <PageHeader title="الإعدادات">
           <TabsList aria-label="أقسام الإعدادات">
             {tabs.map((t) => (
               <TabsTrigger key={t.id} value={t.id}>{t.label}</TabsTrigger>
             ))}
           </TabsList>
         </PageHeader>
-        <TabsContent value="users">{tab === 'users' && <Users />}</TabsContent>
-        <TabsContent value="permissions">{tab === 'permissions' && <Permissions />}</TabsContent>
+        <TabsContent value="users">
+          {tab === 'users' && (
+            <div className="flex flex-col gap-4">
+              {can('users.manage') && <Users />}
+              {can('permissions.manage') && <Permissions />}
+            </div>
+          )}
+        </TabsContent>
         <TabsContent value="feeds">{tab === 'feeds' && <Feeds />}</TabsContent>
         <TabsContent value="platforms">{tab === 'platforms' && <Platforms />}</TabsContent>
         <TabsContent value="pillars">{tab === 'pillars' && <ContentPillars />}</TabsContent>

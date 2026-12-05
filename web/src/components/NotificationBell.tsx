@@ -1,17 +1,43 @@
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bell, CheckCheck } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { Button } from '../naf/ui/button';
+import { RailItem } from '../naf/ui/app-shell';
 
-// جرس الإشعارات — يُحدَّث دورياً، مع نافذة منبثقة تعرض آخر الإشعارات وزر «تعليم الكل مقروءاً».
-export default function NotificationBell() {
-  const navigate = useNavigate();
+/* الإشعارات زرٌّ واحد وموضعه يتبع العرض (naf-terms.md «موضع الإشعارات»):
+   على الشاشة الواسعة في الترويسة (naf-only-desktop)، وعلى الجوال في الشريط
+   السفلي قبل «الإعدادات» (naf-only-mobile). حالةٌ واحدة يتقاسمها الزرّان،
+   ولوحةٌ واحدة في الترويسة تفتحها أيّهما — فلا يتكرّر الجلب ولا اللوحة. */
+type NotificationsState = {
+  items: any[];
+  unread: number;
+  isOpen: boolean;
+  toggle: (from: RefObject<HTMLElement>) => void;
+  close: (refocus?: boolean) => void;
+  load: () => void;
+  headerRef: RefObject<HTMLButtonElement>;
+  railRef: RefObject<HTMLAnchorElement>;
+  panelRef: RefObject<HTMLDivElement>;
+};
+
+const NotificationsContext = createContext<NotificationsState | null>(null);
+
+function useNotifications(): NotificationsState {
+  const ctx = useContext(NotificationsContext);
+  if (!ctx) throw new Error('NotificationsProvider مفقود حول الجرس');
+  return ctx;
+}
+
+export function NotificationsProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<any[]>([]);
   const [unread, setUnread] = useState(0);
   const [isOpen, setOpen] = useState(false);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLButtonElement>(null);
+  const railRef = useRef<HTMLAnchorElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  // الزرّ الذي فتح اللوحة — إليه يعود التركيز بعد Esc
+  const openerRef = useRef<RefObject<HTMLElement> | null>(null);
 
   function load() {
     /* الصمت قرار: الجرس زينةُ ترويسة لا شاشة، ورسالةُ خطأ فيه تلاحق
@@ -25,19 +51,26 @@ export default function NotificationBell() {
     return () => clearInterval(t);
   }, []);
 
-  const close = () => setOpen(false);
+  const close = (refocus = false) => {
+    setOpen(false);
+    if (refocus) openerRef.current?.current?.focus();
+  };
+  const toggle = (from: RefObject<HTMLElement>) => {
+    openerRef.current = from;
+    setOpen((v) => !v);
+  };
 
-  // النقر خارج اللوحة يغلقها، وEsc يغلقها ويعيد التركيز إلى الجرس.
+  // النقر خارج اللوحة وخارج الزرّين يغلقها، وEsc يغلقها ويعيد التركيز إلى من فتحها.
   useEffect(() => {
     if (!isOpen) return;
     const onDown = (e: PointerEvent) => {
       const target = e.target as Node;
-      if (!panelRef.current?.contains(target) && !buttonRef.current?.contains(target)) close();
+      const inside = [panelRef, headerRef, railRef].some((r) => r.current?.contains(target));
+      if (!inside) close();
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      close();
-      buttonRef.current?.focus();
+      close(true);
     };
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
@@ -46,6 +79,49 @@ export default function NotificationBell() {
       document.removeEventListener('keydown', onKey);
     };
   }, [isOpen]);
+
+  return (
+    <NotificationsContext.Provider value={{ items, unread, isOpen, toggle, close, load, headerRef, railRef, panelRef }}>
+      {children}
+    </NotificationsContext.Provider>
+  );
+}
+
+/** شارة العدّ — معزولةٌ اتجاهياً: بلا عزلٍ تقرؤه العربية «+9». */
+function UnreadDot({ unread }: { unread: number }) {
+  if (unread <= 0) return null;
+  return <span className="notif-dot"><bdi>{unread > 9 ? '9+' : unread}</bdi></span>;
+}
+
+/** خانة الإشعارات في الشريط السفلي على الجوال، قبل «الإعدادات». */
+export function NotificationRailItem() {
+  const { unread, isOpen, toggle, railRef } = useNotifications();
+  return (
+    <RailItem
+      ref={railRef}
+      href="#"
+      role="button"
+      label="الإشعارات"
+      aria-expanded={isOpen}
+      className="naf-only-mobile"
+      icon={
+        <span style={{ position: 'relative', display: 'inline-flex' }}>
+          <Bell size={24} aria-hidden="true" />
+          <UnreadDot unread={unread} />
+        </span>
+      }
+      onClick={(e) => {
+        e.preventDefault();
+        toggle(railRef);
+      }}
+    />
+  );
+}
+
+// جرس الترويسة على الشاشة الواسعة، ومعه لوحة الإشعارات التي يفتحها الزرّان.
+export default function NotificationBell() {
+  const navigate = useNavigate();
+  const { items, unread, isOpen, toggle, close, load, headerRef, panelRef } = useNotifications();
 
   async function open(n: any) {
     if (!n.read_at) await api.post(`/notifications/${n.id}/read`);
@@ -65,18 +141,17 @@ export default function NotificationBell() {
   return (
     <>
       <button
-        ref={buttonRef}
+        ref={headerRef}
         type="button"
-        className="naf-icon-btn"
-        onClick={() => setOpen((v) => !v)}
+        className="naf-icon-btn naf-only-desktop"
+        onClick={() => toggle(headerRef)}
         title="الإشعارات"
         aria-label="الإشعارات"
         aria-expanded={isOpen}
         style={{ position: 'relative' }}
       >
         <Bell size={20} />
-        {/* معزولٌ اتجاهياً: بلا عزلٍ تقرؤه العربية «+9» */}
-        {unread > 0 && <span className="notif-dot"><bdi>{unread > 9 ? '9+' : unread}</bdi></span>}
+        <UnreadDot unread={unread} />
       </button>
       {isOpen && (
         <div ref={panelRef} className="naf-header-panel notif-panel" role="dialog" aria-label="الإشعارات">
