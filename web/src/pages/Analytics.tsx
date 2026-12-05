@@ -187,7 +187,7 @@ export default function Analytics() {
 
       setMsg(
         failed.length
-          ? `تم السحب، وتعذّر السحب من ${isolate(failed.length)} مصدراً. راجع التكاملات.`
+          ? `تم السحب. مصادر تعذّر السحب منها: ${isolate(failed.length)}. راجع التكاملات.`
           : 'تم السحب',
       );
       loadMetrics();

@@ -1,4 +1,4 @@
-import { isolate } from '../lib/format';
+import { isolate, formatCount, COUNT_FORMS } from '../lib/format';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Plus,
@@ -351,7 +351,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
     try {
       await save();
       const d = await api.post(`/newsletters/${id}/send`);
-      setMsg(`بدأ الإرسال إلى ${isolate(d.queued)} مشترك — يكتمل تدريجياً`);
+      setMsg(`بدأ الإرسال، ويكتمل تدريجياً. المشتركون: ${isolate(d.queued)}`);
       const r = await api.get(`/newsletters/${id}`);
       setNl(r.newsletter);
       loadStats();
@@ -611,7 +611,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
           {/* الملاحظات تُقرأ ولا تُطبَّق: نصٌّ يُستبدل كاملاً يُدخل
               تغييرات لم يطلبها الكاتب في مقالٍ تُحسب فيه الكلمة. */}
           <p className="muted" style={{ fontSize: 'var(--text-xs)', marginTop: 0 }}>
-            <bdi>{proof.length}</bdi> ملاحظة. صحّحها في الكتل بنفسك — لا تُطبَّق تلقائياً.
+            ملاحظات: <bdi>{proof.length}</bdi>. صحّحها في الكتل بنفسك — لا تُطبَّق تلقائياً.
           </p>
           <div style={{ display: 'grid', gap: 'var(--space-2)', maxHeight: 'calc(var(--spacing) * 105)', overflowY: 'auto' }}>
             {proof.map((n, i) => (
@@ -743,7 +743,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                 {social && (
                   <div style={{ fontSize: 'var(--text-xs)' }}>
                     <div className="muted" style={{ marginBottom: 'var(--space-1)' }}>
-                      سلسلة إكس (<bdi>{social.x?.length}</bdi> تغريدة):
+                      سلسلة إكس ({formatCount(social.x?.length ?? 0, COUNT_FORMS.tweet)}):
                     </div>
                     {(social.x || []).map((t: string, i: number) => (
                       <Card className="p-6" key={i} style={{ padding: 'var(--space-2)', marginBottom: 'var(--space-1)', whiteSpace: 'pre-wrap' }}>{t}</Card>

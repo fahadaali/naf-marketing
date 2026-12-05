@@ -1,4 +1,4 @@
-import { formatNumber, isolate } from '../lib/format';
+import { formatNumber, formatCount, COUNT_FORMS } from '../lib/format';
 import { useEffect, useRef, useState } from 'react';
 import { RefreshCw, Send, MessageCircle, Mail, AtSign, Star, EyeOff, Eye, Trash2, ThumbsUp, Lock, Sparkles, Pencil, TriangleAlert, ChevronLeft, ChevronRight, BellOff, ExternalLink, Paperclip } from 'lucide-react';
 import { uploadMedia } from '../mediaUpload';
@@ -147,7 +147,7 @@ export default function Comments() {
     setMsg('جارٍ الجلب…');
     try {
       const d = await api.post('/comments/refresh');
-      setMsg(`تم جلب ${isolate(d.added)} عنصراً`);
+      setMsg(`تم الجلب — ${formatCount(d.added, COUNT_FORMS.item)}`);
       load();
     } catch (e: any) { setMsg(e.message); }
   }

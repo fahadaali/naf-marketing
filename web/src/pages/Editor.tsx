@@ -1,4 +1,4 @@
-import { isolate } from '../lib/format';
+import { isolate, formatCount, COUNT_FORMS } from '../lib/format';
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import {
@@ -288,8 +288,8 @@ export default function Editor() {
          بحاله المسجّلة. وكان لا يُقال شيء — لا نجاح ولا خطأ — فيبدو الضغط بلا
          أثر، ويُضغط ثانيةً. وحاله تتحدّث وحدها (`processing` أدناه). */
       const parts: string[] = [];
-      if (d.published > 0) parts.push(`تم النشر الآن (${isolate(d.published)} منصة)` + (d.early ? ' — قبل الموعد' : ''));
-      if (d.pending > 0) parts.push(`قيد النشر (${isolate(d.pending)} منصة)`);
+      if (d.published > 0) parts.push(`تم النشر الآن (${formatCount(d.published, COUNT_FORMS.platform)})` + (d.early ? ' — قبل الموعد' : ''));
+      if (d.pending > 0) parts.push(`قيد النشر (${formatCount(d.pending, COUNT_FORMS.platform)})`);
       if (parts.length) setMsg(parts.join(' · '));
       /* وما رُفض يُقال بمنصّته وسببه. وكان الرفض يُعرض «تم النشر الآن (0
          منصة)» والحالة «منشور»، فلا يعرف أحدٌ أن شيئاً لم يُنشر حتى يُفتح الحساب. */
@@ -715,7 +715,7 @@ export default function Editor() {
               <div className="row">
                 <h4 style={{ marginTop: 0, marginBottom: 0 }}>سجل النسخ</h4>
                 <div className="spacer" />
-                <span className="muted" style={{ fontSize: 'var(--text-xs)' }}><bdi>{versions.length}</bdi> نسخة</span>
+                <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>{formatCount(versions.length, COUNT_FORMS.version)}</span>
               </div>
               <Button variant="outline" style={{ marginTop: 'var(--space-2)' }} onClick={() => setShowVersions(true)}>
                 <History size={20} /> عرض واستعادة

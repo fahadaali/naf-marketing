@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
-import { formatDate, formatNumber, isolate } from '../lib/format';
+import { formatDate, formatNumber, isolate, formatCount, COUNT_FORMS } from '../lib/format';
 import { saveText } from '../lib/download';
 import { CampaignBadge } from '../components/StateBadge';
 import { PlatformIcons, platformLabel, sortPlatforms } from '../platforms';
@@ -270,7 +270,7 @@ export default function Campaigns() {
             ]}
           />
           <div className="spacer" />
-          <span className="muted meta-row"><bdi>{formatNumber(filtered.length)}</bdi> حملة</span>
+          <span className="muted meta-row">{formatCount(filtered.length, COUNT_FORMS.campaign)}</span>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline">
@@ -337,7 +337,7 @@ export default function Campaigns() {
           message={
             confirmArchive.length === 1
               ? 'ستخرج الحملة من القائمة ويبقى محتواها وأرقامها كما هي. يمكن استعادتها لاحقاً.'
-              : <>ستخرج <bdi>{formatNumber(confirmArchive.length)}</bdi> حملات من القائمة ويبقى محتواها وأرقامها كما هي. يمكن استعادتها لاحقاً.</>
+              : <>تخرج الحملات المحدّدة من القائمة ويبقى محتواها وأرقامها كما هي. يمكن استعادتها لاحقاً. عددها: <bdi>{formatNumber(confirmArchive.length)}</bdi>.</>
           }
           actionLabel="أرشفة"
           onConfirm={archiveSelected}
@@ -374,7 +374,7 @@ function Remaining({ end, status }: { end: string | null; status: string }) {
   const days = daysRemaining(end);
   if (days === null) return null;
   if (days < 0) return <span className="muted">انتهت المدة</span>;
-  return <span className="muted">متبقٍ <bdi>{formatNumber(days)}</bdi> يوماً</span>;
+  return <span className="muted">بقي {formatCount(days, COUNT_FORMS.day)}</span>;
 }
 
 function Progress({ published, total }: { published: number; total: number }) {
@@ -382,7 +382,7 @@ function Progress({ published, total }: { published: number; total: number }) {
   return (
     <div>
       <span className="muted meta-row">
-        <bdi>{formatNumber(published)}</bdi> من <bdi>{formatNumber(total)}</bdi> منشور
+        المنشورات: <bdi>{formatNumber(published)}</bdi> من <bdi>{formatNumber(total)}</bdi>
       </span>
       <Bar value={published} max={total} />
     </div>
@@ -438,9 +438,9 @@ function TableView({
               </TableCell>
               <TableCell><Progress published={c.published_count} total={c.posts_count} /></TableCell>
               <TableCell className="muted meta-row">
-                <bdi>{formatNumber(c.impressions)}</bdi> ظهور
+                مرات الظهور: <bdi>{formatNumber(c.impressions)}</bdi>
                 <br />
-                <bdi>{formatNumber(c.engagement)}</bdi> تفاعل
+                التفاعلات: <bdi>{formatNumber(c.engagement)}</bdi>
               </TableCell>
             </TableRow>
           ))}

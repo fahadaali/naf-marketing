@@ -245,7 +245,7 @@ export default function PlatformVariants({
         <h4 className="pv-title">نسخة كل منصة</h4>
         <div className="spacer" />
         <span className="muted pv-count">
-          {attention.length ? `${isolate(attention.length)} تحتاج نظرة · ` : ''}
+          {attention.length ? `تحتاج نظرة: ${isolate(attention.length)} · ` : ''}
           {custom || 'لا'} مخصّص · {open ? 'إخفاء' : 'عرض'}
         </span>
       </button>

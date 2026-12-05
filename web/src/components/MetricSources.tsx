@@ -1,3 +1,4 @@
+import { isolate, formatNumber } from '../lib/format';
 import { useEffect, useState } from 'react';
 import { CircleAlert, CircleHelp, Link2, Link2Off, RefreshCw, Save, Upload } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -112,7 +113,7 @@ export default function MetricSources() {
     try {
       const payload = JSON.parse(await file.text());
       const d = await api.post('/integrations/crm/import', payload);
-      setMsg(`تم الاستيراد: ${d.leads} محتملاً و${d.clients} عميلاً و${d.cases} قضية.`);
+      setMsg(`تم الاستيراد — العملاء المحتملون: ${isolate(formatNumber(d.leads))} · العملاء: ${isolate(formatNumber(d.clients))} · القضايا: ${isolate(formatNumber(d.cases))}`);
       load();
     } catch (e: any) {
       setMsg(e?.message || 'الملف ليس JSON صالحاً. ارفع ملف التصدير كما نزّلته.');

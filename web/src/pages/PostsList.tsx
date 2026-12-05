@@ -1,4 +1,4 @@
-import { isolate, formatDate, formatNumber } from '../lib/format';
+import { isolate, formatDate, formatNumber, formatCount, COUNT_FORMS } from '../lib/format';
 
 // إزاحة الرياض الثابتة (+3 بلا توقيت صيفي) — كما في api.ts
 const RIYADH_OFFSET = 3 * 60 * 60 * 1000;
@@ -199,12 +199,12 @@ export default function ContentManagement() {
     setConfirmDelete(null);
     let ok = 0;
     for (const id of ids) { try { await api.del(`/posts/${id}`); ok++; } catch {} }
-    setSel(new Set()); setMsg(`تم حذف ${isolate(ok)} عنصراً`); load();
+    setSel(new Set()); setMsg(`تم الحذف — ${formatCount(ok, COUNT_FORMS.item)}`); load();
   }
   async function bulkAssign(campaignId: string) {
     let ok = 0;
     for (const p of selectedPosts()) { try { await api.patch(`/posts/${p.id}`, { campaign_id: campaignId || null }); ok++; } catch {} }
-    setShowAssign(false); setSel(new Set()); setMsg(`تم تحديث حملة ${isolate(ok)} عنصراً`); load();
+    setShowAssign(false); setSel(new Set()); setMsg(`تم تحديث الحملة — ${formatCount(ok, COUNT_FORMS.item)}`); load();
   }
 
   async function onMove(post: any, toCol: string) {
@@ -366,7 +366,7 @@ export default function ContentManagement() {
             ]}
           />
           <div className="spacer" />
-          <span className="muted" style={{ fontSize: 'var(--text-xs)' }}><bdi>{filtered.length}</bdi> عنصر</span>
+          <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>{formatCount(filtered.length, COUNT_FORMS.item)}</span>
           {can('draft.edit') && <Button variant="outline" onClick={() => setShowImport(true)}><Import size={20} /> استيراد</Button>}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -434,7 +434,7 @@ export default function ContentManagement() {
           title={confirmDelete.ids.length > 1 ? 'حذف المحتوى المحدَّد' : 'حذف المحتوى'}
           message={
             confirmDelete.ids.length > 1
-              ? <>سيُحذف <bdi>{isolate(confirmDelete.ids.length)}</bdi> عنصراً وكل ما ارتبط بها من نسخ وجداول. لا يمكن التراجع عن هذا.</>
+              ? <>تُحذف العناصر المحدّدة وكل ما ارتبط بها من نسخ وجداول. لا يمكن التراجع عن هذا. عددها: <bdi>{isolate(confirmDelete.ids.length)}</bdi>.</>
               : 'سيُحذف المحتوى وكل ما ارتبط به من نسخ وجداول. لا يمكن التراجع عن هذا.'
           }
           actionLabel="حذف"

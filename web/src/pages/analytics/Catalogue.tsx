@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { CalendarCheck, Compass, Gauge, Megaphone, Save } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { api, formatRiyadh } from '../../api';
-import { formatNumber } from '../../lib/format';
+import { formatNumber, formatCount, COUNT_FORMS } from '../../lib/format';
 import Modal from '../../components/Modal';
 import { Money } from '../../components/Money';
 import {
@@ -83,7 +83,7 @@ export default function Catalogue({ canManage, period, start, onChanged }: {
           </Field>
           <div className="spacer" />
           <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>
-            <bdi>{formatNumber(shown.length)}</bdi> مؤشراً
+            {formatCount(shown.length, COUNT_FORMS.metric)}
           </span>
         </div>
       </Card>

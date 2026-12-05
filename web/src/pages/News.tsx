@@ -1,4 +1,4 @@
-import { isolate } from '../lib/format';
+import { isolate, formatCount, COUNT_FORMS } from '../lib/format';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { RefreshCw, Sparkles, FilePlus2 } from 'lucide-react';
@@ -29,11 +29,11 @@ export default function News() {
       const d = await api.post('/rss/refresh');
       const failed = (d.feeds || []).filter((f: any) => f.error);
       if (failed.length) {
-        setMsg(`أُضيف ${isolate(d.added)} خبراً. تعذّر جلب ${isolate(failed.length)} خلاصة: ${failed.map((f: any) => f.error).join(' | ')}`);
+        setMsg(`أُضيف ${formatCount(d.added, COUNT_FORMS.news)}. خلاصات تعذّر جلبها: ${isolate(failed.length)} — ${failed.map((f: any) => f.error).join(' | ')}`);
       } else if (d.added === 0) {
         setMsg('لا أخبار جديدة — كل العناصر مجلوبة مسبقاً.');
       } else {
-        setMsg(`تم جلب ${isolate(d.added)} خبراً جديداً`);
+        setMsg(`تم الجلب — الأخبار الجديدة: ${isolate(d.added)}`);
       }
       load();
     } catch (e: any) {
