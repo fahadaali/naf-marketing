@@ -1,3 +1,4 @@
+import { formatDecimal, isolate } from '../lib/format';
 import type { PublishMedia } from '../adapters/provider';
 
 /* ═══ الوسيط على مقاس كل منصة ═══
@@ -116,8 +117,9 @@ export function youtubeShort(m: MediaMeta): boolean {
   return isVertical(m) && d > 0 && d <= YOUTUBE_SHORT_MAX_MS;
 }
 
+/** الحدّ بالثواني، وقد يكون كسرياً (0.5) — فيقف وحده بعد نقطتين بـformatDecimal (naf-terms «العدد والمعدود»). */
 function seconds(ms: number): string {
-  return ms % 1000 === 0 ? String(ms / 1000) : (ms / 1000).toFixed(1);
+  return isolate(formatDecimal(ms / 1000));
 }
 
 /** ما سترفضه المنصة من المقطع — مدّته وحجمه — بنصٍّ يقول ما يُفعل. */
@@ -128,10 +130,10 @@ export function videoIssues(platform: string, m: MediaMeta & { size?: number; fi
   const name = m.filename ? `«${m.filename}» ` : '';
   const d = m.duration_ms;
   if (d && spec.minMs && d < spec.minMs) {
-    out.push(`المقطع ${name}أقصر من حدّ هذه المنصة (${seconds(spec.minMs)} ثانية على الأقل). ضع مقطعاً أطول في نسخة المنصة ثم أعد النشر`);
+    out.push(`المقطع ${name}أقصر من حدّ هذه المنصة (المدة الدنيا بالثواني: ${seconds(spec.minMs)}). ضع مقطعاً أطول في نسخة المنصة ثم أعد النشر`);
   }
   if (d && spec.maxMs && d > spec.maxMs) {
-    out.push(`المقطع ${name}أطول من حدّ هذه المنصة (${seconds(spec.maxMs)} ثانية على الأكثر). ضع مقطعاً أقصر في نسخة المنصة ثم أعد النشر`);
+    out.push(`المقطع ${name}أطول من حدّ هذه المنصة (المدة القصوى بالثواني: ${seconds(spec.maxMs)}). ضع مقطعاً أقصر في نسخة المنصة ثم أعد النشر`);
   }
   if (m.size && spec.maxBytes && m.size > spec.maxBytes) {
     out.push(`حجم المقطع ${name}يتجاوز حدّ هذه المنصة، ولا يُضغط المقطع حفاظاً على جودته. ضع نسخةً أصغر في نسخة المنصة ثم أعد النشر`);

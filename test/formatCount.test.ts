@@ -35,3 +35,23 @@ describe('formatCount — صيغ المعدود بحسب العدد', () => {
     expect(s).toContain('قيمٌ لم تُطابَق فتُركت فارغة: 2');
   });
 });
+
+describe('formatDecimal — القيمة الكسرية تقف وحدها', () => {
+  it('منزلةٌ عشرية واحدة في أقصى حدّ، وتُحذف إن كانت صفراً', async () => {
+    const web = await import('../web/src/lib/format');
+    const server = await import('../src/lib/format');
+    for (const f of [web.formatDecimal, server.formatDecimal]) {
+      expect([0.5, 1.5, 2, 60, 1.25].map(f)).toEqual(['0.5', '1.5', '2', '60', '1.3']);
+    }
+  });
+
+  it('نسخة الخادم حرفيةٌ من السجلّ', async () => {
+    const { readFileSync } = await import('node:fs');
+    const web = readFileSync('web/src/lib/format.ts', 'utf8');
+    const server = readFileSync('src/lib/format.ts', 'utf8');
+    for (const name of ['isolate', 'formatDecimal']) {
+      const body = (s: string) => s.slice(s.indexOf(`export function ${name}(`)).split('\n}\n')[0];
+      expect(body(server)).toBe(body(web));
+    }
+  });
+});

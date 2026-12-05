@@ -374,7 +374,7 @@ export function BestTimesCard({ platform }: { platform: string }) {
         <h4 style={{ marginTop: 0, marginBottom: 0 }}>أفضل أوقات النشر</h4>
         <div className="spacer" />
         <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>
-          بتوقيت الرياض · من <bdi>{data.sample}</bdi> منشوراً
+          بتوقيت الرياض · المنشورات المحتسبة: <bdi>{data.sample}</bdi>
         </span>
       </div>
       {!data.enough && (

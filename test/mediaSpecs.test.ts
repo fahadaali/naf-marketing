@@ -153,8 +153,8 @@ describe('المقطع', () => {
   });
 
   it('يُحذَّر من مدّةٍ خارج حدّ المنصة بنصٍّ يقول ما يُفعل', () => {
-    expect(videoIssues('snapchat', clip({ duration_ms: 90_000 }))[0]).toMatch(/أطول من حدّ هذه المنصة \(60 ثانية/);
-    expect(videoIssues('snapchat', clip({ duration_ms: 3_000 }))[0]).toMatch(/أقصر من حدّ هذه المنصة \(5 ثانية/);
+    expect(videoIssues('snapchat', clip({ duration_ms: 90_000 }))[0]).toMatch(/أطول من حدّ هذه المنصة \(المدة القصوى بالثواني: \u206860\u2069\)/);
+    expect(videoIssues('snapchat', clip({ duration_ms: 3_000 }))[0]).toMatch(/أقصر من حدّ هذه المنصة \(المدة الدنيا بالثواني: \u20685\u2069\)/);
     expect(videoIssues('x', clip({ duration_ms: 200_000 }))).toHaveLength(1);
     expect(videoIssues('youtube', clip({ duration_ms: 3_600_000 }))).toEqual([]);
     // مدّةٌ لا تُعرف لا يُحذَّر منها
