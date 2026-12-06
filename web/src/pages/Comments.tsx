@@ -14,6 +14,7 @@ import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { SegmentedControl } from '../naf/ui/segmented-control';
+import { useNotice } from '../naf/ui/notice';
 
 // إدارة التعليقات والرسائل والإشارات والتقييمات — مزامنة من المزوّد مع الرد والاقتراحات الذكية والإشراف.
 type Caps = Record<string, boolean>;
@@ -107,6 +108,7 @@ export default function Comments() {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const [privateMode, setPrivateMode] = useState<Record<string, boolean>>({});
   const [suggestions, setSuggestions] = useState<Record<string, string[]>>({});
@@ -162,9 +164,9 @@ export default function Comments() {
     setMsg('جارٍ الجلب…');
     try {
       const d = await api.post('/comments/refresh');
-      setMsg(`تم الجلب — ${formatCount(d.added, COUNT_FORMS.item)}`);
+      setMsg(''); notice.show(`تم الجلب — ${formatCount(d.added, COUNT_FORMS.item)}`, 'success');
       load();
-    } catch (e: any) { setMsg(e.message); }
+    } catch (e: any) { setMsg(''); notice.show(e.message, 'error'); }
   }
 
   async function reply(id: string) {
@@ -179,7 +181,7 @@ export default function Comments() {
       setAttached((d) => { const n = { ...d }; delete n[id]; return n; });
       setSuggestions((s) => ({ ...s, [id]: [] }));
       load();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function attach(id: string, file: File | undefined) {
@@ -189,7 +191,7 @@ export default function Comments() {
     try {
       const d = await uploadMedia<{ id: string; filename?: string }>(file);
       setAttached((a) => ({ ...a, [id]: { id: d.id, filename: d.filename || file.name } }));
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function suggest(id: string) {
@@ -198,7 +200,7 @@ export default function Comments() {
     try {
       const d = await api.post(`/comments/${id}/suggest`);
       setSuggestions((s) => ({ ...s, [id]: d.suggestions || [] }));
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function moderate(id: string, action: 'hide' | 'unhide' | 'delete' | 'like') {
@@ -206,7 +208,7 @@ export default function Comments() {
     try {
       await api.post(`/comments/${id}/moderate`, { action });
       load();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function saveEdit(id: string) {
@@ -217,7 +219,7 @@ export default function Comments() {
       await api.patch(`/comments/${id}/reply`, { text: text.trim() });
       setEditing((e) => { const n = { ...e }; delete n[id]; return n; });
       load();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function removeReply(id: string) {
@@ -225,7 +227,7 @@ export default function Comments() {
     try {
       await api.del(`/comments/${id}/reply`);
       load();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function setIgnored(id: string, on: boolean) {
@@ -234,9 +236,9 @@ export default function Comments() {
     try {
       if (on) await api.post(`/comments/${id}/ignore`);
       else await api.del(`/comments/${id}/ignore`);
-      if (on) setMsg('تم التجاهل');
+      if (on) notice.show('تم التجاهل', 'success');
       load();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   return (
@@ -246,6 +248,7 @@ export default function Comments() {
         description="تعليقات ورسائل وإشارات وتقييمات على منصات التواصل"
         actions={
           <>
+            {notice.view}
             {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
             <Button variant="outline" onClick={refresh}><RefreshCw size={20} /> جلب الآن</Button>
           </>
