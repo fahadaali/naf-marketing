@@ -4,7 +4,15 @@
 وكيف تكتب الوضع إليه. العقد واحد في المنصات الخمس، وأي تغيير فيه يُسجَّل هنا
 أولاً ثم يُطبَّق في المركز والمنصات.
 
-المكوّن ودوال التطبيق في `naf-appearance` (`appearance-settings.tsx`).
+المكوّن في `naf-appearance` (`appearance-settings.tsx`)، والدوال والأنواع في
+`naf-appearance-lib` (`lib/appearance.ts`).
+
+**الخادم يستورد من `@/lib/appearance` وحده.** `appearance-settings.tsx` و
+`theme-toggle.tsx` ملفّا عميل (`"use client"`): يعيدان تصدير الدوال للاستيراد
+القديم في المتصفّح، لكن مكوّن خادمٍ يستدعي منهما `parseAppearance` أو
+`isThemeChoice` يسقط في Next.js بخطأ 500 («Attempted to call … from the
+server»). و`readThemeChoice` و`applyThemeChoice` و`readCachedAppearance` و
+`applyAppearance` للمتصفّح وحده، من أي ملفٍّ استُوردت.
 والمصطلحات من `naf-terms.md` §٢ و§٩.
 
 ---
@@ -39,6 +47,9 @@
 الرمز الذي يصدره المركز عند الدخول وعند تجديده يحمل الحقل `appearance`
 بالسجلّ كاملاً. المنصة تمرّره إلى `parseAppearance` ثم `applyAppearance`
 قبل أول رسمٍ لهيكلها، فلا تظهر اللوحة الافتراضية لحظةً ثم تتبدّل.
+`parseAppearance` تجري في الخادم إن شئت — من `@/lib/appearance` — و
+`applyAppearance` في المتصفّح: مكوّن الخادم يمرّر السجلّ المقروء خاصيّةً إلى
+مكوّن عميل يطبّقه.
 
 قيمة الرمز لقطةٌ وقت إصداره، لا مصدر. ما يأتي من الحساب بعد ذلك يغلبها.
 

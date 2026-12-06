@@ -11,13 +11,17 @@ import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
 
+/* منذ السجلّ v2.24.1 يسكن الثابت في `lib/appearance.ts` (naf-appearance-lib)، ويُعاد
+   تصديره من مكوّن المظهر؛ ومفتاحا التخزين ثابتان فيه يُعوَّض بهما. */
 function bootScript(): string {
-  const src = readFileSync(join(ROOT, 'web', 'src', 'naf', 'ui', 'appearance-settings.tsx'), 'utf8');
+  const src = readFileSync(join(ROOT, 'web', 'src', 'lib', 'appearance.ts'), 'utf8');
+  const themeKey = /const THEME_KEY = "([^"]+)"/.exec(src)?.[1];
   const cacheKey = /const CACHE_KEY = "([^"]+)"/.exec(src)?.[1];
   const body = /export const APPEARANCE_BOOT_SCRIPT = `([^`]*)`/.exec(src)?.[1];
-  expect(cacheKey, 'CACHE_KEY في appearance-settings.tsx').toBeTruthy();
-  expect(body, 'APPEARANCE_BOOT_SCRIPT في appearance-settings.tsx').toBeTruthy();
-  return body!.replace('${CACHE_KEY}', cacheKey!);
+  expect(themeKey, 'THEME_KEY في lib/appearance.ts').toBeTruthy();
+  expect(cacheKey, 'CACHE_KEY في lib/appearance.ts').toBeTruthy();
+  expect(body, 'APPEARANCE_BOOT_SCRIPT في lib/appearance.ts').toBeTruthy();
+  return body!.replace('${THEME_KEY}', themeKey!).replace('${CACHE_KEY}', cacheKey!);
 }
 
 describe('سطر إقلاع المظهر', () => {
