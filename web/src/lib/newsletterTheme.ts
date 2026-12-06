@@ -32,7 +32,7 @@ export const EMAIL = {
   // كتلة الكود وحدها. تُصيَّر في الخادم فتصل الخطُّ ضمن HTML المعاينة،
   // لكن المرآة تُنسخ كاملةً لا مقتطعةً: نقصُ مفتاحٍ اليوم لا أثر له،
   // وغداً يقرؤه من يبني معاينةً محليةً فلا يجده.
-  monoStack: 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',
+  monoStack: "'IBM Plex Mono', Consolas, monospace",
 } as const;
 
 export type Align = 'start' | 'center' | 'end';

@@ -57,7 +57,7 @@ export function printDocument(title: string, bodyHtml: string, opts: { autoPrint
   table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 11pt; }
   th, td { border: 1pt solid #000000; padding: 4pt 6pt; text-align: right; }
   th { font-weight: 700; }
-  pre { font-family: Consolas, monospace; font-size: 10pt; direction: ltr; text-align: left;
+  pre { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 10pt; direction: ltr; text-align: left;
         border: 1pt solid #000000; padding: 6pt; white-space: pre-wrap; word-break: break-word; }
   .article-toc, .callout, .link-card { border: 1pt solid #000000; padding: 6pt 8pt; margin: 10pt 0; }
   .link-card { display: block; }

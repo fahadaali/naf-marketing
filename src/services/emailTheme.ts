@@ -59,10 +59,10 @@ export const EMAIL = {
 
   /** --muted — خلفية كتلة الكود وصفّ عناوين الجدول */
   muted: '#EFF0F2',
-  /* مكدّس أحاديّ العرض. --font-mono في السجلّ يبدأ بـIBM Plex Mono،
-     وهو غير محمَّل في صندوق الوارد كما أن font-sans غير محمَّل — فيبقى
-     ذيل المكدّس وحده. والكود بلا عرض ثابت يفقد المحاذاة، وهي غرضه. */
-  monoStack: "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace",
+  /* الأسرة الأحادية المسجّلة للكود في البريد (CLAUDE.md §1): من ثبّت
+     IBM Plex Mono يراه، وغيره يسقط إلى Consolas ثم أيّ خطٍّ أحاديّ —
+     والكود بلا عرض ثابت يفقد المحاذاة، وهي غرضه. */
+  monoStack: "'IBM Plex Mono', Consolas, monospace",
   /** --radius-card (20) بالبكسل: عملاء البريد لا يحسبون calc(). CLAUDE.md §1 */
   radius: '20px',
   /** الأسرة الحرفية الوحيدة المسجّلة للبريد (CLAUDE.md §1): من ثبّت الخط يراه، وغيره يسقط إلى Tahoma. */
