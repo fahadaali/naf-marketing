@@ -45,6 +45,7 @@ import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableC
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../naf/ui/dropdown-menu';
 import { FilterChip } from '../naf/ui/filter-chip';
 import { SegmentedControl } from '../naf/ui/segmented-control';
+import { useNotice } from '../naf/ui/notice';
 
 // تاريخ العنصر بصيغة YYYY-MM-DD بتوقيت الرياض (للفلترة الزمنية)
 function riyadhYMD(iso: string): string {
@@ -98,6 +99,7 @@ export default function ContentManagement() {
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   // نافذة «منصات التواصل» لمحتوى معتمد أو مجدول أو منشور
   const [platformsFor, setPlatformsFor] = useState<string | null>(null);
   const [showImport, setShowImport] = useState(false);
@@ -189,7 +191,7 @@ export default function ContentManagement() {
 
   function askBulkDelete() {
     const targets = selectedPosts().filter(canDelete);
-    if (!targets.length) return setErr('لا يمكنك حذف العناصر المحددة');
+    if (!targets.length) return notice.show('لا يمكنك حذف العناصر المحددة', 'error');
     askDelete(targets.map((p) => p.id));
   }
 
@@ -208,12 +210,12 @@ export default function ContentManagement() {
   async function bulkDelete(ids: string[]) {
     let ok = 0;
     for (const id of ids) { try { await api.del(`/posts/${id}`); ok++; } catch {} }
-    setSel(new Set()); setMsg(`تم الحذف — ${formatCount(ok, COUNT_FORMS.item)}`); load();
+    setSel(new Set()); notice.show(`تم الحذف — ${formatCount(ok, COUNT_FORMS.item)}`, 'success'); load();
   }
   async function bulkAssign(campaignId: string) {
     let ok = 0;
     for (const p of selectedPosts()) { try { await api.patch(`/posts/${p.id}`, { campaign_id: campaignId || null }); ok++; } catch {} }
-    setShowAssign(false); setSel(new Set()); setMsg(`تم تحديث الحملة — ${formatCount(ok, COUNT_FORMS.item)}`); load();
+    setShowAssign(false); setSel(new Set()); notice.show(`تم تحديث الحملة — ${formatCount(ok, COUNT_FORMS.item)}`, 'success'); load();
   }
 
   async function onMove(post: any, toCol: string) {
@@ -227,9 +229,9 @@ export default function ContentManagement() {
     }
     if (!action) {
       // الفكرة تصير مسودةً بكتابة نصّها لا بسحب — والرسالة رسالةُ الخادم نفسها
-      setErr(from === 'idea' && toCol === 'pending_marketing'
+      notice.show(from === 'idea' && toCol === 'pending_marketing'
         ? IDEA_NO_TEXT
-        : 'انتقال غير مسموح — تُدار الجدولة والنشر من المحرر، ولا يمكن تجاوز مراحل الاعتماد.');
+        : 'انتقال غير مسموح — تُدار الجدولة والنشر من المحرر، ولا يمكن تجاوز مراحل الاعتماد.', 'error');
       return;
     }
     // الرفض يحتاج سبباً إلزامياً — يُطلب في نافذة بحقلٍ وتحقّقٍ ورسالة
@@ -247,10 +249,10 @@ export default function ContentManagement() {
     setPosts((ps) => ps.map((p) => (p.id === post.id ? { ...p, status: target } : p)));
     try {
       await api.post(`/posts/${post.id}/action`, { action, note });
-      setMsg('تم نقل المحتوى');
+      notice.show('تم نقل المحتوى', 'success');
       load();
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
       load(); // تراجع
     }
   }
@@ -288,6 +290,7 @@ export default function ContentManagement() {
         description="عرض وتتبّع ومعالجة كل المحتوى في مختلف مراحله"
         actions={
           <>
+            {notice.view}
             {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
             {err && <FieldMessage tone="error">{err}</FieldMessage>}
           </>
@@ -434,7 +437,7 @@ export default function ContentManagement() {
       {showAddIdea && (
         <PlanItemModal
           onClose={() => setShowAddIdea(false)}
-          onCreated={() => { setShowAddIdea(false); setMsg('تمت إضافة الفكرة'); load(); }}
+          onCreated={() => { setShowAddIdea(false); notice.show('تمت إضافة الفكرة', 'success'); load(); }}
         />
       )}
 
@@ -463,7 +466,7 @@ export default function ContentManagement() {
           onDone={(r) => {
             setShowImport(false);
             // ما لم يُطابَق وما تُرك يُقالان بعددهما — naf-terms «ملخّص الاستيراد»
-            setMsg(importSummary(r));
+            notice.show(importSummary(r), 'success');
             load();
           }}
         />

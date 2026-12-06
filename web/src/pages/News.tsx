@@ -9,6 +9,7 @@ import { Badge } from '../naf/ui/badge';
 import { FieldMessage } from '../naf/ui/field';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
+import { useNotice } from '../naf/ui/notice';
 
 // خلاصة الأخبار — عرض العناصر المجلوبة مع «تحويل إلى مسودة» وخيار الصياغة عبر Claude.
 export default function News() {
@@ -17,6 +18,7 @@ export default function News() {
   const [news, setNews] = useState<any[]>([]);
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
 
   function load() {
     api.get('/rss/news').then((d) => setNews(d.news));
@@ -27,17 +29,19 @@ export default function News() {
     setMsg('جارٍ التحديث…');
     try {
       const d = await api.post('/rss/refresh');
+      setMsg('');
       const failed = (d.feeds || []).filter((f: any) => f.error);
       if (failed.length) {
-        setMsg(`أُضيف ${formatCount(d.added, COUNT_FORMS.news)}. خلاصات تعذّر جلبها: ${isolate(failed.length)} — ${failed.map((f: any) => f.error).join(' | ')}`);
+        notice.show(`أُضيف ${formatCount(d.added, COUNT_FORMS.news)}. خلاصات تعذّر جلبها: ${isolate(failed.length)} — ${failed.map((f: any) => f.error).join(' | ')}`, 'error');
       } else if (d.added === 0) {
-        setMsg('لا أخبار جديدة — كل العناصر مجلوبة مسبقاً.');
+        notice.show('لا أخبار جديدة — كل العناصر مجلوبة مسبقاً.', 'success');
       } else {
-        setMsg(`تم الجلب — الأخبار الجديدة: ${isolate(d.added)}`);
+        notice.show(`تم الجلب — الأخبار الجديدة: ${isolate(d.added)}`, 'success');
       }
       load();
     } catch (e: any) {
-      setMsg(e.message);
+      setMsg('');
+      notice.show(e.message, 'error');
     }
   }
 
@@ -52,7 +56,7 @@ export default function News() {
       const params = new URLSearchParams({ news: item.id, title: item.title || 'خبر', body });
       navigate(`/editor?${params.toString()}`);
     } catch (e: any) {
-      setMsg(e.message);
+      notice.show(e.message, 'error');
     } finally {
       setBusy('');
     }
@@ -65,6 +69,7 @@ export default function News() {
         description="أخبار من خلاصات RSS المعتمدة"
         actions={
           <>
+            {notice.view}
             {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
             {can('settings.manage') && <Button variant="outline" onClick={refresh}><RefreshCw size={20} /> تحديث الآن</Button>}
           </>

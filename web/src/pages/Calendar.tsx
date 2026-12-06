@@ -18,6 +18,7 @@ import { FieldMessage } from '../naf/ui/field';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { SegmentedControl } from '../naf/ui/segmented-control';
+import { useNotice } from '../naf/ui/notice';
 
 type Layer = 'plan' | 'schedule';
 const LAYER_KEY = 'naf-calendar-layer';
@@ -44,6 +45,7 @@ export default function Calendar() {
   const [platformsFor, setPlatformsFor] = useState<string | null>(null);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   /* الشهر رقمان لا تاريخٌ كامل: `setMonth` على ٣١ يناير يطويه إلى مارس
      فيتخطّى الزرّ «التالي» فبراير. ويبدأ من شهر اليوم في الرياض. */
   const [ym, setYm] = useState<YearMonth>(() => monthOf(riyadhToday()));
@@ -105,10 +107,10 @@ export default function Calendar() {
     place(day);
     try {
       await api.patch(`/posts/${post.id}`, { planned_on: day });
-      setMsg('تم التحديث');
+      notice.show('تم التحديث', 'success');
     } catch (e: any) {
       place(from);
-      setErr(e.message);
+      notice.show(e.message, 'error');
     }
   }
 
@@ -140,6 +142,7 @@ export default function Calendar() {
                 onExport={(fmt) => exportPlanFile(planned, fmt, `content-plan-${ym.year}-${String(ym.month).padStart(2, '0')}`, labels)}
               />
             )}
+            {notice.view}
             {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
             {err && <FieldMessage tone="error">{err}</FieldMessage>}
             <Button variant="outline" onClick={() => setYm(shiftMonth(ym, -1))}><ChevronRight size={20} /> السابق</Button>
@@ -231,7 +234,7 @@ export default function Calendar() {
       {importing && (
         <PlanImportModal
           onClose={() => setImporting(false)}
-          onDone={(r) => { setImporting(false); setMsg(importSummary(r)); setReload((n) => n + 1); }}
+          onDone={(r) => { setImporting(false); notice.show(importSummary(r), 'success'); setReload((n) => n + 1); }}
         />
       )}
 
@@ -247,7 +250,7 @@ export default function Calendar() {
         <PlanItemModal
           day={adding}
           onClose={() => setAdding(null)}
-          onCreated={() => { setAdding(null); setMsg('تمت إضافة الفكرة'); setReload((n) => n + 1); }}
+          onCreated={() => { setAdding(null); notice.show('تمت إضافة الفكرة', 'success'); setReload((n) => n + 1); }}
         />
       )}
     </div>
