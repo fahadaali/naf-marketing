@@ -12,14 +12,13 @@ import {
 import { buildReportWorkbook, uploadWeeklyReport, uploadMonthlyReport, sheetsToCsv, type ReportPeriod } from '../services/report';
 import { resyncAll, syncCardComments, syncCardCommentsForPost, findOrphanCards, trashOrphanCards, pullCardForPost } from '../services/basecampSync';
 import { logAudit } from '../services/audit';
+import { CircleCheck } from 'lucide-static';
 
-// أيقونة CircleCheck من Lucide حرفياً — الصفحة HTML خام من الخادم لا React،
-// فلا سبيل لاستيراد المكوّن. المسارات منسوخة من lucide-static بلا تعديل.
-const CHECK_ICON =
-  '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" ' +
-  'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
-  'stroke-linejoin="round" aria-hidden="true">' +
-  '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+// أيقونة CircleCheck من lucide-static بالاسم، مثبّتةً على رقم lucide-react نفسه
+// (CLAUDE.md §3): الصفحة HTML خام من الخادم لا React. لا SVG منسوخ باليد —
+// ذاك يفلت من /verify-icons ومن التثبيت معاً. وaria-hidden لأن العنوان بجانبها
+// يقول ما تقوله.
+const CHECK_ICON = CircleCheck.replace('<svg', '<svg aria-hidden="true"');
 
 export const basecampRoutes = new Hono<{ Bindings: Env; Variables: Variables }>();
 
