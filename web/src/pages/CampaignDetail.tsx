@@ -9,7 +9,7 @@ import {
   LayoutGrid,
   Pencil,
   Plus,
-  RotateCcw,
+  ArchiveRestore,
 } from 'lucide-react';
 import { api, STATUS_LABELS, STATUS_BADGE, IDEA_NO_TEXT, displayStatus } from '../api';
 import { useAuth } from '../auth';
@@ -212,7 +212,7 @@ export default function CampaignDetail() {
                 )}
                 {campaign.status === 'archived' && transitions.includes('completed') && (
                   <Button variant="outline" onClick={() => changeStatus('completed')}>
-                    <RotateCcw size={20} /> استعادة
+                    <ArchiveRestore size={20} /> استعادة
                   </Button>
                 )}
               </>
