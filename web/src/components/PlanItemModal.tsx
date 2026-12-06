@@ -7,6 +7,7 @@ import { EMPTY_PLAN, pillarsFrom, planPayload, type PlanDraft } from '../plannin
 import { lockedState, type PlatformState } from '../postPlatforms';
 import { CalendarClock, CircleX, Loader, Send, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { Button } from '../naf/ui/button';
+import { Checkbox } from '../naf/ui/checkbox';
 import type { BadgeVariant } from '../api';
 import { Badge } from '../naf/ui/badge';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
@@ -56,7 +57,11 @@ export function usePlanOptions(): PlanOptions {
   return opts;
 }
 
-/** رقائق منصات التواصل — في حقول الخطة وفي نافذة «منصات التواصل». */
+/** رقائق منصات التواصل — في حقول الخطة، ونافذة «منصات التواصل»، و«جدولة النشر»،
+    ونموذج الحملة. شبكةٌ بأعمدةٍ متساوية (`.plan-platforms`)، والمختارة تُرى بضغط
+    خانةٍ بمربّع اختيار `Checkbox` من السجلّ — «اختيار متعدد» — وإطارٍ وسطحٍ
+    للمختارة. وكان الزرّ يبدّل variant فتصير المختارة فاتحةً في الداكن والباقية
+    داكنة، فلا يُعرف ما اختير. */
 export function PlatformChips({
   platforms, labels, selected, onChange, states = {}, disabled = false, labelledBy,
 }: {
@@ -74,23 +79,23 @@ export function PlatformChips({
         const on = selected.includes(p);
         const state = states[p];
         const mark = state && state !== 'none' ? STATE_MARK[state] : null;
+        const locked = disabled || lockedState(state);
         return (
-          <Button
-            key={p}
-            type="button"
-            variant={on ? 'default' : 'outline'}
-            aria-pressed={on}
-            disabled={disabled || lockedState(state)}
-            onClick={() => onChange(on ? selected.filter((x) => x !== p) : [...selected, p])}
-          >
-            <PlatformIcon platform={p} size={20} /> {platformLabel(p, labels)}
+          <label key={p} className="platform-cell" data-checked={on || undefined} data-disabled={locked || undefined}>
+            <Checkbox
+              checked={on}
+              disabled={locked}
+              onChange={() => onChange(on ? selected.filter((x) => x !== p) : [...selected, p])}
+            />
+            <PlatformIcon platform={p} size={20} />
+            <span className="platform-cell-name">{platformLabel(p, labels)}</span>
             {mark && (
               <Badge variant={mark.tone} title={mark.label}>
                 <mark.icon size={16} aria-hidden="true" />
                 <span className="sr-only">{mark.label}</span>
               </Badge>
             )}
-          </Button>
+          </label>
         );
       })}
     </div>

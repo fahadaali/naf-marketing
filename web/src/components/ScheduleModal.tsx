@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { api } from '../api';
 import Modal from './Modal';
 import { DateTimePicker } from '../naf/ui/date-picker';
-import { PlatformIcon, platformLabel } from '../platforms';
 import { ensureTikTokVideo } from '../tiktokVideo';
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { PlatformChips } from './PlanItemModal';
 
 export type ScheduleIssue = { platform: string; error: string };
 
@@ -40,9 +40,6 @@ export default function ScheduleModal({ postId, platforms, labels, initialPlatfo
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState('');
 
-  function toggle(p: string) {
-    setSelected((s) => (s.includes(p) ? s.filter((x) => x !== p) : [...s, p]));
-  }
 
   async function submit() {
     setErr('');
@@ -67,14 +64,14 @@ export default function ScheduleModal({ postId, platforms, labels, initialPlatfo
   return (
     <Modal title="جدولة النشر" onClose={onClose}>
       <Field className="mb-4">
-        <Label>المنصات</Label>
-        <div className="row">
-          {platforms.map((p) => (
-            <Button key={p} type="button" variant={selected.includes(p) ? 'default' : 'outline'} aria-pressed={selected.includes(p)} onClick={() => toggle(p)}>
-              <PlatformIcon platform={p} size={20} /> {platformLabel(p, labels)}
-            </Button>
-          ))}
-        </div>
+        <Label id="schedule-platforms">المنصات</Label>
+        <PlatformChips
+          platforms={platforms}
+          labels={labels}
+          selected={selected}
+          onChange={setSelected}
+          labelledBy="schedule-platforms"
+        />
       </Field>
       <Field className="mb-4">
         <Label>الموعد (بتوقيت الرياض)</Label>
