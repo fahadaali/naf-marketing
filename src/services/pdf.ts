@@ -91,9 +91,9 @@ export async function buildPrintHtml(
      على مكدّس printDoc الاحتياطي — أفضل من مستندٍ لا يُبنى. */
   const face = regular
     ? `<style>
-@font-face{font-family:"NAF";src:url("${regular}") format("woff2");font-weight:400;font-style:normal;font-display:block}
-${bold ? `@font-face{font-family:"NAF";src:url("${bold}") format("woff2");font-weight:700;font-style:normal;font-display:block}` : ''}
-body,.doc{font-family:"NAF","Times New Roman",serif}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url("${regular}") format("woff2");font-weight:400;font-style:normal;font-display:block}
+${bold ? `@font-face{font-family:'IBM Plex Sans Arabic';src:url("${bold}") format("woff2");font-weight:700;font-style:normal;font-display:block}` : ''}
+body,.doc{font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif}
 </style>`
     : '';
 

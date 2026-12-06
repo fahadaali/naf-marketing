@@ -11,24 +11,24 @@
    ============================================================ */
 
 export const EMAIL = {
-  primary: '#937133',
+  primary: '#222F3F',
   primaryForeground: '#FFFFFF',
-  primarySoft: '#EFEAE2',
-  primaryStrong: '#937133',
-  background: '#E8EBED',
-  card: '#FFFFFF',
-  foreground: '#333333',
-  mutedForeground: '#646A78',
-  border: '#D9D9D9',
-  muted: '#F9FAFB',
+  primarySoft: '#DBDDE1',
+  primaryStrong: '#222F3F',
+  background: '#E4E6E9',
+  card: '#FDFDFE',
+  foreground: '#1B1E24',
+  mutedForeground: '#5F636A',
+  border: '#D2D4D7',
+  muted: '#EFF0F2',
   info: '#1B7DB4',
   infoStrong: '#006EA4',
-  infoSoft: '#E1EDF5',
+  infoSoft: '#DFEBF4',
   warning: '#A76900',
   warningStrong: '#975A00',
-  warningSoft: '#F3EADD',
-  radius: '12px',
-  fontStack: "system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif",
+  warningSoft: '#F1E8DC',
+  radius: '20px',
+  fontStack: "'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif",
   // كتلة الكود وحدها. تُصيَّر في الخادم فتصل الخطُّ ضمن HTML المعاينة،
   // لكن المرآة تُنسخ كاملةً لا مقتطعةً: نقصُ مفتاحٍ اليوم لا أثر له،
   // وغداً يقرؤه من يبني معاينةً محليةً فلا يجده.
@@ -80,7 +80,7 @@ export const DEFAULT_THEME: NewsletterTheme = {
 };
 
 export const WIDTH_PX: Record<NewsletterTheme['width'], number> = { narrow: 520, normal: 640, wide: 760 };
-export const RADIUS_PX: Record<RadiusStep, string> = { none: '0', sm: '6px', md: EMAIL.radius, full: '999px' };
+export const RADIUS_PX: Record<RadiusStep, string> = { none: '0', sm: '10px', md: EMAIL.radius, full: '9999px' };
 export const BODY_PX: Record<NewsletterTheme['size'], number> = { sm: 15, md: 16, lg: 18 };
 
 /* لوحة الألوان المعروضة للكاتب — مرايا الرموز وحدها، ولا لون يُخترع

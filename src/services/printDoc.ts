@@ -34,7 +34,9 @@ export function printDocument(title: string, bodyHtml: string, opts: { autoPrint
   * { box-sizing: border-box; }
   body {
     margin: 0; background: #FFFFFF; color: #000000;
-    font-family: "Times New Roman", "Traditional Arabic", serif;
+    /* أسرة البريد نفسها (CLAUDE.md §1، استثناء الطباعة): لا خطَّ مُختاراً
+       للورق — ذاك أسرةٌ ثانية في النظام. */
+    font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
     font-size: 12pt; line-height: 1.9;
   }
   .doc { max-width: 170mm; margin: 0 auto; padding: 12mm 0; }

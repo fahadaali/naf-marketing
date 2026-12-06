@@ -133,9 +133,10 @@ export const WIDTH_PX: Record<NewsletterTheme['width'], number> = {
   narrow: 520, normal: 640, wide: 760,
 };
 
-/** الاستدارة بالبكسل. `calc()` غير مضمون في عملاء البريد، فالقيم صريحة. */
+/** الاستدارة بالبكسل. `calc()` غير مضمون في عملاء البريد، فالقيم صريحة،
+    مرآةً للسلّم (CLAUDE.md §1): 10 للعنصر، و20 للبطاقة، و9999 للحبّة. */
 export const RADIUS_PX: Record<RadiusStep, string> = {
-  none: '0', sm: '6px', md: EMAIL.radius, full: '999px',
+  none: '0', sm: '10px', md: EMAIL.radius, full: '9999px',
 };
 
 /** مقياس المتن — البريد بالبكسل، والويب من سلّم الرموز. */
