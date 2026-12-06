@@ -1,3 +1,5 @@
+import type { Claims } from 'naf-auth';
+
 export type Env = {
   DB: D1Database;
   MEDIA: R2Bucket;
@@ -133,4 +135,10 @@ export type Variables = {
    * لقطةٌ وقت إصداره لا مصدر. يمرّ عبر parseAppearance في المتصفّح.
    */
   appearance?: unknown;
+  /**
+   * محتوى الرمز المتحقَّق منه في هذا الطلب، كما يضعه `honoMiddleware` في
+   * naf-auth منذ v3.5.0 — ومنه `picture`. اختياري لأن المسارات العامة لا
+   * تمرّ بالحارس.
+   */
+  claims?: Claims;
 };
