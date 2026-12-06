@@ -105,7 +105,7 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
           await load();
           onChanged();
           setMsg('');
-          notice.show(issues.map((e) => `${platformLabel(e.platform, labels)}: ${e.error}`).join(' · '), 'error');
+          if (issues.length) notice.show(issues.map((e) => `${platformLabel(e.platform, labels)}: ${e.error}`).join(' · '), 'error');
         }}
       />
     );
