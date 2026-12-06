@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Lock } from 'lucide-react';
 import { useAuth } from './auth';
 import Layout from './components/Layout';
+import { DialogHost } from './naf/ui/dialogs';
 
 /* ═══ الشاشات تُجلب عند الحاجة لا مع أول فتحة ═══
 
@@ -99,7 +100,11 @@ function Protected({
 }
 
 export default function App() {
+  /* نوافذ التأكيد من naf-dialogs: مضيفٌ واحد في الجذر، وتناديه الشاشات بـ
+     confirmDialog — naf-terms §٤ «السؤال يُطرح في نافذة المنصة». */
   return (
+    <>
+    <DialogHost />
     <Routes>
       <Route path="/login" element={<Login />} />
       {/* عامة في حارس الدخول الموحّد — تُفتح بلا جلسة */}
@@ -133,5 +138,6 @@ export default function App() {
       <Route path="/audit" element={<Protected permission="audit.view"><Audit /></Protected>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </>
   );
 }

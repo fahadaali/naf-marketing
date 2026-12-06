@@ -43,13 +43,19 @@ subscriberRoutes.post('/', async (c) => {
   const email = (b.email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email)) return c.json({ error: 'البريد الإلكتروني غير صالح' }, 400);
 
+  /* الإضافة اليدوية لا تحدّث صفّاً قائماً بصمت، ولا تُعيد من ألغى اشتراكه:
+     الإلغاء موافقةٌ سحبها صاحبها، ولا يعيدها غيره (naf-terms.md، v2.36.0).
+     وكانت تُعيده «نشطاً» بلا علمه. */
+  const existing = await c.env.DB.prepare('SELECT status FROM subscribers WHERE email = ?')
+    .bind(email).first<{ status: string }>();
+  if (existing?.status === 'unsubscribed') {
+    return c.json({ error: 'ألغى هذا البريد اشتراكه، ولا يعود إلا باشتراكه بنفسه' }, 409);
+  }
+  if (existing) return c.json({ error: 'هذا البريد مضاف مسبقاً' }, 409);
+
   await c.env.DB.prepare(
     `INSERT INTO subscribers (id, email, name, status, tags, consent_source, consent_at, token)
-     VALUES (?, ?, ?, 'active', ?, 'manual', strftime('%Y-%m-%dT%H:%M:%SZ','now'), ?)
-     ON CONFLICT(email) DO UPDATE SET
-       name = COALESCE(NULLIF(excluded.name, ''), subscribers.name),
-       status = CASE WHEN subscribers.status = 'unsubscribed' THEN 'active' ELSE subscribers.status END,
-       unsubscribed_at = NULL`,
+     VALUES (?, ?, ?, 'active', ?, 'manual', strftime('%Y-%m-%dT%H:%M:%SZ','now'), ?)`,
   )
     .bind(newId('sub'), email, b.name || null, b.tags?.length ? JSON.stringify(b.tags) : null, token())
     .run();

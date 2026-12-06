@@ -11,6 +11,7 @@ import { Input } from '../../naf/ui/input';
 import { Select } from '../../naf/ui/select';
 import { Card } from '../../naf/ui/card';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../../naf/ui/table';
+import { useNotice } from '../../naf/ui/notice';
 
 /* الإنفاق الإعلاني — تقف عليه الطبقة الخامسة كلها.
 
@@ -30,6 +31,7 @@ export default function Spend({ canManage, period, start, onSaved }: {
   const [platforms, setPlatforms] = useState<string[]>([]);
   const [form, setForm] = useState({ platform: '', amount: '', impressions: '', clicks: '' });
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   const [busy, setBusy] = useState(false);
   const labels = usePlatformLabels();
 
@@ -63,11 +65,11 @@ export default function Spend({ canManage, period, start, onSaved }: {
         impressions: Number(form.impressions) || 0,
         clicks: Number(form.clicks) || 0,
       });
-      setMsg('تم الحفظ');
+      notice.show('تم الحفظ', 'success');
       setForm({ ...form, amount: '', impressions: '', clicks: '' });
       load();
       onSaved();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(false); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(false); }
   }
 
   return (
@@ -133,6 +135,7 @@ export default function Spend({ canManage, period, start, onSaved }: {
           </Field>
           <Button disabled={busy} onClick={save}><Save size={20} /> حفظ</Button>
           <div className="spacer" />
+          {notice.view}
           {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
         </div>
       )}

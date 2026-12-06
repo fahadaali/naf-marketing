@@ -17,6 +17,7 @@ import { Select } from '../../naf/ui/select';
 import { Card } from '../../naf/ui/card';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../../naf/ui/table';
 import { Badge } from '../../naf/ui/badge';
+import { useNotice } from '../../naf/ui/notice';
 
 /* دليل المؤشرات — كلُّ ما يُقاس، بمصدره ودوريته ومستهدفه.
 
@@ -185,6 +186,7 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
   const [benchmark, setBenchmark] = useState(def.benchmark_value === null ? '' : String(def.benchmark_value));
   const [decision, setDecision] = useState(def.decision ?? '');
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   const [busy, setBusy] = useState(false);
 
   /* «المنصة» تُختار ولا تُكتب (naf-terms §١٣ «أبعاد تفصيل المؤشّر»): كان الحقل
@@ -213,9 +215,9 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
         metric_key: def.key, period, start, value: n,
         dim_value: dimValue || undefined, note: note || undefined,
       });
-      setMsg('تم تسجيل القيمة');
+      notice.show('تم تسجيل القيمة', 'success');
       onSaved();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(false); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(false); }
   }
 
   async function saveTarget() {
@@ -228,9 +230,9 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
         benchmark_note: def.benchmark_note,
         decision: decision.trim() === '' ? null : decision.trim(),
       });
-      setMsg('تم تسجيل المستهدف');
+      notice.show('تم تسجيل المستهدف', 'success');
       onSaved();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(false); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(false); }
   }
 
   /** يُسقط وسم الاستحقاق حتى تمرّ دورية المؤشر — المراجعة فعلٌ يُسجَّل. */
@@ -238,9 +240,9 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
     setBusy(true);
     try {
       await api.post(`/metrics/definitions/${def.key}/reviewed`);
-      setMsg('تم تسجيل المراجعة');
+      notice.show('تم تسجيل المراجعة', 'success');
       onSaved();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(false); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(false); }
   }
 
   return (
@@ -301,6 +303,7 @@ function RecordPanel({ def, period, start, onClose, onSaved }: {
           <CalendarCheck size={20} /> تسجيل المراجعة
         </Button>
         <div className="spacer" />
+        {notice.view}
         {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       </div>
     </Modal>

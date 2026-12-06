@@ -17,7 +17,7 @@ import { formatDate, formatNumber, isolate, formatCount, COUNT_FORMS } from '../
 import { saveText } from '../lib/download';
 import { CampaignBadge } from '../components/StateBadge';
 import { PlatformIcons, platformLabel, sortPlatforms } from '../platforms';
-import ConfirmModal from '../components/ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import { DateRangePicker } from '../naf/ui/date-picker';
 import Bar from '../components/Bar';
 import CampaignForm from '../components/CampaignForm';
@@ -35,6 +35,7 @@ import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '.
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../naf/ui/dropdown-menu';
 import { FilterChip } from '../naf/ui/filter-chip';
 import { SegmentedControl } from '../naf/ui/segmented-control';
+import { useNotice } from '../naf/ui/notice';
 
 /* قائمة الحملات.
 
@@ -77,9 +78,9 @@ export default function Campaigns() {
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [showNew, setShowNew] = useState(false);
-  const [confirmArchive, setConfirmArchive] = useState<Campaign[] | null>(null);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
 
   function load() {
     // بلا معالجةٍ للخطأ يُقرأ الفشل «لا حملات» — وهما حالتان مختلفتان تماماً.
@@ -138,30 +139,38 @@ export default function Campaigns() {
   }
 
   async function archiveSelected() {
-    const targets = confirmArchive || [];
+    const targets = selected();
+    if (!targets.length) return;
+    const ok0 = await confirmDialog({
+      title: 'أرشفة الحملة',
+      description: targets.length === 1
+        ? 'ستخرج الحملة من القائمة ويبقى محتواها وأرقامها كما هي. يمكن استعادتها لاحقاً.'
+        : <>تخرج الحملات المحدّدة من القائمة ويبقى محتواها وأرقامها كما هي. يمكن استعادتها لاحقاً. عددها: <bdi>{formatNumber(targets.length)}</bdi>.</>,
+      confirmLabel: 'أرشفة',
+    });
+    if (!ok0) return;
     let ok = 0;
     for (const c of targets) {
       try { await api.patch(`/campaigns/${c.id}`, { status: 'archived' }); ok++; } catch { /* يُحصى ما نجح */ }
     }
-    setConfirmArchive(null);
     setSel(new Set());
-    setMsg(ok === targets.length ? 'تمت أرشفة الحملة' : `تمت أرشفة ${isolate(ok)} من ${isolate(targets.length)}`);
+    notice.show(ok === targets.length ? 'تمت أرشفة الحملة' : `تمت أرشفة ${isolate(ok)} من ${isolate(targets.length)}`, 'success');
     load();
   }
 
   async function onMoveStatus(campaign: Campaign, to: string) {
     setErr(''); setMsg('');
     if (!campaign.allowed_transitions.includes(to)) {
-      setErr('انتقال غير مسموح لحالة الحملة');
+      notice.show('انتقال غير مسموح لحالة الحملة', 'error');
       return;
     }
     setCampaigns((cs) => cs.map((c) => (c.id === campaign.id ? { ...c, status: to } : c)));
     try {
       await api.patch(`/campaigns/${campaign.id}`, { status: to });
-      setMsg('تم تحديث الحملة');
+      notice.show('تم تحديث الحملة', 'success');
       load();
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
       load();
     }
   }
@@ -213,6 +222,7 @@ export default function Campaigns() {
         className="mb-6"
       />
 
+      {notice.view}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
 
@@ -292,7 +302,7 @@ export default function Campaigns() {
           <span>محدّد: <bdi>{formatNumber(sel.size)}</bdi></span>
           <div className="spacer" />
           {canWrite && (
-            <Button variant="outline" onClick={() => setConfirmArchive(selected())}>
+            <Button variant="outline" onClick={archiveSelected}>
               <Archive size={20} /> أرشفة
             </Button>
           )}
@@ -327,23 +337,10 @@ export default function Campaigns() {
       {showNew && (
         <CampaignForm
           onClose={() => setShowNew(false)}
-          onSaved={(id) => { setShowNew(false); setMsg('تم إنشاء الحملة'); navigate(`/campaigns/${id}`); }}
+          onSaved={(id) => { setShowNew(false); notice.show('تم إنشاء الحملة', 'success'); navigate(`/campaigns/${id}`); }}
         />
       )}
 
-      {confirmArchive && (
-        <ConfirmModal
-          title="أرشفة الحملة"
-          message={
-            confirmArchive.length === 1
-              ? 'ستخرج الحملة من القائمة ويبقى محتواها وأرقامها كما هي. يمكن استعادتها لاحقاً.'
-              : <>تخرج الحملات المحدّدة من القائمة ويبقى محتواها وأرقامها كما هي. يمكن استعادتها لاحقاً. عددها: <bdi>{formatNumber(confirmArchive.length)}</bdi>.</>
-          }
-          actionLabel="أرشفة"
-          onConfirm={archiveSelected}
-          onClose={() => setConfirmArchive(null)}
-        />
-      )}
     </div>
   );
 }

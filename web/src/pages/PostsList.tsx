@@ -29,7 +29,8 @@ import PostPlatformsModal from '../components/PostPlatformsModal';
 import { SCHEDULING_STATUSES } from '../postPlatforms';
 import { useAuth } from '../auth';
 import Modal from '../components/Modal';
-import ConfirmModal, { FieldModal } from '../components/ConfirmModal';
+import { FieldModal } from '../components/ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import { DateRangePicker } from '../naf/ui/date-picker';
 import { saveText } from '../lib/download';
 import { Button } from '../naf/ui/button';
@@ -44,6 +45,7 @@ import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableC
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../naf/ui/dropdown-menu';
 import { FilterChip } from '../naf/ui/filter-chip';
 import { SegmentedControl } from '../naf/ui/segmented-control';
+import { useNotice } from '../naf/ui/notice';
 
 // تاريخ العنصر بصيغة YYYY-MM-DD بتوقيت الرياض (للفلترة الزمنية)
 function riyadhYMD(iso: string): string {
@@ -97,6 +99,7 @@ export default function ContentManagement() {
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   // نافذة «منصات التواصل» لمحتوى معتمد أو مجدول أو منشور
   const [platformsFor, setPlatformsFor] = useState<string | null>(null);
   const [showImport, setShowImport] = useState(false);
@@ -183,26 +186,36 @@ export default function ContentManagement() {
      وأشدُّها سبب الرفض: كان يُطلب بـ`prompt`، وهو **إلزامي** يردّه
      الخادم بـ٤٠٠ إن جاء فارغاً، ومربّعٌ بلا تحقّقٍ ولا رسالة خطأ لا
      يصلح لحقلٍ إلزامي. */
-  const [confirmDelete, setConfirmDelete] = useState<{ ids: string[] } | null>(null);
   const [rejecting, setRejecting] = useState<{ post: any; toCol: string } | null>(null);
   const [rejectErr, setRejectErr] = useState('');
 
   function askBulkDelete() {
     const targets = selectedPosts().filter(canDelete);
-    if (!targets.length) return setErr('لا يمكنك حذف العناصر المحددة');
-    setConfirmDelete({ ids: targets.map((p) => p.id) });
+    if (!targets.length) return notice.show('لا يمكنك حذف العناصر المحددة', 'error');
+    askDelete(targets.map((p) => p.id));
+  }
+
+  async function askDelete(ids: string[]) {
+    const ok = await confirmDialog({
+      title: ids.length > 1 ? 'حذف المحتوى المحدَّد' : 'حذف المحتوى',
+      description: ids.length > 1
+        ? <>تُحذف العناصر المحدّدة وكل ما ارتبط بها من نسخ وجداول. لا يمكن التراجع عن هذا. عددها: <bdi>{isolate(ids.length)}</bdi>.</>
+        : 'سيُحذف المحتوى وكل ما ارتبط به من نسخ وجداول. لا يمكن التراجع عن هذا.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    });
+    if (ok) bulkDelete(ids);
   }
 
   async function bulkDelete(ids: string[]) {
-    setConfirmDelete(null);
     let ok = 0;
     for (const id of ids) { try { await api.del(`/posts/${id}`); ok++; } catch {} }
-    setSel(new Set()); setMsg(`تم الحذف — ${formatCount(ok, COUNT_FORMS.item)}`); load();
+    setSel(new Set()); notice.show(`تم الحذف — ${formatCount(ok, COUNT_FORMS.item)}`, 'success'); load();
   }
   async function bulkAssign(campaignId: string) {
     let ok = 0;
     for (const p of selectedPosts()) { try { await api.patch(`/posts/${p.id}`, { campaign_id: campaignId || null }); ok++; } catch {} }
-    setShowAssign(false); setSel(new Set()); setMsg(`تم تحديث الحملة — ${formatCount(ok, COUNT_FORMS.item)}`); load();
+    setShowAssign(false); setSel(new Set()); notice.show(`تم تحديث الحملة — ${formatCount(ok, COUNT_FORMS.item)}`, 'success'); load();
   }
 
   async function onMove(post: any, toCol: string) {
@@ -216,9 +229,9 @@ export default function ContentManagement() {
     }
     if (!action) {
       // الفكرة تصير مسودةً بكتابة نصّها لا بسحب — والرسالة رسالةُ الخادم نفسها
-      setErr(from === 'idea' && toCol === 'pending_marketing'
+      notice.show(from === 'idea' && toCol === 'pending_marketing'
         ? IDEA_NO_TEXT
-        : 'انتقال غير مسموح — تُدار الجدولة والنشر من المحرر، ولا يمكن تجاوز مراحل الاعتماد.');
+        : 'انتقال غير مسموح — تُدار الجدولة والنشر من المحرر، ولا يمكن تجاوز مراحل الاعتماد.', 'error');
       return;
     }
     // الرفض يحتاج سبباً إلزامياً — يُطلب في نافذة بحقلٍ وتحقّقٍ ورسالة
@@ -236,10 +249,10 @@ export default function ContentManagement() {
     setPosts((ps) => ps.map((p) => (p.id === post.id ? { ...p, status: target } : p)));
     try {
       await api.post(`/posts/${post.id}/action`, { action, note });
-      setMsg('تم نقل المحتوى');
+      notice.show('تم نقل المحتوى', 'success');
       load();
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
       load(); // تراجع
     }
   }
@@ -277,6 +290,7 @@ export default function ContentManagement() {
         description="عرض وتتبّع ومعالجة كل المحتوى في مختلف مراحله"
         actions={
           <>
+            {notice.view}
             {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
             {err && <FieldMessage tone="error">{err}</FieldMessage>}
           </>
@@ -399,7 +413,7 @@ export default function ContentManagement() {
         <TableView
           rows={filtered} sel={sel} toggleSel={toggleSel} allSelected={allSelected} selectAll={selectAllFiltered}
           sortKey={sortKey} sortDir={sortDir} toggleSort={toggleSort} navigate={navigate} canDelete={canDelete}
-          onDelete={(id: string) => setConfirmDelete({ ids: [id] })}
+          onDelete={(id: string) => askDelete([id])}
           onPlatforms={can('content.schedule') ? (p: any) => setPlatformsFor(p.id) : undefined}
         />
       )}
@@ -423,24 +437,10 @@ export default function ContentManagement() {
       {showAddIdea && (
         <PlanItemModal
           onClose={() => setShowAddIdea(false)}
-          onCreated={() => { setShowAddIdea(false); setMsg('تمت إضافة الفكرة'); load(); }}
+          onCreated={() => { setShowAddIdea(false); notice.show('تمت إضافة الفكرة', 'success'); load(); }}
         />
       )}
 
-      {confirmDelete && (
-        <ConfirmModal
-          title={confirmDelete.ids.length > 1 ? 'حذف المحتوى المحدَّد' : 'حذف المحتوى'}
-          message={
-            confirmDelete.ids.length > 1
-              ? <>تُحذف العناصر المحدّدة وكل ما ارتبط بها من نسخ وجداول. لا يمكن التراجع عن هذا. عددها: <bdi>{isolate(confirmDelete.ids.length)}</bdi>.</>
-              : 'سيُحذف المحتوى وكل ما ارتبط به من نسخ وجداول. لا يمكن التراجع عن هذا.'
-          }
-          actionLabel="حذف"
-          danger
-          onConfirm={() => bulkDelete(confirmDelete.ids)}
-          onClose={() => setConfirmDelete(null)}
-        />
-      )}
 
       {rejecting && (
         <FieldModal
@@ -466,7 +466,7 @@ export default function ContentManagement() {
           onDone={(r) => {
             setShowImport(false);
             // ما لم يُطابَق وما تُرك يُقالان بعددهما — naf-terms «ملخّص الاستيراد»
-            setMsg(importSummary(r));
+            notice.show(importSummary(r), 'success');
             load();
           }}
         />

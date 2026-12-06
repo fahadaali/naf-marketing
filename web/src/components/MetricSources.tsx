@@ -11,6 +11,7 @@ import { Badge } from '../naf/ui/badge';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 import { Card } from '../naf/ui/card';
+import { useNotice } from '../naf/ui/notice';
 
 /* مصادر المؤشرات — ثمانيةٌ تُعرض كلُّها ولو لم تُربط.
 
@@ -73,6 +74,7 @@ export default function MetricSources() {
   const [drafts, setDrafts] = useState<Record<string, Record<string, string>>>({});
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   const [contract, setContract] = useState('');
 
   function load() {
@@ -93,30 +95,30 @@ export default function MetricSources() {
     setBusy(key); setMsg('');
     try {
       await api.put(`/integrations/${key}`, patch);
-      setMsg('تم الحفظ');
+      notice.show('تم الحفظ', 'success');
       load();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function sync(key: string) {
     setBusy(key); setMsg('جارٍ السحب…');
     try {
       await api.post(`/integrations/${key}/sync`);
-      setMsg('تم السحب');
+      setMsg(''); notice.show('تم السحب', 'success');
       load();
-    } catch (e: any) { setMsg(e.message); load(); } finally { setBusy(''); }
+    } catch (e: any) { setMsg(''); notice.show(e.message, 'error'); load(); } finally { setBusy(''); }
   }
 
-  /** رفع ملفّ تصدير منصة إدارة الشركة — المسار الذي يعمل بلا مفتاح خدمة. */
+  /** رفع ملفّ تصدير منصة إدارة العملاء — المسار الذي يعمل بلا مفتاح خدمة. */
   async function importCrm(file: File) {
     setBusy('crm'); setMsg('جارٍ القراءة…');
     try {
       const payload = JSON.parse(await file.text());
       const d = await api.post('/integrations/crm/import', payload);
-      setMsg(`تم الاستيراد — العملاء المحتملون: ${isolate(formatNumber(d.leads))} · العملاء: ${isolate(formatNumber(d.clients))} · القضايا: ${isolate(formatNumber(d.cases))}`);
+      setMsg(''); notice.show(`تم الاستيراد — العملاء المحتملون: ${isolate(formatNumber(d.leads))} · العملاء: ${isolate(formatNumber(d.clients))} · القضايا: ${isolate(formatNumber(d.cases))}`, 'success');
       load();
     } catch (e: any) {
-      setMsg(e?.message || 'الملف ليس JSON صالحاً. ارفع ملف التصدير كما نزّلته.');
+      setMsg(''); notice.show(e?.message || 'الملف ليس JSON صالحاً. ارفع ملف التصدير كما نزّلته.', 'error');
     } finally { setBusy(''); }
   }
 
@@ -125,6 +127,7 @@ export default function MetricSources() {
       <div className="row">
         <h3 style={{ margin: 0 }}>مصادر المؤشرات</h3>
         <div className="spacer" />
+        {notice.view}
         {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       </div>
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
@@ -193,7 +196,7 @@ export default function MetricSources() {
           {i.key === 'crm' && canSync && (
             <div style={{ marginTop: 'var(--space-3)' }}>
               <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: '0 0 var(--space-2)' }}>
-                أو ارفع ملف التصدير من منصة إدارة الشركة — يعمل دون مفتاح خدمة.
+                أو ارفع ملف التصدير من منصة إدارة العملاء — يعمل دون مفتاح خدمة.
               </p>
               <Button asChild variant="outline"><label style={{ cursor: 'pointer' }}>
                 <Upload size={20} /> رفع ملف التصدير

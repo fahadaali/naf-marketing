@@ -4,7 +4,7 @@ import { Pencil, Save } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import Modal from './Modal';
-import ConfirmModal from './ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import ScheduleModal from './ScheduleModal';
 import { PlatformChips } from './PlanItemModal';
 import { platformLabel } from '../platforms';
@@ -12,6 +12,7 @@ import { planFromPost, riyadhToday } from '../planning';
 import { platformChanges, platformStates, type ScheduleRow } from '../postPlatforms';
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage } from '../naf/ui/field';
+import { useNotice } from '../naf/ui/notice';
 
 /* نافذة «منصات التواصل» — من التقويم وإدارة المحتوى والحملة.
 
@@ -33,11 +34,11 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
   const [schedules, setSchedules] = useState<ScheduleRow[]>([]);
   const [enabled, setEnabled] = useState<string[]>([]);
   const [labels, setLabels] = useState<Record<string, string>>({});
-  const [confirm, setConfirm] = useState<{ cancel: string[]; schedule: string[] } | null>(null);
   const [scheduleFor, setScheduleFor] = useState<string[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
 
   async function load() {
     const d = await api.get(`/posts/${postId}`);
@@ -62,25 +63,29 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
   // ما نُشر عليه أو جُدوِل يبقى رقاقةً وإن عُطّلت منصته، فلا يختفي ما وقع
   const shown = [...new Set([...enabled, ...selected, ...Object.keys(states)])];
 
-  function submit() {
+  async function submit() {
     setErr(''); setMsg('');
     const changes = platformChanges(states, saved, selected);
-    if (changes.cancel.length) setConfirm(changes);
-    else finish([], changes.schedule);
+    if (!changes.cancel.length) return finish([], changes.schedule);
+    if (await confirmDialog({
+      title: 'إلغاء الجدولة',
+      description: <>لا يُنشر المحتوى على: <bdi>{changes.cancel.map((p) => platformLabel(p, labels)).join('، ')}</bdi>. ويبقى كما هو ويمكن جدولته عليها من جديد.</>,
+      confirmLabel: 'إلغاء الجدولة',
+      destructive: true,
+    })) finish(changes.cancel, changes.schedule);
   }
 
   async function finish(cancel: string[], schedule: string[]) {
-    setConfirm(null);
     setBusy(true);
     try {
       if (cancel.length) await api.post('/schedules/cancel', { post_id: postId, platforms: cancel });
       await api.patch(`/posts/${postId}`, { planned_platforms: selected.length ? selected : null });
       await load();
-      setMsg(cancel.length ? 'تم إلغاء الجدولة' : 'تم الحفظ');
+      notice.show(cancel.length ? 'تم إلغاء الجدولة' : 'تم الحفظ', 'success');
       onChanged();
       if (schedule.length) setScheduleFor(schedule);
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
     } finally {
       setBusy(false);
     }
@@ -100,21 +105,8 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
           await load();
           onChanged();
           setMsg('');
-          setErr(issues.map((e) => `${platformLabel(e.platform, labels)}: ${e.error}`).join(' · '));
+          if (issues.length) notice.show(issues.map((e) => `${platformLabel(e.platform, labels)}: ${e.error}`).join(' · '), 'error');
         }}
-      />
-    );
-  }
-
-  if (confirm) {
-    return (
-      <ConfirmModal
-        title="إلغاء الجدولة"
-        message={<>لا يُنشر المحتوى على: <bdi>{confirm.cancel.map((p) => platformLabel(p, labels)).join('، ')}</bdi>. ويبقى كما هو ويمكن جدولته عليها من جديد.</>}
-        actionLabel="إلغاء الجدولة"
-        danger
-        onConfirm={() => finish(confirm.cancel, confirm.schedule)}
-        onClose={() => setConfirm(null)}
       />
     );
   }
@@ -134,6 +126,7 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
           labelledBy="post-platforms-label"
         />
       </Field>
+      {notice.view}
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {msg && <p className="muted" role="status">{msg}</p>}
       <div className="row">

@@ -4,7 +4,8 @@ import { Plus, Upload, Trash2, UserMinus, RotateCcw, Search } from 'lucide-react
 import { api, formatRiyadh } from '../api';
 import { SubscriptionBadge } from '../components/StateBadge';
 import Modal from '../components/Modal';
-import ConfirmModal from '../components/ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
+import { useNotice } from '../naf/ui/notice';
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
@@ -26,6 +27,8 @@ export default function Subscribers() {
   const [status, setStatus] = useState('');
   const [q, setQ] = useState('');
   const [msg, setMsg] = useState('');
+  // نجاح الفعل وخطؤه رسالةٌ عابرة (naf-notice، naf-terms §٤)؛ وخطأ التحميل يبقى في موضعه.
+  const notice = useNotice();
   const [importing, setImporting] = useState(false);
   const [importText, setImportText] = useState('');
   /* نوافذ المنصة بدل مربّعات المتصفح — العلّة مشروحة في `ConfirmModal`:
@@ -34,7 +37,6 @@ export default function Subscribers() {
   const [adding, setAdding] = useState(false);
   const [addForm, setAddForm] = useState({ email: '', name: '' });
   const [addErr, setAddErr] = useState('');
-  const [removing, setRemoving] = useState<string | null>(null);
 
   function load() {
     const p = new URLSearchParams();
@@ -66,30 +68,37 @@ export default function Subscribers() {
     if (!importText.trim()) return;
     try {
       const d = await api.post('/subscribers/import', { text: importText });
-      setMsg(`أُضيف ${isolate(d.added)} · تُخطّي ${isolate(d.skipped)}`);
+      notice.show(`أُضيف ${isolate(d.added)} · تُخطّي ${isolate(d.skipped)}`, 'success');
       setImportText(''); setImporting(false); load();
-    } catch (e: any) { setMsg(e.message); }
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function setStatusOf(id: string, s: string) {
     try { await api.patch(`/subscribers/${id}`, { status: s }); load(); }
-    catch (e: any) { setMsg(e.message); }
+    catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function remove(id: string) {
-    setRemoving(null);
+    const ok = await confirmDialog({
+      title: 'حذف المشترك',
+      description: 'يُحذف المشترك وسجلّ موافقته وكل ما سُجّل من إرسالٍ إليه. لا يمكن التراجع عن هذا.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    });
+    if (!ok) return;
     try { await api.del(`/subscribers/${id}`); load(); }
-    catch (e: any) { setMsg(e.message); }
+    catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   return (
     <div>
+      {notice.view}
       <PageHeader
         title="المشتركون"
         description="قائمة النشرة البريدية مع سجل الموافقة"
         actions={
           <>
-            {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+            {msg && <FieldMessage tone="error">{msg}</FieldMessage>}
             <Button variant="outline" onClick={() => setImporting((v) => !v)}><Upload size={20} /> استيراد</Button>
             <Button onClick={openAdd}><Plus size={20} /> إضافة</Button>
           </>
@@ -159,7 +168,7 @@ export default function Subscribers() {
                     {s.status === 'active'
                       ? <Button variant="outline" size="icon-md" title="إلغاء الاشتراك" onClick={() => setStatusOf(s.id, 'unsubscribed')}><UserMinus size={20} /></Button>
                       : <Button variant="outline" size="icon-md" title="إعادة التفعيل" onClick={() => setStatusOf(s.id, 'active')}><RotateCcw size={20} /></Button>}
-                    <Button variant="outline" size="icon-md" title="حذف" onClick={() => setRemoving(s.id)}><Trash2 size={20} /></Button>
+                    <Button variant="outline" size="icon-md" title="حذف" onClick={() => remove(s.id)}><Trash2 size={20} /></Button>
                   </TableCell>
                 </TableRow>
               ))}
@@ -204,16 +213,6 @@ export default function Subscribers() {
         </Modal>
       )}
 
-      {removing && (
-        <ConfirmModal
-          title="حذف المشترك"
-          message="يُحذف المشترك وسجلّ موافقته وكل ما سُجّل من إرسالٍ إليه. لا يمكن التراجع عن هذا."
-          actionLabel="حذف"
-          danger
-          onConfirm={() => remove(removing)}
-          onClose={() => setRemoving(null)}
-        />
-      )}
     </div>
   );
 }

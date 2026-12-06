@@ -29,7 +29,7 @@ import StatusBadge from '../components/StatusBadge';
 import { useAuth } from '../auth';
 import RichEditor, { type RichEditorHandle } from '../components/RichEditor';
 import Modal from '../components/Modal';
-import ConfirmModal from '../components/ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import { PlatformIcon, platformLabel } from '../platforms';
 import { MediaViewer } from '../components/MediaViewer';
 import { mediaFromEl, mediaEmbedHtml, upgradeVideoEmbeds, type MediaInfo } from '../mediaEmbed';
@@ -52,6 +52,7 @@ import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Spinner } from '../naf/ui/spinner';
+import { useNotice } from '../naf/ui/notice';
 
 /* رسالة النجاح تحمل اسم الإجراء نفسه، على صيغة «تم + المصدر»
    من naf-terms.md §4. الزر الذي يقول «رفض» ينتج «تم الرفض». */
@@ -100,6 +101,7 @@ export default function Editor() {
   const [tones, setTones] = useState<Tone[]>(DEFAULT_TONES);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   /* «نشر الآن» جارٍ. كان الزرّ يبقى كما هو والطلب يجري — وتجهيزُ مقطع تيك
      توك ورفعُ الوسائط إلى المزوّد يأخذان ثوانيَ — فيظنّ الضاغط أن شيئاً لم
      يحدث ويضغط ثانيةً، فيبدأ نشرٌ ثانٍ فوق الأول. والمرجع يمنع الدخول الثاني
@@ -122,17 +124,35 @@ export default function Editor() {
   const [viewer, setViewer] = useState<MediaInfo | null>(null);
   const editorRef = useRef<RichEditorHandle>(null);
 
-  /* نوافذ المنصة بدل مربّعات المتصفح — العلّة مشروحة في `ConfirmModal`.
-     خمسةٌ كانت هنا: النشر الآن، وحذف المحتوى، وإلغاء موعد، واستعادة
-     نسخة، وحذف قالب. */
-  const [confirming, setConfirming] = useState<
-    | { kind: 'publish'; early: boolean; when: string }
-    | { kind: 'delete' }
-    | { kind: 'cancelSchedule'; id: string }
-    | { kind: 'cancelPlatforms'; platforms: string[]; schedule: string[] }
-    | { kind: 'deletePublished'; id: string; platform: string }
-    | null
-  >(null);
+  /* التأكيد بـconfirmDialog من naf-dialogs: النشر الآن، وحذف المحتوى، وحذف
+     المنشور من منصته، وإلغاء الجدولة. */
+  async function askDeletePost() {
+    if (await confirmDialog({
+      title: 'حذف المحتوى',
+      description: 'يُحذف المحتوى وكل ما ارتبط به من نسخ ومواعيد ونتائج. لا يمكن التراجع عن هذا.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    })) deletePost();
+  }
+  async function askCancelSchedule(id: string) {
+    if (await confirmDialog({
+      title: 'إلغاء الجدولة',
+      description: 'لا يُنشر المحتوى على هذه المنصة. ويبقى كما هو ويمكن جدولته عليها من جديد.',
+      confirmLabel: 'إلغاء الجدولة',
+      destructive: true,
+    })) cancelSchedule(id);
+  }
+  async function askDeletePublished(id: string, platform: string) {
+    const name = platformLabel(platform, platLabels);
+    if (await confirmDialog({
+      title: `حذف المنشور من ${name}`,
+      description: DELETE_IN_APP.has(platform)
+        ? `${name} لا تتيح حذف المنشور إلا من تطبيقها: احذفه منه أولاً، ثم احذفه هنا ليُسجَّل محذوفاً ويتوقّف سحب أرقامه. ويبقى المحتوى ويمكن جدولته من جديد.`
+        : `يُحذف المنشور من ${name} نفسها ومعه تفاعلاته وتعليقاته هناك. ويبقى المحتوى هنا ويمكن جدولته من جديد. لا يمكن التراجع عن هذا.`,
+      confirmLabel: 'حذف',
+      destructive: true,
+    })) deletePublished(id, platform);
+  }
 
   /* الاعتماد ممنوع على الكاتب — والمدير العام مستثنى بحكم موقعه: لا
      معتمِد فوقه، فمنعُه يوقف محتواه عند بابٍ لا يفتحه أحد. القاعدة
@@ -231,10 +251,10 @@ export default function Editor() {
       }
       // الخادم يطبّع النصّ الفارغ إلى '' — فالفكرة تبقى فكرةً حتى يُحفظ لها نصّ
       setSavedBody(isBlankHtml(body) ? '' : body);
-      setMsg('تم الحفظ');
+      notice.show('تم الحفظ', 'success');
       return true;
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
       return false;
     }
   }
@@ -254,9 +274,9 @@ export default function Editor() {
       const d = await api.post(`/posts/${pid}/action`, { action, note });
       setStatus(d.status);
       await loadPost(pid);
-      setMsg(ACTION_DONE[action] || 'تم الحفظ');
+      notice.show(ACTION_DONE[action] || 'تم الحفظ', 'success');
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
     }
   }
 
@@ -268,14 +288,19 @@ export default function Editor() {
       .sort((a, b) => a - b)[0];
     const isEarly = earliest && earliest > Date.now();
     const when = earliest ? formatRiyadh(new Date(earliest).toISOString()) : '';
-    setConfirming({ kind: 'publish', early: !!isEarly, when });
+    if (await confirmDialog({
+      title: 'النشر الآن',
+      description: isEarly
+        ? <>الموعد المجدول لم يحن بعد (<bdi>{when}</bdi>). يُنشر المحتوى فوراً على كل منصاته.</>
+        : 'يُنشر المحتوى فوراً على كل منصاته المجدولة.',
+      confirmLabel: 'نشر',
+    })) doPublishNow();
   }
 
   async function doPublishNow() {
     if (!postId || publishingRef.current) return;
     publishingRef.current = true;
     setPublishing(true);
-    setConfirming(null);
     setErr(''); setMsg('');
     try {
       // تيك توك بصورةٍ واحدة: يُجهَّز مقطعه قبل النشر (`tiktokVideo.ts`)
@@ -290,19 +315,21 @@ export default function Editor() {
       const parts: string[] = [];
       if (d.published > 0) parts.push(`تم النشر الآن (${formatCount(d.published, COUNT_FORMS.platform)})` + (d.early ? ' — قبل الموعد' : ''));
       if (d.pending > 0) parts.push(`قيد النشر (${formatCount(d.pending, COUNT_FORMS.platform)})`);
-      if (parts.length) setMsg(parts.join(' · '));
       /* وما رُفض يُقال بمنصّته وسببه. وكان الرفض يُعرض «تم النشر الآن (0
-         منصة)» والحالة «منشور»، فلا يعرف أحدٌ أن شيئاً لم يُنشر حتى يُفتح الحساب. */
+         منصة)» والحالة «منشور»، فلا يعرف أحدٌ أن شيئاً لم يُنشر حتى يُفتح الحساب.
+         ورسالةٌ عابرة واحدة تحمل الاثنين: الثانية كانت تمحو الأولى. */
       if (d.failed > 0) {
-        setErr(
+        parts.push(
           (d.errors || [])
             .map((e: { platform: string; error: string }) =>
               `${platformLabel(e.platform, platLabels)}: ${e.platform === 'tiktok' && tiktokErr ? tiktokErr : e.error}`)
             .join(' · '),
         );
       }
+      setMsg('');
+      if (parts.length) notice.show(parts.join(' · '), d.failed > 0 ? 'error' : 'success');
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
     } finally {
       publishingRef.current = false;
       setPublishing(false);
@@ -327,25 +354,23 @@ export default function Editor() {
 
   async function deletePost() {
     if (!postId) return;
-    setConfirming(null);
     try {
       await api.del(`/posts/${postId}`);
       navigate('/posts');
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
     }
   }
 
   // إلغاء موعد نشر معلّق أو فاشل (الخادم يرفض إلغاء ما نُشر فعلاً)
   async function cancelSchedule(sid: string) {
     if (!postId) return;
-    setConfirming(null);
     try {
       await api.del(`/schedules/${sid}`);
       await loadPost(postId);
-      setMsg('تم إلغاء الجدولة');
+      notice.show('تم إلغاء الجدولة', 'success');
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
     }
   }
 
@@ -360,7 +385,12 @@ export default function Editor() {
   async function saveAll() {
     const changes = platformControl ? platformChanges(states, savedPlatforms, plan.planned_platforms) : { cancel: [], schedule: [] };
     if (changes.cancel.length) {
-      setConfirming({ kind: 'cancelPlatforms', platforms: changes.cancel, schedule: changes.schedule });
+      if (await confirmDialog({
+        title: 'إلغاء الجدولة',
+        description: <>لا يُنشر المحتوى على: <bdi>{changes.cancel.map((p) => platformLabel(p, platLabels)).join('، ')}</bdi>. ويبقى كما هو ويمكن جدولته عليها من جديد.</>,
+        confirmLabel: 'إلغاء الجدولة',
+        destructive: true,
+      })) await cancelPlatforms(changes.cancel, changes.schedule);
       return;
     }
     await finishSave(changes.schedule, false);
@@ -368,12 +398,11 @@ export default function Editor() {
 
   async function cancelPlatforms(list: string[], schedule: string[]) {
     if (!postId) return;
-    setConfirming(null);
     setErr(''); setMsg('');
     try {
       await api.post('/schedules/cancel', { post_id: postId, platforms: list });
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
       return;
     }
     await finishSave(schedule, true);
@@ -385,7 +414,7 @@ export default function Editor() {
     // المسودة تُحفظ كما كانت: لا مواعيد تُعاد قراءتها، ولا يُعاد تحميل نصٍّ يُكتب الآن
     if (!cancelled && !schedule.length) return;
     await loadPost(postId);
-    if (cancelled) setMsg('تم إلغاء الجدولة');
+    if (cancelled) notice.show('تم إلغاء الجدولة', 'success');
     if (schedule.length && can('content.schedule')) setScheduleFor(schedule);
   }
 
@@ -393,14 +422,13 @@ export default function Editor() {
      عليها من جديد إن شاء الفريق. */
   async function deletePublished(sid: string, platform: string) {
     if (!postId) return;
-    setConfirming(null);
     setErr(''); setMsg('');
     try {
       await api.post(`/schedules/${sid}/delete-post`, {});
-      setMsg(`تم حذف المنشور من ${platformLabel(platform, platLabels)}`);
+      notice.show(`تم حذف المنشور من ${platformLabel(platform, platLabels)}`, 'success');
       loadPost(postId);
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
     }
   }
 
@@ -423,7 +451,8 @@ export default function Editor() {
     }
     if (index === total - 1) {
       const n = uploadedInBatch.current;
-      setMsg(!n ? '' : total > 1 ? `تم إدراج الوسائط (${isolate(n)})` : 'تم إدراج الوسيط');
+      setMsg('');
+      if (n) notice.show(total > 1 ? `تم إدراج الوسائط (${isolate(n)})` : 'تم إدراج الوسيط', 'success');
     }
     return d;
   }
@@ -456,6 +485,7 @@ export default function Editor() {
         title={<span className="inline-flex flex-wrap items-center gap-3">{postId ? 'تعديل المحتوى' : 'محتوى جديد'}<StatusBadge status={effStatus} /></span>}
         actions={
           <>
+            {notice.view}
             {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
             {err && <FieldMessage tone="error">{err}</FieldMessage>}
           </>
@@ -591,7 +621,7 @@ export default function Editor() {
                 <Button variant="outline" onClick={() => doAction('archive')}><Archive size={20} /> أرشفة</Button>
               )}
               {postId && (can('content.approve_final') || (['draft', 'rejected'].includes(status))) && (
-                <Button variant="destructive" onClick={() => setConfirming({ kind: 'delete' })}><Trash2 size={20} /> حذف المحتوى</Button>
+                <Button variant="destructive" onClick={askDeletePost}><Trash2 size={20} /> حذف المحتوى</Button>
               )}
             </div>
           </Card>
@@ -642,7 +672,7 @@ export default function Editor() {
                         <Button variant="outline" size="icon-md"
                           title={`حذف من ${platformLabel(s.platform, platLabels)}`}
                           aria-label={`حذف من ${platformLabel(s.platform, platLabels)}`}
-                          onClick={() => setConfirming({ kind: 'deletePublished', id: s.id, platform: s.platform })}
+                          onClick={() => askDeletePublished(s.id, s.platform)}
                         >
                           <Trash2 size={20} />
                         </Button>
@@ -662,7 +692,7 @@ export default function Editor() {
                         <Button variant="outline" size="icon-md"
                           title="إلغاء الجدولة"
                           aria-label={`إلغاء الجدولة على ${platformLabel(s.platform, platLabels)}`}
-                          onClick={() => setConfirming({ kind: 'cancelSchedule', id: s.id })}
+                          onClick={() => askCancelSchedule(s.id)}
                         >
                           <Trash2 size={20} />
                         </Button>
@@ -814,7 +844,7 @@ export default function Editor() {
             await api.post(`/posts/${postId}/versions/${vId}/restore`);
             setShowVersions(false);
             await loadPost(postId);
-            setMsg('تمت استعادة النسخة');
+            notice.show('تمت استعادة النسخة', 'success');
           }}
         />
       )}
@@ -846,74 +876,15 @@ export default function Editor() {
             setStatus('scheduled');
             /* ما سترفضه المنصات يُقال الآن — بمنصّته وسببه، كما يُقال رفض «نشر الآن» —
                ويبقى مكتوباً تحت موعده حتى يُصلَح المحتوى وتُعاد الجدولة. */
-            setErr(issues.map((e) => `${platformLabel(e.platform, platLabels)}: ${e.error}`).join(' · '));
+            if (issues.length) notice.show(issues.map((e) => `${platformLabel(e.platform, platLabels)}: ${e.error}`).join(' · '), 'error');
           }}
         />
       )}
 
-      {confirming?.kind === 'publish' && (
-        <ConfirmModal
-          title="النشر الآن"
-          message={
-            confirming.early
-              ? <>الموعد المجدول لم يحن بعد (<bdi>{confirming.when}</bdi>). يُنشر المحتوى فوراً على كل منصاته.</>
-              : 'يُنشر المحتوى فوراً على كل منصاته المجدولة.'
-          }
-          actionLabel="نشر"
-          busy={publishing}
-          onConfirm={doPublishNow}
-          onClose={() => setConfirming(null)}
-        />
-      )}
 
-      {confirming?.kind === 'delete' && (
-        <ConfirmModal
-          title="حذف المحتوى"
-          message="يُحذف المحتوى وكل ما ارتبط به من نسخ ومواعيد ونتائج. لا يمكن التراجع عن هذا."
-          actionLabel="حذف"
-          danger
-          onConfirm={deletePost}
-          onClose={() => setConfirming(null)}
-        />
-      )}
 
-      {confirming?.kind === 'deletePublished' && (() => {
-        const name = platformLabel(confirming.platform, platLabels);
-        return (
-          <ConfirmModal
-            title={`حذف المنشور من ${name}`}
-            message={DELETE_IN_APP.has(confirming.platform)
-              ? `${name} لا تتيح حذف المنشور إلا من تطبيقها: احذفه منه أولاً، ثم احذفه هنا ليُسجَّل محذوفاً ويتوقّف سحب أرقامه. ويبقى المحتوى ويمكن جدولته من جديد.`
-              : `يُحذف المنشور من ${name} نفسها ومعه تفاعلاته وتعليقاته هناك. ويبقى المحتوى هنا ويمكن جدولته من جديد. لا يمكن التراجع عن هذا.`}
-            actionLabel="حذف"
-            danger
-            onConfirm={() => deletePublished(confirming.id, confirming.platform)}
-            onClose={() => setConfirming(null)}
-          />
-        );
-      })()}
 
-      {confirming?.kind === 'cancelSchedule' && (
-        <ConfirmModal
-          title="إلغاء الجدولة"
-          message="لا يُنشر المحتوى على هذه المنصة. ويبقى كما هو ويمكن جدولته عليها من جديد."
-          actionLabel="إلغاء الجدولة"
-          danger
-          onConfirm={() => cancelSchedule(confirming.id)}
-          onClose={() => setConfirming(null)}
-        />
-      )}
 
-      {confirming?.kind === 'cancelPlatforms' && (
-        <ConfirmModal
-          title="إلغاء الجدولة"
-          message={<>لا يُنشر المحتوى على: <bdi>{confirming.platforms.map((p) => platformLabel(p, platLabels)).join('، ')}</bdi>. ويبقى كما هو ويمكن جدولته عليها من جديد.</>}
-          actionLabel="إلغاء الجدولة"
-          danger
-          onConfirm={() => cancelPlatforms(confirming.platforms, confirming.schedule)}
-          onClose={() => setConfirming(null)}
-        />
-      )}
     </div>
   );
 }

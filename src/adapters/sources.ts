@@ -542,7 +542,7 @@ export type SourceDefinition = {
 };
 
 /**
- * المصادر الثمانية التي تُسحب. ومنصة إدارة الشركة ليست منها: تلك تُنسخ مرآةً
+ * المصادر الثمانية التي تُسحب. ومنصة إدارة العملاء ليست منها: تلك تُنسخ مرآةً
  * صفوفاً لا نقاطَ مؤشرات، ومسارُها في `services/crmSync.ts`.
  */
 export const SOURCES: Record<string, SourceDefinition> = {

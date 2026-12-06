@@ -36,7 +36,7 @@ integrationRoutes.get('/', async (c) => {
   const socialSecret = await socialSecretName(c.env);
   const integrations = results.map((row) => {
     const source = SOURCES[row.key];
-    // منصة إدارة الشركة ليست في `SOURCES`: مسارُها نسخُ صفوفٍ لا سحبُ نقاط.
+    // منصة إدارة العملاء ليست في `SOURCES`: مسارُها نسخُ صفوفٍ لا سحبُ نقاط.
     const isCrm = row.key === 'crm';
     let config: Record<string, unknown> = {};
     try {
@@ -51,7 +51,7 @@ integrationRoutes.get('/', async (c) => {
       config,
       fields: isCrm
         ? [
-            { key: 'base_url', label: 'عنوان منصة إدارة الشركة', placeholder: 'https://crm.naflaw.sa' },
+            { key: 'base_url', label: 'عنوان منصة إدارة العملاء', placeholder: 'https://crm.naflaw.sa' },
             { key: 'mode', label: 'وضع السحب', placeholder: 'bearer' },
           ]
         : (source?.fields ?? []),
@@ -126,7 +126,7 @@ integrationRoutes.post('/:key/sync', requirePermission('metrics.manage'), async 
 });
 
 /**
- * رفع ملفّ تصدير منصة إدارة الشركة — الوضع `import`.
+ * رفع ملفّ تصدير منصة إدارة العملاء — الوضع `import`.
  *
  * وهو المسار الذي يعمل اليوم بلا تغيير في أي مستودع: تلك المنصة تحرس كل
  * مسارٍ بجلسة متصفّح، ولا مدخلَ لمفتاح خدمةٍ فيها بعد. فمن أراد الأرقام

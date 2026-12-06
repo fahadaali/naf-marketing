@@ -5,7 +5,7 @@ import { uploadMedia } from '../mediaUpload';
 import { api, formatRiyadh } from '../api';
 import { RatingScale } from '../components/Rating';
 import { PlatformIcon, platformLabel } from '../platforms';
-import ConfirmModal from '../components/ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import { DateRangePicker } from '../naf/ui/date-picker';
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
@@ -14,6 +14,7 @@ import { Select } from '../naf/ui/select';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { SegmentedControl } from '../naf/ui/segmented-control';
+import { useNotice } from '../naf/ui/notice';
 
 // إدارة التعليقات والرسائل والإشارات والتقييمات — مزامنة من المزوّد مع الرد والاقتراحات الذكية والإشراف.
 type Caps = Record<string, boolean>;
@@ -107,14 +108,30 @@ export default function Comments() {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const [privateMode, setPrivateMode] = useState<Record<string, boolean>>({});
   const [suggestions, setSuggestions] = useState<Record<string, string[]>>({});
   const [editing, setEditing] = useState<Record<string, string>>({}); // id → نص التعديل
   const [busy, setBusy] = useState<string>('');
-  /* نافذة تأكيدٍ من المنصة لا مربّع المتصفح — العلّة في `ConfirmModal`.
-     والحذفان مختلفان: حذفُ تعليقِ قارئٍ من المنصة، وحذفُ ردّنا نحن. */
-  const [confirming, setConfirming] = useState<{ kind: 'comment' | 'reply'; id: string } | null>(null);
+  /* التأكيد بـconfirmDialog من naf-dialogs. والحذفان مختلفان: حذفُ تعليقِ
+     قارئٍ من المنصة، وحذفُ ردّنا نحن. */
+  async function askDeleteComment(id: string) {
+    if (await confirmDialog({
+      title: 'حذف التعليق',
+      description: 'يُحذف التعليق من المنصة نفسها، فلا يراه أحد بعدها. لا يمكن التراجع عن هذا.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    })) moderate(id, 'delete');
+  }
+  async function askDeleteReply(id: string) {
+    if (await confirmDialog({
+      title: 'حذف الرد',
+      description: 'يُحذف ردّك من المنصة ويبقى التعليق. لا يمكن التراجع عن هذا.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    })) removeReply(id);
+  }
   // المحادثات الخاصة التي فُتح سجلّها كاملاً
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   // مرفق الردّ على رسالةٍ خاصة — يُرفع إلى المكتبة ثم يُرسل معه. وحقل ملفٍّ واحد
@@ -147,9 +164,9 @@ export default function Comments() {
     setMsg('جارٍ الجلب…');
     try {
       const d = await api.post('/comments/refresh');
-      setMsg(`تم الجلب — ${formatCount(d.added, COUNT_FORMS.item)}`);
+      setMsg(''); notice.show(`تم الجلب — ${formatCount(d.added, COUNT_FORMS.item)}`, 'success');
       load();
-    } catch (e: any) { setMsg(e.message); }
+    } catch (e: any) { setMsg(''); notice.show(e.message, 'error'); }
   }
 
   async function reply(id: string) {
@@ -164,7 +181,7 @@ export default function Comments() {
       setAttached((d) => { const n = { ...d }; delete n[id]; return n; });
       setSuggestions((s) => ({ ...s, [id]: [] }));
       load();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function attach(id: string, file: File | undefined) {
@@ -174,7 +191,7 @@ export default function Comments() {
     try {
       const d = await uploadMedia<{ id: string; filename?: string }>(file);
       setAttached((a) => ({ ...a, [id]: { id: d.id, filename: d.filename || file.name } }));
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function suggest(id: string) {
@@ -183,16 +200,15 @@ export default function Comments() {
     try {
       const d = await api.post(`/comments/${id}/suggest`);
       setSuggestions((s) => ({ ...s, [id]: d.suggestions || [] }));
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function moderate(id: string, action: 'hide' | 'unhide' | 'delete' | 'like') {
-    setConfirming(null);
     setBusy(id);
     try {
       await api.post(`/comments/${id}/moderate`, { action });
       load();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function saveEdit(id: string) {
@@ -203,16 +219,15 @@ export default function Comments() {
       await api.patch(`/comments/${id}/reply`, { text: text.trim() });
       setEditing((e) => { const n = { ...e }; delete n[id]; return n; });
       load();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function removeReply(id: string) {
-    setConfirming(null);
     setBusy(id);
     try {
       await api.del(`/comments/${id}/reply`);
       load();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   async function setIgnored(id: string, on: boolean) {
@@ -221,9 +236,9 @@ export default function Comments() {
     try {
       if (on) await api.post(`/comments/${id}/ignore`);
       else await api.del(`/comments/${id}/ignore`);
-      if (on) setMsg('تم التجاهل');
+      if (on) notice.show('تم التجاهل', 'success');
       load();
-    } catch (e: any) { setMsg(e.message); } finally { setBusy(''); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setBusy(''); }
   }
 
   return (
@@ -233,6 +248,7 @@ export default function Comments() {
         description="تعليقات ورسائل وإشارات وتقييمات على منصات التواصل"
         actions={
           <>
+            {notice.view}
             {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
             <Button variant="outline" onClick={refresh}><RefreshCw size={20} /> جلب الآن</Button>
           </>
@@ -326,7 +342,7 @@ export default function Comments() {
                   {caps.can_hide && (c.is_hidden
                     ? <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => moderate(c.id, 'unhide')} title="إظهار"><Eye size={20} /></Button>
                     : <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => moderate(c.id, 'hide')} title="إخفاء"><EyeOff size={20} /></Button>)}
-                  {caps.can_delete && <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setConfirming({ kind: 'comment', id: c.id })} title="حذف"><Trash2 size={20} /></Button>}
+                  {caps.can_delete && <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => askDeleteComment(c.id)} title="حذف"><Trash2 size={20} /></Button>}
                 </div>
               )}
 
@@ -353,7 +369,7 @@ export default function Comments() {
                           {current && editing[c.id] === undefined && (
                             <>
                               <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setEditing((d) => ({ ...d, [c.id]: c.reply_body }))} title="تعديل الرد"><Pencil size={20} /></Button>
-                              <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setConfirming({ kind: 'reply', id: c.id })} title="حذف الرد"><Trash2 size={20} /></Button>
+                              <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => askDeleteReply(c.id)} title="حذف الرد"><Trash2 size={20} /></Button>
                             </>
                           )}
                         </div>
@@ -393,7 +409,7 @@ export default function Comments() {
                     {canEditReply && (
                       <>
                         <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setEditing((e) => ({ ...e, [c.id]: c.reply_body }))} title="تعديل الرد"><Pencil size={20} /></Button>
-                        <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setConfirming({ kind: 'reply', id: c.id })} title="حذف الرد"><Trash2 size={20} /></Button>
+                        <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => askDeleteReply(c.id)} title="حذف الرد"><Trash2 size={20} /></Button>
                       </>
                     )}
                   </div>
@@ -503,27 +519,7 @@ export default function Comments() {
         </div>
       )}
 
-      {confirming?.kind === 'comment' && (
-        <ConfirmModal
-          title="حذف التعليق"
-          message="يُحذف التعليق من المنصة نفسها، فلا يراه أحد بعدها. لا يمكن التراجع عن هذا."
-          actionLabel="حذف"
-          danger
-          onConfirm={() => moderate(confirming.id, 'delete')}
-          onClose={() => setConfirming(null)}
-        />
-      )}
 
-      {confirming?.kind === 'reply' && (
-        <ConfirmModal
-          title="حذف الرد"
-          message="يُحذف ردّك من المنصة ويبقى التعليق. لا يمكن التراجع عن هذا."
-          actionLabel="حذف"
-          danger
-          onConfirm={() => removeReply(confirming.id)}
-          onClose={() => setConfirming(null)}
-        />
-      )}
     </div>
   );
 }

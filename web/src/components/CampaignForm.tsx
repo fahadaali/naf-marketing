@@ -7,6 +7,7 @@ import { parsePlatforms } from '../campaigns';
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
+import { RiyalSymbol } from './Money';
 import { Select } from '../naf/ui/select';
 import { Textarea } from '../naf/ui/textarea';
 
@@ -160,15 +161,21 @@ export default function CampaignForm({
 
       <Field className="mb-4">
         <Label htmlFor="camp-budget">الميزانية</Label>
-        <Input
-          id="camp-budget"
-          type="number"
-          inputMode="decimal"
-          min="0"
-          value={draft.budget}
-          onChange={(e) => set('budget', e.target.value)}
-          placeholder="بالريال — المخطّط لا المنفَق"
-        />
+        {/* رمز الريال داخل الحقل على طرفه، والوصف بلا «بالريال» — naf-terms §٥ (v2.36.0). */}
+        <span className="relative block">
+          <Input
+            id="camp-budget"
+            type="number"
+            inputMode="decimal"
+            min="0"
+            value={draft.budget}
+            onChange={(e) => set('budget', e.target.value)}
+            placeholder="المخطّط لا المنفَق"
+            aria-describedby="camp-budget-unit"
+            className="pe-10 tabular-nums"
+          />
+          <RiyalSymbol id="camp-budget-unit" className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-muted-foreground" />
+        </span>
       </Field>
 
       {/* المستهدفات — رقمٌ بلا سقفٍ يُقاس عليه لا يقول شيئاً، وشريطُ
