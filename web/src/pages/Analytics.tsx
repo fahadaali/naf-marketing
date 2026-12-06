@@ -21,6 +21,7 @@ import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../naf/ui/tabs';
 import { SegmentedControl } from '../naf/ui/segmented-control';
+import { useNotice } from '../naf/ui/notice';
 
 /* ============================================================
    التحليلات — مبنيّةٌ على «دليل مؤشرات التسويق والتحليل».
@@ -88,6 +89,7 @@ export default function Analytics() {
   const [series, setSeries] = useState<Record<string, { period_start: string; value: number }[]>>({});
   const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   // يُعاد به تحميل «مصادر الأرقام» بعد «سحب الآن»
   const [sourcesKey, setSourcesKey] = useState(0);
   // «غير مربوط» مطويٌّ في كل تبويبٍ يُفتح — يُغلق مع تبديل التبويب
@@ -185,16 +187,19 @@ export default function Analytics() {
       const d = await api.post(`/metrics/sync?period=${period}${start ? `&start=${start}` : ''}`);
       const failed = (d.sources || []).filter((s: any) => !s.ok);
 
-      setMsg(
+      setMsg('');
+      notice.show(
         failed.length
           ? `تم السحب. مصادر تعذّر السحب منها: ${isolate(failed.length)}. راجع التكاملات.`
           : 'تم السحب',
+        failed.length ? 'error' : 'success',
       );
       loadMetrics();
       if (PANEL_LAYERS.has(tab)) loadDashboard();
       setSourcesKey((k) => k + 1);
     } catch (e: any) {
-      setMsg(e.message);
+      setMsg('');
+      notice.show(e.message, 'error');
     }
   }
 
@@ -257,6 +262,7 @@ export default function Analytics() {
         description="عشر طبقات — من الوصول إلى الإيراد. والفئة تُقرأ مع الرقم."
         actions={
           <>
+            {notice.view}
             {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
             {canManage && (
               <Button variant="outline" onClick={syncNow}><RefreshCw size={20} /> سحب الآن</Button>

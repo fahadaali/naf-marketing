@@ -12,6 +12,7 @@ import { planFromPost, riyadhToday } from '../planning';
 import { platformChanges, platformStates, type ScheduleRow } from '../postPlatforms';
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage } from '../naf/ui/field';
+import { useNotice } from '../naf/ui/notice';
 
 /* نافذة «منصات التواصل» — من التقويم وإدارة المحتوى والحملة.
 
@@ -37,6 +38,7 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
 
   async function load() {
     const d = await api.get(`/posts/${postId}`);
@@ -79,11 +81,11 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
       if (cancel.length) await api.post('/schedules/cancel', { post_id: postId, platforms: cancel });
       await api.patch(`/posts/${postId}`, { planned_platforms: selected.length ? selected : null });
       await load();
-      setMsg(cancel.length ? 'تم إلغاء الجدولة' : 'تم الحفظ');
+      notice.show(cancel.length ? 'تم إلغاء الجدولة' : 'تم الحفظ', 'success');
       onChanged();
       if (schedule.length) setScheduleFor(schedule);
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
     } finally {
       setBusy(false);
     }
@@ -103,7 +105,7 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
           await load();
           onChanged();
           setMsg('');
-          setErr(issues.map((e) => `${platformLabel(e.platform, labels)}: ${e.error}`).join(' · '));
+          notice.show(issues.map((e) => `${platformLabel(e.platform, labels)}: ${e.error}`).join(' · '), 'error');
         }}
       />
     );
@@ -124,6 +126,7 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
           labelledBy="post-platforms-label"
         />
       </Field>
+      {notice.view}
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {msg && <p className="muted" role="status">{msg}</p>}
       <div className="row">
