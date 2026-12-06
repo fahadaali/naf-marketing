@@ -120,25 +120,25 @@ ${opts.jsonLd ? `<script type="application/ld+json">${articleJsonLd({
   * { box-sizing: border-box; }
   body { margin:0; font-family: var(--font-sans);
          background: var(--background); color: var(--foreground); line-height:1.9; }
-  .wrap { max-width: var(--page-reading); margin: 0 auto; padding: 32px 20px 64px; } /* عمود القراءة المسجّل (840، v2.25.0) — من naf-public.css */
-  header.site { border-bottom:1px solid var(--border); padding:16px 0; margin-bottom:28px;
-                display:flex; align-items:center; gap:12px; }
-  header.site picture, header.site img { height:36px; width:auto; }
+  .wrap { max-width: var(--page-reading); margin: 0 auto; padding: var(--space-8) var(--space-5) var(--space-16); } /* عمود القراءة المسجّل (840، v2.25.0) — من naf-public.css */
+  header.site { border-bottom:1px solid var(--border); padding:var(--space-4) 0; margin-bottom:var(--space-7);
+                display:flex; align-items:center; gap:var(--space-3); }
+  header.site picture, header.site img { height:calc(var(--spacing) * 9); width:auto; }
   header.site a { color: var(--primary); text-decoration:none; font-weight:700; }
-  h1 { font-size:var(--text-3xl); line-height:1.4; margin: 0 0 10px; }
-  .meta { color: var(--muted-foreground); font-size:var(--text-sm); margin-bottom:24px; }
+  h1 { font-size:var(--text-3xl); line-height:1.4; margin: 0 0 var(--space-3); }
+  .meta { color: var(--muted-foreground); font-size:var(--text-sm); margin-bottom:var(--space-6); }
   img { max-width:100%; height:auto; border-radius: var(--radius-card); }
-  figure { margin: 20px 0; }
-  figcaption { font-size:var(--text-xs); color: var(--muted-foreground); text-align:center; margin-top:8px; }
-  blockquote { margin:20px 0; padding:12px 16px;
-               border-inline-start:3px solid var(--primary); background: var(--primary-soft); }
-  hr { border:none; border-top:1px solid var(--border); margin:28px 0; }
+  figure { margin: var(--space-5) 0; }
+  figcaption { font-size:var(--text-xs); color: var(--muted-foreground); text-align:center; margin-top:var(--space-2); }
+  blockquote { margin:var(--space-5) 0; padding:var(--space-3) var(--space-4);
+               border-inline-start:2px solid var(--primary); background: var(--primary-soft); }
+  hr { border:none; border-top:1px solid var(--border); margin:var(--space-7) 0; }
 
   /* كتل المقال الجديدة. الصفحة العامة تقرأ الرموز — لا استثناء البريد
      هنا — فكلّها من naf-theme.css وتتبع الوضعين. */
-  .callout { margin:20px 0; padding:14px 16px; border-radius: var(--radius-card);
-             border-inline-start:3px solid; }
-  .callout-title { display:block; margin-bottom:6px; font-size:var(--text-sm); }
+  .callout { margin:var(--space-5) 0; padding:var(--space-4); border-radius: var(--radius-card);
+             border-inline-start:2px solid; }
+  .callout-title { display:block; margin-bottom:var(--space-2); font-size:var(--text-sm); }
   .callout-info { background: var(--info-soft); border-color: var(--info-strong); }
   .callout-info .callout-title { color: var(--info-strong); }
   .callout-warning { background: var(--warning-soft); border-color: var(--warning-strong); }
@@ -146,79 +146,80 @@ ${opts.jsonLd ? `<script type="application/ld+json">${articleJsonLd({
   .callout-primary { background: var(--primary-soft); border-color: var(--primary); }
   .callout-primary .callout-title { color: var(--primary-strong); }
 
-  .article-table { width:100%; border-collapse:collapse; margin:20px 0;
+  .article-table { width:100%; border-collapse:collapse; margin:var(--space-5) 0;
                    font-size:var(--text-sm); font-variant-numeric: tabular-nums; }
   .article-table th, .article-table td { border:1px solid var(--border);
-                                         padding:8px 10px; text-align:start; }
+                                         padding:var(--space-2) var(--space-3); text-align:start; }
   .article-table th { background: var(--muted); font-weight:600; }
   /* الجدول العريض يمرّر داخل حاويته ولا يمدّ الصفحة أفقياً */
   .table-scroll { overflow-x:auto; }
 
   /* الكود اتجاهه LTR بطبيعته — لغةُ برمجةٍ لا نصٌّ عربي. */
-  .article-code { margin:20px 0; padding:14px 16px; background: var(--muted);
+  .article-code { margin:var(--space-5) 0; padding:var(--space-4); background: var(--muted);
                   border:1px solid var(--border); border-radius: var(--radius-card);
                   font-family: var(--font-mono); font-size:var(--text-sm); line-height:1.7;
                   direction:ltr; text-align:start; overflow-x:auto; }
   .article-code code { font-family:inherit; }
 
-  .article-toc { margin:20px 0; padding:14px 16px; background: var(--muted);
+  .article-toc { margin:var(--space-5) 0; padding:var(--space-4); background: var(--muted);
                  border-radius: var(--radius-card); }
-  .toc-title, .fn-title { display:block; margin-bottom:8px; font-size:var(--text-sm); }
+  .toc-title, .fn-title { display:block; margin-bottom:var(--space-2); font-size:var(--text-sm); }
   .article-toc a { color: var(--foreground); }
 
-  .article-footnotes { margin-top:32px; padding-top:16px; border-top:1px solid var(--border);
+  .article-footnotes { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px solid var(--border);
                        font-size:var(--text-sm); color: var(--muted-foreground); }
   .fn-ref { color: var(--primary); text-decoration:none; }
-  .fn-back { font-size:var(--text-xs); margin-inline-start:6px; }
+  .fn-back { font-size:var(--text-xs); margin-inline-start:var(--space-2); }
   .fn-ref:focus-visible, .fn-back:focus-visible, .article-toc a:focus-visible {
-    outline:2px solid var(--ring); outline-offset:2px; }
+    outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }
 
-  .link-card { display:block; margin:20px 0; padding:14px 16px; background: var(--muted);
+  .link-card { display:block; margin:var(--space-5) 0; padding:var(--space-4); background: var(--muted);
                border:1px solid var(--border); border-radius: var(--radius-card); text-decoration:none; }
   .link-card-title, .link-card > span:first-child { display:block; font-weight:600;
-                                                    color: var(--primary); margin-bottom:4px; }
+                                                    color: var(--primary); margin-bottom:var(--space-1); }
   .link-card-note { display:block; font-size:var(--text-xs); color: var(--muted-foreground); }
-  .link-card:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+  .link-card:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }
 
-  .media-block { margin:20px 0; }
+  .media-block { margin:var(--space-5) 0; }
   .media-block audio, .media-block video { width:100%; border-radius: var(--radius-card); }
   /* الإطار يحفظ ارتفاعه قبل التحميل فلا تقفز الصفحة عند وصوله.
      والشكل من المزوّد لا من ذوقنا: مقطع تيك توك طوليّ، ومشغّل
      سبوتيفاي شريط، ومنشور إنستغرام بطاقة. */
-  .embed-frame { position:relative; margin:20px 0; aspect-ratio:16/9;
+  .embed-frame { position:relative; margin:var(--space-5) 0; aspect-ratio:16/9;
                  border-radius: var(--radius-card); overflow:hidden; border:1px solid var(--border); }
   .embed-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .embed-wide { aspect-ratio:16/9; }
-  .embed-tall { aspect-ratio:9/16; max-width:340px; margin-inline:auto; }
-  .embed-card { aspect-ratio:4/5; max-width:540px; margin-inline:auto; }
+  .embed-tall { aspect-ratio:9/16; max-width:calc(var(--spacing) * 85); margin-inline:auto; }
+  .embed-card { aspect-ratio:4/5; max-width:calc(var(--spacing) * 135); margin-inline:auto; }
   /* الشريط ارتفاعه ثابت لا نسبة — مشغّل الصوت لا يتمدّد بعرض الصفحة */
-  .embed-strip { aspect-ratio:auto; height:180px; }
+  .embed-strip { aspect-ratio:auto; height:calc(var(--spacing) * 45); }
 
-  /* عمودان ينهاران عمودياً على الجوّال — ١٨٧ بكسل للعمود لا يُقرأ */
-  .columns { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:20px 0; }
-  @media (max-width: 480px) { .columns { grid-template-columns:1fr; } }
+  /* عمودان ينهاران عمودياً تحت نقطة انكسار الهيكل الوحيدة (900) — انظر
+     naf-app-shell.css. الصفحة العامة بلا حاوية مساحة العمل، فاستعلام الشاشة. */
+  .columns { display:grid; grid-template-columns:1fr; gap:var(--space-5); margin:var(--space-5) 0; }
+  @media (width >= 900px) { .columns { grid-template-columns:1fr 1fr; } }
 
-  .checklist { list-style:none; margin:20px 0; padding:0; }
-  .checklist li { margin:6px 0; }
-  .checklist label { display:flex; align-items:flex-start; gap:8px; }
-  .checklist input { margin-top:6px; flex:none; }
+  .checklist { list-style:none; margin:var(--space-5) 0; padding:0; }
+  .checklist li { margin:var(--space-2) 0; }
+  .checklist label { display:flex; align-items:flex-start; gap:var(--space-2); }
+  .checklist input { margin-top:var(--space-2); flex:none; }
   .btn { display:inline-block; background: var(--primary); color: var(--primary-foreground);
-         text-decoration:none; padding:12px 24px; border-radius: var(--radius-control); font-weight:600; }
-  .btn:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
-  .sub { margin-top:44px; padding:20px; border:1px solid var(--border);
+         text-decoration:none; padding:var(--space-3) var(--space-6); border-radius: var(--radius-control); font-weight:600; }
+  .btn:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }
+  .sub { margin-top:var(--space-11); padding:var(--space-5); border:1px solid var(--border);
          border-radius: var(--radius-card); background: var(--card); }
-  .sub input { padding:12px; border:1px solid var(--input); border-radius: var(--radius-control);
-               font-family:inherit; font-size:var(--text-sm); width:100%; margin-bottom:8px;
+  .sub input { padding:var(--space-3); border:1px solid var(--input); border-radius: var(--radius-control);
+               font-family:inherit; font-size:var(--text-sm); width:100%; margin-bottom:var(--space-2);
                background: var(--background); color: var(--foreground); }
-  .sub input:focus-visible { outline:2px solid var(--ring); outline-offset:1px; }
+  .sub input:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }
   .sub button { background: var(--primary); color: var(--primary-foreground); border:none;
-                padding:12px 20px; border-radius: var(--radius-control); font-weight:600; cursor:pointer;
+                padding:var(--space-3) var(--space-5); border-radius: var(--radius-control); font-weight:600; cursor:pointer;
                 font-family:inherit; font-size:var(--text-sm); }
-  .sub button:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+  .sub button:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: var(--focus-ring-offset); }
   .card { border:1px solid var(--border); border-radius: var(--radius-card);
-          padding:16px; margin-bottom:12px; background: var(--card); }
+          padding:var(--space-4); margin-bottom:var(--space-3); background: var(--card); }
   .card a { color: var(--card-foreground); text-decoration:none; font-weight:700; font-size:var(--text-lg); }
-  .note { padding:16px; border-radius: var(--radius-card); background: var(--primary-soft); }
+  .note { padding:var(--space-4); border-radius: var(--radius-card); background: var(--primary-soft); }
 </style>
 </head>
 <body><div class="wrap">
@@ -240,8 +241,8 @@ function publicDate(iso: string): string {
 
 function subscribeForm(actionBase: string): string {
   return `<div class="sub">
-  <h3 style="margin:0 0 6px">اشترك في النشرة</h3>
-  <p style="margin:0 0 12px;color:var(--muted-foreground);font-size:var(--text-sm)">تصلك مقالاتنا القانونية أولاً بأول. يمكنك إلغاء الاشتراك في أي وقت.</p>
+  <h3 style="margin:0 0 var(--space-2)">اشترك في النشرة</h3>
+  <p style="margin:0 0 var(--space-3);color:var(--muted-foreground);font-size:var(--text-sm)">تصلك مقالاتنا القانونية أولاً بأول. يمكنك إلغاء الاشتراك في أي وقت.</p>
   <form method="POST" action="${escapeHtml(actionBase)}/subscribe">
     <input type="email" name="email" required placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني">
     <input type="text" name="name" placeholder="الاسم (اختياري)" aria-label="الاسم">
@@ -267,8 +268,8 @@ publicRoutes.get('/', async (c) => {
   const items = results.length
     ? results.map((r) => `<div class="card">
         <a href="${escapeHtml(articleUrl(base, path, r.slug))}">${escapeHtml(r.title)}</a>
-        ${r.excerpt ? `<p style="color:var(--muted-foreground);margin:6px 0 0">${escapeHtml(r.excerpt)}</p>` : ''}
-        ${r.published_at ? `<div class="meta" style="margin:6px 0 0">${publicDate(r.published_at)}</div>` : ''}
+        ${r.excerpt ? `<p style="color:var(--muted-foreground);margin:var(--space-2) 0 0">${escapeHtml(r.excerpt)}</p>` : ''}
+        ${r.published_at ? `<div class="meta" style="margin:var(--space-2) 0 0">${publicDate(r.published_at)}</div>` : ''}
       </div>`).join('')
     : '<p class="note">لا توجد مقالات منشورة بعد.</p>';
 
@@ -393,7 +394,7 @@ publicRoutes.post('/subscribe', async (c) => {
     canonical: `${base}${path}`,
     siteName: site,
     body: `<h1>${ok ? 'شكراً لاشتراكك' : 'تعذّر الاشتراك'}</h1><p class="note">${escapeHtml(msg)}</p>
-           <p style="margin-top:20px"><a class="btn" href="${escapeHtml(base + path)}">عودة للمقالات</a></p>`,
+           <p style="margin-top:var(--space-5)"><a class="btn" href="${escapeHtml(base + path)}">عودة للمقالات</a></p>`,
   }), ok ? 200 : 400);
 
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return page('البريد الإلكتروني غير صالح.', false);
@@ -441,7 +442,7 @@ publicRoutes.get('/unsubscribe/:token', async (c) => {
     siteName: site,
     body: ok
       ? `<h1>أُلغي اشتراكك</h1><p class="note">لن تصلك رسائل بعد الآن. يمكنك الاشتراك مجدداً في أي وقت.</p>
-         <p style="margin-top:20px"><a class="btn" href="${escapeHtml(base + path)}">عودة للمقالات</a></p>`
+         <p style="margin-top:var(--space-5)"><a class="btn" href="${escapeHtml(base + path)}">عودة للمقالات</a></p>`
       : '<h1>رابط غير صالح</h1><p class="note">قد يكون الرابط منتهياً أو غير صحيح.</p>',
   }), ok ? 200 : 404);
 });

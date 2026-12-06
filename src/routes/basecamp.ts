@@ -48,13 +48,13 @@ basecampRoutes.get('/oauth/callback', async (c) => {
 <style>
   /* الرموز كلها من /naf-public.css المولَّد من naf-theme.css في السجلّ. */
   body { font-family: var(--font-sans); background: var(--background); color: var(--foreground);
-         max-width:680px; margin:40px auto; padding:0 20px; line-height:1.8; }
-  h2 { display:flex; align-items:center; gap:8px; }
+         max-width: var(--page-narrow); margin: var(--space-10) auto; padding: 0 var(--space-5); line-height:1.8; }
+  h2 { display:flex; align-items:center; gap: var(--space-2); }
   h2 svg { color: var(--success); flex-shrink:0; }
-  code { background: var(--muted); color: var(--foreground); padding:2px 6px;
+  code { background: var(--muted); color: var(--foreground); padding: 2px var(--space-2);
          border-radius: var(--radius-control); word-break:break-all; }
   .box { background: var(--card); border:1px solid var(--border);
-         border-radius: var(--radius-card); padding:16px; margin:14px 0; }
+         border-radius: var(--radius-card); padding: var(--space-4); margin: var(--space-4) 0; }
 </style></head>
 <body><h2>${CHECK_ICON}تم ربط بيسكامب</h2>
 <p>انسخ القيم التالية إلى Cloudflare Secrets والإعدادات، ثم أغلق هذه الصفحة:</p>
