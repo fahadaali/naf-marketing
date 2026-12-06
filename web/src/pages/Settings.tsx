@@ -22,6 +22,7 @@ import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../naf/ui/tabs';
+import { useNotice } from '../naf/ui/notice';
 
 export default function Settings() {
   const { can } = useAuth();
@@ -181,6 +182,7 @@ function Feeds() {
   const [title, setTitle] = useState('');
   const [err, setErr] = useState('');
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   function load() { api.get('/rss/feeds').then((d) => setFeeds(d.feeds)); }
   useEffect(load, []);
 
@@ -190,12 +192,12 @@ function Feeds() {
       const d = await api.post('/rss/feeds', { url, title });
       setUrl(''); setTitle('');
       if (d.result?.error) {
-        setErr(`أُضيفت الخلاصة لكن تعذّر جلبها: ${d.result.error}`);
+        notice.show(`أُضيفت الخلاصة لكن تعذّر جلبها: ${d.result.error}`, 'error');
       } else {
-        setMsg(`أُضيفت الخلاصة وجُلب منها ${formatCount(d.result?.added ?? 0, COUNT_FORMS.news)}.`);
+        notice.show(`أُضيفت الخلاصة وجُلب منها ${formatCount(d.result?.added ?? 0, COUNT_FORMS.news)}.`, 'success');
       }
       load();
-    } catch (e: any) { setErr(e.message); }
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
   async function del(id: string) { await api.del(`/rss/feeds/${id}`); load(); }
 
@@ -207,6 +209,7 @@ function Feeds() {
         <Input style={{ flex: 1 }} placeholder="عنوان (اختياري)" value={title} onChange={(e) => setTitle(e.target.value)} />
         <Button onClick={add}><Plus size={20} /> إضافة</Button>
       </div>
+      {notice.view}
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <div className="table-scroll">
@@ -238,6 +241,7 @@ function Platforms() {
   const [customKey, setCustomKey] = useState('');
   const [customLabel, setCustomLabel] = useState('');
   const [err, setErr] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   useEffect(() => {
     api.get('/settings').then((d) => {
       setEnabled(d.settings?.enabled_platforms || []);
@@ -274,7 +278,7 @@ function Platforms() {
     setMsg('');
     // مزوّد النشر Ayrshare وحده — لا يُختار من هنا، فلا يُرسل
     await api.put('/settings', { enabled_platforms: enabled, platform_labels: labels });
-    setMsg('تم الحفظ');
+    notice.show('تم الحفظ', 'success');
   }
 
   const customEnabled = enabled.filter((k) => !KNOWN_PLATFORMS.includes(k));
@@ -347,6 +351,7 @@ function Platforms() {
       {provider === 'ayrshare' && <ProviderWebhook />}
       {provider === 'ayrshare' && <AutoResponse />}
 
+      {notice.view}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button onClick={save}>حفظ الإعدادات</Button>
     </Card>
@@ -358,6 +363,7 @@ function Platforms() {
 function ProviderWebhook() {
   const [hooks, setHooks] = useState<any[]>([]);
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   const [busy, setBusy] = useState(false);
 
   function refresh() {
@@ -372,10 +378,10 @@ function ProviderWebhook() {
     setMsg('جارٍ التسجيل…');
     try {
       const d = await api.post('/webhooks/ayrshare/manage/register');
-      setMsg(`تم التسجيل: ${d.url}`);
+      setMsg(''); notice.show(`تم التسجيل: ${d.url}`, 'success');
       refresh();
     } catch (e: any) {
-      setMsg(e.message);
+      setMsg(''); notice.show(e.message, 'error');
     } finally {
       setBusy(false);
     }
@@ -387,7 +393,7 @@ function ProviderWebhook() {
       await api.del(`/webhooks/ayrshare/manage/${id}`);
       refresh();
     } catch (e: any) {
-      setMsg(e.message);
+      notice.show(e.message, 'error');
     } finally {
       setBusy(false);
     }
@@ -404,6 +410,7 @@ function ProviderWebhook() {
         يسجّل نقطة استقبال لدى Ayrshare لجلب التعليقات والرسائل والتقييمات فور وصولها (بدل الانتظار للدورة الآلية).
         {' ولتنبيه الفريق إن أُلغي ربط حسابٍ أو عُطّل حساب النشر — والتسجيل من جديد يضيف ما استجدّ من الأحداث.'}
       </p>
+      {notice.view}
       {msg && <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>{msg}</p>}
       {hooks.map((h) => (
         <div key={h.id} className="row" style={{ gap: 'var(--space-3)', marginBottom: 'var(--space-2)', alignItems: 'center' }}>
@@ -433,6 +440,7 @@ function AutoResponse() {
   const [loaded, setLoaded] = useState(false);
   const [err, setErr] = useState('');
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -451,9 +459,9 @@ function AutoResponse() {
     setErr(''); setMsg('');
     try {
       await api.post('/ayrshare/autoresponse', { active, message, waitSeconds: wait });
-      setMsg('تم الحفظ');
+      notice.show('تم الحفظ', 'success');
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
     } finally {
       setBusy(false);
     }
@@ -466,6 +474,7 @@ function AutoResponse() {
         يُرسل لكل من يراسل حسابات الشركة على فيسبوك وإنستغرام وإكس، ولا يتكرّر للمُراسِل نفسه قبل المدة المختارة.
         وكل محادثةٍ يُرسل فيها تُحتسب محادثةً نشطة في فاتورة Ayrshare.
       </p>
+      {notice.view}
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {loaded && (
         <>
@@ -504,6 +513,7 @@ function ContentPillars() {
   const [draft, setDraft] = useState('');
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
 
   useEffect(() => {
     api.get('/settings').then((d) => setPillars(pillarsFrom(d.settings))).catch((e: any) => setErr(e.message));
@@ -522,9 +532,9 @@ function ContentPillars() {
     setErr(''); setMsg('');
     try {
       await api.put('/settings', { content_pillars: pillars });
-      setMsg('تم حفظ السلاسل');
+      notice.show('تم حفظ السلاسل', 'success');
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
     }
   }
 
@@ -566,6 +576,7 @@ function ContentPillars() {
         </div>
       </Field>
 
+      {notice.view}
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button type="button" onClick={save}>حفظ</Button>
@@ -577,6 +588,7 @@ function AITones() {
   const [tones, setTones] = useState<Tone[]>([]);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   const [newKey, setNewKey] = useState('');
   const [newLabel, setNewLabel] = useState('');
 
@@ -606,7 +618,7 @@ function AITones() {
     if (!tones.length) return setErr('أبقِ نبرة واحدة على الأقل');
     if (tones.some((t) => !t.prompt.trim())) return setErr('اكتب برومبت لكل نبرة');
     await api.put('/settings', { ai_tones: tones });
-    setMsg('تم حفظ النبرات');
+    notice.show('تم حفظ النبرات', 'success');
   }
 
   return (
@@ -646,6 +658,7 @@ function AITones() {
         </div>
       </Field>
 
+      {notice.view}
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button onClick={save}>حفظ النبرات</Button>
@@ -659,6 +672,7 @@ function PlatformPrompts() {
   const [labels, setLabels] = useState<Record<string, string>>({});
   const [prompts, setPrompts] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
 
   useEffect(() => {
     api.get('/settings').then((d) => {
@@ -675,7 +689,7 @@ function PlatformPrompts() {
   async function save() {
     setMsg('');
     await api.put('/settings', { platform_prompts: prompts });
-    setMsg('تم حفظ توجيهات المنصات');
+    notice.show('تم حفظ توجيهات المنصات', 'success');
   }
 
   return (
@@ -696,6 +710,7 @@ function PlatformPrompts() {
           />
         </Field>
       ))}
+      {notice.view}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       {enabled.length > 0 && <Button onClick={save}>حفظ توجيهات المنصات</Button>}
     </Card>
@@ -707,6 +722,7 @@ function AIMediaProviders() {
   const [imageProvider, setImageProvider] = useState('mock');
   const [videoProvider, setVideoProvider] = useState('mock');
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
 
   useEffect(() => {
     api.get('/settings').then((d) => {
@@ -718,7 +734,7 @@ function AIMediaProviders() {
   async function save() {
     setMsg('');
     await api.put('/settings', { image_provider: imageProvider, video_provider: videoProvider });
-    setMsg('تم الحفظ');
+    notice.show('تم الحفظ', 'success');
   }
 
   return (
@@ -746,6 +762,7 @@ function AIMediaProviders() {
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         مزوّد الفيديو التجريبي (Mock) يُثبت أن الربط جاهز لكنه لا يُنتج فيديو حقيقياً — اختر Runway (أو مزوّداً آخر لاحقاً) وأضف مفتاحه لتفعيل التوليد الفعلي.
       </p>
+      {notice.view}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button onClick={save}>حفظ إعدادات التوليد</Button>
     </Card>
@@ -763,6 +780,7 @@ function NotificationSettings() {
   const [siteUrl, setSiteUrl] = useState('');
   const [articlePath, setArticlePath] = useState('');
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   // جاهزية البريد من الخادم — المفتاح سرٌّ في كلاودفلير لا يُقرأ هنا،
   // فالخادم يقول أمضبوطٌ هو أم لا. وبدون هذا السطر كان الاختيار يُحفظ
   // ويبدو ناجحاً بينما لا يغادر بريدٌ واحد.
@@ -792,7 +810,7 @@ function NotificationSettings() {
       welcome_enabled: welcomeOn ? '1' : '0', welcome_subject: welcomeSubject, welcome_body: welcomeBody,
       public_site_url: siteUrl.trim().replace(/\/$/, ''), public_article_path: articlePath.trim() || '/articles',
     });
-    setMsg('تم الحفظ');
+    notice.show('تم الحفظ', 'success');
     // الاختيار تغيّر، فتتغيّر معه الجاهزية — «Resend» بلا مفتاحه غير مضبوط
     loadEmailStatus();
   }
@@ -875,6 +893,7 @@ function NotificationSettings() {
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         إن بقي محتوى في مرحلة المراجعة أو الاعتماد النهائي دون حركة لهذه المدة، يُرسل تنبيه تلقائي للمسؤولين عن تلك المرحلة.
       </p>
+      {notice.view}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <Button onClick={save}>حفظ إعدادات الإشعارات</Button>
     </Card>
@@ -888,6 +907,7 @@ function Integrations() {
   const [projectId, setProjectId] = useState('');
   const [mgmtId, setMgmtId] = useState('');
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   const [reportPeriod, setReportPeriod] = useState<'week' | 'month'>('week');
   const [reportFormat, setReportFormat] = useState<'xlsx' | 'csv'>('xlsx');
 
@@ -904,19 +924,19 @@ function Integrations() {
   async function save() {
     setMsg('');
     await api.put('/settings', { basecamp_account_id: accountId, basecamp_project_id: projectId, basecamp_mgmt_project_id: mgmtId });
-    setMsg('تم الحفظ');
+    notice.show('تم الحفظ', 'success');
     load();
   }
 
   async function resync() {
     setMsg('جارٍ إعادة المزامنة…');
-    try { const r = await api.post('/basecamp/resync'); setMsg(`تمت جدولة المزامنة — ${formatCount(r.queued, COUNT_FORMS.item)}`); }
-    catch (e: any) { setMsg(e.message); }
+    try { const r = await api.post('/basecamp/resync'); setMsg(''); notice.show(`تمت جدولة المزامنة — ${formatCount(r.queued, COUNT_FORMS.item)}`, 'success'); }
+    catch (e: any) { setMsg(''); notice.show(e.message, 'error'); }
   }
   async function runReport() {
     setMsg('جارٍ رفع التقرير…');
-    try { const r = await api.post(`/basecamp/report/run?period=${reportPeriod}`); setMsg(r.ok ? 'تم رفع التقرير إلى بيسكامب' : `تعذّر: ${r.reason}`); }
-    catch (e: any) { setMsg(e.message); }
+    try { const r = await api.post(`/basecamp/report/run?period=${reportPeriod}`); setMsg(''); notice.show(r.ok ? 'تم رفع التقرير إلى بيسكامب' : `تعذّر: ${r.reason}`, r.ok ? 'success' : 'error'); }
+    catch (e: any) { setMsg(''); notice.show(e.message, 'error'); }
   }
 
   return (
@@ -965,6 +985,7 @@ function Integrations() {
         </p>
       </Field>
 
+      {notice.view}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
         <Button onClick={save}>حفظ إعدادات بيسكامب</Button>
