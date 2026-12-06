@@ -177,8 +177,7 @@ export function formatRiyadh(iso: string | null | undefined): string {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  // إزاحة إلى توقيت الرياض (‏+3 ثابت بلا توقيت صيفي) ثم التنسيق بدوال naf-format
-  const riyadh = new Date(d.getTime() + (180 + d.getTimezoneOffset()) * 60_000);
+  // naf-format يحوّل إلى توقيت الرياض بنفسه منذ v2.22.1 — فلا إزاحة هنا، وإلا تكرّرت
   // عزل اتجاهي (FSI…PDI) وإلا انقلب ترتيب التاريخ والوقت داخل النص العربي
-  return `\u2068${formatDate(riyadh)} ${formatTime(riyadh)}\u2069`;
+  return `\u2068${formatDate(d)} ${formatTime(d)}\u2069`;
 }

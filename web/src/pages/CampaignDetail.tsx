@@ -5,7 +5,7 @@ import {
   ArrowRight,
   CopyPlus,
   FolderMinus,
-  GanttChart,
+  ChartNoAxesGantt,
   LayoutGrid,
   Pencil,
   Plus,
@@ -274,7 +274,7 @@ export default function CampaignDetail() {
           onValueChange={setView}
           options={[
             { value: 'board', label: 'كانبان', icon: LayoutGrid },
-            { value: 'timeline', label: 'جانت', icon: GanttChart },
+            { value: 'timeline', label: 'جانت', icon: ChartNoAxesGantt },
           ]}
         />
         <div className="spacer" />

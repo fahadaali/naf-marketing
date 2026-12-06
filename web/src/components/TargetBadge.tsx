@@ -1,4 +1,4 @@
-import { CircleAlert, CircleCheck, CircleHelp, TriangleAlert } from 'lucide-react';
+import { CircleAlert, CircleCheck, CircleQuestionMark, TriangleAlert } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { TargetStatus } from '../metrics';
 import { TARGET_STATUS_BADGE, TARGET_STATUS_LABELS } from '../metrics';
@@ -12,7 +12,7 @@ const TARGET_ICON: Record<TargetStatus, LucideIcon> = {
   on_target: CircleCheck,
   near_target: TriangleAlert,
   off_target: CircleAlert,
-  no_target: CircleHelp,
+  no_target: CircleQuestionMark,
 };
 
 export default function TargetBadge({ status, size = 16 }: { status: TargetStatus; size?: number }) {

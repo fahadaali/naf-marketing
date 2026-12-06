@@ -1,6 +1,6 @@
 import { isolate, formatNumber } from '../lib/format';
 import { useEffect, useState } from 'react';
-import { CircleAlert, CircleHelp, Link2, Link2Off, RefreshCw, Save, Upload } from 'lucide-react';
+import { CircleAlert, CircleQuestionMark, Link2, Link2Off, RefreshCw, Save, Upload } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { useAuth } from '../auth';
@@ -36,7 +36,7 @@ type Integration = {
 
 const STATUS_ICON: Record<string, LucideIcon> = {
   ok: Link2,
-  never_synced: CircleHelp,
+  never_synced: CircleQuestionMark,
   sync_failed: CircleAlert,
 };
 
@@ -51,7 +51,7 @@ export function SyncStateChip({ enabled, status }: { enabled: boolean; status: s
   if (!enabled) {
     return <Badge><Link2Off size={16} /> غير مربوط</Badge>;
   }
-  const Icon = STATUS_ICON[status] ?? CircleHelp;
+  const Icon = STATUS_ICON[status] ?? CircleQuestionMark;
   return (
     <Badge variant={STATUS_BADGE[status] ?? 'default'}>
       <Icon size={16} />

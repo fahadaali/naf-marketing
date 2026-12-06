@@ -463,7 +463,7 @@ describe('المقطع بارزاً عبر Ayrshare', () => {
     video('v_long', 1080, 1920, 90_000);
     post(db, 'r10', '<img src="/api/media/v_long">', ['snapchat']);
     await runDuePublishes(env);
-    expect(row(db, 'sch_r10_snapchat').error).toMatch(/أطول من حدّ هذه المنصة \(60 ثانية/);
+    expect(row(db, 'sch_r10_snapchat').error).toMatch(/أطول من حدّ هذه المنصة \(المدة القصوى بالثواني: \u206860\u2069\)/);
     expect(calls).toEqual([]);
   });
 });

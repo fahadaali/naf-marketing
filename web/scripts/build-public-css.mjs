@@ -20,9 +20,11 @@ const fontPkg = resolve(webRoot, 'node_modules/@fontsource/ibm-plex-sans-arabic'
 const outDir = resolve(webRoot, 'public');
 const fontsOut = resolve(outDir, 'fonts');
 
-/** يقتطع كتلة `<selector> { … }` من نص CSS مع احترام تداخل الأقواس. */
-function extractBlock(css, selector) {
-  const start = css.indexOf(selector + ' {');
+/** يقتطع كتلة `<selector> { … }` من نص CSS مع احترام تداخل الأقواس.
+    والمحدِّد قد يُعطى بصيغٍ بديلة: منذ السجلّ v2.21.0 تُفتح كتلة الفاتح بـ`:root,\n.naf-light {`. */
+function extractBlock(css, selector, ...alternatives) {
+  const found = [selector, ...alternatives].map((s) => css.indexOf(s + ' {')).find((i) => i !== -1);
+  const start = found ?? -1;
   if (start === -1) throw new Error(`لم يُعثر على الكتلة ${selector} في naf-theme.css`);
   let depth = 0;
   for (let i = css.indexOf('{', start); i < css.length; i += 1) {
@@ -36,7 +38,7 @@ function extractBlock(css, selector) {
 }
 
 const theme = readFileSync(themePath, 'utf8');
-const root = extractBlock(theme, ':root');
+const root = extractBlock(theme, ':root', ':root,\n.naf-light');
 const dark = extractBlock(theme, '.dark');
 
 const WEIGHTS = ['400', '500', '600', '700'];

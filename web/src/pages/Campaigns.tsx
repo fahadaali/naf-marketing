@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   ArrowUpDown,
   ChevronDown,
-  CheckSquare,
+  SquareCheckBig,
   Archive,
   FileOutput,
   LayoutGrid,
@@ -288,7 +288,7 @@ export default function Campaigns() {
 
       {sel.size > 0 && (
         <div className="bulkbar">
-          <CheckSquare size={16} />
+          <SquareCheckBig size={16} />
           <span>محدّد: <bdi>{formatNumber(sel.size)}</bdi></span>
           <div className="spacer" />
           {canWrite && (
