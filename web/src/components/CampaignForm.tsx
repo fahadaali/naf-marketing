@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { api } from '../api';
 import Modal from './Modal';
 import { DateRangePicker } from '../naf/ui/date-picker';
-import { PlatformIcon, platformLabel } from '../platforms';
 import { parsePlatforms } from '../campaigns';
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
+import { PlatformChips } from './PlanItemModal';
 import { RiyalSymbol } from './Money';
 import { Select } from '../naf/ui/select';
 import { Textarea } from '../naf/ui/textarea';
@@ -137,26 +137,14 @@ export default function CampaignForm({
       </Field>
 
       <Field className="mb-4">
-        <Label>المنصات المستهدفة</Label>
-        <div className="row">
-          {platforms.map((p) => {
-            const on = draft.target_platforms.includes(p);
-            return (
-              <Button
-                key={p}
-                type="button"
-                variant={on ? 'default' : 'outline'}
-                aria-pressed={on}
-                onClick={() => set(
-                  'target_platforms',
-                  on ? draft.target_platforms.filter((x) => x !== p) : [...draft.target_platforms, p],
-                )}
-              >
-                <PlatformIcon platform={p} size={20} /> {platformLabel(p)}
-              </Button>
-            );
-          })}
-        </div>
+        <Label id="camp-platforms">المنصات المستهدفة</Label>
+        <PlatformChips
+          platforms={platforms}
+          labels={{}}
+          selected={draft.target_platforms}
+          onChange={(v) => set('target_platforms', v)}
+          labelledBy="camp-platforms"
+        />
       </Field>
 
       <Field className="mb-4">
