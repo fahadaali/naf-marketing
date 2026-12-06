@@ -16,12 +16,10 @@ type Row = {
 
 /* ===== لوحة المقالة المخصّصة =====
 
-   الصفحة العامة تعيش داخل ثيم الموقع وتتبع وضع القارئ — وهو الصحيح
-   لمقالةٍ لم يخصّص كاتبها شيئاً، فتُقرأ فاتحةً نهاراً وداكنةً ليلاً.
-
-   لكن كاتباً اختار متناً بلونٍ فاتح على سطحٍ داكن اختار الزوجَ معاً.
-   وتطبيقُ نصف اختياره — لونُه على خلفية الموقع — يُخرج نصّاً لا يُقرأ
-   في أحد الوضعين حتماً. فحين تُخصَّص السمة تُفرض لوحتها على المقالة
+   الصفحة العامة فاتحةٌ دائماً (.naf-light على الجذر — CLAUDE.md §1). لكن
+   كاتباً اختار متناً على سطحٍ اختاره معه اختار الزوجَ معاً، وتطبيقُ نصف
+   اختياره — لونُه على خلفية الموقع — يُخرج نصّاً لم يُقَس تباينه على ما
+   يقع عليه. فحين تُخصَّص السمة تُفرض لوحتها على المقالة
    وحدها: سطحُها وعرضها واستدارتها ولون متنها، و`color-scheme:light`
    كي لا يقلب المتصفّح ألوان النموذج داخلها.
 
@@ -90,8 +88,11 @@ function layout(opts: {
   jsonLd?: JsonLdKind;
 }): string {
   const { title, description, canonical, image, body, siteName } = opts;
+  /* أرشيف النشرة فاتحٌ كلّه دائماً، جذره .naf-light أيّاً كان وضع القارئ:
+     ألوان الكاتب بيانات تصل كما هي في البريد، فتُقرأ هنا على السطح نفسه
+     (CLAUDE.md §1، naf-terms.md «سمة النشرة»). */
   return `<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="naf-light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -116,14 +117,14 @@ ${opts.jsonLd ? `<script type="application/ld+json">${articleJsonLd({
 })}</script>` : ''}
 <style>
   /* رموز ناف كلها من /naf-public.css المولَّد من naf-theme.css في السجلّ.
-     لا قيمة لون ولا خط هنا — الوضع الداكن يتبع تفضيل النظام تلقائياً. */
+     لا قيمة لون ولا خط هنا. والصفحة فاتحة دائماً (.naf-light على الجذر). */
   * { box-sizing: border-box; }
   body { margin:0; font-family: var(--font-sans);
          background: var(--background); color: var(--foreground); line-height:1.9; }
   .wrap { max-width: var(--page-reading); margin: 0 auto; padding: var(--space-8) var(--space-5) var(--space-16); } /* عمود القراءة المسجّل (840، v2.25.0) — من naf-public.css */
   header.site { border-bottom:1px solid var(--border); padding:var(--space-4) 0; margin-bottom:var(--space-7);
                 display:flex; align-items:center; gap:var(--space-3); }
-  header.site picture, header.site img { height:calc(var(--spacing) * 9); width:auto; }
+  header.site img { height:calc(var(--spacing) * 9); width:auto; }
   header.site a { color: var(--primary); text-decoration:none; font-weight:700; }
   h1 { font-size:var(--text-3xl); line-height:1.4; margin: 0 0 var(--space-3); }
   .meta { color: var(--muted-foreground); font-size:var(--text-sm); margin-bottom:var(--space-6); }
@@ -223,7 +224,7 @@ ${opts.jsonLd ? `<script type="application/ld+json">${articleJsonLd({
 </style>
 </head>
 <body><div class="wrap">
-<header class="site"><picture><source srcset="/brand/naf-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="/brand/naf-mark.svg" alt="شعار ناف"></picture><a href="${escapeHtml(canonical.split('/').slice(0, -1).join('/') || '/')}">${escapeHtml(siteName)}</a></header>
+<header class="site"><img src="/brand/naf-mark.svg" alt="شعار ناف"><a href="${escapeHtml(canonical.split('/').slice(0, -1).join('/') || '/')}">${escapeHtml(siteName)}</a></header>
 ${body}
 </div></body></html>`;
 }

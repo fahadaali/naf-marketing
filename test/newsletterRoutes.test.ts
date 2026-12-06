@@ -142,14 +142,14 @@ describe('السمة والتخصيص عبر المسار', () => {
       theme_json: JSON.stringify({ heading: '#0B0B0B' }),
       blocks_json: JSON.stringify([
         { type: 'heading', text: 'ع', level: 2 },
-        { type: 'text', text: '{c:#FF0000|كلمة}', style: { background: '#EEEEEE' } },
+        { type: 'text', text: '{c:#B00000|كلمة}', style: { background: '#EEEEEE' } },
       ]),
     });
     const r = await call('GET', `/newsletters/${id}/preview`);
     expect(r.status).toBe(200);
     expect(r.json.html).toContain('color:#0B0B0B');
     expect(r.json.html).toContain('background:#EEEEEE');
-    expect(r.json.html).toContain('<span style="color:#FF0000">كلمة</span>');
+    expect(r.json.html).toContain('<span style="color:#B00000">كلمة</span>');
     expect(r.json.theme.heading).toBe('#0B0B0B');
   });
 
@@ -350,17 +350,19 @@ describe('الصفحة العامة', () => {
   it('مقالةٌ بسمةٍ مخصّصة تأخذ لوحتها كاملةً — لا نصف اختيار الكاتب', async () => {
     const id = (await call('POST', '/newsletters/from-template', { title: 'مخصّصة' })).json.id;
     await call('PATCH', `/newsletters/${id}`, {
-      theme_json: JSON.stringify({ cardBackground: '#101010', text: '#F5F5F5', heading: '#FFFFFF', width: 'narrow' }),
-      blocks_json: JSON.stringify([{ type: 'text', text: 'متن فاتح على سطح داكن' }]),
+      theme_json: JSON.stringify({ cardBackground: '#FFF8E7', text: '#2B2B2B', heading: '#111111', width: 'narrow' }),
+      blocks_json: JSON.stringify([{ type: 'text', text: 'متن على سطحٍ اختاره الكاتب' }]),
     });
     publish(id);
     const r = await page(db.prepare('SELECT slug FROM newsletters WHERE id = ?').get(id).slug);
     expect(r.status).toBe(200);
     expect(r.html).toContain('article-canvas');
-    expect(r.html).toContain('background:#101010');
-    expect(r.html).toContain('color:#F5F5F5');
+    // أرشيف النشرة فاتحٌ كلّه دائماً — CLAUDE.md §1، naf-terms.md «سمة النشرة»
+    expect(r.html).toContain('<html lang="ar" dir="rtl" class="naf-light">');
+    expect(r.html).toContain('background:#FFF8E7');
+    expect(r.html).toContain('color:#2B2B2B');
     // العنوان يأخذ لون العناوين من السمة، واللوحة تثبّت المخطط فاتحاً
-    expect(r.html).toContain('color:#FFFFFF');
+    expect(r.html).toContain('color:#111111');
     expect(r.html).toContain('color-scheme:light');
     expect(r.html).toContain('max-width:520px');
   });

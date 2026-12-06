@@ -158,6 +158,15 @@ export function hexColor(v: unknown): string {
   return s.toUpperCase();
 }
 
+/* ألوان السمة الافتراضية القديمة تُعدّ «غير مختارة» — naf-terms.md «سمة النشرة».
+   المحرّر كان يحفظ السمة كاملةً بقيمها الافتراضية، فخزّنت النشرات القديمة
+   الذهبيَّ وأخواته كأن كاتبها اختارها. القيمة المطابقة لقيمة مفتاحها القديمة
+   تماماً تُعامَل فارغة، مفتاحاً مفتاحاً، فتأخذ النشرة القيم المكتوبة الحالية. */
+const LEGACY_DEFAULTS: Partial<Record<keyof NewsletterTheme, string>> = {
+  pageBackground: '#E8EBED', cardBackground: '#FFFFFF', text: '#333333', heading: '#333333',
+  link: '#937133', buttonBackground: '#937133', buttonText: '#FFFFFF', border: '#D9D9D9',
+};
+
 export function parseTheme(json: string | null | undefined): NewsletterTheme {
   let raw: Record<string, unknown> = {};
   try {
@@ -168,7 +177,7 @@ export function parseTheme(json: string | null | undefined): NewsletterTheme {
   for (const k of ['pageBackground', 'cardBackground', 'text', 'heading', 'link',
     'buttonBackground', 'buttonText', 'border'] as const) {
     const c = hexColor(raw[k]);
-    if (c) t[k] = c;
+    if (c && c !== LEGACY_DEFAULTS[k]) t[k] = c;
   }
   if (['narrow', 'normal', 'wide'].includes(String(raw.width))) t.width = raw.width as NewsletterTheme['width'];
   if (['none', 'sm', 'md', 'full'].includes(String(raw.radius))) t.radius = raw.radius as RadiusStep;

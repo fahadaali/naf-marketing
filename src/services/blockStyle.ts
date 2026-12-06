@@ -153,6 +153,15 @@ const WEB_SIZE: Record<SizeStep, string> = {
   sm: 'var(--text-sm)', md: 'var(--text-base)', lg: 'var(--text-lg)', xl: 'var(--text-xl)',
 };
 
+/* ألوان السمة الافتراضية القديمة تُعدّ «غير مختارة» — naf-terms.md «سمة النشرة».
+   المحرّر كان يحفظ السمة كاملةً بقيمها الافتراضية، فخزّنت النشرات القديمة
+   الذهبيَّ وأخواته كأن كاتبها اختارها. القيمة المطابقة لقيمة مفتاحها القديمة
+   تماماً تُعامَل فارغة، مفتاحاً مفتاحاً، فتأخذ النشرة القيم المكتوبة الحالية. */
+const LEGACY_DEFAULTS: Partial<Record<keyof NewsletterTheme, string>> = {
+  pageBackground: '#E8EBED', cardBackground: '#FFFFFF', text: '#333333', heading: '#333333',
+  link: '#937133', buttonBackground: '#937133', buttonText: '#FFFFFF', border: '#D9D9D9',
+};
+
 export function parseTheme(json: string | null | undefined): NewsletterTheme {
   let raw: Record<string, unknown> = {};
   try {
@@ -165,7 +174,7 @@ export function parseTheme(json: string | null | undefined): NewsletterTheme {
     'buttonBackground', 'buttonText', 'border'] as const;
   for (const k of colorKeys) {
     const c = hexColor(raw[k]);
-    if (c) t[k] = c;
+    if (c && c !== LEGACY_DEFAULTS[k]) t[k] = c;
   }
   if (WIDTHS.includes(raw.width as NewsletterTheme['width'])) t.width = raw.width as NewsletterTheme['width'];
   if (RADII.includes(raw.radius as RadiusStep)) t.radius = raw.radius as RadiusStep;

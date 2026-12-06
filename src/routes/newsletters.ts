@@ -15,6 +15,7 @@ import { printDocument } from '../services/printDoc';
 import { buildArticlePdf } from '../services/pdf';
 import { queueNewsletter, newsletterStats, sendQueuedBatch, abResults, decideAbWinner, buildTestEmail } from '../services/newsletterSend';
 import { parseTheme } from '../services/blockStyle';
+import { firstChangedFailure } from '../services/newsletterContrast';
 import {
   builtinSummaries, builtinById, isBuiltinId, sanitizeBlocks, readTemplateFile, buildTemplateFile,
 } from '../services/newsletterTemplates';
@@ -78,6 +79,21 @@ newsletterRoutes.patch('/:id', async (c) => {
     'theme_json', 'masthead'];
   const sets: string[] = [];
   const binds: unknown[] = [];
+
+  /* ألوان الكاتب بيانات، والحفظ يُرفض إن قلّ تباين نصٍّ على سطحه عن 4.5:1
+     (CLAUDE.md §1، naf-terms.md «سمة النشرة»). ويُفحص الزوج الذي تغيّر
+     أحد لونيه في هذا الحفظ وحده: النشرة القديمة تُعفى حتى يتغيّر لون. */
+  if (b.theme_json !== undefined || b.blocks_json !== undefined) {
+    const cur = await c.env.DB.prepare('SELECT theme_json, blocks_json FROM newsletters WHERE id = ?')
+      .bind(id).first<{ theme_json: string | null; blocks_json: string | null }>();
+    const before = { theme: parseTheme(cur?.theme_json), blocks: parseBlocks(cur?.blocks_json ?? null) };
+    const after = {
+      theme: b.theme_json !== undefined ? parseTheme(b.theme_json as string | null) : before.theme,
+      blocks: b.blocks_json !== undefined ? parseBlocks(b.blocks_json as string | null) : before.blocks,
+    };
+    const bad = firstChangedFailure(before, after);
+    if (bad) return c.json({ error: bad.message, field: bad.field, block: bad.block }, 400);
+  }
 
   for (const k of allowed) {
     if (b[k] !== undefined) {
