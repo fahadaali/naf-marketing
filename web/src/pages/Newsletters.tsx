@@ -68,6 +68,7 @@ import { Textarea } from '../naf/ui/textarea';
 import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../naf/ui/table';
+import { useNotice } from '../naf/ui/notice';
 
 /* قيم قالب البريد الحرفية تعيش في `lib/newsletterTheme.ts` — نسخة طبق
    الأصل من src/services/emailTheme.ts و blockStyle.ts. لا يمكن استيراد
@@ -212,6 +213,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
   const [publicUrl, setPublicUrl] = useState('');
   const [preview, setPreview] = useState('');
   const [msg, setMsg] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   const [saving, setSaving] = useState(false);
   const [stats, setStats] = useState<any>(null);
   const [social, setSocial] = useState<any>(null);
@@ -283,7 +285,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
         blocks_json: JSON.stringify(blocks), theme_json: JSON.stringify(theme), ...extra,
       });
       // «تم الحفظ» من naf-terms.md §٤ — كانت «حُفظت»، وهي خارج القاموس.
-      setMsg('تم الحفظ');
+      notice.show('تم الحفظ', 'success');
       // بدونها يبقى dirty مرفوعاً بعد الحفظ اليدوي، فيُطلق المؤقّت حفظاً
       // ثانياً بلا تغيير ويكتب «تم الحفظ تلقائياً» فوق «تم الحفظ».
       setDirty(false);
@@ -292,7 +294,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
       const d = await api.get(`/newsletters/${id}`);
       setNl(d.newsletter);
       setPublicUrl(d.public_url || '');
-    } catch (e: any) { setMsg(e.message); } finally { setSaving(false); }
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setSaving(false); }
   }
 
   /* ===== الحفظ التلقائي =====
@@ -334,7 +336,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
       /* السمة من ردّ الخادم لا من حالة الواجهة: هي التي مرّت على
          `parseTheme` هناك، فما يُعرض هو ما سيُرسل فعلاً. */
       if (d.theme) setPreviewTheme(d.theme);
-    } catch (e: any) { setMsg(e.message); }
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function sendTest(email: string) {
@@ -342,8 +344,8 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
     if (!email.trim()) return setTestErr('أدخل بريداً للاختبار');
     setTestErr('');
     setTesting(false);
-    try { await save(); await api.post(`/newsletters/${id}/test`, { email: email.trim() }); setMsg('أُرسلت رسالة الاختبار'); }
-    catch (e: any) { setMsg(e.message); }
+    try { await save(); await api.post(`/newsletters/${id}/test`, { email: email.trim() }); notice.show('أُرسلت رسالة الاختبار', 'success'); }
+    catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function sendAll() {
@@ -355,21 +357,21 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
     try {
       await save();
       const d = await api.post(`/newsletters/${id}/send`);
-      setMsg(`بدأ الإرسال، ويكتمل تدريجياً. المشتركون: ${isolate(d.queued)}`);
+      notice.show(`بدأ الإرسال، ويكتمل تدريجياً. المشتركون: ${isolate(d.queued)}`, 'success');
       const r = await api.get(`/newsletters/${id}`);
       setNl(r.newsletter);
       loadStats();
-    } catch (e: any) { setMsg(e.message); }
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function loadSocial() {
     try { await save(); setSocial(await api.get(`/newsletters/${id}/social`)); }
-    catch (e: any) { setMsg(e.message); }
+    catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function publishSocial() {
     const platforms = Object.keys(socialPick).filter((p) => socialPick[p]);
-    if (!platforms.length) return setMsg('اختر منصة واحدة على الأقل');
+    if (!platforms.length) return notice.show('اختر منصة واحدة على الأقل', 'error');
     if (!await confirmDialog({
       title: 'النشر على التواصل',
       description: (
@@ -389,19 +391,19 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
       // أسماء المنصات لا مفاتيحها — كانت الرسالة تقول «نُشر على x، linkedin»
       const okAll = d.results.filter((r: any) => r.ok).map((r: any) => platformLabel(r.platform));
       const bad = d.results.filter((r: any) => !r.ok);
-      setMsg(bad.length ? `نُشر: ${okAll.join('، ') || 'لا شيء'} · فشل: ${bad.map((b: any) => platformLabel(b.platform) + ' (' + b.error + ')').join('، ')}`
-                        : `نُشر على ${okAll.join('، ')}`);
-    } catch (e: any) { setMsg(e.message); }
+      notice.show(bad.length ? `نُشر: ${okAll.join('، ') || 'لا شيء'} · فشل: ${bad.map((b: any) => platformLabel(b.platform) + ' (' + b.error + ')').join('، ')}`
+                        : `نُشر على ${okAll.join('، ')}`, bad.length ? 'error' : 'success');
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function decideAb(winner?: 'a' | 'b') {
     try {
       const d = await api.post(`/newsletters/${id}/ab/decide`, winner ? { winner } : {});
-      setMsg(`اعتُمد العنوان ${d.winner === 'b' ? '(ب)' : '(أ)'} لبقية القائمة`);
+      notice.show(`اعتُمد العنوان ${d.winner === 'b' ? '(ب)' : '(أ)'} لبقية القائمة`, 'success');
       const r = await api.get(`/newsletters/${id}`);
       setNl(r.newsletter);
       loadStats();
-    } catch (e: any) { setMsg(e.message); }
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function remove() {
@@ -450,8 +452,8 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
       setExporting(false);
       if (fmt === 'print') window.open(`/api/newsletters/${id}/print`, '_blank', 'noopener');
       else window.location.href = `/api/newsletters/${id}/export.${fmt}`;
-      setMsg('تم التصدير');
-    } catch (e: any) { setMsg(e.message); }
+      notice.show('تم التصدير', 'success');
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   /* التدقيق يحفظ أولاً: المدقّق يقرأ الكتل من الخادم، ونصٌّ لم يُحفظ
@@ -463,28 +465,28 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
       await save();
       const d = await api.post(`/newsletters/${id}/proofread`);
       setProof(d.notes || []);
-      if (!(d.notes || []).length) setMsg('لا ملاحظات على النصّ');
-    } catch (e: any) { setMsg(e.message); } finally { setProofing(false); }
+      if (!(d.notes || []).length) notice.show('لا ملاحظات على النصّ', 'success');
+    } catch (e: any) { notice.show(e.message, 'error'); } finally { setProofing(false); }
   }
 
   async function schedule(iso: string) {
     try {
       await save(); // المحتوى أولاً — نشرة تُجدول بمحتوى قديم تُرسله قديماً
       await api.post(`/newsletters/${id}/schedule`, { scheduled_at: iso });
-      setMsg('تم جدولة الإرسال');
+      notice.show('تم جدولة الإرسال', 'success');
       setScheduling(false);
       const d = await api.get(`/newsletters/${id}`);
       setNl(d.newsletter);
-    } catch (e: any) { setMsg(e.message); }
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function cancelSchedule() {
     try {
       await api.post(`/newsletters/${id}/schedule/cancel`);
-      setMsg('تم إلغاء الجدولة');
+      notice.show('تم إلغاء الجدولة', 'success');
       const d = await api.get(`/newsletters/${id}`);
       setNl(d.newsletter);
-    } catch (e: any) { setMsg(e.message); }
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   if (!nl) return <p className="muted">جارٍ التحميل…</p>;
@@ -499,7 +501,8 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
         actions={
           <>
             <AutosaveState state={auto} />
-            {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+            {notice.view}
+            {msg && <FieldMessage tone="error">{msg}</FieldMessage>}
             <Button variant="outline" disabled={proofing} onClick={proofread}>
               <SpellCheck size={20} /> {proofing ? 'جارٍ التدقيق…' : 'تدقيق لغوي'}
             </Button>
@@ -628,7 +631,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                 if (recovered.theme) setTheme(recovered.theme);
                 setRecovered(null);
                 setDirty(true); // تُحفظ تلقائياً بعد لحظة، فتصل الخادم هذه المرة
-                setMsg('تمت الاستعادة');
+                notice.show('تمت الاستعادة', 'success');
               }}
             >
               استعادة
