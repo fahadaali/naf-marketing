@@ -1,7 +1,7 @@
 import { isolate, formatCount, COUNT_FORMS } from '../lib/format';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { RefreshCw, Sparkles, FilePlus2 } from 'lucide-react';
+import { RefreshCw, Sparkles, FilePlusCorner } from 'lucide-react';
 import { api, formatRiyadh } from '../api';
 import { useAuth } from '../auth';
 import { Button } from '../naf/ui/button';
@@ -88,7 +88,7 @@ export default function News() {
               ) : can('draft.edit') ? (
                 <>
                   <Button variant="outline" disabled={!!busy} onClick={() => toDraft(n, false)}>
-                    <FilePlus2 size={20} /> تحويل إلى مسودة
+                    <FilePlusCorner size={20} /> تحويل إلى مسودة
                   </Button>
                   {can('ai.generate') && (
                     <Button disabled={busy === n.id} onClick={() => toDraft(n, true)}>

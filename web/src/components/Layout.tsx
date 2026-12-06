@@ -8,7 +8,7 @@ import {
   Target,
   ListChecks,
   Newspaper,
-  BarChart3,
+  ChartColumn,
   MessageCircle,
   Settings,
   Search,
@@ -117,7 +117,7 @@ function ShellBody({ children }: { children: ReactNode }) {
       { to: '/queue', label: 'طابور الاعتماد', icon: ListChecks, show: can('content.review') },
       { to: '/news', label: 'خلاصة الأخبار', icon: Newspaper },
     ],
-    measurement: [{ to: '/analytics', label: 'التحليلات', icon: BarChart3, show: can('analytics.view') }],
+    measurement: [{ to: '/analytics', label: 'التحليلات', icon: ChartColumn, show: can('analytics.view') }],
     communication: [
       { to: '/comments', label: 'التعليقات والرسائل', icon: MessageCircle, show: can('comments.manage') },
       { to: '/newsletters', label: 'النشرات والمقالات', icon: Mails, show: can('newsletter.manage') },

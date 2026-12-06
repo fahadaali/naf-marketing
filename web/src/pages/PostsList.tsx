@@ -1,7 +1,5 @@
 import { isolate, formatDate, formatNumber, formatCount, COUNT_FORMS } from '../lib/format';
 
-// إزاحة الرياض الثابتة (+3 بلا توقيت صيفي) — كما في api.ts
-const RIYADH_OFFSET = 3 * 60 * 60 * 1000;
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -10,14 +8,14 @@ import {
   Search,
   LayoutGrid,
   Table2,
-  GanttChart,
+  ChartNoAxesGantt,
   Grid3x3,
   Import,
   FileOutput,
   FolderInput,
   ArrowUpDown,
   ChevronDown,
-  CheckSquare,
+  SquareCheckBig,
 } from 'lucide-react';
 import { api, STATUS_LABELS, STATUS_BADGE, SOURCE_LABELS, FORMAT_LABELS, IDEA_NO_TEXT, formatRiyadh, displayStatus } from '../api';
 import StatusBadge from '../components/StatusBadge';
@@ -361,7 +359,7 @@ export default function ContentManagement() {
             options={[
               { value: 'table', label: 'جدول', icon: Table2 },
               { value: 'kanban', label: 'كانبان', icon: LayoutGrid },
-              { value: 'gantt', label: 'جانت', icon: GanttChart },
+              { value: 'gantt', label: 'جانت', icon: ChartNoAxesGantt },
               { value: 'workload', label: 'حجم العمل', icon: Grid3x3 },
             ]}
           />
@@ -387,7 +385,7 @@ export default function ContentManagement() {
       {/* شريط الإجراءات المجمّعة */}
       {sel.size > 0 && (
         <div className="bulkbar">
-          <CheckSquare size={16} />
+          <SquareCheckBig size={16} />
           <span>محدّد: {sel.size}</span>
           <div className="spacer" />
           {can('content.schedule') && <Button variant="outline" onClick={() => setShowAssign(true)}><FolderInput size={20} /> نقل إلى حملة</Button>}
@@ -579,7 +577,7 @@ function GanttView({ rows, navigate }: any) {
   const step = Math.max(1, Math.ceil(days / 8));
   for (let d = 0; d <= days; d += step) {
     const t = min + d * 24 * 3600 * 1000;
-    ticks.push({ left: pct(t), label: formatDate(new Date(t + RIYADH_OFFSET)) });
+    ticks.push({ left: pct(t), label: formatDate(new Date(t)) });
   }
   const todayLeft = pct(Date.now());
 

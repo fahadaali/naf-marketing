@@ -20,7 +20,7 @@ import {
   Image as ImageIcon,
   Video,
   LayoutTemplate,
-  History,
+  RotateCcwClock,
   RefreshCw,
 } from 'lucide-react';
 import { Alert } from '../naf/ui/alert';
@@ -718,7 +718,7 @@ export default function Editor() {
                 <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>{formatCount(versions.length, COUNT_FORMS.version)}</span>
               </div>
               <Button variant="outline" style={{ marginTop: 'var(--space-2)' }} onClick={() => setShowVersions(true)}>
-                <History size={20} /> عرض واستعادة
+                <RotateCcwClock size={20} /> عرض واستعادة
               </Button>
             </Card>
           )}
@@ -1295,7 +1295,7 @@ function VersionsModal({
               <div className="spacer" />
               {confirmId !== v.id && (
                 <Button variant="outline" onClick={() => setConfirmId(v.id)}>
-                  <History size={20} /> استعادة
+                  <RotateCcwClock size={20} /> استعادة
                 </Button>
               )}
             </div>

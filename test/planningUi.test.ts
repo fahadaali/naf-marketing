@@ -9,6 +9,7 @@ import {
   canDropOnDay,
 } from '../web/src/planning';
 import { FORMAT_LABELS } from '../web/src/api';
+import { formatDate } from '../web/src/lib/format';
 import { FORMAT_TYPE, PILLAR_MAX as SERVER_PILLAR_MAX } from '../src/services/planning';
 
 describe('الأشكال والحدود بين الخادم والواجهة', () => {
@@ -42,9 +43,10 @@ describe('planFromPost وplanPayload', () => {
       .toMatchObject({ planned_platforms: ['x'], brief: 'فكرة' });
   });
 
-  it('dayDate يومٌ محلّيّ بلا إزاحة', () => {
-    const d = dayDate('2026-11-03');
-    expect([d.getFullYear(), d.getMonth() + 1, d.getDate()]).toEqual([2026, 11, 3]);
+  it('dayDate يحمل اليوم نفسه بتوقيت الرياض أيّاً كان توقيت الجهاز', () => {
+    // naf-format يقرأ بتوقيت الرياض منذ v2.22.1، فالاختبار على ما يُعرض لا على getDate()
+    expect(formatDate(dayDate('2026-11-03'))).toBe('2026/11/03');
+    expect(formatDate(dayDate('2026-01-01'))).toBe('2026/01/01');
   });
 });
 
@@ -216,5 +218,16 @@ describe('نقل يوم النشر المستهدف بالسحب', () => {
   it('لا نقل إلى اليوم نفسه ولا إلى يومٍ مضى', () => {
     expect(canDropOnDay('2026-10-12', '2026-10-12', today)).toBe(false);
     expect(canDropOnDay('2026-10-12', '2026-10-07', today)).toBe(false);
+  });
+});
+
+describe('formatRiyadh — بتوقيت الرياض بلا إزاحة مكرّرة (naf-format v2.22.1)', () => {
+  it('الحادية عشرة ليلاً بالرياض تبقى في يومها، والساعة كما هي', async () => {
+    const { formatRiyadh } = await import('../web/src/api');
+    const plain = (s: string) => s.replace(/[⁦-⁩]/g, '');
+    // 20:00 UTC = 23:00 الرياض
+    expect(plain(formatRiyadh('2026-12-05T20:00:00Z'))).toBe('2026/12/05 23:00');
+    // 21:30 UTC = 00:30 من اليوم التالي بالرياض
+    expect(plain(formatRiyadh('2026-12-05T21:30:00Z'))).toBe('2026/12/06 00:30');
   });
 });

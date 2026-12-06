@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   LayoutTemplate,
-  FilePlus2,
+  FilePlusCorner,
   Import,
-  FileJson,
-  FileCode2,
+  FileBraces,
+  FileCodeCorner,
   Trash2,
   Save,
   FileOutput,
@@ -142,7 +142,7 @@ export function NewNewsletterModal({
         <Label>البداية</Label>
         <div className="grid cols-2" style={{ gap: 'var(--space-2)', alignItems: 'stretch' }}>
           <button type="button" className="tpl-card" aria-pressed={pick === ''} onClick={() => setPick('')}>
-            <span className="tpl-name"><FilePlus2 size={16} /> البدء من الصفر</span>
+            <span className="tpl-name"><FilePlusCorner size={16} /> البدء من الصفر</span>
             <span className="tpl-desc">نشرة بلا كتل — تبنيها بنفسك من شريط الكتل.</span>
           </button>
 
@@ -184,9 +184,9 @@ export function NewNewsletterModal({
           <Import size={20} /> استيراد قالب
         </Button>
         <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>
-          <span className="icon-text"><FileJson size={16} /> ملف قالب ناف</span>
+          <span className="icon-text"><FileBraces size={16} /> ملف قالب ناف</span>
           {' · '}
-          <span className="icon-text"><FileCode2 size={16} /> قالب HTML خارجي</span>
+          <span className="icon-text"><FileCodeCorner size={16} /> قالب HTML خارجي</span>
         </span>
         <input
           ref={fileRef}

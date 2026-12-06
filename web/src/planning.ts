@@ -70,9 +70,10 @@ export function monthCells(ym: YearMonth): { day: number | null; ymd: string | n
   return cells;
 }
 
-/** تاريخٌ محلّيّ يحمل اليوم نفسه، لدوالّ `naf-format` التي تقرأ بالتوقيت المحلّي. */
+/** لحظة ظهر اليوم نفسه بتوقيت الرياض — `naf-format` يقرأ كل تاريخ بتوقيت الرياض
+    منذ v2.22.1، والظهر يُبقي اليوم يومه أيّاً كان توقيت الجهاز. */
 export function localDateOf({ year, month }: YearMonth, day = 1): Date {
-  return new Date(year, month - 1, day);
+  return new Date(Date.UTC(year, month - 1, day, 9));
 }
 
 /** يومٌ بعد `n` يوماً (أو قبلها بسالب)، بحساب UTC فلا يتأثّر بتوقيت الجهاز. */
@@ -330,10 +331,11 @@ export function planPayload(d: PlanDraft) {
   };
 }
 
-/** تاريخٌ محلّيّ ليومٍ 'YYYY-MM-DD'، لدوالّ `naf-format` التي تقرأ بالتوقيت المحلّي. */
+/** لحظة ظهر اليوم 'YYYY-MM-DD' بتوقيت الرياض، لدوالّ `naf-format` التي تقرأ بتوقيت
+    الرياض منذ v2.22.1 — فلا ينتقل اليوم إلى سابقه على جهازٍ شرقَ الرياض. */
 export function dayDate(ymd: string): Date {
   const [y, m, d] = ymd.split('-').map(Number);
-  return new Date(y, m - 1, d);
+  return new Date(Date.UTC(y, m - 1, d, 9));
 }
 
 /** حدّ طول اسم السلسلة — يطابق `PILLAR_MAX` في `src/services/planning.ts`. */
