@@ -487,7 +487,7 @@ async function computeOperations(env: Env, p: Period, written?: Written): Promis
 }
 
 /* ============================================================
-   الطبقات الرابعة والخامسة والسادسة والسابعة — من مرآة إدارة الشركة
+   الطبقات الرابعة والخامسة والسادسة والسابعة — من مرآة إدارة العملاء
    ============================================================ */
 
 async function settingList(env: Env, key: string): Promise<string[]> {
@@ -977,7 +977,7 @@ export type MetricReading = MetricDefinition & {
    بياناتٍ يقوم — ومنها يُعرف أمربوطٌ هو أم لا:
 
      provider — لقطات مزوّد النشر وصندوقه (`computeSocial` و`computeInbox`)
-     crm      — مرآة منصة إدارة الشركة، ومنها كلُّ ما يُقسم على العملاء أو الإيراد
+     crm      — مرآة منصة إدارة العملاء، ومنها كلُّ ما يُقسم على العملاء أو الإيراد
      email    — إرسال النشرات: الفتح والنقر لا يُقاسان إلا على إرسالٍ وقع
      internal — بيانات المنصة نفسها: الجدولة والاعتماد وسجلّ المشتركين
      entered  — قيمٌ تُدخَل باليد: الإنفاق الإعلاني وإجمالي المتابعين
@@ -1009,7 +1009,7 @@ export const AUTO_SOURCE: Record<string, AutoSource> = {
   first_reply_rate: 'provider',
   first_response_minutes: 'provider',
 
-  // مسار البيع والإيراد والاحتفاظ — مرآة منصة إدارة الشركة
+  // مسار البيع والإيراد والاحتفاظ — مرآة منصة إدارة العملاء
   leads: 'crm',
   leads_by_source: 'crm',
   mql: 'crm',

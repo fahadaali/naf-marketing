@@ -156,7 +156,7 @@ describe('حال ربط المؤشر', () => {
     expect((await find(manual))?.connected).toBe(true);
   });
 
-  it('المحتسب من المرآة يتبع منصة إدارة الشركة', async () => {
+  it('المحتسب من المرآة يتبع منصة إدارة العملاء', async () => {
     expect((await find('mql'))?.connected).toBe(false);
     enable('crm');
     expect((await find('mql'))?.connected).toBe(true);

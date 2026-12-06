@@ -94,7 +94,7 @@ export const REFERENCE_LABELS = {
 } as const;
 
 export const INTEGRATION_LABELS: Record<string, string> = {
-  crm: 'منصة إدارة الشركة',
+  crm: 'منصة إدارة العملاء',
   social: 'مزوّد النشر',
   web_analytics: 'تحليلات الموقع',
   search_console: 'أدوات مشرفي المواقع',
