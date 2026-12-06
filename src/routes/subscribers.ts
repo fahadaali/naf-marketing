@@ -44,7 +44,7 @@ subscriberRoutes.post('/', async (c) => {
   if (!EMAIL_RE.test(email)) return c.json({ error: 'البريد الإلكتروني غير صالح' }, 400);
 
   /* الإضافة اليدوية لا تحدّث صفّاً قائماً بصمت، ولا تُعيد من ألغى اشتراكه:
-     الإلغاء موافقةٌ سحبها صاحبها، ولا يعيدها غيره (naf-terms.md، v2.36.0).
+     الإلغاء موافقةٌ سحبها صاحبها، ولا يعيدها غيره (naf-terms.md، v2.43.1).
      وكانت تُعيده «نشطاً» بلا علمه. */
   const existing = await c.env.DB.prepare('SELECT status FROM subscribers WHERE email = ?')
     .bind(email).first<{ status: string }>();
