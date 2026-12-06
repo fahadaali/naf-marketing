@@ -33,3 +33,54 @@ export function isolate(value: string | number): string {
 export function formatDecimal(value: number): string {
   return PERCENT_FORMAT.format(value)
 }
+
+/* التاريخ والوقت بتوقيت الرياض — للتقارير والتنبيهات التي يبنيها الخادم.
+   ‎setTimeZone‎ والهجري لا يلزمان الخادم اليوم فلم يُنقلا. */
+
+export const DEFAULT_TIME_ZONE = "Asia/Riyadh"
+
+let partsFormat = makePartsFormat(DEFAULT_TIME_ZONE)
+
+function makePartsFormat(zone: string): Intl.DateTimeFormat {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: zone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  })
+}
+
+function toDate(value: Date | string | number): Date {
+  return value instanceof Date ? value : new Date(value)
+}
+
+interface ZonedParts {
+  year: string
+  month: string
+  day: string
+  hour: string
+  minute: string
+}
+
+/** أجزاء التاريخ والوقت في التوقيت المعتمد، بخانتين للشهر واليوم والساعة والدقيقة. */
+function zoned(value: Date | string | number): ZonedParts {
+  const parts = partsFormat.formatToParts(toDate(value))
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? ""
+  return { year: get("year"), month: get("month"), day: get("day"), hour: get("hour"), minute: get("minute") }
+}
+
+/** ميلادي: "2026/07/26" */
+export function formatDate(value: Date | string | number): string {
+  const { year, month, day } = zoned(value)
+  return `${year}/${month}/${day}`
+}
+
+/** نظام ٢٤ ساعة: "14:30" */
+export function formatTime(value: Date | string | number): string {
+  const { hour, minute } = zoned(value)
+  return `${hour}:${minute}`
+}

@@ -10,6 +10,7 @@ import {
   adaptImage, frameImage, imageDims,
 } from '../services/mediaSpecs';
 import type { PublishMedia } from '../adapters/provider';
+import { isolate } from '../lib/format';
 
 export const mediaRoutes = new Hono<{ Bindings: Env; Variables: Variables }>();
 
@@ -331,7 +332,7 @@ mediaRoutes.post('/:id/generate', requirePermission('ai.generate'), async (c) =>
     let base64: string | undefined;
     if (canVision) {
       if ((asset.size || 0) > 5 * 1024 * 1024) {
-        return c.json({ error: 'حجم الملف كبير على التحليل (الحد ٥ ميغابايت)' }, 400);
+        return c.json({ error: `حجم الملف كبير على التحليل (الحد ${isolate(5)} ميغابايت)` }, 400);
       }
       const object = await c.env.MEDIA.get(asset.r2_key);
       if (!object) return c.json({ error: 'الملف غير موجود في التخزين' }, 404);

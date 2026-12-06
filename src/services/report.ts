@@ -4,6 +4,7 @@ import { isConfigured, getMgmtProjectId, createAttachment, getRootVaultId, ensur
 import { readBoard, readLayer } from './metrics';
 import { periodOf } from './period';
 import { customPlatformLabels, noteForDisplay, platformName } from '../platformLabels';
+import { formatDate, formatTime } from '../lib/format';
 
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const REPORT_FOLDER = 'تقارير الأداء الأسبوعية (آلي)';
@@ -48,7 +49,11 @@ const UNIT_AR: Record<string, string> = {
 function riyadh(iso: string | null): string {
   if (!iso) return '';
   try {
-    return new Intl.DateTimeFormat('ar-SA-u-nu-latn', { timeZone: 'Asia/Riyadh', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
+    // من naf-format: الميلادي المعتمد ونظام ٢٤ ساعة بتوقيت الرياض (CLAUDE.md §8).
+    // كان ‎ar-SA … timeStyle:'short'‎ يكتب «8:00 ص».
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    return `${formatDate(d)} ${formatTime(d)}`;
   } catch { return iso; }
 }
 

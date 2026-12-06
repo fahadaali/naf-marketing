@@ -211,8 +211,8 @@ describe('النشر عبر Ayrshare', () => {
 
     await runDuePublishes(env);
     expect(row(db, 'sch_p9_instagram')).toMatchObject({ status: 'failed' });
-    expect(row(db, 'sch_p9_instagram').error).toMatch(/9\.0 ميغابايت.*8\.0 ميغابايت/);
-    expect(row(db, 'sch_p9_x').error).toMatch(/5\.0 ميغابايت/);
+    expect(row(db, 'sch_p9_instagram').error).toMatch(/\u20689\u2069 ميغابايت.*\u20688\u2069 ميغابايت/);
+    expect(row(db, 'sch_p9_x').error).toMatch(/\u20685\u2069 ميغابايت/);
     // حدّ فيسبوك ١٠ ميغابايت: تُرفع وتُنشر
     expect(row(db, 'sch_p9_facebook')).toMatchObject({ status: 'published' });
     expect(calls.filter((c) => c.key === 'GET /media/uploadUrl')).toHaveLength(1);
