@@ -197,6 +197,10 @@ export const ssoGuard: MiddlewareHandler<Bindings> = async (c, next) => {
   const result = await authenticate(c.req.raw, c.env, ssoConfig(c.env));
   if (result.response) return result.response;
   if (result.claims?.sub) c.set('sub', result.claims.sub);
+  // المطالبات كاملةً كما يضعها `honoMiddleware` في الحزمة (`c.get('claims')`)،
+  // ومنها `picture` لقائمة الحساب. لا تُخزَّن في جدول الأعضاء: الرمز يتجدّد
+  // كل ربع ساعة فتصل الصورة الجديدة معه.
+  if (result.claims) c.set('claims', result.claims);
   // المظهر في حمولة الرمز (docs/naf-appearance.md) — naf-auth يمرّر الحمولة كاملة.
   if (result.claims && 'appearance' in result.claims) c.set('appearance', result.claims.appearance);
   await next();
