@@ -1,4 +1,4 @@
-/* من سجلّ ناف: fahadaali/naf-ui#v2.36.0 — العنصر «date-picker».
+/* من سجلّ ناف: fahadaali/naf-ui#v2.43.1 — العنصر «date-picker».
    منقول كما هو عدا مسارات الاستيراد المحلية. لا تعدّل هذا الملف —
    أي تغيير يحدث في السجلّ أولاً ثم يُنقل إلى المنصات الخمس. */
 
@@ -72,8 +72,9 @@ export function parseTime24(input: string): string | null {
     h = Number(match[1])
     m = Number(match[2])
   } else if ((match = /^(\d{3,4})$/.exec(s))) {
-    h = Number(match[1].slice(0, -2))
-    m = Number(match[1].slice(-2))
+    const digits = match[1] ?? ""
+    h = Number(digits.slice(0, -2))
+    m = Number(digits.slice(-2))
   } else if ((match = /^(\d{1,2})$/.exec(s))) {
     h = Number(match[1])
     m = 0
