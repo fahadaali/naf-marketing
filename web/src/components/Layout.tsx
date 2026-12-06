@@ -97,7 +97,7 @@ function useRailPlatforms(): RailPlatform[] {
 }
 
 function ShellBody({ children }: { children: ReactNode }) {
-  const { user, center, platform, theme, setTheme, logout, can } = useAuth();
+  const { user, center, platform, picture, theme, setTheme, logout, can } = useAuth();
   const platforms = useRailPlatforms();
   // «كل المنصات» جذرُ المركز. بلا مركز لا تُعرض (homeHref فارغ).
   const platformsHref = center ? `${center.replace(/\/+$/, '')}/` : null;
@@ -195,6 +195,7 @@ function ShellBody({ children }: { children: ReactNode }) {
               name={user?.name}
               email={user?.email}
               role={user ? ROLE_LABELS[user.role_name] : undefined}
+              avatarUrl={picture ?? undefined}
               theme={theme}
               onThemeChange={setTheme}
               onLogout={() => logout()}

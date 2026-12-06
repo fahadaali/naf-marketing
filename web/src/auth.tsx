@@ -22,6 +22,8 @@ type AuthState = {
   center: string | null;
   /** معرّف المنصة لدى المركز (`PLATFORM_ID`) — يعلّمها شريط المنصات بأنها الحالية. */
   platform: string | null;
+  /** صورة العضو من رمز المركز (`picture`) — null حين لا صورة له. */
+  picture: string | null;
   /** الوضع كما في حساب القارئ في naf-id — يُمرَّر إلى AccountMenu. */
   theme: ThemeChoice;
   /** يطبّق الوضع فوراً ثم يكتبه في الحساب. لا نسخة تُحفظ في المنصة. */
@@ -39,6 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [permissions, setPermissions] = useState<Record<string, boolean>>({});
   const [center, setCenter] = useState<string | null>(null);
   const [platform, setPlatform] = useState<string | null>(null);
+  const [picture, setPicture] = useState<string | null>(null);
   // يبدأ بما طبّقه سطر الإقلاع من نسخة المتصفّح، ثم يغلبه ما في الحساب.
   const [appearance, setAppearance] = useState<AppearancePrefs>(() => readCachedAppearance());
   const appearanceRef = useRef(appearance);
@@ -89,6 +92,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setPermissions(me.permissions || {});
       setCenter(me.center || null);
       setPlatform(me.platform || null);
+      setPicture(me.picture ?? null);
       // الحقل `appearance` في رمز المركز ← parseAppearance ← applyAppearance،
       // قبل أن يُرسم الهيكل (يُرسم بعد انتهاء التحميل). ورمزٌ بلا الحقل
       // يُقرأ حسابه من المركز مباشرةً.
@@ -143,7 +147,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const can = (key: string) => !!permissions[key];
 
   return (
-    <AuthContext.Provider value={{ user, permissions, center, platform, theme: appearance.theme, setTheme, loading, refresh, logout, can }}>
+    <AuthContext.Provider value={{ user, permissions, center, platform, picture, theme: appearance.theme, setTheme, loading, refresh, logout, can }}>
       {children}
     </AuthContext.Provider>
   );
