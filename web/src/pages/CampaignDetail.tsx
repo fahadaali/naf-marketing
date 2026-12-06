@@ -38,6 +38,7 @@ import { PageHeader } from '../naf/ui/page-header';
 import { Card } from '../naf/ui/card';
 import { SegmentedControl } from '../naf/ui/segmented-control';
 import { StatCard } from '../naf/ui/stat-card';
+import { useNotice } from '../naf/ui/notice';
 
 /* صفحة الحملة.
 
@@ -69,6 +70,7 @@ export default function CampaignDetail() {
   const [rejecting, setRejecting] = useState<any>(null);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
   // نافذة «منصات التواصل» لمحتوى معتمد أو مجدول أو منشور
   const [platformsFor, setPlatformsFor] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
@@ -114,9 +116,9 @@ export default function CampaignDetail() {
     setErr(''); setMsg('');
     try {
       await api.patch(`/campaigns/${id}`, { status: to });
-      setMsg(to === 'archived' ? 'تمت أرشفة الحملة' : 'تم تحديث الحملة');
+      notice.show(to === 'archived' ? 'تمت أرشفة الحملة' : 'تم تحديث الحملة', 'success');
       load();
-    } catch (e: any) { setErr(e.message); }
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function duplicate() {
@@ -124,16 +126,16 @@ export default function CampaignDetail() {
     try {
       const r = await api.post(`/campaigns/${id}/duplicate`, {});
       navigate(`/campaigns/${r.id}`);
-    } catch (e: any) { setErr(e.message); }
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function unlink(postId: string) {
     setErr('');
     try {
       await api.del(`/campaigns/${id}/posts/${postId}`);
-      setMsg('تم فصل المحتوى عن الحملة');
+      notice.show('تم فصل المحتوى عن الحملة', 'success');
       load();
-    } catch (e: any) { setErr(e.message); }
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   // نقل بطاقةٍ بين أعمدة المحتوى — الحارس نفسه الذي تستعمله قائمة المحتوى.
@@ -147,9 +149,9 @@ export default function CampaignDetail() {
       return;
     }
     if (!action) {
-      setErr(from === 'idea' && toCol === 'pending_marketing'
+      notice.show(from === 'idea' && toCol === 'pending_marketing'
         ? IDEA_NO_TEXT
-        : 'انتقال غير مسموح — تُدار الجدولة والنشر من المحرر، ولا يمكن تجاوز مراحل الاعتماد.');
+        : 'انتقال غير مسموح — تُدار الجدولة والنشر من المحرر، ولا يمكن تجاوز مراحل الاعتماد.', 'error');
       return;
     }
     if (action === 'reject') { setRejecting({ post, toCol }); return; }
@@ -161,10 +163,10 @@ export default function CampaignDetail() {
     setPosts((ps) => ps.map((p) => (p.id === post.id ? { ...p, status: target } : p)));
     try {
       await api.post(`/posts/${post.id}/action`, { action, note });
-      setMsg('تم نقل المحتوى');
+      notice.show('تم نقل المحتوى', 'success');
       load();
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
       load();
     }
   }
@@ -245,6 +247,7 @@ export default function CampaignDetail() {
 
       {campaign.objective && <p className="muted">{campaign.objective}</p>}
 
+      {notice.view}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
 
@@ -317,7 +320,7 @@ export default function CampaignDetail() {
         <CampaignForm
           campaign={campaign}
           onClose={() => setShowEdit(false)}
-          onSaved={() => { setShowEdit(false); setMsg('تم تحديث الحملة'); load(); }}
+          onSaved={() => { setShowEdit(false); notice.show('تم تحديث الحملة', 'success'); load(); }}
         />
       )}
 
@@ -327,7 +330,7 @@ export default function CampaignDetail() {
           onClose={() => setShowAdd(false)}
           onDone={(n) => {
             setShowAdd(false);
-            setMsg(`تم ربط المحتوى بالحملة — ${isolate(n)}`);
+            notice.show(`تم ربط المحتوى بالحملة — ${isolate(n)}`, 'success');
             load();
           }}
         />

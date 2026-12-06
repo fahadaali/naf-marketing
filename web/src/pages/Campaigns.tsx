@@ -35,6 +35,7 @@ import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '.
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../naf/ui/dropdown-menu';
 import { FilterChip } from '../naf/ui/filter-chip';
 import { SegmentedControl } from '../naf/ui/segmented-control';
+import { useNotice } from '../naf/ui/notice';
 
 /* قائمة الحملات.
 
@@ -79,6 +80,7 @@ export default function Campaigns() {
   const [showNew, setShowNew] = useState(false);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const notice = useNotice(); // نجاح الفعل وخطؤه رسالةٌ عابرة — naf-notice، naf-terms §٤
 
   function load() {
     // بلا معالجةٍ للخطأ يُقرأ الفشل «لا حملات» — وهما حالتان مختلفتان تماماً.
@@ -152,23 +154,23 @@ export default function Campaigns() {
       try { await api.patch(`/campaigns/${c.id}`, { status: 'archived' }); ok++; } catch { /* يُحصى ما نجح */ }
     }
     setSel(new Set());
-    setMsg(ok === targets.length ? 'تمت أرشفة الحملة' : `تمت أرشفة ${isolate(ok)} من ${isolate(targets.length)}`);
+    notice.show(ok === targets.length ? 'تمت أرشفة الحملة' : `تمت أرشفة ${isolate(ok)} من ${isolate(targets.length)}`, 'success');
     load();
   }
 
   async function onMoveStatus(campaign: Campaign, to: string) {
     setErr(''); setMsg('');
     if (!campaign.allowed_transitions.includes(to)) {
-      setErr('انتقال غير مسموح لحالة الحملة');
+      notice.show('انتقال غير مسموح لحالة الحملة', 'error');
       return;
     }
     setCampaigns((cs) => cs.map((c) => (c.id === campaign.id ? { ...c, status: to } : c)));
     try {
       await api.patch(`/campaigns/${campaign.id}`, { status: to });
-      setMsg('تم تحديث الحملة');
+      notice.show('تم تحديث الحملة', 'success');
       load();
     } catch (e: any) {
-      setErr(e.message);
+      notice.show(e.message, 'error');
       load();
     }
   }
@@ -220,6 +222,7 @@ export default function Campaigns() {
         className="mb-6"
       />
 
+      {notice.view}
       {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
       {err && <FieldMessage tone="error">{err}</FieldMessage>}
 
@@ -334,7 +337,7 @@ export default function Campaigns() {
       {showNew && (
         <CampaignForm
           onClose={() => setShowNew(false)}
-          onSaved={(id) => { setShowNew(false); setMsg('تم إنشاء الحملة'); navigate(`/campaigns/${id}`); }}
+          onSaved={(id) => { setShowNew(false); notice.show('تم إنشاء الحملة', 'success'); navigate(`/campaigns/${id}`); }}
         />
       )}
 

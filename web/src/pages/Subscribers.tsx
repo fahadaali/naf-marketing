@@ -5,6 +5,7 @@ import { api, formatRiyadh } from '../api';
 import { SubscriptionBadge } from '../components/StateBadge';
 import Modal from '../components/Modal';
 import { confirmDialog } from '../naf/ui/dialogs';
+import { useNotice } from '../naf/ui/notice';
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
@@ -26,6 +27,8 @@ export default function Subscribers() {
   const [status, setStatus] = useState('');
   const [q, setQ] = useState('');
   const [msg, setMsg] = useState('');
+  // نجاح الفعل وخطؤه رسالةٌ عابرة (naf-notice، naf-terms §٤)؛ وخطأ التحميل يبقى في موضعه.
+  const notice = useNotice();
   const [importing, setImporting] = useState(false);
   const [importText, setImportText] = useState('');
   /* نوافذ المنصة بدل مربّعات المتصفح — العلّة مشروحة في `ConfirmModal`:
@@ -65,14 +68,14 @@ export default function Subscribers() {
     if (!importText.trim()) return;
     try {
       const d = await api.post('/subscribers/import', { text: importText });
-      setMsg(`أُضيف ${isolate(d.added)} · تُخطّي ${isolate(d.skipped)}`);
+      notice.show(`أُضيف ${isolate(d.added)} · تُخطّي ${isolate(d.skipped)}`, 'success');
       setImportText(''); setImporting(false); load();
-    } catch (e: any) { setMsg(e.message); }
+    } catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function setStatusOf(id: string, s: string) {
     try { await api.patch(`/subscribers/${id}`, { status: s }); load(); }
-    catch (e: any) { setMsg(e.message); }
+    catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   async function remove(id: string) {
@@ -84,17 +87,18 @@ export default function Subscribers() {
     });
     if (!ok) return;
     try { await api.del(`/subscribers/${id}`); load(); }
-    catch (e: any) { setMsg(e.message); }
+    catch (e: any) { notice.show(e.message, 'error'); }
   }
 
   return (
     <div>
+      {notice.view}
       <PageHeader
         title="المشتركون"
         description="قائمة النشرة البريدية مع سجل الموافقة"
         actions={
           <>
-            {msg && <FieldMessage tone="success">{msg}</FieldMessage>}
+            {msg && <FieldMessage tone="error">{msg}</FieldMessage>}
             <Button variant="outline" onClick={() => setImporting((v) => !v)}><Upload size={20} /> استيراد</Button>
             <Button onClick={openAdd}><Plus size={20} /> إضافة</Button>
           </>
