@@ -444,7 +444,7 @@ h3, h4 { letter-spacing: -0.01em; }
 /* ===== وسائط داخل المحتوى (بطاقة مدمجة متمركزة) ===== */
 .rte-sep { width: 1px; align-self: stretch; margin: 2px var(--space-1); background: var(--border); }
 .media-embed {
-  display: block; margin: var(--space-4) auto; max-width: 360px; cursor: pointer;
+  display: block; margin: var(--space-4) auto; max-width: var(--container-sm); cursor: pointer;
   border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden;
   background: var(--card); transition: border-color .12s, box-shadow .12s; text-align: center;
   user-select: none;
@@ -538,8 +538,10 @@ h3, h4 { letter-spacing: -0.01em; }
    في الزاوية، والجسم يحمل الوسيط. */
 .mv-head { padding-block: var(--space-3); padding-inline: var(--space-4) var(--space-12); border-bottom: 1px solid var(--border); font-weight: 600; font-size: var(--text-sm); }
 .mv-body { flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center; background: var(--muted); min-height: 220px; }
-.mv-media { max-width: 100%; max-height: 72vh; display: block; }
-.mv-pdf { width: 100%; height: 72vh; border: none; background: var(--card); }
+/* ارتفاع الوسيط داخل النافذة من السجلّ: ‎--dialog-media‎ (naf-theme.css، v2.28.0).
+   وتحت الوسيط هنا صفّ أزرار (‎.mv-bar‎)، فيُطرح ‎--space-12‎ آخر كما يقول تعليق الرمز. */
+.mv-media { max-width: 100%; max-height: calc(var(--dialog-media) - var(--space-12)); display: block; }
+.mv-pdf { width: 100%; height: calc(var(--dialog-media) - var(--space-12)); border: none; background: var(--card); }
 .mv-file { padding: var(--space-12) var(--space-6); color: var(--muted-foreground); text-align: center; }
 .mv-bar { display: flex; gap: var(--space-3); justify-content: flex-end; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); }
 
@@ -567,6 +569,14 @@ h3, h4 { letter-spacing: -0.01em; }
    والنقطة 900 توافق نقطة الهيكل المسجَّلة في naf-app-shell.css —
    مصدرها هناك، وتغييرها يبدأ في السجلّ. */
 @media (width < 900px) {
+  .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
+}
+
+/* وداخل مساحة العمل تنطوي بحسب المساحة الفعلية لا الشاشة: ‎.naf-content‎ حاويةٌ
+   مسمّاة (naf-workspace) و40rem هو ‎--workspace-grid‎ — عرض البطاقات القصيرة،
+   انظر naf-app-shell.css. والقاعدة أعلاه باقية للنوافذ: تُرسم خارج ‎.naf-content‎
+   فلا يبلغها الاستعلام، وأعمدتها تُفتح عند 900 كما يقول السجلّ (v2.28.0). */
+@container naf-workspace (width < 40rem) {
   .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
 }
 
@@ -708,7 +718,10 @@ button.metric-card:hover .metric-spark { opacity: 1; }
 /* جدول دليل المؤشرات يتّسع بعمود الاسم، فيمرَّر داخل غلافه لا مع الصفحة. */
 .table-scroll { overflow-x: auto; }
 
-@media (max-width: 900px) {
+/* الرقم يصغر بحسب مساحة العمل لا عرض الشاشة: ‎.naf-content‎ حاويةٌ مسمّاة
+   (naf-workspace) و40rem هو ‎--workspace-grid‎، عرض بطاقات المؤشرات — انظر
+   naf-app-shell.css. متغيّر CSS لا يُقرأ في الاستعلام، فيُكتب الرقم. (v2.28.0) */
+@container naf-workspace (width < 40rem) {
   .metric-value { font-size: var(--text-2xl); }
 }
 

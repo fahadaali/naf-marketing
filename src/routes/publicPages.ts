@@ -120,7 +120,7 @@ ${opts.jsonLd ? `<script type="application/ld+json">${articleJsonLd({
   * { box-sizing: border-box; }
   body { margin:0; font-family: var(--font-sans);
          background: var(--background); color: var(--foreground); line-height:1.9; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  .wrap { max-width: var(--page-reading); margin: 0 auto; padding: 32px 20px 64px; } /* عمود القراءة المسجّل (840، v2.25.0) — من naf-public.css */
   header.site { border-bottom:1px solid var(--border); padding:16px 0; margin-bottom:28px;
                 display:flex; align-items:center; gap:12px; }
   header.site picture, header.site img { height:36px; width:auto; }
