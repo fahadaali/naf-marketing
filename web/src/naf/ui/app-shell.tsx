@@ -1,4 +1,4 @@
-/* من سجلّ ناف: fahadaali/naf-ui#v2.27.0 — العنصر «naf-app-shell».
+/* من سجلّ ناف: fahadaali/naf-ui#v2.28.0 — العنصر «naf-app-shell».
    منقول كما هو عدا مسارات الاستيراد المحلية. لا تعدّل هذا الملف —
    أي تغيير يحدث في السجلّ أولاً ثم يُنقل إلى المنصات الخمس. */
 
@@ -735,7 +735,14 @@ export interface UserAvatarProps extends React.HTMLAttributes<HTMLSpanElement> {
 export const UserAvatar = React.forwardRef<HTMLSpanElement, UserAvatarProps>(
   ({ name, src, size = "md", className, ...props }, ref) => {
     const [failed, setFailed] = React.useState(false)
-    React.useEffect(() => setFailed(false), [src])
+    // مصدرٌ جديد يستحقّ محاولةً جديدة. يُتتبَّع أثناء التصيير لا في useEffect:
+    // react-hooks 7 يرفض setState داخل effect (set-state-in-effect)، والتتبّع
+    // هنا يعيد الضبط قبل الرسم فلا تظهر الحروف لحظةً فوق صورةٍ صالحة.
+    const [lastSrc, setLastSrc] = React.useState(src)
+    if (src !== lastSrc) {
+      setLastSrc(src)
+      setFailed(false)
+    }
     const shown = name?.trim() || TERMS.noName
     return (
       <span
