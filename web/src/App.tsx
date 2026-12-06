@@ -16,6 +16,7 @@ import Layout from './components/Layout';
 import Login from './pages/Login';
 import Denied from './pages/Denied';
 import Dashboard from './pages/Dashboard';
+import { SETTINGS_PERMISSIONS } from './settingsAccess';
 
 const PostsList = lazy(() => import('./pages/PostsList'));
 const Editor = lazy(() => import('./pages/Editor'));
@@ -124,7 +125,7 @@ export default function App() {
       <Route
         path="/settings"
         element={
-          <Protected permission={['settings.manage', 'users.manage']}>
+          <Protected permission={[...SETTINGS_PERMISSIONS]}>
             <Settings />
           </Protected>
         }

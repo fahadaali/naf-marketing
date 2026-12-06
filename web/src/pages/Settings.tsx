@@ -6,6 +6,7 @@ import { Alert } from '../naf/ui/alert';
 import { ConnectionBadge } from '../components/StateBadge';
 import { api, ROLE_LABELS, formatRiyadh } from '../api';
 import { useAuth } from '../auth';
+import { settingsTabs, usersTabSections } from '../settingsAccess';
 import { KNOWN_PLATFORMS, PLATFORM_META, PlatformIcon, platformLabel, DEFAULT_PLATFORM_PROMPTS } from '../platforms';
 import { DEFAULT_TONES, type Tone } from '../tones';
 import { PILLAR_MAX, pillarsFrom } from '../planning';
@@ -24,17 +25,8 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '../naf/ui/tabs';
 
 export default function Settings() {
   const { can } = useAuth();
-  const tabs = [
-    /* إدارة المستخدمين تبويبٌ واحد باسمه المسجَّل (naf-terms.md «صفحة الإعدادات»)،
-       وكلٌّ من قسميه يبقى لصلاحيته. */
-    (can('users.manage') || can('permissions.manage')) && { id: 'users', label: 'المستخدمون والصلاحيات' },
-    can('settings.manage') && { id: 'feeds', label: 'خلاصات \u2068RSS\u2069' },
-    can('settings.manage') && { id: 'platforms', label: 'المنصات والمزوّد' },
-    can('settings.manage') && { id: 'pillars', label: 'السلاسل' },
-    can('settings.manage') && { id: 'ai', label: 'الذكاء الاصطناعي' },
-    can('settings.manage') && { id: 'integrations', label: 'التكاملات' },
-    can('settings.manage') && { id: 'notifications', label: 'الإشعارات' },
-  ].filter(Boolean) as { id: string; label: string }[];
+  const tabs = settingsTabs(can);
+  const sections = usersTabSections(can);
 
   /* `?tab=` يفتح تبويباً بعينه — إشعارُ انفصال حسابٍ في Ayrshare يفتح بطاقة
      المزوّد. وتبويبٌ لا يملكه القارئ يُفتح بدله أوّلُ ما يملك. */
@@ -60,8 +52,8 @@ export default function Settings() {
         <TabsContent value="users">
           {tab === 'users' && (
             <div className="flex flex-col gap-4">
-              {can('users.manage') && <Users />}
-              {can('permissions.manage') && <Permissions />}
+              {sections.users && <Users />}
+              {sections.permissions && <Permissions />}
             </div>
           )}
         </TabsContent>

@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useAuth } from '../auth';
+import { canOpenSettings } from '../settingsAccess';
 import { ROLE_LABELS, api } from '../api';
 import NotificationBell, { NotificationRailItem, NotificationsProvider } from './NotificationBell';
 import { NafLogo } from './brand/NafLogo';
@@ -102,7 +103,7 @@ function ShellBody({ children }: { children: ReactNode }) {
   const platformsHref = center ? `${center.replace(/\/+$/, '')}/` : null;
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const canSettings = can('settings.manage') || can('users.manage');
+  const canSettings = canOpenSettings(can);
 
   /* لوحة الأقسام SectionPanel من السجلّ (naf-section-panel): المنصة تمرّر
      الأقسام بمفاتيح المجموعات الأربع، والمكوّن يرتّبها ويكتب عناوينها —
