@@ -5,7 +5,7 @@ import { uploadMedia } from '../mediaUpload';
 import { api, formatRiyadh } from '../api';
 import { RatingScale } from '../components/Rating';
 import { PlatformIcon, platformLabel } from '../platforms';
-import ConfirmModal from '../components/ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import { DateRangePicker } from '../naf/ui/date-picker';
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
@@ -112,9 +112,24 @@ export default function Comments() {
   const [suggestions, setSuggestions] = useState<Record<string, string[]>>({});
   const [editing, setEditing] = useState<Record<string, string>>({}); // id → نص التعديل
   const [busy, setBusy] = useState<string>('');
-  /* نافذة تأكيدٍ من المنصة لا مربّع المتصفح — العلّة في `ConfirmModal`.
-     والحذفان مختلفان: حذفُ تعليقِ قارئٍ من المنصة، وحذفُ ردّنا نحن. */
-  const [confirming, setConfirming] = useState<{ kind: 'comment' | 'reply'; id: string } | null>(null);
+  /* التأكيد بـconfirmDialog من naf-dialogs. والحذفان مختلفان: حذفُ تعليقِ
+     قارئٍ من المنصة، وحذفُ ردّنا نحن. */
+  async function askDeleteComment(id: string) {
+    if (await confirmDialog({
+      title: 'حذف التعليق',
+      description: 'يُحذف التعليق من المنصة نفسها، فلا يراه أحد بعدها. لا يمكن التراجع عن هذا.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    })) moderate(id, 'delete');
+  }
+  async function askDeleteReply(id: string) {
+    if (await confirmDialog({
+      title: 'حذف الرد',
+      description: 'يُحذف ردّك من المنصة ويبقى التعليق. لا يمكن التراجع عن هذا.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    })) removeReply(id);
+  }
   // المحادثات الخاصة التي فُتح سجلّها كاملاً
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   // مرفق الردّ على رسالةٍ خاصة — يُرفع إلى المكتبة ثم يُرسل معه. وحقل ملفٍّ واحد
@@ -187,7 +202,6 @@ export default function Comments() {
   }
 
   async function moderate(id: string, action: 'hide' | 'unhide' | 'delete' | 'like') {
-    setConfirming(null);
     setBusy(id);
     try {
       await api.post(`/comments/${id}/moderate`, { action });
@@ -207,7 +221,6 @@ export default function Comments() {
   }
 
   async function removeReply(id: string) {
-    setConfirming(null);
     setBusy(id);
     try {
       await api.del(`/comments/${id}/reply`);
@@ -326,7 +339,7 @@ export default function Comments() {
                   {caps.can_hide && (c.is_hidden
                     ? <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => moderate(c.id, 'unhide')} title="إظهار"><Eye size={20} /></Button>
                     : <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => moderate(c.id, 'hide')} title="إخفاء"><EyeOff size={20} /></Button>)}
-                  {caps.can_delete && <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setConfirming({ kind: 'comment', id: c.id })} title="حذف"><Trash2 size={20} /></Button>}
+                  {caps.can_delete && <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => askDeleteComment(c.id)} title="حذف"><Trash2 size={20} /></Button>}
                 </div>
               )}
 
@@ -353,7 +366,7 @@ export default function Comments() {
                           {current && editing[c.id] === undefined && (
                             <>
                               <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setEditing((d) => ({ ...d, [c.id]: c.reply_body }))} title="تعديل الرد"><Pencil size={20} /></Button>
-                              <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setConfirming({ kind: 'reply', id: c.id })} title="حذف الرد"><Trash2 size={20} /></Button>
+                              <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => askDeleteReply(c.id)} title="حذف الرد"><Trash2 size={20} /></Button>
                             </>
                           )}
                         </div>
@@ -393,7 +406,7 @@ export default function Comments() {
                     {canEditReply && (
                       <>
                         <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setEditing((e) => ({ ...e, [c.id]: c.reply_body }))} title="تعديل الرد"><Pencil size={20} /></Button>
-                        <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => setConfirming({ kind: 'reply', id: c.id })} title="حذف الرد"><Trash2 size={20} /></Button>
+                        <Button variant="outline" size="icon-md" disabled={busy === c.id} onClick={() => askDeleteReply(c.id)} title="حذف الرد"><Trash2 size={20} /></Button>
                       </>
                     )}
                   </div>
@@ -503,27 +516,7 @@ export default function Comments() {
         </div>
       )}
 
-      {confirming?.kind === 'comment' && (
-        <ConfirmModal
-          title="حذف التعليق"
-          message="يُحذف التعليق من المنصة نفسها، فلا يراه أحد بعدها. لا يمكن التراجع عن هذا."
-          actionLabel="حذف"
-          danger
-          onConfirm={() => moderate(confirming.id, 'delete')}
-          onClose={() => setConfirming(null)}
-        />
-      )}
 
-      {confirming?.kind === 'reply' && (
-        <ConfirmModal
-          title="حذف الرد"
-          message="يُحذف ردّك من المنصة ويبقى التعليق. لا يمكن التراجع عن هذا."
-          actionLabel="حذف"
-          danger
-          onConfirm={() => removeReply(confirming.id)}
-          onClose={() => setConfirming(null)}
-        />
-      )}
     </div>
   );
 }

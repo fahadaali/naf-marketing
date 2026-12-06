@@ -29,7 +29,8 @@ import PostPlatformsModal from '../components/PostPlatformsModal';
 import { SCHEDULING_STATUSES } from '../postPlatforms';
 import { useAuth } from '../auth';
 import Modal from '../components/Modal';
-import ConfirmModal, { FieldModal } from '../components/ConfirmModal';
+import { FieldModal } from '../components/ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import { DateRangePicker } from '../naf/ui/date-picker';
 import { saveText } from '../lib/download';
 import { Button } from '../naf/ui/button';
@@ -183,18 +184,28 @@ export default function ContentManagement() {
      وأشدُّها سبب الرفض: كان يُطلب بـ`prompt`، وهو **إلزامي** يردّه
      الخادم بـ٤٠٠ إن جاء فارغاً، ومربّعٌ بلا تحقّقٍ ولا رسالة خطأ لا
      يصلح لحقلٍ إلزامي. */
-  const [confirmDelete, setConfirmDelete] = useState<{ ids: string[] } | null>(null);
   const [rejecting, setRejecting] = useState<{ post: any; toCol: string } | null>(null);
   const [rejectErr, setRejectErr] = useState('');
 
   function askBulkDelete() {
     const targets = selectedPosts().filter(canDelete);
     if (!targets.length) return setErr('لا يمكنك حذف العناصر المحددة');
-    setConfirmDelete({ ids: targets.map((p) => p.id) });
+    askDelete(targets.map((p) => p.id));
+  }
+
+  async function askDelete(ids: string[]) {
+    const ok = await confirmDialog({
+      title: ids.length > 1 ? 'حذف المحتوى المحدَّد' : 'حذف المحتوى',
+      description: ids.length > 1
+        ? <>تُحذف العناصر المحدّدة وكل ما ارتبط بها من نسخ وجداول. لا يمكن التراجع عن هذا. عددها: <bdi>{isolate(ids.length)}</bdi>.</>
+        : 'سيُحذف المحتوى وكل ما ارتبط به من نسخ وجداول. لا يمكن التراجع عن هذا.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    });
+    if (ok) bulkDelete(ids);
   }
 
   async function bulkDelete(ids: string[]) {
-    setConfirmDelete(null);
     let ok = 0;
     for (const id of ids) { try { await api.del(`/posts/${id}`); ok++; } catch {} }
     setSel(new Set()); setMsg(`تم الحذف — ${formatCount(ok, COUNT_FORMS.item)}`); load();
@@ -399,7 +410,7 @@ export default function ContentManagement() {
         <TableView
           rows={filtered} sel={sel} toggleSel={toggleSel} allSelected={allSelected} selectAll={selectAllFiltered}
           sortKey={sortKey} sortDir={sortDir} toggleSort={toggleSort} navigate={navigate} canDelete={canDelete}
-          onDelete={(id: string) => setConfirmDelete({ ids: [id] })}
+          onDelete={(id: string) => askDelete([id])}
           onPlatforms={can('content.schedule') ? (p: any) => setPlatformsFor(p.id) : undefined}
         />
       )}
@@ -427,20 +438,6 @@ export default function ContentManagement() {
         />
       )}
 
-      {confirmDelete && (
-        <ConfirmModal
-          title={confirmDelete.ids.length > 1 ? 'حذف المحتوى المحدَّد' : 'حذف المحتوى'}
-          message={
-            confirmDelete.ids.length > 1
-              ? <>تُحذف العناصر المحدّدة وكل ما ارتبط بها من نسخ وجداول. لا يمكن التراجع عن هذا. عددها: <bdi>{isolate(confirmDelete.ids.length)}</bdi>.</>
-              : 'سيُحذف المحتوى وكل ما ارتبط به من نسخ وجداول. لا يمكن التراجع عن هذا.'
-          }
-          actionLabel="حذف"
-          danger
-          onConfirm={() => bulkDelete(confirmDelete.ids)}
-          onClose={() => setConfirmDelete(null)}
-        />
-      )}
 
       {rejecting && (
         <FieldModal

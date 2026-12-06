@@ -47,7 +47,8 @@ import InlineToolbar from '../components/InlineToolbar';
 import MediaPicker from '../components/MediaPicker';
 import { DateTimePicker } from '../naf/ui/date-picker';
 import Modal from '../components/Modal';
-import ConfirmModal, { FieldModal } from '../components/ConfirmModal';
+import { FieldModal } from '../components/ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import BlockStyleBar, { BLOCK_STYLE_CAPS } from '../components/BlockStyleBar';
 import NewsletterThemePanel from '../components/NewsletterThemePanel';
 import { NewNewsletterModal, TemplatesModal } from '../components/NewsletterTemplates';
@@ -234,7 +235,6 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
   // الكتلة التي فُتح شريط تخصيصها. واحدةٌ في كل مرة: سبعة عشر شريطاً
   // مفتوحاً يجعلان المحرر جدارَ أزرار.
   const [styling, setStyling] = useState<number | null>(null);
-  const [confirming, setConfirming] = useState<'send' | 'social' | 'remove' | null>(null);
   const draftKey = `naf.newsletter.draft.${id}`;
 
   function loadStats() {
@@ -347,7 +347,11 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
   }
 
   async function sendAll() {
-    setConfirming(null);
+    if (!await confirmDialog({
+      title: 'إرسال للمشتركين',
+      description: 'تُرسَل النشرة لكل المشتركين النشطين في الشريحة المستهدفة. لا يمكن التراجع عن هذا.',
+      confirmLabel: 'إرسال',
+    })) return;
     try {
       await save();
       const d = await api.post(`/newsletters/${id}/send`);
@@ -364,9 +368,22 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
   }
 
   async function publishSocial() {
-    setConfirming(null);
     const platforms = Object.keys(socialPick).filter((p) => socialPick[p]);
     if (!platforms.length) return setMsg('اختر منصة واحدة على الأقل');
+    if (!await confirmDialog({
+      title: 'النشر على التواصل',
+      description: (
+        <>
+          تُنشر المقالة على:
+          <span className="row platform-row">
+            {platforms.map((p) => (
+              <span key={p} className="row platform-row"><PlatformIcon platform={p} size={16} /> {platformLabel(p)}</span>
+            ))}
+          </span>
+        </>
+      ),
+      confirmLabel: 'نشر',
+    })) return;
     try {
       const d = await api.post(`/newsletters/${id}/social`, { platforms });
       // أسماء المنصات لا مفاتيحها — كانت الرسالة تقول «نُشر على x، linkedin»
@@ -388,7 +405,12 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
   }
 
   async function remove() {
-    setConfirming(null);
+    if (!await confirmDialog({
+      title: 'حذف النشرة',
+      description: 'ستُحذف النشرة وكل ما سُجّل من نتائج إرسالها. لا يمكن التراجع عن هذا.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    })) return;
     await api.del(`/newsletters/${id}`);
     onBack();
   }
@@ -496,7 +518,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
               <Button variant="outline" onClick={() => setScheduling(true)}><CalendarClock size={20} /> جدولة الإرسال</Button>
             ) : null}
             {['draft', 'scheduled'].includes(nl.status) && (
-              <Button onClick={() => setConfirming('send')}><Send size={20} /> إرسال للمشتركين</Button>
+              <Button onClick={sendAll}><Send size={20} /> إرسال للمشتركين</Button>
                 )}
                 <Button disabled={saving} onClick={() => save()}><Save size={20} /> {saving ? 'جارٍ الحفظ…' : 'حفظ'}</Button>
           </>
@@ -543,45 +565,8 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
         />
       )}
 
-      {confirming === 'send' && (
-        <ConfirmModal
-          title="إرسال للمشتركين"
-          message="تُرسَل النشرة لكل المشتركين النشطين في الشريحة المستهدفة. لا يمكن التراجع عن هذا."
-          actionLabel="إرسال"
-          onConfirm={sendAll}
-          onClose={() => setConfirming(null)}
-        />
-      )}
 
-      {confirming === 'social' && (
-        <ConfirmModal
-          title="النشر على التواصل"
-          message={
-            <>
-              تُنشر المقالة على:
-              <span className="row platform-row">
-                {Object.keys(socialPick).filter((p) => socialPick[p]).map((p) => (
-                  <span key={p} className="row platform-row"><PlatformIcon platform={p} size={16} /> {platformLabel(p)}</span>
-                ))}
-              </span>
-            </>
-          }
-          actionLabel="نشر"
-          onConfirm={publishSocial}
-          onClose={() => setConfirming(null)}
-        />
-      )}
 
-      {confirming === 'remove' && (
-        <ConfirmModal
-          title="حذف النشرة"
-          message="ستُحذف النشرة وكل ما سُجّل من نتائج إرسالها. لا يمكن التراجع عن هذا."
-          actionLabel="حذف"
-          danger
-          onConfirm={remove}
-          onClose={() => setConfirming(null)}
-        />
-      )}
 
       {exporting && (
         <Modal title="تصدير" onClose={() => setExporting(false)}>
@@ -738,7 +723,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
                     </label>
                   ))}
                   <div className="spacer" />
-                  <Button onClick={() => setConfirming('social')}><Send size={20} /> نشر</Button>
+                  <Button onClick={publishSocial}><Send size={20} /> نشر</Button>
                 </div>
                 {social && (
                   <div style={{ fontSize: 'var(--text-xs)' }}>
@@ -803,7 +788,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
             </Card>
           )}
 
-          <Button variant="destructive" style={{ marginTop: 'var(--space-3)' }} onClick={() => setConfirming('remove')}>
+          <Button variant="destructive" style={{ marginTop: 'var(--space-3)' }} onClick={remove}>
             <Trash2 size={20} /> حذف النشرة
           </Button>
         </Card>

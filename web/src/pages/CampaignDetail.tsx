@@ -23,7 +23,8 @@ import PostKanban, { moveAction, opensScheduling } from '../components/PostKanba
 import PostPlatformsModal from '../components/PostPlatformsModal';
 import Bar from '../components/Bar';
 import Modal from '../components/Modal';
-import ConfirmModal, { FieldModal } from '../components/ConfirmModal';
+import { FieldModal } from '../components/ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import CampaignForm from '../components/CampaignForm';
 import { Money } from '../components/Money';
 import { PlatformIcon, PlatformIcons, platformLabel, platformsOf } from '../platforms';
@@ -65,7 +66,6 @@ export default function CampaignDetail() {
   const [view, setView] = useState<'board' | 'timeline'>('board');
   const [showEdit, setShowEdit] = useState(false);
   const [showAdd, setShowAdd] = useState(false);
-  const [confirmArchive, setConfirmArchive] = useState(false);
   const [rejecting, setRejecting] = useState<any>(null);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
@@ -104,12 +104,17 @@ export default function CampaignDetail() {
 
   const published = posts.filter((p) => p.status === 'published').length;
 
+  async function askArchive() {
+    if (await confirmDialog({ title: 'أرشفة الحملة', description: ARCHIVE_MESSAGE, confirmLabel: 'أرشفة' })) {
+      changeStatus('archived');
+    }
+  }
+
   async function changeStatus(to: string) {
     setErr(''); setMsg('');
     try {
       await api.patch(`/campaigns/${id}`, { status: to });
       setMsg(to === 'archived' ? 'تمت أرشفة الحملة' : 'تم تحديث الحملة');
-      setConfirmArchive(false);
       load();
     } catch (e: any) { setErr(e.message); }
   }
@@ -201,7 +206,7 @@ export default function CampaignDetail() {
                   </Button>
                 ))}
                 {transitions.includes('archived') && (
-                  <Button variant="outline" onClick={() => setConfirmArchive(true)}>
+                  <Button variant="outline" onClick={askArchive}>
                     <Archive size={20} /> أرشفة
                   </Button>
                 )}
@@ -328,15 +333,6 @@ export default function CampaignDetail() {
         />
       )}
 
-      {confirmArchive && (
-        <ConfirmModal
-          title="أرشفة الحملة"
-          message={ARCHIVE_MESSAGE}
-          actionLabel="أرشفة"
-          onConfirm={() => changeStatus('archived')}
-          onClose={() => setConfirmArchive(false)}
-        />
-      )}
 
       {rejecting && (
         <FieldModal

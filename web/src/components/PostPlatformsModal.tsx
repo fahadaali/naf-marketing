@@ -4,7 +4,7 @@ import { Pencil, Save } from 'lucide-react';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import Modal from './Modal';
-import ConfirmModal from './ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import ScheduleModal from './ScheduleModal';
 import { PlatformChips } from './PlanItemModal';
 import { platformLabel } from '../platforms';
@@ -33,7 +33,6 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
   const [schedules, setSchedules] = useState<ScheduleRow[]>([]);
   const [enabled, setEnabled] = useState<string[]>([]);
   const [labels, setLabels] = useState<Record<string, string>>({});
-  const [confirm, setConfirm] = useState<{ cancel: string[]; schedule: string[] } | null>(null);
   const [scheduleFor, setScheduleFor] = useState<string[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -62,15 +61,19 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
   // ما نُشر عليه أو جُدوِل يبقى رقاقةً وإن عُطّلت منصته، فلا يختفي ما وقع
   const shown = [...new Set([...enabled, ...selected, ...Object.keys(states)])];
 
-  function submit() {
+  async function submit() {
     setErr(''); setMsg('');
     const changes = platformChanges(states, saved, selected);
-    if (changes.cancel.length) setConfirm(changes);
-    else finish([], changes.schedule);
+    if (!changes.cancel.length) return finish([], changes.schedule);
+    if (await confirmDialog({
+      title: 'إلغاء الجدولة',
+      description: <>لا يُنشر المحتوى على: <bdi>{changes.cancel.map((p) => platformLabel(p, labels)).join('، ')}</bdi>. ويبقى كما هو ويمكن جدولته عليها من جديد.</>,
+      confirmLabel: 'إلغاء الجدولة',
+      destructive: true,
+    })) finish(changes.cancel, changes.schedule);
   }
 
   async function finish(cancel: string[], schedule: string[]) {
-    setConfirm(null);
     setBusy(true);
     try {
       if (cancel.length) await api.post('/schedules/cancel', { post_id: postId, platforms: cancel });
@@ -102,19 +105,6 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
           setMsg('');
           setErr(issues.map((e) => `${platformLabel(e.platform, labels)}: ${e.error}`).join(' · '));
         }}
-      />
-    );
-  }
-
-  if (confirm) {
-    return (
-      <ConfirmModal
-        title="إلغاء الجدولة"
-        message={<>لا يُنشر المحتوى على: <bdi>{confirm.cancel.map((p) => platformLabel(p, labels)).join('، ')}</bdi>. ويبقى كما هو ويمكن جدولته عليها من جديد.</>}
-        actionLabel="إلغاء الجدولة"
-        danger
-        onConfirm={() => finish(confirm.cancel, confirm.schedule)}
-        onClose={() => setConfirm(null)}
       />
     );
   }

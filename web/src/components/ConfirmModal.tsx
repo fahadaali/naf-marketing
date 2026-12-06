@@ -4,41 +4,10 @@ import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
 
-/* تأكيدٌ في نافذة المنصة لا في مربّع المتصفح.
+/* التأكيد صار `confirmDialog` من naf-dialogs في السجلّ (v2.33.0) — لا نافذة
+   تأكيدٍ يركّبها المستودع (naf-terms §٤). وبقي هنا طلبُ القيمة وحده. */
 
-   `confirm()` يفتح مربّعاً بخطّ النظام لا بخطّنا، وأزراره «موافق/إلغاء»
-   بلغة المتصفح لا بلغة المستخدم، ولا يقبل عنواناً ولا وصفاً ولا زرّاً
-   باسم الفعل — فيسقط منه كلّ ما يفرضه `naf-terms.md` §٤ دفعةً واحدة.
-   ولا يتبع الاتجاه ولا الوضع الفاتح والداكن.
-
-   والشكل من §٤ حرفياً: عنوانٌ يسمّي الفعل، وجملةٌ تقول ما سيحدث،
-   وزرّان — [إلغاء] وزرٌّ يحمل اسم الفعل لا «نعم». */
-export default function ConfirmModal({
-  title, message, actionLabel, danger, busy, onConfirm, onClose,
-}: {
-  title: string;
-  message: ReactNode;
-  actionLabel: string;
-  danger?: boolean;
-  busy?: boolean;
-  onConfirm: () => void;
-  onClose: () => void;
-}) {
-  return (
-    <Modal title={title} onClose={onClose}>
-      <p style={{ marginTop: 0, lineHeight: 1.9 }}>{message}</p>
-      <div className="row" style={{ gap: 'var(--space-2)' }}>
-        <div className="spacer" />
-        <Button variant="outline" onClick={onClose}>إلغاء</Button>
-        <Button variant={danger ? 'destructive' : 'default'} disabled={busy} onClick={onConfirm}>
-          {actionLabel}
-        </Button>
-      </div>
-    </Modal>
-  );
-}
-
-/* طلبُ قيمةٍ من المستخدم، للسبب نفسه الذي أخرج `confirm`: `prompt`
+/* طلبُ قيمةٍ من المستخدم بدل `prompt`: `prompt`
    مربّعٌ بلا تحقّق ولا رسالة خطأ ولا خيارٍ ثانٍ بجانب الحقل — ويظهر
    معلّقاً في أعلى الشاشة بلا هوية. */
 export function FieldModal({

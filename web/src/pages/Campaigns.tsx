@@ -17,7 +17,7 @@ import { formatDate, formatNumber, isolate, formatCount, COUNT_FORMS } from '../
 import { saveText } from '../lib/download';
 import { CampaignBadge } from '../components/StateBadge';
 import { PlatformIcons, platformLabel, sortPlatforms } from '../platforms';
-import ConfirmModal from '../components/ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import { DateRangePicker } from '../naf/ui/date-picker';
 import Bar from '../components/Bar';
 import CampaignForm from '../components/CampaignForm';
@@ -77,7 +77,6 @@ export default function Campaigns() {
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [showNew, setShowNew] = useState(false);
-  const [confirmArchive, setConfirmArchive] = useState<Campaign[] | null>(null);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
 
@@ -138,12 +137,20 @@ export default function Campaigns() {
   }
 
   async function archiveSelected() {
-    const targets = confirmArchive || [];
+    const targets = selected();
+    if (!targets.length) return;
+    const ok0 = await confirmDialog({
+      title: 'أرشفة الحملة',
+      description: targets.length === 1
+        ? 'ستخرج الحملة من القائمة ويبقى محتواها وأرقامها كما هي. يمكن استعادتها لاحقاً.'
+        : <>تخرج الحملات المحدّدة من القائمة ويبقى محتواها وأرقامها كما هي. يمكن استعادتها لاحقاً. عددها: <bdi>{formatNumber(targets.length)}</bdi>.</>,
+      confirmLabel: 'أرشفة',
+    });
+    if (!ok0) return;
     let ok = 0;
     for (const c of targets) {
       try { await api.patch(`/campaigns/${c.id}`, { status: 'archived' }); ok++; } catch { /* يُحصى ما نجح */ }
     }
-    setConfirmArchive(null);
     setSel(new Set());
     setMsg(ok === targets.length ? 'تمت أرشفة الحملة' : `تمت أرشفة ${isolate(ok)} من ${isolate(targets.length)}`);
     load();
@@ -292,7 +299,7 @@ export default function Campaigns() {
           <span>محدّد: <bdi>{formatNumber(sel.size)}</bdi></span>
           <div className="spacer" />
           {canWrite && (
-            <Button variant="outline" onClick={() => setConfirmArchive(selected())}>
+            <Button variant="outline" onClick={archiveSelected}>
               <Archive size={20} /> أرشفة
             </Button>
           )}
@@ -331,19 +338,6 @@ export default function Campaigns() {
         />
       )}
 
-      {confirmArchive && (
-        <ConfirmModal
-          title="أرشفة الحملة"
-          message={
-            confirmArchive.length === 1
-              ? 'ستخرج الحملة من القائمة ويبقى محتواها وأرقامها كما هي. يمكن استعادتها لاحقاً.'
-              : <>تخرج الحملات المحدّدة من القائمة ويبقى محتواها وأرقامها كما هي. يمكن استعادتها لاحقاً. عددها: <bdi>{formatNumber(confirmArchive.length)}</bdi>.</>
-          }
-          actionLabel="أرشفة"
-          onConfirm={archiveSelected}
-          onClose={() => setConfirmArchive(null)}
-        />
-      )}
     </div>
   );
 }

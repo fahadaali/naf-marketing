@@ -12,7 +12,7 @@ import {
 import { api } from '../api';
 import { formatCount, COUNT_FORMS } from '../lib/format';
 import Modal from './Modal';
-import ConfirmModal from './ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
@@ -221,7 +221,6 @@ export function TemplatesModal({
   const [description, setDescription] = useState('');
   const [saved, setSaved] = useState<TemplateSummary[]>([]);
   const [err, setErr] = useState('');
-  const [removing, setRemoving] = useState<TemplateSummary | null>(null);
 
   function load() {
     // الصمت قرار: القوالب المحفوظة زيادةٌ على المدمجة، وهي تصل دائماً
@@ -246,11 +245,18 @@ export function TemplatesModal({
   }
 
   async function remove(t: TemplateSummary) {
+    const ok = await confirmDialog({
+      title: 'حذف القالب',
+      description: 'سيُحذف القالب ولن يظهر في المعرض. النشرات المبنيّة منه لا تتأثر.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    });
+    if (!ok) return;
     try {
       await api.del(`/newsletters/meta/templates/${t.id}`);
       onMessage('تم حذف القالب');
       load();
-    } catch (e: any) { setErr(e.message); } finally { setRemoving(null); }
+    } catch (e: any) { setErr(e.message); }
   }
 
   return (
@@ -297,7 +303,7 @@ export function TemplatesModal({
                 </div>
               </div>
               <div className="spacer" />
-              <Button variant="destructive" size="icon-md" aria-label={`حذف ${t.name}`} onClick={() => setRemoving(t)}>
+              <Button variant="destructive" size="icon-md" aria-label={`حذف ${t.name}`} onClick={() => remove(t)}>
                 <Trash2 size={20} />
               </Button>
             </div>
@@ -310,16 +316,6 @@ export function TemplatesModal({
         </div>
       </Field>
 
-      {removing && (
-        <ConfirmModal
-          title="حذف القالب"
-          message="سيُحذف القالب ولن يظهر في المعرض. النشرات المبنيّة منه لا تتأثر."
-          actionLabel="حذف"
-          danger
-          onConfirm={() => remove(removing)}
-          onClose={() => setRemoving(null)}
-        />
-      )}
     </Modal>
   );
 }

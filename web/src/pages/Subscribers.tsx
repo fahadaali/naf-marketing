@@ -4,7 +4,7 @@ import { Plus, Upload, Trash2, UserMinus, RotateCcw, Search } from 'lucide-react
 import { api, formatRiyadh } from '../api';
 import { SubscriptionBadge } from '../components/StateBadge';
 import Modal from '../components/Modal';
-import ConfirmModal from '../components/ConfirmModal';
+import { confirmDialog } from '../naf/ui/dialogs';
 import { Button } from '../naf/ui/button';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
 import { Input } from '../naf/ui/input';
@@ -34,7 +34,6 @@ export default function Subscribers() {
   const [adding, setAdding] = useState(false);
   const [addForm, setAddForm] = useState({ email: '', name: '' });
   const [addErr, setAddErr] = useState('');
-  const [removing, setRemoving] = useState<string | null>(null);
 
   function load() {
     const p = new URLSearchParams();
@@ -77,7 +76,13 @@ export default function Subscribers() {
   }
 
   async function remove(id: string) {
-    setRemoving(null);
+    const ok = await confirmDialog({
+      title: 'حذف المشترك',
+      description: 'يُحذف المشترك وسجلّ موافقته وكل ما سُجّل من إرسالٍ إليه. لا يمكن التراجع عن هذا.',
+      confirmLabel: 'حذف',
+      destructive: true,
+    });
+    if (!ok) return;
     try { await api.del(`/subscribers/${id}`); load(); }
     catch (e: any) { setMsg(e.message); }
   }
@@ -159,7 +164,7 @@ export default function Subscribers() {
                     {s.status === 'active'
                       ? <Button variant="outline" size="icon-md" title="إلغاء الاشتراك" onClick={() => setStatusOf(s.id, 'unsubscribed')}><UserMinus size={20} /></Button>
                       : <Button variant="outline" size="icon-md" title="إعادة التفعيل" onClick={() => setStatusOf(s.id, 'active')}><RotateCcw size={20} /></Button>}
-                    <Button variant="outline" size="icon-md" title="حذف" onClick={() => setRemoving(s.id)}><Trash2 size={20} /></Button>
+                    <Button variant="outline" size="icon-md" title="حذف" onClick={() => remove(s.id)}><Trash2 size={20} /></Button>
                   </TableCell>
                 </TableRow>
               ))}
@@ -204,16 +209,6 @@ export default function Subscribers() {
         </Modal>
       )}
 
-      {removing && (
-        <ConfirmModal
-          title="حذف المشترك"
-          message="يُحذف المشترك وسجلّ موافقته وكل ما سُجّل من إرسالٍ إليه. لا يمكن التراجع عن هذا."
-          actionLabel="حذف"
-          danger
-          onConfirm={() => remove(removing)}
-          onClose={() => setRemoving(null)}
-        />
-      )}
     </div>
   );
 }

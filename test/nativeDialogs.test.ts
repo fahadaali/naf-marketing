@@ -42,14 +42,19 @@ describe('مربّعات المتصفح', () => {
         }
       });
     }
-    expect(hits, 'استعمل ConfirmModal أو FieldModal بدلها').toEqual([]);
+    expect(hits, 'استعمل confirmDialog من naf-dialogs أو FieldModal بدلها').toEqual([]);
   });
 
-  it('البديلان المسجَّلان موجودان ويُصدَّران', () => {
-    const src = readFileSync(join(WEB, 'components', 'ConfirmModal.tsx'), 'utf8');
-    expect(src).toContain('export default function ConfirmModal');
-    expect(src).toContain('export function FieldModal');
+  it('التأكيد من naf-dialogs في السجلّ، ومضيفه مركّبٌ مرّةً في الجذر', () => {
+    const dialogs = readFileSync(join(WEB, 'naf', 'ui', 'dialogs.tsx'), 'utf8');
+    expect(dialogs).toContain('export { DialogHost, confirmDialog, alertDialog, promptDialog }');
     // زرُّ التأكيد يحمل اسم الفعل لا «نعم» — naf-terms §٤
-    expect(src).toContain('actionLabel');
+    expect(dialogs).toContain('confirmLabel');
+    const app = readFileSync(join(WEB, 'App.tsx'), 'utf8');
+    expect(app.match(/<DialogHost \/>/g)?.length).toBe(1);
+    // ولا نافذة تأكيدٍ يركّبها المستودع
+    const local = readFileSync(join(WEB, 'components', 'ConfirmModal.tsx'), 'utf8');
+    expect(local).not.toContain('export default function ConfirmModal');
+    expect(local).toContain('export function FieldModal');
   });
 });
