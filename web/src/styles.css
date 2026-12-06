@@ -5,6 +5,7 @@
    var(--font-sans) التي يعرّفها الثيم، والترتيب ملزم. */
 @import "./naf-currency.css";
 @import "./naf-app-shell.css";
+@import "./naf-platform-switch.css";
 @import "./naf-safe-area.css";
 
 /* ==========================================================================
