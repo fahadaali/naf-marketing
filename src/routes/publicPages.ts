@@ -127,7 +127,7 @@ ${opts.jsonLd ? `<script type="application/ld+json">${articleJsonLd({
   header.site a { color: var(--primary); text-decoration:none; font-weight:700; }
   h1 { font-size:var(--text-3xl); line-height:1.4; margin: 0 0 10px; }
   .meta { color: var(--muted-foreground); font-size:var(--text-sm); margin-bottom:24px; }
-  img { max-width:100%; height:auto; border-radius: calc(var(--radius) + 4px); }
+  img { max-width:100%; height:auto; border-radius: var(--radius-card); }
   figure { margin: 20px 0; }
   figcaption { font-size:var(--text-xs); color: var(--muted-foreground); text-align:center; margin-top:8px; }
   blockquote { margin:20px 0; padding:12px 16px;
@@ -136,7 +136,7 @@ ${opts.jsonLd ? `<script type="application/ld+json">${articleJsonLd({
 
   /* كتل المقال الجديدة. الصفحة العامة تقرأ الرموز — لا استثناء البريد
      هنا — فكلّها من naf-theme.css وتتبع الوضعين. */
-  .callout { margin:20px 0; padding:14px 16px; border-radius: var(--radius);
+  .callout { margin:20px 0; padding:14px 16px; border-radius: var(--radius-card);
              border-inline-start:3px solid; }
   .callout-title { display:block; margin-bottom:6px; font-size:var(--text-sm); }
   .callout-info { background: var(--info-soft); border-color: var(--info-strong); }
@@ -156,13 +156,13 @@ ${opts.jsonLd ? `<script type="application/ld+json">${articleJsonLd({
 
   /* الكود اتجاهه LTR بطبيعته — لغةُ برمجةٍ لا نصٌّ عربي. */
   .article-code { margin:20px 0; padding:14px 16px; background: var(--muted);
-                  border:1px solid var(--border); border-radius: var(--radius);
+                  border:1px solid var(--border); border-radius: var(--radius-card);
                   font-family: var(--font-mono); font-size:var(--text-sm); line-height:1.7;
                   direction:ltr; text-align:start; overflow-x:auto; }
   .article-code code { font-family:inherit; }
 
   .article-toc { margin:20px 0; padding:14px 16px; background: var(--muted);
-                 border-radius: var(--radius); }
+                 border-radius: var(--radius-card); }
   .toc-title, .fn-title { display:block; margin-bottom:8px; font-size:var(--text-sm); }
   .article-toc a { color: var(--foreground); }
 
@@ -174,19 +174,19 @@ ${opts.jsonLd ? `<script type="application/ld+json">${articleJsonLd({
     outline:2px solid var(--ring); outline-offset:2px; }
 
   .link-card { display:block; margin:20px 0; padding:14px 16px; background: var(--muted);
-               border:1px solid var(--border); border-radius: var(--radius); text-decoration:none; }
+               border:1px solid var(--border); border-radius: var(--radius-card); text-decoration:none; }
   .link-card-title, .link-card > span:first-child { display:block; font-weight:600;
                                                     color: var(--primary); margin-bottom:4px; }
   .link-card-note { display:block; font-size:var(--text-xs); color: var(--muted-foreground); }
   .link-card:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
 
   .media-block { margin:20px 0; }
-  .media-block audio, .media-block video { width:100%; border-radius: var(--radius); }
+  .media-block audio, .media-block video { width:100%; border-radius: var(--radius-card); }
   /* الإطار يحفظ ارتفاعه قبل التحميل فلا تقفز الصفحة عند وصوله.
      والشكل من المزوّد لا من ذوقنا: مقطع تيك توك طوليّ، ومشغّل
      سبوتيفاي شريط، ومنشور إنستغرام بطاقة. */
   .embed-frame { position:relative; margin:20px 0; aspect-ratio:16/9;
-                 border-radius: var(--radius); overflow:hidden; border:1px solid var(--border); }
+                 border-radius: var(--radius-card); overflow:hidden; border:1px solid var(--border); }
   .embed-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .embed-wide { aspect-ratio:16/9; }
   .embed-tall { aspect-ratio:9/16; max-width:340px; margin-inline:auto; }
@@ -203,22 +203,22 @@ ${opts.jsonLd ? `<script type="application/ld+json">${articleJsonLd({
   .checklist label { display:flex; align-items:flex-start; gap:8px; }
   .checklist input { margin-top:6px; flex:none; }
   .btn { display:inline-block; background: var(--primary); color: var(--primary-foreground);
-         text-decoration:none; padding:12px 24px; border-radius: var(--radius); font-weight:600; }
+         text-decoration:none; padding:12px 24px; border-radius: var(--radius-control); font-weight:600; }
   .btn:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
   .sub { margin-top:44px; padding:20px; border:1px solid var(--border);
-         border-radius: calc(var(--radius) + 4px); background: var(--card); }
-  .sub input { padding:12px; border:1px solid var(--input); border-radius: var(--radius);
+         border-radius: var(--radius-card); background: var(--card); }
+  .sub input { padding:12px; border:1px solid var(--input); border-radius: var(--radius-control);
                font-family:inherit; font-size:var(--text-sm); width:100%; margin-bottom:8px;
                background: var(--background); color: var(--foreground); }
   .sub input:focus-visible { outline:2px solid var(--ring); outline-offset:1px; }
   .sub button { background: var(--primary); color: var(--primary-foreground); border:none;
-                padding:12px 20px; border-radius: var(--radius); font-weight:600; cursor:pointer;
+                padding:12px 20px; border-radius: var(--radius-control); font-weight:600; cursor:pointer;
                 font-family:inherit; font-size:var(--text-sm); }
   .sub button:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
-  .card { border:1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  .card { border:1px solid var(--border); border-radius: var(--radius-card);
           padding:16px; margin-bottom:12px; background: var(--card); }
   .card a { color: var(--card-foreground); text-decoration:none; font-weight:700; font-size:var(--text-lg); }
-  .note { padding:16px; border-radius: calc(var(--radius) + 4px); background: var(--primary-soft); }
+  .note { padding:16px; border-radius: var(--radius-card); background: var(--primary-soft); }
 </style>
 </head>
 <body><div class="wrap">

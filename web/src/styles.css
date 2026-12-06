@@ -67,7 +67,7 @@ body {
 /* ===== الإشعارات ===== */
 .notif-dot {
   position: absolute; top: -3px; inset-inline-end: -3px; min-width: 16px; height: 16px; padding: 0 var(--space-1);
-  background: var(--destructive); color: var(--destructive-foreground); border-radius: 999px; font-size: var(--text-xs); font-weight: 700;
+  background: var(--destructive); color: var(--destructive-foreground); border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 700;
   display: grid; place-items: center;
 }
 /* العرض والارتفاع محدودان بالشاشة: 320 ثابتةً كانت تخرج عن الشاشات
@@ -240,18 +240,18 @@ h3, h4 { letter-spacing: -0.01em; }
    ويصل عبر `style` سطرياً، كما تصل خلفيةُ `.swatch` تماماً. فالشريط
    يُعلن اللوحة، وشريطٌ مكتوبٌ بيده يخالفها بعد أوّل تغييرٍ فيها. */
 .swatch-dot {
-  width: 14px; height: 14px; border-radius: var(--radius-sm);
+  width: 14px; height: 14px; border-radius: var(--radius-control);
   border: 1px solid var(--border); display: inline-block; flex: none;
 }
 /* شريط الأداة في شريط التنسيق: الأيقونة فوقه لا بجانبه */
 .color-btn { flex-direction: column; gap: 1px; height: 34px; }
-.swatch-bar { display: block; width: 18px; height: 4px; border-radius: 2px; }
+.swatch-bar { display: block; width: 18px; height: 4px; border-radius: var(--radius-full); }
 
 /* مربّع اللون. الخلفية قيمةُ محتوى تأتي من `style` سطرياً، والحدّ
    والاستدارة من الرموز — فالمربّع الأبيض يبقى مرئياً على سطح البطاقة. */
 .swatch {
   width: 22px; height: 22px; padding: 0; cursor: pointer;
-  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  border: 1px solid var(--border); border-radius: var(--radius-control);
   display: grid; place-items: center;
 }
 .swatch:hover { border-color: var(--ring); }
@@ -260,7 +260,7 @@ h3, h4 { letter-spacing: -0.01em; }
    أيّ لونٍ في اللوحة فاتحاً كان أو داكناً. وحلقة التركيز مستقلّة أدناه. */
 .swatch-check {
   display: grid; place-items: center;
-  width: var(--space-4); height: var(--space-4); border-radius: 999px;
+  width: var(--space-4); height: var(--space-4); border-radius: 50%;
   background: var(--background); color: var(--foreground);
 }
 

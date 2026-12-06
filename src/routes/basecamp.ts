@@ -52,9 +52,9 @@ basecampRoutes.get('/oauth/callback', async (c) => {
   h2 { display:flex; align-items:center; gap:8px; }
   h2 svg { color: var(--success); flex-shrink:0; }
   code { background: var(--muted); color: var(--foreground); padding:2px 6px;
-         border-radius: var(--radius); word-break:break-all; }
+         border-radius: var(--radius-control); word-break:break-all; }
   .box { background: var(--card); border:1px solid var(--border);
-         border-radius: calc(var(--radius) + 4px); padding:16px; margin:14px 0; }
+         border-radius: var(--radius-card); padding:16px; margin:14px 0; }
 </style></head>
 <body><h2>${CHECK_ICON}تم ربط بيسكامب</h2>
 <p>انسخ القيم التالية إلى Cloudflare Secrets والإعدادات، ثم أغلق هذه الصفحة:</p>
