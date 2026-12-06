@@ -110,7 +110,7 @@ export function embedInfo(url: string): EmbedInfo | null {
    بلونيهما، فعنوانهما ظاهر دائماً — §6 يمنع نقل المعنى باللون وحده،
    والبريد يشدّده: أيقونة SVG لا تصل عملاء سطح المكتب أصلاً.
    و«تمييز» إبرازٌ بلا حكم، فلا عنوان افتراضي له. */
-const CALLOUT: Record<CalloutTone, { label: string; bg: string; fg: string }> = {
+export const CALLOUT: Record<CalloutTone, { label: string; bg: string; fg: string }> = {
   info: { label: 'معلومة', bg: EMAIL.infoSoft, fg: EMAIL.infoStrong },
   warning: { label: 'تحذير', bg: EMAIL.warningSoft, fg: EMAIL.warningStrong },
   primary: { label: '', bg: EMAIL.primarySoft, fg: EMAIL.primaryStrong },

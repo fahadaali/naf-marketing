@@ -15,6 +15,7 @@ import type { Env } from '../types';
 import { notifyUsers, usersWithPermission } from './notify';
 import { customPlatformLabels, platformName } from '../platformLabels';
 import { ayrshareAccountPlatform } from '../adapters/ayrshare';
+import { formatDate } from '../lib/format';
 
 /** التعطيل القائم في `settings` — يُكتب مع `suspend` ويُمحى مع `unsuspend`. */
 export const SUSPENSION_KEY = 'ayrshare_suspension';
@@ -39,7 +40,7 @@ const iso = (s: string) => `\u2068${s}\u2069`;
 function day(at: string | null | undefined): string {
   const t = Date.parse(String(at || ''));
   if (!Number.isFinite(t)) return '';
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh' }).format(new Date(t)).replace(/-/g, '/');
+  return formatDate(t);
 }
 
 /** اسم المنصة كما يعرفها الفريق — من اسمها لدى Ayrshare. */

@@ -12,14 +12,13 @@ import {
 import { buildReportWorkbook, uploadWeeklyReport, uploadMonthlyReport, sheetsToCsv, type ReportPeriod } from '../services/report';
 import { resyncAll, syncCardComments, syncCardCommentsForPost, findOrphanCards, trashOrphanCards, pullCardForPost } from '../services/basecampSync';
 import { logAudit } from '../services/audit';
+import { CircleCheck } from 'lucide-static';
 
-// أيقونة CircleCheck من Lucide حرفياً — الصفحة HTML خام من الخادم لا React،
-// فلا سبيل لاستيراد المكوّن. المسارات منسوخة من lucide-static بلا تعديل.
-const CHECK_ICON =
-  '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" ' +
-  'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
-  'stroke-linejoin="round" aria-hidden="true">' +
-  '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+// أيقونة CircleCheck من lucide-static بالاسم، مثبّتةً على رقم lucide-react نفسه
+// (CLAUDE.md §3): الصفحة HTML خام من الخادم لا React. لا SVG منسوخ باليد —
+// ذاك يفلت من /verify-icons ومن التثبيت معاً. وaria-hidden لأن العنوان بجانبها
+// يقول ما تقوله.
+const CHECK_ICON = CircleCheck.replace('<svg', '<svg aria-hidden="true"');
 
 export const basecampRoutes = new Hono<{ Bindings: Env; Variables: Variables }>();
 
@@ -48,13 +47,13 @@ basecampRoutes.get('/oauth/callback', async (c) => {
 <style>
   /* الرموز كلها من /naf-public.css المولَّد من naf-theme.css في السجلّ. */
   body { font-family: var(--font-sans); background: var(--background); color: var(--foreground);
-         max-width:680px; margin:40px auto; padding:0 20px; line-height:1.8; }
-  h2 { display:flex; align-items:center; gap:8px; }
+         max-width: var(--page-narrow); margin: var(--space-10) auto; padding: 0 var(--space-5); line-height:1.8; }
+  h2 { display:flex; align-items:center; gap: var(--space-2); }
   h2 svg { color: var(--success); flex-shrink:0; }
-  code { background: var(--muted); color: var(--foreground); padding:2px 6px;
-         border-radius: var(--radius); word-break:break-all; }
+  code { background: var(--muted); color: var(--foreground); padding: 2px var(--space-2);
+         border-radius: var(--radius-control); word-break:break-all; }
   .box { background: var(--card); border:1px solid var(--border);
-         border-radius: calc(var(--radius) + 4px); padding:16px; margin:14px 0; }
+         border-radius: var(--radius-card); padding: var(--space-4); margin: var(--space-4) 0; }
 </style></head>
 <body><h2>${CHECK_ICON}تم ربط بيسكامب</h2>
 <p>انسخ القيم التالية إلى Cloudflare Secrets والإعدادات، ثم أغلق هذه الصفحة:</p>

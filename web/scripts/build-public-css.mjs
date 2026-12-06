@@ -66,9 +66,11 @@ ${imports}
 
 ${root}
 
-/* الوضع الداكن في الصفحات العامة يتبع تفضيل النظام — لا مبدّل فيها. */
+/* الوضع الداكن في الصفحات العامة يتبع تفضيل النظام — لا مبدّل فيها.
+   إلا صفحةً جذرها .naf-light: أرشيف النشرة فاتحٌ دائماً (CLAUDE.md §1،
+   naf-terms.md «سمة النشرة») فيراها القارئ كما وصلته في البريد. */
 @media (prefers-color-scheme: dark) {
-  :root${dark.slice(dark.indexOf('{'))}
+  :root:not(.naf-light)${dark.slice(dark.indexOf('{'))}
 }
 `;
 

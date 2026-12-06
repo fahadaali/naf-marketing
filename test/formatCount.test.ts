@@ -49,7 +49,7 @@ describe('formatDecimal — القيمة الكسرية تقف وحدها', () =
     const { readFileSync } = await import('node:fs');
     const web = readFileSync('web/src/lib/format.ts', 'utf8');
     const server = readFileSync('src/lib/format.ts', 'utf8');
-    for (const name of ['isolate', 'formatDecimal']) {
+    for (const name of ['isolate', 'formatDecimal', 'formatDate', 'formatTime']) {
       const body = (s: string) => s.slice(s.indexOf(`export function ${name}(`)).split('\n}\n')[0];
       expect(body(server)).toBe(body(web));
     }

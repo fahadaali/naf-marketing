@@ -10,6 +10,7 @@ import { DEFAULT_THEME, parseTheme, RADIUS_PX, WIDTH_PX } from './blockStyle';
 import type { NewsletterTheme } from './blockStyle';
 import { pushIssueToSite } from './siteSync';
 import { signEmailMedia } from './mediaSign';
+import { firstFailure } from './newsletterContrast';
 
 // ===== إرسال النشرة على دفعات =====
 // Cloudflare يحدّ زمن الطلب/المهمة، فنرسل دفعة في كل دورة Cron بدل حلقة طويلة.
@@ -132,6 +133,14 @@ export async function queueNewsletter(env: Env, newsletterId: string): Promise<n
   if (!nl) throw new Error('النشرة غير موجودة');
   if (nl.status === 'sending') throw new Error('النشرة قيد الإرسال بالفعل');
   if (nl.status === 'sent') throw new Error('أُرسلت هذه النشرة مسبقاً');
+
+  /* الإرسال يفحص أزواج التباين كلّها، لا ما تغيّر فقط: النشرة القديمة
+     المعفاة عند الحفظ لا تصل المشتركين بنصٍّ لا يُقرأ. والرسالة نفسها
+     تقول أيّ زوجٍ يُصلَح — naf-terms.md «سمة النشرة». */
+  const colours = await env.DB.prepare('SELECT theme_json, blocks_json FROM newsletters WHERE id = ?')
+    .bind(newsletterId).first<{ theme_json: string | null; blocks_json: string | null }>();
+  const bad = firstFailure(parseTheme(colours?.theme_json), parseBlocks(colours?.blocks_json ?? null));
+  if (bad) throw new Error(bad.message);
 
   const meta = await env.DB.prepare(
     'SELECT segment_tag, subject_b, ab_percent FROM newsletters WHERE id = ?',

@@ -10,8 +10,10 @@
    مسجّل في naf-theme.css بوضعه الفاتح. البريد يُعرض فاتحاً في جميع
    العملاء تقريباً، فالوضع الفاتح هو المرجع.
 
-   الأهمّ: اللون الأساسي كان #4f46e5 — نيليّاً لا علاقة له بهوية ناف
-   الذهبية. المشترك كان يستقبل هوية بصرية غير هوية المنصة.
+   الأهمّ: اللون الأساسي كان #4f46e5 — نيليّاً لا علاقة له بهوية ناف.
+   ثم بقي ذهبياً (#937133) بعد أن صار ‎--primary‎ كحلياً، فكان المشترك
+   يستقبل هويةً لم تعد المنصة تعرضها. أُعيد اشتقاقها كلّها من سجلّ
+   v2.31.0، مقيسةً في Chromium من رموز الوضع الفاتح نفسها.
 
    عند تغيير الثيم في السجلّ تُعاد اشتقاق هذه القيم يدوياً — لا سبيل
    لربطها آلياً، وهذا ثمن الاستثناء.
@@ -19,22 +21,22 @@
 
 /** المقابل الحرفي لرموز naf-theme.css في الوضع الفاتح. */
 export const EMAIL = {
-  /** --primary — oklch(0.5700 0.0904 80.9413) */
-  primary: '#937133',
+  /** --primary — oklch(0.3000 0.0350 255) */
+  primary: '#222F3F',
   /** --primary-foreground */
   primaryForeground: '#FFFFFF',
   /** --background — خلفية صفحة الرسالة حول البطاقة */
-  background: '#E8EBED',
+  background: '#E4E6E9',
   /** --card — سطح البطاقة */
-  card: '#FFFFFF',
+  card: '#FDFDFE',
   /** --foreground — نص المتن */
-  foreground: '#333333',
+  foreground: '#1B1E24',
   /** --muted-foreground — التذييل والتسميات الثانوية */
-  mutedForeground: '#646A78',
+  mutedForeground: '#5F636A',
   /** --border */
-  border: '#D9D9D9',
+  border: '#D2D4D7',
   /** --primary-soft — color-mix(primary 14%, card) */
-  primarySoft: '#EFEAE2',
+  primarySoft: '#DBDDE1',
 
   /* ألوان بطاقات المقال. الأزواج مأخوذة من naf-theme.css كما هي:
      الخلفية من `--*-soft` والنصّ من `--*-strong`. والقاعدة في
@@ -45,24 +47,24 @@ export const EMAIL = {
   /** --info-strong — oklch(0.5140 0.1200 240) */
   infoStrong: '#006EA4',
   /** --info-soft */
-  infoSoft: '#E1EDF5',
+  infoSoft: '#DFEBF4',
   /** --warning — oklch(0.5720 0.1400 75) */
   warning: '#A76900',
   /** --warning-strong — oklch(0.5220 0.1400 75) */
   warningStrong: '#975A00',
   /** --warning-soft */
-  warningSoft: '#F3EADD',
+  warningSoft: '#F1E8DC',
   /** --primary-strong يقابل primary هنا: النصّ على primarySoft */
-  primaryStrong: '#937133',
+  primaryStrong: '#222F3F',
 
   /** --muted — خلفية كتلة الكود وصفّ عناوين الجدول */
-  muted: '#F9FAFB',
-  /* مكدّس أحاديّ العرض. --font-mono في السجلّ يبدأ بـIBM Plex Mono،
-     وهو غير محمَّل في صندوق الوارد كما أن font-sans غير محمَّل — فيبقى
-     ذيل المكدّس وحده. والكود بلا عرض ثابت يفقد المحاذاة، وهي غرضه. */
-  monoStack: "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace",
-  /** --radius + 4px، بالبكسل لأن calc() غير مضمون في عملاء البريد */
-  radius: '12px',
-  /** مكدّس خطوط آمن: خط ناف غير محمَّل في صندوق الوارد */
-  fontStack: "system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif",
+  muted: '#EFF0F2',
+  /* الأسرة الأحادية المسجّلة للكود في البريد (CLAUDE.md §1): من ثبّت
+     IBM Plex Mono يراه، وغيره يسقط إلى Consolas ثم أيّ خطٍّ أحاديّ —
+     والكود بلا عرض ثابت يفقد المحاذاة، وهي غرضه. */
+  monoStack: "'IBM Plex Mono', Consolas, monospace",
+  /** --radius-card (20) بالبكسل: عملاء البريد لا يحسبون calc(). CLAUDE.md §1 */
+  radius: '20px',
+  /** الأسرة الحرفية الوحيدة المسجّلة للبريد (CLAUDE.md §1): من ثبّت الخط يراه، وغيره يسقط إلى Tahoma. */
+  fontStack: "'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif",
 } as const;

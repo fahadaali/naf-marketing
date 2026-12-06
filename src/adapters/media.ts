@@ -1,4 +1,5 @@
 import type { PublishInput, PublishMedia } from './provider';
+import { formatDecimal, isolate } from '../lib/format';
 
 /** جسم PUT بطولٍ معلوم — التخزين الموقَّع يرفض جسماً مقطّعاً بلا طول. */
 export async function fixedLengthBody(m: PublishMedia, size: number): Promise<ArrayBuffer | ReadableStream<Uint8Array> | null> {
@@ -13,7 +14,7 @@ export async function fixedLengthBody(m: PublishMedia, size: number): Promise<Ar
 }
 
 function mb(bytes: number): string {
-  return (bytes / 1048576).toFixed(1);
+  return isolate(formatDecimal(bytes / 1048576));
 }
 
 /** طول النص بطريقة عدّ المنصة — `null` لطريقةٍ لا نعرفها فلا يُحكم بها. */

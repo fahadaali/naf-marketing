@@ -104,4 +104,16 @@ describe('naf-icons.md', () => {
     }
     expect(hits, 'الإيموجي ممنوعة في واجهات ناف بلا استثناء — CLAUDE.md §٣').toEqual([]);
   });
+
+  it('lucide-static مثبّت على رقم lucide-react نفسه، بلا ^ ولا ~', () => {
+    // CLAUDE.md §٣: الصفحة التي يصيّرها الخادم بلا React تأخذ أيقوناتها من
+    // lucide-static بالاسم، مثبّتةً على الرقم نفسه — وإلا اختلفت الأسماء بين
+    // الواجهة والخادم بعد أول ترقية.
+    const web = JSON.parse(readFileSync(join(ROOT, 'web', 'package.json'), 'utf8'));
+    const root = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+    const react = web.dependencies['lucide-react'];
+    const stat = root.dependencies['lucide-static'];
+    expect(react).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(stat).toBe(react);
+  });
 });

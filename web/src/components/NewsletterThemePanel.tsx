@@ -6,7 +6,8 @@ import {
 } from '../lib/newsletterTheme';
 import type { NewsletterTheme, RadiusStep } from '../lib/newsletterTheme';
 import { Button } from '../naf/ui/button';
-import { Field, Label } from '../naf/ui/field';
+import { Field, FieldMessage, Label } from '../naf/ui/field';
+import { themeContrastIssues } from '../lib/newsletterContrast';
 import { Select } from '../naf/ui/select';
 
 /* سمة النشرة: ما يحيط بالكتل لا ما بداخلها.
@@ -35,6 +36,8 @@ export default function NewsletterThemePanel({
 }) {
   const set = (patch: Partial<NewsletterTheme>) => onChange({ ...theme, ...patch });
   const custom = isCustomTheme(theme);
+  // التباين يُقاس حيّاً، والخطأ تحت حقل اللون الذي يُصلحه — والخادم يرفض الحفظ بالرسالة نفسها.
+  const issues = themeContrastIssues(theme);
 
   return (
     <Modal title="سمة النشرة" onClose={onClose}>
@@ -42,12 +45,16 @@ export default function NewsletterThemePanel({
         <Label>الألوان</Label>
         <div className="row" style={{ gap: 'var(--space-2)' }}>
           {COLOR_FIELDS.map((f) => (
-            <ColorField
-              key={f.key}
-              label={f.label}
-              value={theme[f.key] as string}
-              onChange={(hex) => set({ [f.key]: hex || DEFAULT_THEME[f.key] } as Partial<NewsletterTheme>)}
-            />
+            <div key={f.key} className="flex flex-col items-start gap-1">
+              <ColorField
+                label={f.label}
+                value={theme[f.key] as string}
+                onChange={(hex) => set({ [f.key]: hex || DEFAULT_THEME[f.key] } as Partial<NewsletterTheme>)}
+              />
+              {issues.filter((i) => i.field === f.key).map((i) => (
+                <FieldMessage key={i.message} tone="error">{i.message}</FieldMessage>
+              ))}
+            </div>
           ))}
         </div>
         <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 'var(--space-2) 0 0', lineHeight: 1.8 }}>

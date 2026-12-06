@@ -186,7 +186,7 @@ describe('الفحص عند الجدولة', () => {
     const ig = { media: { supported_image_types: ['image/jpeg'], max_image_size_bytes: 8_388_608 } };
     expect(constraintIssues(ig, { platforms: ['instagram'], text: 'نص', media: [big] })).toEqual([
       'صيغة الصورة «big.png» (image/png) لا تقبلها هذه المنصة. المقبول: image/jpeg',
-      'حجم الصورة «big.png» (9.9 ميغابايت) أكبر من حدّ هذه المنصة (8.0 ميغابايت). صغّره ثم ضعه مكان القديم',
+      'حجم الصورة «big.png» (\u20689.9\u2069 ميغابايت) أكبر من حدّ هذه المنصة (\u20688\u2069 ميغابايت). صغّره ثم ضعه مكان القديم',
     ]);
     expect(constraintIssues({ media: { max_image_size_bytes: 0 } }, { platforms: ['youtube'], text: 'نص', media: [big] }))
       .toEqual(['هذه المنصة لا تقبل الصور. احذف «big.png» من نسخة المنصة أو لا تجدولها عليها']);

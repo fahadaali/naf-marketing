@@ -11,28 +11,28 @@
    ============================================================ */
 
 export const EMAIL = {
-  primary: '#937133',
+  primary: '#222F3F',
   primaryForeground: '#FFFFFF',
-  primarySoft: '#EFEAE2',
-  primaryStrong: '#937133',
-  background: '#E8EBED',
-  card: '#FFFFFF',
-  foreground: '#333333',
-  mutedForeground: '#646A78',
-  border: '#D9D9D9',
-  muted: '#F9FAFB',
+  primarySoft: '#DBDDE1',
+  primaryStrong: '#222F3F',
+  background: '#E4E6E9',
+  card: '#FDFDFE',
+  foreground: '#1B1E24',
+  mutedForeground: '#5F636A',
+  border: '#D2D4D7',
+  muted: '#EFF0F2',
   info: '#1B7DB4',
   infoStrong: '#006EA4',
-  infoSoft: '#E1EDF5',
+  infoSoft: '#DFEBF4',
   warning: '#A76900',
   warningStrong: '#975A00',
-  warningSoft: '#F3EADD',
-  radius: '12px',
-  fontStack: "system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif",
+  warningSoft: '#F1E8DC',
+  radius: '20px',
+  fontStack: "'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif",
   // كتلة الكود وحدها. تُصيَّر في الخادم فتصل الخطُّ ضمن HTML المعاينة،
   // لكن المرآة تُنسخ كاملةً لا مقتطعةً: نقصُ مفتاحٍ اليوم لا أثر له،
   // وغداً يقرؤه من يبني معاينةً محليةً فلا يجده.
-  monoStack: 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',
+  monoStack: "'IBM Plex Mono', Consolas, monospace",
 } as const;
 
 export type Align = 'start' | 'center' | 'end';
@@ -80,7 +80,7 @@ export const DEFAULT_THEME: NewsletterTheme = {
 };
 
 export const WIDTH_PX: Record<NewsletterTheme['width'], number> = { narrow: 520, normal: 640, wide: 760 };
-export const RADIUS_PX: Record<RadiusStep, string> = { none: '0', sm: '6px', md: EMAIL.radius, full: '999px' };
+export const RADIUS_PX: Record<RadiusStep, string> = { none: '0', sm: '10px', md: EMAIL.radius, full: '9999px' };
 export const BODY_PX: Record<NewsletterTheme['size'], number> = { sm: 15, md: 16, lg: 18 };
 
 /* لوحة الألوان المعروضة للكاتب — مرايا الرموز وحدها، ولا لون يُخترع
@@ -158,6 +158,15 @@ export function hexColor(v: unknown): string {
   return s.toUpperCase();
 }
 
+/* ألوان السمة الافتراضية القديمة تُعدّ «غير مختارة» — naf-terms.md «سمة النشرة».
+   المحرّر كان يحفظ السمة كاملةً بقيمها الافتراضية، فخزّنت النشرات القديمة
+   الذهبيَّ وأخواته كأن كاتبها اختارها. القيمة المطابقة لقيمة مفتاحها القديمة
+   تماماً تُعامَل فارغة، مفتاحاً مفتاحاً، فتأخذ النشرة القيم المكتوبة الحالية. */
+const LEGACY_DEFAULTS: Partial<Record<keyof NewsletterTheme, string>> = {
+  pageBackground: '#E8EBED', cardBackground: '#FFFFFF', text: '#333333', heading: '#333333',
+  link: '#937133', buttonBackground: '#937133', buttonText: '#FFFFFF', border: '#D9D9D9',
+};
+
 export function parseTheme(json: string | null | undefined): NewsletterTheme {
   let raw: Record<string, unknown> = {};
   try {
@@ -168,7 +177,7 @@ export function parseTheme(json: string | null | undefined): NewsletterTheme {
   for (const k of ['pageBackground', 'cardBackground', 'text', 'heading', 'link',
     'buttonBackground', 'buttonText', 'border'] as const) {
     const c = hexColor(raw[k]);
-    if (c) t[k] = c;
+    if (c && c !== LEGACY_DEFAULTS[k]) t[k] = c;
   }
   if (['narrow', 'normal', 'wide'].includes(String(raw.width))) t.width = raw.width as NewsletterTheme['width'];
   if (['none', 'sm', 'md', 'full'].includes(String(raw.radius))) t.radius = raw.radius as RadiusStep;

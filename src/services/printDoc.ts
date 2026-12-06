@@ -34,7 +34,9 @@ export function printDocument(title: string, bodyHtml: string, opts: { autoPrint
   * { box-sizing: border-box; }
   body {
     margin: 0; background: #FFFFFF; color: #000000;
-    font-family: "Times New Roman", "Traditional Arabic", serif;
+    /* أسرة البريد نفسها (CLAUDE.md §1، استثناء الطباعة): لا خطَّ مُختاراً
+       للورق — ذاك أسرةٌ ثانية في النظام. */
+    font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
     font-size: 12pt; line-height: 1.9;
   }
   .doc { max-width: 170mm; margin: 0 auto; padding: 12mm 0; }
@@ -55,7 +57,7 @@ export function printDocument(title: string, bodyHtml: string, opts: { autoPrint
   table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 11pt; }
   th, td { border: 1pt solid #000000; padding: 4pt 6pt; text-align: right; }
   th { font-weight: 700; }
-  pre { font-family: Consolas, monospace; font-size: 10pt; direction: ltr; text-align: left;
+  pre { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 10pt; direction: ltr; text-align: left;
         border: 1pt solid #000000; padding: 6pt; white-space: pre-wrap; word-break: break-word; }
   .article-toc, .callout, .link-card { border: 1pt solid #000000; padding: 6pt 8pt; margin: 10pt 0; }
   .link-card { display: block; }

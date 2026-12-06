@@ -156,13 +156,13 @@ const DOC_RELS = `${XML_HEAD}
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
 </Relationships>`;
 
-/* الأنماط. الخط أحاديّ للكود ونسخيّ لما عداه — وهذا ليس خرقاً لقاعدة
-   «عائلة واحدة»: تلك تحكم الواجهة، والمستند يُفتح في Word على جهاز
-   القارئ حيث خطّ ناف غير مثبَّت أصلاً. */
+/* الأنماط. ملف Word المُصدَّر مستندٌ مولَّد، فخطّه أسرة البريد والطباعة
+   (CLAUDE.md §1): IBM Plex Sans Arabic، والكود IBM Plex Mono. وWord لا يقبل
+   مكدّساً في rFonts — اسمٌ واحد، ومن لم يثبّت الخطّ يُبدله Word بما عنده. */
 const STYLES = `${XML_HEAD}
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
 <w:docDefaults><w:rPrDefault><w:rPr>
-<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Traditional Arabic"/>
+<w:rFonts w:ascii="IBM Plex Sans Arabic" w:hAnsi="IBM Plex Sans Arabic" w:cs="IBM Plex Sans Arabic"/>
 <w:sz w:val="24"/><w:szCs w:val="28"/><w:lang w:bidi="ar-SA"/>
 </w:rPr></w:rPrDefault></w:docDefaults>
 <w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/>
@@ -175,7 +175,7 @@ const STYLES = `${XML_HEAD}
 <w:pPr><w:ind w:start="454"/><w:spacing w:before="120" w:after="120"/></w:pPr><w:rPr><w:i/><w:iCs/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Code"><w:name w:val="Code"/>
 <w:pPr><w:spacing w:before="120" w:after="120"/></w:pPr>
-<w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>
+<w:rPr><w:rFonts w:ascii="IBM Plex Mono" w:hAnsi="IBM Plex Mono" w:cs="IBM Plex Mono"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>
 <w:style w:type="character" w:styleId="Strong"><w:name w:val="Strong"/><w:rPr><w:b/><w:bCs/></w:rPr></w:style>
 <w:style w:type="table" w:styleId="TableGrid"><w:name w:val="Table Grid"/>
 <w:tblPr><w:tblBorders>
