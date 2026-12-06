@@ -210,7 +210,7 @@ If a term is missing, add it to `naf-ui` first. Do not coin one locally.
 Use the shared formatting library. Never format inline.
 
 - Western digits always
-- Currency in interfaces: the official Saudi Riyal symbol `U+20C1`, rendered by `Money` from `naf-currency`. Never the private-use `U+E900`, never the old `﷼` (U+FDFC), never typed into a string by hand.
+- Currency in interfaces: the official Saudi Riyal symbol `U+20C1`, rendered by `Money` from `naf-currency`. An amount input takes the same symbol inside the field, from `RiyalSymbol`, and its label says «المبلغ», never «بالريال». Never the private-use `U+E900`, never the old `﷼` (U+FDFC), never typed into a string by hand.
 - Currency in print, PDF and messaging surfaces (the channels §3 lists): `12,400.00 ر.س`, from `formatSar` in `naf-format`. Those surfaces may be opened by software that does not load the symbol font, and an empty box is worse than an abbreviation. The same fallback appears automatically in the interface if the font fails to load.
 - Foreign currencies other than the dollar: the ISO code after the amount, `12.40 EUR`, from `formatCurrency`. The dollar keeps `formatUsd`.
 - The symbol's height matches the height of the digits beside it, its clear space is a third of that height, and its direction follows the text. All three come from `naf-currency` — do not restyle it locally.
