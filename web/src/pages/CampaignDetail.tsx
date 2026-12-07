@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { api, STATUS_LABELS, STATUS_BADGE, IDEA_NO_TEXT, displayStatus } from '../api';
 import { useAuth } from '../auth';
-import { formatDate, formatNumber, isolate, formatPercent, formatCount, COUNT_FORMS } from '../lib/format';
+import { formatDate, formatDateKey, formatNumber, isolate, formatPercent, formatCount, COUNT_FORMS } from '../lib/format';
 import { targetStatus } from '../metrics';
 import type { TargetStatus } from '../metrics';
 import { CampaignBadge } from '../components/StateBadge';
@@ -376,7 +376,7 @@ function Performance({ rollup }: { rollup: any }) {
 
   return (
     <div className="section-gap">
-      <div className="grid cols-4">
+      <div className="layout-grid cols-4">
         <Kpi label="الظهور" value={t.impressions || 0} target={targets.target_impressions} />
         <Kpi label="التفاعل" value={t.engagement || 0} target={targets.target_engagement} />
         <Kpi label="الوصول" value={t.reach || 0} target={null} />
@@ -452,7 +452,7 @@ function Timeline({ posts, campaign, late }: { posts: any[]; campaign: any; late
   const pct = (t: number) => ((t - min) / range) * 100;
 
   // أيامٌ بلا نشرٍ داخل المدّة — عددٌ يُقال، لا خلايا تُصبغ.
-  const busyDays = new Set(dated.map((x) => new Date(x.t).toISOString().slice(0, 10)));
+  const busyDays = new Set(dated.map((x) => formatDateKey(x.t)));
   const totalDays = Math.max(1, Math.ceil(range / 86_400_000));
   const quiet = Math.max(0, totalDays - busyDays.size);
 

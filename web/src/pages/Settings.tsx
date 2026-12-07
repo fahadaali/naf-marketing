@@ -289,7 +289,7 @@ function Platforms() {
 
       <Field className="mb-4">
         <Label>المنصات المعروفة (فعّل/عطّل)</Label>
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(calc(var(--spacing) * 40), 1fr))', gap: 'var(--space-3)' }}>
+        <div className="layout-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(calc(var(--spacing) * 40), 1fr))', gap: 'var(--space-3)' }}>
           {KNOWN_PLATFORMS.map((p) => {
             const on = enabled.includes(p);
             return (
@@ -743,7 +743,7 @@ function AIMediaProviders() {
       <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>
         اختر مزوّد التوليد؛ مفاتيحه تُضبط عبر Cloudflare Secrets (<code>IMAGE_PROVIDER_API_KEY</code>، <code>VIDEO_PROVIDER_API_KEY</code>) ولا تُدار من هنا.
       </p>
-      <div className="grid cols-2">
+      <div className="layout-grid cols-2">
         <Field className="mb-4">
           <Label>مزوّد الصور</Label>
           <Select value={imageProvider} onChange={(e) => setImageProvider(e.target.value)}>
@@ -822,7 +822,7 @@ function NotificationSettings() {
         الإشعارات داخل التطبيق (جرس الإشعارات) مفعّلة دائماً — تصل تلقائياً عند وصول محتوى لدورك في الاعتماد،
         عند رفض محتواك، أو عند فشل نشر مجدول. الإشعار البريدي اختياري ويحتاج مزوّداً.
       </p>
-      <div className="grid cols-2">
+      <div className="layout-grid cols-2">
         <Field className="mb-4">
           <Label>مزوّد البريد</Label>
           <Select value={provider} onChange={(e) => setProvider(e.target.value)}>
@@ -851,7 +851,7 @@ function NotificationSettings() {
 
       <Card className="p-6" style={{ background: 'color-mix(in oklab, var(--muted) 40%, transparent)', marginTop: 'var(--space-3)', marginBottom: 'var(--space-3)' }}>
         <strong style={{ fontSize: 'var(--text-sm)' }}>النشرة والمقالات</strong>
-        <div className="grid cols-2" style={{ marginTop: 'var(--space-2)' }}>
+        <div className="layout-grid cols-2" style={{ marginTop: 'var(--space-2)' }}>
           <Field className="mb-4">
             <Label>نطاق الموقع العام</Label>
             <Input value={siteUrl} onChange={(e) => setSiteUrl(e.target.value)} placeholder="https://naf.sa" />
@@ -960,7 +960,7 @@ function Integrations() {
         )}
       </Card>
 
-      <div className="grid cols-2">
+      <div className="layout-grid cols-2">
         <Field className="mb-4">
           <Label>معرّف حساب بيسكامب (Account ID)</Label>
           <Input value={accountId} onChange={(e) => setAccountId(e.target.value)} placeholder="مثال: 5912345" />

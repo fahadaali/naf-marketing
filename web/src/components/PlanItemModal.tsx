@@ -60,7 +60,7 @@ export function usePlanOptions(): PlanOptions {
 /** رقائق منصات التواصل — في حقول الخطة، ونافذة «منصات التواصل»، و«جدولة النشر»،
     ونموذج الحملة. هي `CheckboxGrid` من السجلّ («اختيار متعدد»)، والعنوان `legend`
     الشبكة نفسها. وحال المنصة شارةٌ في `trailing` بعد الاسم: تبقى كاملة ويُقتطع
-    الاسم الطويل — قرار المالك (سجلّ v2.47.0). */
+    الاسم الطويل — قرار المالك (سجلّ v2.48.0). */
 export function PlatformChips({
   platforms, labels, selected, onChange, states = {}, disabled = false, legend, hideLegend = false,
 }: {

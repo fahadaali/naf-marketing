@@ -211,7 +211,7 @@ export function TeamPerformance() {
   }
 
   return (
-    <div className="grid cols-2" style={{ marginTop: 'var(--space-4)' }}>
+    <div className="layout-grid cols-2" style={{ marginTop: 'var(--space-4)' }}>
       <Card className="p-6">
         <h4 style={{ marginTop: 0 }}>إنتاجية الكتّاب</h4>
         {(perf?.writers || []).map((w: any) => (
@@ -268,14 +268,14 @@ export function ReputationCard() {
   return (
     <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
       <h4 style={{ marginTop: 0 }}>السمعة والتقييمات</h4>
-      <div className="grid cols-4" style={{ marginBottom: 'var(--space-4)' }}>
+      <div className="layout-grid cols-4" style={{ marginBottom: 'var(--space-4)' }}>
         <StatCard label="متوسط التقييم" value={<RatingValue value={t.avg_rating} size={16} />} />
         <StatCard label="عدد التقييمات" value={formatNumber(t.count)} />
         <StatCard label="تقييمات سلبية" value={formatNumber(t.negative)} />
         <StatCard label="نسبة الرد على التقييمات" value={formatPercent(t.reply_rate)} />
       </div>
 
-      <div className="grid cols-2">
+      <div className="layout-grid cols-2">
         <div>
           <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)' }}>توزيع النجوم</div>
           {[5, 4, 3, 2, 1].map((star) => {
@@ -382,7 +382,7 @@ export function BestTimesCard({ platform }: { platform: string }) {
           العيّنة لا تكفي للاستنتاج. تزداد الدقّة كلما اتّسعت البيانات.
         </p>
       )}
-      <div className="grid cols-2" style={{ marginTop: 'var(--space-3)' }}>
+      <div className="layout-grid cols-2" style={{ marginTop: 'var(--space-3)' }}>
         <div>
           <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-2)' }}>حسب اليوم</div>
           {days.map((d) => (

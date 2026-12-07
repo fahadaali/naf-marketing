@@ -124,7 +124,7 @@ export default function Dashboard() {
               </p>
             </Card>
           ) : (
-            <div className="grid cols-4">
+            <div className="layout-grid cols-4">
               {board.map((m) => (
                 <MetricCard key={m.key} m={m} series={series[m.key]?.map((p) => p.value)} compact />
               ))}

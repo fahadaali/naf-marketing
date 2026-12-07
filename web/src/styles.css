@@ -88,10 +88,10 @@ button.card {
   border-radius: var(--radius-card); padding: var(--space-5);
   box-shadow: var(--shadow-xs);
 }
-.grid { display: grid; gap: var(--space-4); }
-.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-.grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.layout-grid { display: grid; gap: var(--space-4); }
+.layout-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.layout-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.layout-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
 
 /* ترويسة الصفحة PageHeader من السجلّ (web/src/naf/ui/page-header.tsx)؛
    .page-title و.page-sub المحليّان أُزيلا. */
@@ -569,7 +569,7 @@ h3, h4 { letter-spacing: -0.01em; }
    والنقطة 900 توافق نقطة الهيكل المسجَّلة في naf-app-shell.css —
    مصدرها هناك، وتغييرها يبدأ في السجلّ. */
 @media (width < 900px) {
-  .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
+  .layout-grid.cols-2, .layout-grid.cols-3, .layout-grid.cols-4 { grid-template-columns: 1fr; }
 }
 
 /* وداخل مساحة العمل تنطوي بحسب المساحة الفعلية لا الشاشة: ‎.naf-content‎ حاويةٌ
@@ -577,7 +577,7 @@ h3, h4 { letter-spacing: -0.01em; }
    انظر naf-app-shell.css. والقاعدة أعلاه باقية للنوافذ: تُرسم خارج ‎.naf-content‎
    فلا يبلغها الاستعلام، وأعمدتها تُفتح عند 900 كما يقول السجلّ (v2.28.0). */
 @container naf-workspace (width < 40rem) {
-  .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
+  .layout-grid.cols-2, .layout-grid.cols-3, .layout-grid.cols-4 { grid-template-columns: 1fr; }
 }
 
 /* ===== أهداف نقر تُشغَّل بلوحة المفاتيح =====

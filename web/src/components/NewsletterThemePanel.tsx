@@ -62,7 +62,7 @@ export default function NewsletterThemePanel({
         </p>
       </Field>
 
-      <div className="grid cols-3" style={{ gap: 'var(--space-3)' }}>
+      <div className="layout-grid cols-3" style={{ gap: 'var(--space-3)' }}>
         <Field className="mb-4" style={{ marginBottom: 0 }}>
           <Label htmlFor="th-width">عرض المحتوى</Label>
           <Select

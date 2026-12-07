@@ -142,13 +142,13 @@ export default function CampaignForm({
           labels={{}}
           selected={draft.target_platforms}
           onChange={(v) => set('target_platforms', v)}
-          legend="المنصات المستهدفة"
+          legend="منصات التواصل"
         />
       </Field>
 
       <Field className="mb-4">
         <Label htmlFor="camp-budget">الميزانية</Label>
-        {/* رمز الريال داخل الحقل على طرفه، والوصف بلا «بالريال» — naf-terms §٥ (v2.47.0). */}
+        {/* رمز الريال داخل الحقل على طرفه، والوصف بلا «بالريال» — naf-terms §٥ (v2.48.0). */}
         <span className="relative block">
           <Input
             id="camp-budget"
@@ -167,7 +167,7 @@ export default function CampaignForm({
 
       {/* المستهدفات — رقمٌ بلا سقفٍ يُقاس عليه لا يقول شيئاً، وشريطُ
           الأداء يعرض «لا مستهدف» صراحةً لِما يُترك فارغاً هنا. */}
-      <div className="grid cols-3">
+      <div className="layout-grid cols-3">
         <Field className="mb-4">
           <Label htmlFor="camp-t-imp">مستهدف الظهور</Label>
           <Input id="camp-t-imp" type="number" inputMode="numeric" min="0"

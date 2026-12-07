@@ -74,7 +74,7 @@ type SyncReport = {
 function SyncLine({ sync }: { sync: SyncReport | null }) {
   if (!sync) return null;
   return (
-    <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-3)', display: 'grid', gap: 'var(--space-1)' }}>
+    <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 'var(--space-3)', display: 'layout-grid', gap: 'var(--space-1)' }}>
       <span>
         {sync.lastOkAt ? <>آخر سحبٍ ناجح <bdi>{formatRiyadh(sync.lastOkAt)}</bdi></> : 'لم يُسحب بعد'}
         {!sync.ok && sync.errors[0] && <> — {sync.errors[0]}</>}
@@ -292,7 +292,7 @@ export default function Comments() {
         </Field>
       </div>
 
-      <div className="grid" style={{ gap: 'var(--space-3)' }}>
+      <div className="layout-grid" style={{ gap: 'var(--space-3)' }}>
         {comments.map((c) => {
           const caps = parseCaps(c.capabilities_json);
           const km = kindMeta(c.kind);
@@ -347,7 +347,7 @@ export default function Comments() {
               )}
 
               {thread.length > 0 && (
-                <div className="grid" style={{ gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
+                <div className="layout-grid" style={{ gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
                   {c.kind === 'dm' && thread.length > DM_VISIBLE && !expanded[c.id] && (
                     <Button variant="outline" type="button" style={{ justifySelf: 'start' }} aria-expanded={false}
                       onClick={() => setExpanded((d) => ({ ...d, [c.id]: true }))}>
@@ -445,7 +445,7 @@ export default function Comments() {
               ) : (
                 <div>
                   {sugg.length > 0 && (
-                    <div className="grid" style={{ gap: 'var(--space-2)', marginBottom: 'var(--space-2)' }}>
+                    <div className="layout-grid" style={{ gap: 'var(--space-2)', marginBottom: 'var(--space-2)' }}>
                       {sugg.map((s, i) => (
                         <Button key={i} variant="outline" className="h-auto w-full justify-start whitespace-normal py-2 text-start" onClick={() => setReplyDrafts((d) => ({ ...d, [c.id]: s }))} title="استخدام هذا الاقتراح">
                           <Sparkles size={20} aria-hidden="true" /> <span>{s}</span>

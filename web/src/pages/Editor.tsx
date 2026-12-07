@@ -500,7 +500,7 @@ export default function Editor() {
         </Alert>
       )}
 
-      <div className="grid editor-grid">
+      <div className="layout-grid editor-grid">
         {/* المحرر */}
         <Card className="p-6">
           <Field className="mb-4">
@@ -588,7 +588,7 @@ export default function Editor() {
           {/* إجراءات دورة الحياة */}
           <Card className="p-6" style={{ marginBottom: 'var(--space-4)' }}>
             <h4 style={{ marginTop: 0 }}>الإجراءات</h4>
-            <div className="grid" style={{ gap: 'var(--space-2)' }}>
+            <div className="layout-grid" style={{ gap: 'var(--space-2)' }}>
               {['draft', 'rejected'].includes(status) && can('content.submit') && postId && hasText && (
                 <Button onClick={() => doAction('submit')}><Send size={20} /> إرسال للمراجعة</Button>
               )}
@@ -921,7 +921,7 @@ function AIModal({ platforms, tones, onClose, onResult }: { platforms: string[];
         <Label>الموضوع / الفكرة</Label>
         <Textarea size="lg" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="مثال: أهمية توثيق العقود التجارية للشركات الناشئة" />
       </Field>
-      <div className="grid cols-3">
+      <div className="layout-grid cols-3">
         <Field className="mb-4">
           <Label>المنصة</Label>
           <Select value={platform} onChange={(e) => setPlatform(e.target.value)}>
@@ -995,7 +995,7 @@ function MediaGenModal({
         <ImagePlus size={20} /> {file ? file.name : 'اختيار وسيط'}
         <input type="file" hidden accept="image/*,application/pdf,audio/*,video/*,.doc,.docx,.xls,.xlsx" onChange={(e) => setFile(e.target.files?.[0] || null)} />
       </label></Button>
-      <div className="grid cols-3" style={{ marginTop: 'var(--space-4)' }}>
+      <div className="layout-grid cols-3" style={{ marginTop: 'var(--space-4)' }}>
         <Field className="mb-4">
           <Label>المنصة</Label>
           <Select value={platform} onChange={(e) => setPlatform(e.target.value)}>
@@ -1203,7 +1203,7 @@ function KBModal({
             </div>
           </Field>
 
-          <div className="grid cols-3">
+          <div className="layout-grid cols-3">
             <Field className="mb-4">
               <Label>المنصة</Label>
               <Select value={platform} onChange={(e) => setPlatform(e.target.value)}>
