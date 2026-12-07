@@ -7,7 +7,7 @@ import { EMPTY_PLAN, pillarsFrom, planPayload, type PlanDraft } from '../plannin
 import { lockedState, type PlatformState } from '../postPlatforms';
 import { CalendarClock, CircleX, Loader, Send, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { Button } from '../naf/ui/button';
-import { Checkbox } from '../naf/ui/checkbox';
+import { CheckboxGrid } from '../naf/ui/checkbox-grid';
 import type { BadgeVariant } from '../api';
 import { Badge } from '../naf/ui/badge';
 import { Field, FieldMessage, Label } from '../naf/ui/field';
@@ -58,12 +58,11 @@ export function usePlanOptions(): PlanOptions {
 }
 
 /** رقائق منصات التواصل — في حقول الخطة، ونافذة «منصات التواصل»، و«جدولة النشر»،
-    ونموذج الحملة. شبكةٌ بأعمدةٍ متساوية (`.plan-platforms`)، والمختارة تُرى بضغط
-    خانةٍ بمربّع اختيار `Checkbox` من السجلّ — «اختيار متعدد» — وإطارٍ وسطحٍ
-    للمختارة. وكان الزرّ يبدّل variant فتصير المختارة فاتحةً في الداكن والباقية
-    داكنة، فلا يُعرف ما اختير. */
+    ونموذج الحملة. هي `CheckboxGrid` من السجلّ («اختيار متعدد»)، والعنوان `legend`
+    الشبكة نفسها. وحال المنصة شارةٌ في `trailing` بعد الاسم: تبقى كاملة ويُقتطع
+    الاسم الطويل — قرار المالك (سجلّ v2.47.0). */
 export function PlatformChips({
-  platforms, labels, selected, onChange, states = {}, disabled = false, labelledBy,
+  platforms, labels, selected, onChange, states = {}, disabled = false, legend, hideLegend = false,
 }: {
   platforms: string[];
   labels: Record<string, string>;
@@ -71,34 +70,32 @@ export function PlatformChips({
   onChange: (v: string[]) => void;
   states?: Record<string, PlatformState>;
   disabled?: boolean;
-  labelledBy: string;
+  legend: string;
+  hideLegend?: boolean;
 }) {
   return (
-    <div className="plan-platforms" role="group" aria-labelledby={labelledBy}>
-      {platforms.map((p) => {
-        const on = selected.includes(p);
+    <CheckboxGrid
+      legend={legend}
+      hideLegend={hideLegend}
+      value={selected}
+      onValueChange={onChange}
+      options={platforms.map((p) => {
         const state = states[p];
         const mark = state && state !== 'none' ? STATE_MARK[state] : null;
-        const locked = disabled || lockedState(state);
-        return (
-          <label key={p} className="platform-cell" data-checked={on || undefined} data-disabled={locked || undefined}>
-            <Checkbox
-              checked={on}
-              disabled={locked}
-              onChange={() => onChange(on ? selected.filter((x) => x !== p) : [...selected, p])}
-            />
-            <PlatformIcon platform={p} size={20} />
-            <span className="platform-cell-name">{platformLabel(p, labels)}</span>
-            {mark && (
-              <Badge variant={mark.tone} title={mark.label}>
-                <mark.icon size={16} aria-hidden="true" />
-                <span className="sr-only">{mark.label}</span>
-              </Badge>
-            )}
-          </label>
-        );
+        return {
+          value: p,
+          label: platformLabel(p, labels),
+          icon: <PlatformIcon platform={p} size={16} />,
+          disabled: disabled || lockedState(state),
+          trailing: mark ? (
+            <Badge variant={mark.tone} title={mark.label}>
+              <mark.icon size={16} aria-hidden="true" />
+              <span className="sr-only">{mark.label}</span>
+            </Badge>
+          ) : undefined,
+        };
       })}
-    </div>
+    />
   );
 }
 
@@ -139,7 +136,6 @@ export function PlanFields({
       </Field>
 
       <Field className="mb-4">
-        <Label id={id('platforms')}>منصات التواصل</Label>
         <PlatformChips
           platforms={platforms}
           labels={options.labels}
@@ -147,7 +143,7 @@ export function PlanFields({
           onChange={(v) => set('planned_platforms', v)}
           states={states}
           disabled={disabled}
-          labelledBy={id('platforms')}
+          legend="منصات التواصل"
         />
       </Field>
 

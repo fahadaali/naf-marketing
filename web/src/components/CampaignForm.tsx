@@ -137,19 +137,18 @@ export default function CampaignForm({
       </Field>
 
       <Field className="mb-4">
-        <Label id="camp-platforms">المنصات المستهدفة</Label>
         <PlatformChips
           platforms={platforms}
           labels={{}}
           selected={draft.target_platforms}
           onChange={(v) => set('target_platforms', v)}
-          labelledBy="camp-platforms"
+          legend="المنصات المستهدفة"
         />
       </Field>
 
       <Field className="mb-4">
         <Label htmlFor="camp-budget">الميزانية</Label>
-        {/* رمز الريال داخل الحقل على طرفه، والوصف بلا «بالريال» — naf-terms §٥ (v2.43.1). */}
+        {/* رمز الريال داخل الحقل على طرفه، والوصف بلا «بالريال» — naf-terms §٥ (v2.47.0). */}
         <span className="relative block">
           <Input
             id="camp-budget"

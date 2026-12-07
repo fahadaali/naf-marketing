@@ -115,7 +115,6 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
     <Modal title="منصات التواصل" onClose={onClose}>
       <p className="muted"><bdi>{title}</bdi></p>
       <Field className="mb-4">
-        <span className="sr-only" id="post-platforms-label">منصات التواصل</span>
         <PlatformChips
           platforms={shown}
           labels={labels}
@@ -123,7 +122,8 @@ export default function PostPlatformsModal({ postId, onClose, onChanged }: {
           onChange={setSelected}
           states={states}
           disabled={busy || !can('content.schedule')}
-          labelledBy="post-platforms-label"
+          legend="منصات التواصل"
+          hideLegend
         />
       </Field>
       {notice.view}
