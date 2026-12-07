@@ -140,7 +140,7 @@ export function NewNewsletterModal({
 
       <Field className="mb-4">
         <Label>البداية</Label>
-        <div className="grid cols-2" style={{ gap: 'var(--space-2)', alignItems: 'stretch' }}>
+        <div className="layout-grid cols-2" style={{ gap: 'var(--space-2)', alignItems: 'stretch' }}>
           <button type="button" className="tpl-card" aria-pressed={pick === ''} onClick={() => setPick('')}>
             <span className="tpl-name"><FilePlusCorner size={16} /> البدء من الصفر</span>
             <span className="tpl-desc">نشرة بلا كتل — تبنيها بنفسك من شريط الكتل.</span>
@@ -163,7 +163,7 @@ export function NewNewsletterModal({
       {saved.length > 0 && (
         <Field className="mb-4">
           <Label><LayoutTemplate size={16} /> قوالب محفوظة</Label>
-          <div className="grid cols-2" style={{ gap: 'var(--space-2)', alignItems: 'stretch' }}>
+          <div className="layout-grid cols-2" style={{ gap: 'var(--space-2)', alignItems: 'stretch' }}>
             {saved.map((t) => (
               <TemplateCard
                 key={t.id}

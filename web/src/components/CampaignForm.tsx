@@ -167,7 +167,7 @@ export default function CampaignForm({
 
       {/* المستهدفات — رقمٌ بلا سقفٍ يُقاس عليه لا يقول شيئاً، وشريطُ
           الأداء يعرض «لا مستهدف» صراحةً لِما يُترك فارغاً هنا. */}
-      <div className="grid cols-3">
+      <div className="layout-grid cols-3">
         <Field className="mb-4">
           <Label htmlFor="camp-t-imp">مستهدف الظهور</Label>
           <Input id="camp-t-imp" type="number" inputMode="numeric" min="0"

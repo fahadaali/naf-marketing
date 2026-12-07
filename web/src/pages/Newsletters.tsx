@@ -573,7 +573,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
 
       {exporting && (
         <Modal title="تصدير" onClose={() => setExporting(false)}>
-          <div className="grid" style={{ gap: 'var(--space-2)' }}>
+          <div className="layout-grid" style={{ gap: 'var(--space-2)' }}>
             {/* زرّ PDF لا يُعرض إلا إذا كان ربط المتصفح متاحاً فعلاً —
                 زرٌّ يفشل عند الضغط أسوأ من زرٍّ غائب. */}
             {caps.pdf && (
@@ -645,7 +645,7 @@ function NewsletterEditor({ id, onBack }: { id: string; onBack: () => void }) {
         </Card>
       )}
 
-      <div className="grid cols-2" style={{ alignItems: 'start' }}>
+      <div className="layout-grid cols-2" style={{ alignItems: 'start' }}>
         {/* الإعدادات */}
         <Card className="p-6">
           <h4 style={{ marginTop: 0 }}>الإعدادات</h4>
@@ -1022,7 +1022,7 @@ function ImageFields({ block, onChange }: { block: Extract<Block, { type: 'image
   const src = block.mediaId ? `/api/media/${block.mediaId}` : block.url || '';
 
   return (
-    <div className="grid" style={{ gap: 'var(--space-2)' }}>
+    <div className="layout-grid" style={{ gap: 'var(--space-2)' }}>
       <div className="row" style={{ gap: 'var(--space-2)' }}>
         <Button variant="outline" type="button" onClick={() => setPicking(true)}>
           <Images size={20} /> مكتبة الوسائط
@@ -1093,7 +1093,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
       );
     case 'quote':
       return (
-        <div className="grid" style={{ gap: 'var(--space-2)' }}>
+        <div className="layout-grid" style={{ gap: 'var(--space-2)' }}>
           <InlineField value={block.text} rows={2} placeholder="نص الاقتباس"
                        onChange={(text) => onChange({ text })} />
           <Input placeholder="المصدر (اختياري)" value={block.cite || ''}
@@ -1102,7 +1102,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
       );
     case 'callout':
       return (
-        <div className="grid" style={{ gap: 'var(--space-2)' }}>
+        <div className="layout-grid" style={{ gap: 'var(--space-2)' }}>
           <div className="row" style={{ gap: 'var(--space-2)' }}>
             <Select
               style={{ maxWidth: 'calc(var(--spacing) * 35)' }}
@@ -1143,7 +1143,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
 
     case 'footnote':
       return (
-        <div className="grid" style={{ gap: 'var(--space-2)' }}>
+        <div className="layout-grid" style={{ gap: 'var(--space-2)' }}>
           <InlineField value={block.text} rows={2} placeholder="نص الحاشية"
                        onChange={(text) => onChange({ text })} />
           <p className="muted" style={{ fontSize: 'var(--text-xs)', margin: 0 }}>
@@ -1164,7 +1164,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
 
     case 'file':
       return (
-        <div className="grid" style={{ gap: 'var(--space-2)' }}>
+        <div className="layout-grid" style={{ gap: 'var(--space-2)' }}>
           <MediaRefFields block={block} onChange={onChange} accept="*/*" titlePlaceholder="اسم الملف كما يراه القارئ" />
           <Input placeholder="وصف مختصر (اختياري)" value={block.note || ''}
                  onChange={(e) => onChange({ note: e.target.value })} />
@@ -1173,7 +1173,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
 
     case 'video':
       return (
-        <div className="grid" style={{ gap: 'var(--space-2)' }}>
+        <div className="layout-grid" style={{ gap: 'var(--space-2)' }}>
           <MediaRefFields block={block} onChange={onChange} accept="video/*" titlePlaceholder="" hideTitle />
           <Input placeholder="أو رابط يوتيوب أو ڤيميو" value={block.url || ''}
                  onChange={(e) => onChange({ url: e.target.value, mediaId: '' })} />
@@ -1183,7 +1183,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
 
     case 'embed':
       return (
-        <div className="grid" style={{ gap: 'var(--space-2)' }}>
+        <div className="layout-grid" style={{ gap: 'var(--space-2)' }}>
           <Input placeholder="رابط الصفحة أو المقطع" value={block.url || ''}
                  onChange={(e) => onChange({ url: e.target.value })} />
           <Input placeholder="عنوان البطاقة (اختياري)" value={block.title || ''}
@@ -1194,7 +1194,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (p: any) => 
 
     case 'columns':
       return (
-        <div className="grid cols-2" style={{ gap: 'var(--space-2)' }}>
+        <div className="layout-grid cols-2" style={{ gap: 'var(--space-2)' }}>
           <InlineField value={block.start} rows={3} placeholder="العمود الأول"
                        onChange={(start) => onChange({ start })} />
           <InlineField value={block.end} rows={3} placeholder="العمود الثاني"
@@ -1257,7 +1257,7 @@ function MediaRefFields({ block, onChange, accept, titlePlaceholder, hideTitle }
   }
 
   return (
-    <div className="grid" style={{ gap: 'var(--space-2)' }}>
+    <div className="layout-grid" style={{ gap: 'var(--space-2)' }}>
       <div className="row" style={{ gap: 'var(--space-2)' }}>
         <Button variant="outline" type="button" disabled={busy} onClick={() => fileRef.current?.click()}>
           <Upload size={20} /> {busy ? 'جارٍ الرفع…' : 'رفع'}
@@ -1285,7 +1285,7 @@ function ChecklistFields({ block, onChange }: { block: Extract<Block, { type: 'c
   const items = Array.isArray(block.items) && block.items.length ? block.items : [{ text: '', done: false }];
   const set = (i: number, patch: any) => onChange({ items: items.map((it, j) => (j === i ? { ...it, ...patch } : it)) });
   return (
-    <div className="grid" style={{ gap: 'var(--space-2)' }}>
+    <div className="layout-grid" style={{ gap: 'var(--space-2)' }}>
       {items.map((it, i) => (
         <div className="row" key={i} style={{ gap: 'var(--space-2)' }}>
           <input type="checkbox" checked={!!it.done} onChange={(e) => set(i, { done: e.target.checked })}
@@ -1322,7 +1322,7 @@ function TableFields({ block, onChange }: { block: Extract<Block, { type: 'table
   const delCol = (ci: number) => onChange({ rows: cols > 1 ? rows.map((r) => r.filter((_, j) => j !== ci)) : rows });
 
   return (
-    <div className="grid" style={{ gap: 'var(--space-2)' }}>
+    <div className="layout-grid" style={{ gap: 'var(--space-2)' }}>
       <label className="row" style={{ gap: 'var(--space-2)', fontSize: 'var(--text-xs)' }}>
         <input type="checkbox" checked={!!block.header} onChange={(e) => onChange({ header: e.target.checked })} />
         صفّ العناوين

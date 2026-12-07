@@ -106,7 +106,7 @@ export default function Subscribers() {
         className="mb-4"
       />
 
-      <div className="grid cols-4" style={{ marginBottom: 'var(--space-4)' }}>
+      <div className="layout-grid cols-4" style={{ marginBottom: 'var(--space-4)' }}>
         <StatCard label="الإجمالي" value={formatNumber(counts.total || 0)} />
         <StatCard label="نشط" value={formatNumber(counts.active || 0)} />
         <StatCard label="ألغى الاشتراك" value={formatNumber(counts.unsubscribed || 0)} />

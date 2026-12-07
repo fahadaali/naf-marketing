@@ -43,8 +43,8 @@ const Audit = lazy(() => import('./pages/Audit'));
    ولا تُقلب في الاتجاه: قفلٌ لا سهم. */
 function NoPermission() {
   return (
-    <main className="min-h-full grid place-items-center p-6">
-      <div className="grid justify-items-center gap-4 max-w-prose text-center">
+    <main className="min-h-full layout-grid place-items-center p-6">
+      <div className="layout-grid justify-items-center gap-4 max-w-prose text-center">
         <Lock className="text-muted-foreground" size={24} aria-hidden="true" />
         <p className="text-base text-muted-foreground" role="status">
           لا تملك صلاحية الوصول لهذه الصفحة

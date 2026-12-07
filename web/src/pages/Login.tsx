@@ -45,8 +45,8 @@ export default function Login() {
   }, []);
 
   return (
-    <main className="min-h-full grid place-items-center p-6">
-      <div className="grid justify-items-center gap-4 text-center">
+    <main className="min-h-full layout-grid place-items-center p-6">
+      <div className="layout-grid justify-items-center gap-4 text-center">
         <NafLogo variant="mark" className="h-20" />
         <p className="text-base text-muted-foreground">جارٍ الدخول</p>
       </div>

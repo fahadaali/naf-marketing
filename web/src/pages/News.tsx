@@ -77,7 +77,7 @@ export default function News() {
         className="mb-4"
       />
 
-      <div className="grid cols-2">
+      <div className="layout-grid cols-2">
         {news.map((n) => (
           <Card className="p-6" key={n.id}>
             <div className="row" style={{ marginBottom: 'var(--space-1)' }}>

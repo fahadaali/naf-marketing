@@ -236,7 +236,7 @@ export default function Analytics() {
         </Card>
 
         {tab === 'reach' && (
-          <div className="grid cols-2">
+          <div className="layout-grid cols-2">
             <PlatformBreakdown data={dash} />
             <CampaignPerformance data={dash} />
           </div>
@@ -332,7 +332,7 @@ export default function Analytics() {
                   <p className="muted" style={{ margin: 0 }}>لا مؤشر في هذه الطبقة بعد. اربط مصدراً أو سجّل أول قيمة.</p>
                 </Card>
               ) : (
-                <div className="grid cols-3">
+                <div className="layout-grid cols-3">
                   {linked.map((m) => (
                     <MetricCard key={m.key} m={m} series={series[m.key]?.map((p) => p.value)} />
                   ))}
@@ -367,7 +367,7 @@ export default function Analytics() {
               {!loading && (unlinked.length > 0 || panelsUnlinked) && (
                 <UnlinkedToggle count={unlinked.length} open={showUnlinked} onToggle={() => setShowUnlinked((o) => !o)}>
                   {unlinked.length > 0 && (
-                    <div className="grid cols-3">
+                    <div className="layout-grid cols-3">
                       {unlinked.map((m) => (
                         <MetricCard key={m.key} m={m} series={series[m.key]?.map((p) => p.value)} />
                       ))}

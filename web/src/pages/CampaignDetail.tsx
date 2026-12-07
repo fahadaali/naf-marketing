@@ -376,7 +376,7 @@ function Performance({ rollup }: { rollup: any }) {
 
   return (
     <div className="section-gap">
-      <div className="grid cols-4">
+      <div className="layout-grid cols-4">
         <Kpi label="الظهور" value={t.impressions || 0} target={targets.target_impressions} />
         <Kpi label="التفاعل" value={t.engagement || 0} target={targets.target_engagement} />
         <Kpi label="الوصول" value={t.reach || 0} target={null} />

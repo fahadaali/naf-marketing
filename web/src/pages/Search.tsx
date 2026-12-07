@@ -44,7 +44,7 @@ export default function Search() {
       {loading && <p className="muted">جارٍ البحث…</p>}
 
       {!loading && sp.get('q') && (
-        <div className="grid cols-2">
+        <div className="layout-grid cols-2">
           <Card className="p-6">
             <h3 style={{ marginTop: 0 }}>المحتوى ({posts.length})</h3>
             {posts.map((p) => (
