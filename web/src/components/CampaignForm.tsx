@@ -148,7 +148,7 @@ export default function CampaignForm({
 
       <Field className="mb-4">
         <Label htmlFor="camp-budget">الميزانية</Label>
-        {/* رمز الريال داخل الحقل على طرفه، والوصف بلا «بالريال» — naf-terms §٥ (v2.47.0). */}
+        {/* رمز الريال داخل الحقل على طرفه، والوصف بلا «بالريال» — naf-terms §٥ (v2.48.0). */}
         <span className="relative block">
           <Input
             id="camp-budget"
