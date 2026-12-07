@@ -69,7 +69,7 @@ export default function ScheduleModal({ postId, platforms, labels, initialPlatfo
           labels={labels}
           selected={selected}
           onChange={setSelected}
-          legend="المنصات"
+          legend="منصات التواصل"
         />
       </Field>
       <Field className="mb-4">

@@ -142,7 +142,7 @@ export default function CampaignForm({
           labels={{}}
           selected={draft.target_platforms}
           onChange={(v) => set('target_platforms', v)}
-          legend="المنصات المستهدفة"
+          legend="منصات التواصل"
         />
       </Field>
 
