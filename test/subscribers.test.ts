@@ -71,7 +71,7 @@ async function call(method: string, path: string, body?: unknown) {
 }
 
 /* الإضافة اليدوية لا تحدّث صفّاً قائماً بصمت، ولا تُعيد من ألغى اشتراكه —
-   naf-terms.md (سجلّ v2.43.1). */
+   naf-terms.md (سجلّ v2.47.0). */
 describe('إضافة مشترك يدوياً', () => {
   it('بريدٌ جديد يُضاف نشطاً', async () => {
     const r = await call('POST', '/subscribers', { email: 'new@naf.sa', name: 'سارة' });

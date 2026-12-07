@@ -64,13 +64,12 @@ export default function ScheduleModal({ postId, platforms, labels, initialPlatfo
   return (
     <Modal title="جدولة النشر" onClose={onClose}>
       <Field className="mb-4">
-        <Label id="schedule-platforms">المنصات</Label>
         <PlatformChips
           platforms={platforms}
           labels={labels}
           selected={selected}
           onChange={setSelected}
-          labelledBy="schedule-platforms"
+          legend="المنصات"
         />
       </Field>
       <Field className="mb-4">

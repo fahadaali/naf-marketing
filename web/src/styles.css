@@ -742,29 +742,6 @@ button.metric-card:hover .metric-spark { opacity: 1; }
   padding: var(--space-2) 0; border-bottom: 1px solid var(--border);
 }
 .pillar-input { flex: 1; min-width: 0; }
-/* رقائق المنصات: شبكةٌ بأعمدةٍ متساوية العرض تملأ ما تتّسع له حاويتها —
-   عمودٌ في اللوحة الجانبية، وأكثر في النوافذ. والعرض الأدنى مقاس مكوّنٍ ثابت
-   (§4) يتّسع لأطول اسم منصة مع أيقونته فلا يخرج من إطاره. والمحتوى من بداية
-   السطر لا من الوسط، فتصطفّ مربّعات الاختيار والأيقونات أعمدةً. */
-.plan-platforms {
-  display: grid; gap: var(--space-2);
-  grid-template-columns: repeat(auto-fill, minmax(calc(var(--spacing) * 44), 1fr));
-}
-/* خانة المنصة: مربّع اختيار، فالأيقونة، فالاسم — بارتفاع عنصر التحكّم md.
-   والمختارة يقولها المربّع أولاً، ويؤكّدها إطارٌ بلون primary وسطح
-   primary-soft ونصّ primary-strong معاً، لا واحدٌ منها (كـFilterChip). */
-.platform-cell {
-  display: flex; align-items: center; gap: var(--space-2);
-  min-height: var(--space-10); padding-inline: var(--space-3);
-  border: 1px solid var(--border); border-radius: var(--radius-control);
-  background: var(--card); color: var(--foreground);
-  font-size: var(--text-sm); font-weight: 500; cursor: pointer;
-  transition: background-color .12s, border-color .12s;
-}
-.platform-cell:hover { background: var(--accent); }
-.platform-cell[data-checked] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-strong); }
-.platform-cell[data-disabled] { cursor: not-allowed; opacity: .5; }
-.platform-cell-name { flex: 1; min-width: 0; }
 /* المحرّر: المحرر واللوحة الجانبية متجاوران، وعلى الشاشة الضيّقة تحت بعض — كان
    عرضُ اللوحة سطرياً في الشيفرة فيبقى العمودان على شاشة الجوال. والنقطة 900
    نقطة الهيكل نفسها (انظر قاعدة الشبكات أعلاه). */
