@@ -1,4 +1,4 @@
-import { isolate, formatDate, formatNumber, formatCount, COUNT_FORMS } from '../lib/format';
+import { isolate, formatDate, formatDateKey, formatNumber, formatCount, COUNT_FORMS } from '../lib/format';
 
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -259,7 +259,7 @@ export default function ContentManagement() {
 
   function doExport(fmt: 'xlsx' | 'csv' | 'json' | 'md') {
     const rows = (sel.size ? selectedPosts() : filtered);
-    const stamp = new Date().toISOString().slice(0, 10);
+    const stamp = formatDateKey(new Date());
     if (fmt === 'json') {
       saveText(JSON.stringify(rows, null, 2), `content-${stamp}.json`, 'application/json');
     } else if (fmt === 'xlsx' || fmt === 'csv') {
