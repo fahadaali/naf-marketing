@@ -77,7 +77,8 @@ describe('طلبات المركز', () => {
 
   it('قراءة المظهر: GET /api/appearance?sub=', async () => {
     const record = { theme: 'light', glass: 'medium', backdrop: 'mint', motion: true };
-    const fetchMock = vi.fn(async () => Response.json(record));
+    // المركز يردّ السجلّ داخل غلاف { appearance } — docs/naf-appearance.md.
+    const fetchMock = vi.fn(async () => Response.json({ appearance: record }));
     vi.stubGlobal('fetch', fetchMock);
     const res = await app().request('/api/hub/appearance', {}, ENV);
     expect(await res.json()).toEqual({ appearance: record });

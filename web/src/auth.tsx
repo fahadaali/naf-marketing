@@ -1,12 +1,21 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { api } from './api';
 import {
-  applyAppearance,
-  parseAppearance,
+  applySnapshotAppearance,
+  commitTheme,
+  flushPendingTheme,
   readCachedAppearance,
+  syncAccountAppearance,
   type AppearancePrefs,
-} from './naf/ui/appearance-settings';
+} from './lib/appearance';
 import type { ThemeChoice } from './naf/ui/theme-toggle';
+
+/** يكتب الوضع إلى الحساب عبر خادم المنصة؛ true فقط إن أقرّ المركز (الخادم يردّ 502 عند فشله). */
+const writeTheme = (theme: ThemeChoice): Promise<boolean> =>
+  api.put<{ ok?: boolean }>('/hub/appearance', { theme }).then(
+    (r) => r?.ok === true,
+    () => false,
+  );
 
 export type User = {
   id: string;
@@ -51,30 +60,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
      المصدر حسابه في المركز لا هذه المنصة: الوضع والزجاج وألوان الخلفية
      سجلٌّ واحد يسري في المنصات كلها. المنصة تقرؤه وتطبّقه، وتكتب الوضع
-     وحده، ولا تحفظ نسخةً خاصة بها — ما يكتبه applyAppearance في المتصفّح
-     ذاكرةٌ مؤقتة لمنع الوميض لا مصدر. */
-  function applyAccountAppearance(value: unknown) {
-    const prefs = parseAppearance(value);
-    applyAppearance(prefs);
-    setAppearance(prefs);
-  }
+     وحده. وما يكتبه applyAppearance في المتصفّح ذاكرةٌ مؤقتة لمنع الوميض
+     لا مصدر، والمعلّق طابورُ كتابة يُمحى بإقرار الحساب.
 
+     - لقطة `appearance` في رمز المركز قيمةٌ وقت الإصدار: تُطبَّق لمتصفّحٍ لا
+       نسخة فيه فقط، ثم يُقرأ الحساب نفسه دائماً.
+     - كل قراءة تمرّ على syncAccountAppearance: ردٌّ ناقص يُهمل، واختيارٌ لم
+       يقرّه الحساب بعد يبقى مطبّقاً ويُعاد إرساله. */
   async function readAccountAppearance() {
     try {
       const r = await api.get<{ appearance: unknown }>('/hub/appearance');
-      if (r?.appearance) applyAccountAppearance(r.appearance);
+      const next = syncAccountAppearance(r?.appearance, writeTheme);
+      if (next) setAppearance(next);
+      else void flushPendingTheme(writeTheme);
     } catch {
-      // المركز غير متاح — يبقى المطبَّق، والقراءة التالية تعيد ما في الحساب.
+      // المركز غير متاح — يبقى المطبَّق، ويُعاد إرسال المعلّق.
+      void flushPendingTheme(writeTheme);
     }
   }
 
   function setTheme(theme: ThemeChoice) {
-    // يُطبَّق أولاً: لا ينتظر القارئ الشبكة ليرى ما اختاره. وإن فشلت الكتابة
-    // بقي مطبَّقاً في هذه الصفحة، والقراءة التالية من الحساب تعيد ما فيه.
-    const next = { ...appearanceRef.current, theme };
-    applyAppearance(next);
-    setAppearance(next);
-    api.put('/hub/appearance', { theme }).catch(() => {});
+    // يُطبَّق أولاً ويُعلَّق ثم يُكتب: لا ينتظر القارئ الشبكة ليرى ما اختاره.
+    setAppearance(commitTheme(appearanceRef.current, theme, writeTheme));
   }
   const [loading, setLoading] = useState(true);
 
@@ -93,11 +100,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setCenter(me.center || null);
       setPlatform(me.platform || null);
       setPicture(me.picture ?? null);
-      // الحقل `appearance` في رمز المركز ← parseAppearance ← applyAppearance،
-      // قبل أن يُرسم الهيكل (يُرسم بعد انتهاء التحميل). ورمزٌ بلا الحقل
-      // يُقرأ حسابه من المركز مباشرةً.
-      if (me.appearance) applyAccountAppearance(me.appearance);
-      else void readAccountAppearance();
+      // لقطة `appearance` في رمز المركز لمتصفّحٍ لا نسخة فيه، ثم الحساب نفسه.
+      const snapshot = applySnapshotAppearance(me.appearance);
+      if (snapshot) setAppearance(snapshot);
+      void readAccountAppearance();
     } catch {
       setUser(null);
     } finally {
