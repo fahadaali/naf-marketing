@@ -12,6 +12,7 @@
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { extractBlock } from './extract-block.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = resolve(here, '..');
@@ -19,23 +20,6 @@ const themePath = resolve(webRoot, 'src/naf-theme.css');
 const fontPkg = resolve(webRoot, 'node_modules/@fontsource/ibm-plex-sans-arabic');
 const outDir = resolve(webRoot, 'public');
 const fontsOut = resolve(outDir, 'fonts');
-
-/** يقتطع كتلة `<selector> { … }` من نص CSS مع احترام تداخل الأقواس.
-    والمحدِّد قد يُعطى بصيغٍ بديلة: منذ السجلّ v2.21.0 تُفتح كتلة الفاتح بـ`:root,\n.naf-light {`. */
-function extractBlock(css, selector, ...alternatives) {
-  const found = [selector, ...alternatives].map((s) => css.indexOf(s + ' {')).find((i) => i !== -1);
-  const start = found ?? -1;
-  if (start === -1) throw new Error(`لم يُعثر على الكتلة ${selector} في naf-theme.css`);
-  let depth = 0;
-  for (let i = css.indexOf('{', start); i < css.length; i += 1) {
-    if (css[i] === '{') depth += 1;
-    else if (css[i] === '}') {
-      depth -= 1;
-      if (depth === 0) return css.slice(start, i + 1);
-    }
-  }
-  throw new Error(`كتلة ${selector} غير مغلقة`);
-}
 
 const theme = readFileSync(themePath, 'utf8');
 const root = extractBlock(theme, ':root', ':root,\n.naf-light');
