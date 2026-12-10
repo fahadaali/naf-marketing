@@ -124,6 +124,10 @@ function ShellBody({ children }: { children: ReactNode }) {
       { to: '/newsletters', label: 'النشرات والمقالات', icon: Mails, show: can('newsletter.manage') },
       { to: '/subscribers', label: 'المشتركون', icon: Users, show: can('newsletter.manage') },
     ],
+    // مجموعات naf-hr الثلاث لا تخصّ هذه المنصة: تبقى فارغةً فتسقط.
+    self: [],
+    people: [],
+    operations: [],
     system: [
       { to: '/audit', label: 'سجل التدقيق', icon: ShieldCheck, show: can('audit.view') },
       { to: '/settings', label: 'الإعدادات', icon: Settings, show: canSettings },

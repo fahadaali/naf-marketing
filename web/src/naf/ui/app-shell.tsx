@@ -1,4 +1,4 @@
-/* من سجلّ ناف: fahadaali/naf-ui#v2.48.1 — العنصر «naf-app-shell».
+/* من سجلّ ناف: fahadaali/naf-ui#v3.0.0 — العنصر «naf-app-shell».
    منقول كما هو عدا مسارات الاستيراد المحلية. لا تعدّل هذا الملف —
    أي تغيير يحدث في السجلّ أولاً ثم يُنقل إلى المنصات الخمس. */
 
@@ -418,11 +418,13 @@ export const Rail = React.forwardRef<HTMLElement, RailProps>(
               <Grip size={24} aria-hidden="true" />
               <span className="naf-rail-tip">{TERMS.rail}</span>
             </button>
+            {/* يبقى في الشجرة مطويّاً لا مخفيّاً بـ`hidden`: الخروج حركةٌ
+                تكتمل قبل أن يُخفى، والأنماط تتكفّل بذلك من `data-state`. */}
             <ul
               id={menuId}
               className="naf-rail-platforms-panel"
               aria-label={TERMS.rail}
-              hidden={!menuOpen}
+              data-state={menuOpen ? "open" : "closed"}
             >
               {platforms.map((platform) => {
                 const current = platform.id === currentId
@@ -857,70 +859,70 @@ export function AccountMenu({
         <ChevronDown size={16} className="naf-account-chevron" aria-hidden="true" />
       </button>
 
-      {open ? (
-        <div className="naf-account-menu" role="menu">
-          {/* صدر القائمة يحمل الهوية كاملة: الاسم ثم الدرجة ثم البريد.
-              هنا موضعها لا في الترويسة — يُقرأ عند طلبه. */}
-          <div className="naf-account-menu-header">
-            <div className="naf-account-name">{shown}</div>
-            {role ? <div className="naf-account-role">{role}</div> : null}
-            {/* البريد يخلط لاتينياً بعربية الواجهة، فيُعزل اتجاهه */}
-            {email ? (
-              <bdi className="naf-account-menu-email">{email}</bdi>
-            ) : null}
-          </div>
-
-          <hr className="naf-account-menu-sep" />
-          <div className="naf-account-menu-appearance">
-            <div className="naf-account-menu-email">{TERMS.appearance}</div>
-            {appearance ?? <ThemeToggle value={theme} onValueChange={onThemeChange} />}
-          </div>
-
-          {items.length > 0 ? <hr className="naf-account-menu-sep" /> : null}
-          {items.map((item) =>
-            item.href ? (
-              <a
-                key={item.label}
-                href={item.href}
-                role="menuitem"
-                className="naf-account-menu-item"
-                onClick={() => setOpen(false)}
-              >
-                {item.icon}
-                <span>{item.label}</span>
-              </a>
-            ) : (
-              <button
-                key={item.label}
-                type="button"
-                role="menuitem"
-                className="naf-account-menu-item"
-                onClick={() => {
-                  setOpen(false)
-                  item.onSelect?.()
-                }}
-              >
-                {item.icon}
-                <span>{item.label}</span>
-              </button>
-            )
-          )}
-
-          <hr className="naf-account-menu-sep" />
-          <button
-            type="button"
-            role="menuitem"
-            className="naf-account-menu-item"
-            onClick={() => {
-              setOpen(false)
-              onLogout()
-            }}
-          >
-            <LogOut size={20} aria-hidden="true" />
-            <span>{TERMS.signOut}</span>
-          </button>
+      {/* تبقى في الشجرة مطويّةً: الخروج حركةٌ تكتمل قبل أن تُخفى، والأنماط
+          تتكفّل بذلك من `data-state` (naf-app-shell.css «طبقاتٌ عابرة»). */}
+      <div className="naf-account-menu" role="menu" data-state={open ? "open" : "closed"}>
+        {/* صدر القائمة يحمل الهوية كاملة: الاسم ثم الدرجة ثم البريد.
+            هنا موضعها لا في الترويسة — يُقرأ عند طلبه. */}
+        <div className="naf-account-menu-header">
+          <div className="naf-account-name">{shown}</div>
+          {role ? <div className="naf-account-role">{role}</div> : null}
+          {/* البريد يخلط لاتينياً بعربية الواجهة، فيُعزل اتجاهه */}
+          {email ? (
+            <bdi className="naf-account-menu-email">{email}</bdi>
+          ) : null}
         </div>
-      ) : null}
+
+        <hr className="naf-account-menu-sep" />
+        <div className="naf-account-menu-appearance">
+          <div className="naf-account-menu-email">{TERMS.appearance}</div>
+          {appearance ?? <ThemeToggle value={theme} onValueChange={onThemeChange} />}
+        </div>
+
+        {items.length > 0 ? <hr className="naf-account-menu-sep" /> : null}
+        {items.map((item) =>
+          item.href ? (
+            <a
+              key={item.label}
+              href={item.href}
+              role="menuitem"
+              className="naf-account-menu-item"
+              onClick={() => setOpen(false)}
+            >
+              {item.icon}
+              <span>{item.label}</span>
+            </a>
+          ) : (
+            <button
+              key={item.label}
+              type="button"
+              role="menuitem"
+              className="naf-account-menu-item"
+              onClick={() => {
+                setOpen(false)
+                item.onSelect?.()
+              }}
+            >
+              {item.icon}
+              <span>{item.label}</span>
+            </button>
+          )
+        )}
+
+        <hr className="naf-account-menu-sep" />
+        <button
+          type="button"
+          role="menuitem"
+          className="naf-account-menu-item"
+          onClick={() => {
+            setOpen(false)
+            onLogout()
+          }}
+        >
+          <LogOut size={20} aria-hidden="true" />
+          <span>{TERMS.signOut}</span>
+        </button>
+      </div>
     </div>
   )
 }
