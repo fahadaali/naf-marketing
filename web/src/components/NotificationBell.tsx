@@ -153,33 +153,33 @@ export default function NotificationBell() {
         <Bell size={20} />
         <UnreadDot unread={unread} />
       </button>
-      {isOpen && (
-        <div ref={panelRef} className="naf-header-panel notif-panel" role="dialog" aria-label="الإشعارات">
-          <div className="row" style={{ padding: 'var(--space-1) var(--space-2) var(--space-2)' }}>
-            <strong style={{ fontSize: 'var(--text-sm)' }}>الإشعارات</strong>
-            <div className="spacer" />
-            {unread > 0 && (
-              <Button variant="outline" onClick={markAll}><CheckCheck size={20} /> تعليم الكل</Button>
-            )}
-          </div>
-          <div>
-            {items.map((n) => (
-              <button
-                type="button"
-                key={n.id}
-                className="notif-item row-link"
-                style={{ background: n.read_at ? 'transparent' : 'var(--primary-soft)' }}
-                onClick={() => open(n)}
-              >
-                <div style={{ fontWeight: 600, fontSize: 'var(--text-xs)' }}>{n.title}</div>
-                {n.body && <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>{n.body}</div>}
-                <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>{formatRiyadh(n.created_at)}</div>
-              </button>
-            ))}
-            {items.length === 0 && <p className="muted" style={{ padding: 'var(--space-4)', textAlign: 'center', margin: 0 }}>لا إشعارات جديدة.</p>}
-          </div>
+      {/* تبقى في الشجرة مطويّةً: الخروج حركةٌ تكتمل قبل أن تُخفى، والأنماط
+          تتكفّل بالإخفاء من `data-state` (docs/naf-rail.md «الحركة في الهيكل»). */}
+      <div ref={panelRef} className="naf-header-panel notif-panel" role="dialog" aria-label="الإشعارات" data-state={isOpen ? 'open' : 'closed'}>
+        <div className="row" style={{ padding: 'var(--space-1) var(--space-2) var(--space-2)' }}>
+          <strong style={{ fontSize: 'var(--text-sm)' }}>الإشعارات</strong>
+          <div className="spacer" />
+          {unread > 0 && (
+            <Button variant="outline" onClick={markAll}><CheckCheck size={20} /> تعليم الكل</Button>
+          )}
         </div>
-      )}
+        <div>
+          {items.map((n) => (
+            <button
+              type="button"
+              key={n.id}
+              className="notif-item row-link"
+              style={{ background: n.read_at ? 'transparent' : 'var(--primary-soft)' }}
+              onClick={() => open(n)}
+            >
+              <div style={{ fontWeight: 600, fontSize: 'var(--text-xs)' }}>{n.title}</div>
+              {n.body && <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>{n.body}</div>}
+              <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>{formatRiyadh(n.created_at)}</div>
+            </button>
+          ))}
+          {items.length === 0 && <p className="muted" style={{ padding: 'var(--space-4)', textAlign: 'center', margin: 0 }}>لا إشعارات جديدة.</p>}
+        </div>
+      </div>
     </>
   );
 }
